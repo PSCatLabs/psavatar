@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "asset": 1,
+  "actor": "machine",
+  "turn": 0,
+  "seed": 73,
+  "duration_us": 3885000,
+  "view": false,
+  "audio": "voice.wav",
+  "initial": "neutral"
+}

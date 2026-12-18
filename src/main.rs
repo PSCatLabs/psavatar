@@ -9,6 +9,42 @@ fn main() -> Result<()> {
             let dir = Path::new(&args[1]);
             Clip::read(dir)?.movie(dir, Path::new(&args[2]))
         }
+        Some("talk") => {
+            use voice::*;
+            for (actor, reading) in CAST
+                .into_iter()
+                .zip(["happy", "dry", "skeptical"])
+                .chain([(Actor::Companion, "dry"), (Actor::Companion, "skeptical")])
+            {
+                let dir = Path::new("gallery").join(format!("{}-{reading}", actor.id()));
+                std::fs::create_dir_all(&dir)?;
+                let c = Local.speak(
+                    &Job {
+                        dir: &dir,
+                        actor,
+                        turn: 0,
+                    },
+                    LINE,
+                    reading,
+                )?;
+                c.save(&dir)?;
+                Clip::read(&dir)?.movie(&dir, &dir.with_extension("mp4"))?;
+            }
+            Ok(())
+        }
+        Some("smoke") if args.len() == 2 => {
+            use voice::*;
+            let temp = tempfile::tempdir()?;
+            std::fs::copy(&args[1], temp.path().join("input.wav"))?;
+            let job = Job {
+                dir: temp.path(),
+                actor: Actor::Companion,
+                turn: 0,
+            };
+            let (u, a, c) = job.perform("", &[], &Local, &Script, &Local)?;
+            println!("{u} → {a} ({} us)", c.meta.duration_us);
+            Ok(())
+        }
         Some("silent") => {
             for actor in CAST {
                 let dir = Path::new("gallery").join(format!("{}-silent", actor.id()));
@@ -18,6 +54,6 @@ fn main() -> Result<()> {
             }
             Ok(())
         }
-        _ => bail!("use bench | silent | replay DIR OUT.mp4"),
+        _ => bail!("use bench | talk | smoke INPUT.wav | silent | replay DIR OUT.mp4"),
     }
 }

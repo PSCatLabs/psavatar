@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "asset": 1,
+  "actor": "concierge",
+  "turn": 0,
+  "seed": 73,
+  "duration_us": 4380434,
+  "view": false,
+  "audio": "voice.wav",
+  "initial": "neutral"
+}

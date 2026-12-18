@@ -10,7 +10,7 @@
 /both {[-1 1] {gsave /side exch def side 1 scale dup exec grestore} forall pop} def
 /ink {16#251930 rgb} def /milk {16#FFF1CF rgb} def /gold {16#FFBA44 rgb} def
 /solid {F} def
-/etch {gsave F grestore gsave ink 2 S grestore newpath} def
+/etch {closepath gsave fill grestore gsave ink 2 S grestore newpath} def
 /engrave {hatch {gsave ink -10 5 12 {dup -4 M 6 add 5 L .8 S} for grestore} if} def
 /styles <<
  /silk << /paint /solid load /elastic 0 /hatch false /eyeRatio .79 >>
@@ -61,7 +61,7 @@
    13 -3 drop sub -13 -3 drop sub -19 left C closepath
    gsave fill grestore clip newpath
    16#F66364 rgb 0 drop -.76 mul 14 drop .38 mul oval
-   1 setgray 0 1 14 6 oval
+   1 setgray 0 2 12 5 oval
   }{3.2 S} ifelse
  grestore
 } def
