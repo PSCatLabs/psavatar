@@ -1,0 +1,7 @@
+# Directing the cast
+
+An actor has a speed, gesture gain, resting smile and blink interval in Clip::pose. Pip moves quickly and overshoots a nod. Vesper uses smaller, longer gestures. Orbit has a fast response and a segmented display. A seeded time interval chooses blink phase and gaze targets. Breath runs on a separate slow oscillator.
+
+A slow mood changes posture and disposition. Expression targets blend with the current face. Intent adds a finite offset. Live direction uses a simple punctuation and keyword heuristic with a character default. Authored gestures add a preparation, action, hold and recovery. The movement curves use clamped psanim smooth easing. Blink closes the resulting lid. Speech controls jaw and rounding while preserving smile, gaze and brows. MBP immediately closes. Other transitions mix over 32 ms and isolated endings release over 45 ms. The live host eases attention changes over 170 ms while preserving articulation.
+
+For a silent scene, see [the 12-second take](../gallery/companion-silent/events.jsonl). Copy its folder to target/take and move the glance before the nod, renumbering and sorting the cues. Run `target/release/psavatar replay target/take target/take.mp4`. To direct the same words three ways, see the happy, skeptical and dry takes in gallery. The presets change pace and pitch together via the WAV rate, as well as expression and beat placement. A natural prosody model remains future work.
