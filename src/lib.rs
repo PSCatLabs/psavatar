@@ -384,4 +384,5 @@ pub fn silent(actor: Actor) -> Result<Clip> {
     }
     Ok(c)
 }
+mod host;
 pub mod voice;

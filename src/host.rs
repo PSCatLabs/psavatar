@@ -1,0 +1,135 @@
+//! Single-window bridge. Frames stay on the main thread, model jobs run on a worker.
+use crate::{voice::*, *};
+use std::{
+    cell::RefCell,
+    ffi::{CStr, CString, c_char},
+    path::Path,
+    sync::atomic::Ordering,
+};
+
+struct Surface {
+    stage: render::Stage,
+    clip: Clip,
+}
+thread_local! {static SURFACE:RefCell<Option<Surface>>=const{RefCell::new(None)};}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn avatar_reset(turn: u64) {
+    GENERATION.store(turn, Ordering::Release);
+}
+
+// All string arguments come from scoped Swift withCString calls.
+unsafe fn string(p: *const c_char) -> Result<String> {
+    ensure!(!p.is_null(), "null input");
+    Ok(unsafe { CStr::from_ptr(p) }.to_str()?.into())
+}
+
+#[unsafe(no_mangle)]
+unsafe extern "C" fn avatar_reply(
+    turn: u64,
+    id: u32,
+    path: *const c_char,
+    input: *const c_char,
+    history: *const c_char,
+) -> *mut c_char {
+    let result = std::panic::catch_unwind(|| -> Result<String> {
+        let path = unsafe { string(path)? };
+        let job = Job {
+            dir: Path::new(&path),
+            actor: *CAST.get(id as usize).context("Invalid cast")?,
+            turn,
+        };
+        let history: Vec<(String, String)> = serde_json::from_str(&unsafe { string(history)? })?;
+        let provider: &dyn Conversation = if std::env::var_os("PSAVATAR_URL").is_some() {
+            &Endpoint
+        } else {
+            &Script
+        };
+        let (u, a, c) = job.perform(
+            &unsafe { string(input)? },
+            &history,
+            &Local,
+            provider,
+            &Local,
+        )?;
+        c.save(job.dir)?;
+        Ok(serde_json::to_string(&[u, a])?)
+    });
+    let message = match result {
+        Ok(Ok(s)) => s,
+        Ok(Err(e)) => format!("{e}"),
+        Err(_) => "Voice failure".into(),
+    };
+    CString::new(message).unwrap_or_default().into_raw()
+}
+use anyhow::Context;
+#[unsafe(no_mangle)]
+unsafe extern "C" fn avatar_free(s: *mut c_char) {
+    if !s.is_null() {
+        drop(unsafe { CString::from_raw(s) })
+    }
+}
+
+#[unsafe(no_mangle)]
+unsafe extern "C" fn avatar_state(id: u32, mode: u32, path: *const c_char) -> bool {
+    let result = std::panic::catch_unwind(|| {
+        SURFACE.with_borrow_mut(|surface| -> Result<()> {
+            let actor = *CAST.get(id as usize).context("invalid actor")?;
+            let mut clip = Clip::new(actor, GENERATION.load(Ordering::Acquire), 900_000_000);
+            match mode {
+                1 | 2 => clip.cue(
+                    0,
+                    Kind::State,
+                    if mode == 1 { "listening" } else { "thinking" },
+                    1.,
+                    240000,
+                )?,
+                3 => {
+                    let dir = unsafe { string(path)? };
+                    let loaded = Clip::read(Path::new(&dir))?;
+                    ensure!(
+                        loaded.meta.actor == actor && loaded.meta.turn == clip.meta.turn,
+                        "stale turn"
+                    );
+                    clip = loaded;
+                }
+                0 => {}
+                _ => bail!("unsupported mode"),
+            }
+            if let Some(s) = surface
+                && s.clip.meta.actor == actor
+            {
+                s.clip = clip;
+            } else {
+                *surface = Some(Surface {
+                    stage: render::Stage::new(actor, 1280)?,
+                    clip,
+                });
+            }
+            Ok(())
+        })
+    });
+    matches!(result, Ok(Ok(())))
+}
+
+// Pixel memory is borrowed until the next frame or state change on this thread.
+#[unsafe(no_mangle)]
+extern "C" fn avatar_frame(samples: u64, rate: u32, idle: u64, view: bool) -> *const u8 {
+    std::panic::catch_unwind(|| {
+        SURFACE.with_borrow_mut(|surface| {
+            let Some(s) = surface else {
+                return std::ptr::null();
+            };
+            if rate == 0 {
+                return std::ptr::null();
+            }
+            let mut p = s.clip.pose(clock(samples, rate), idle);
+            p.view = view;
+            match s.stage.frame(p) {
+                Ok(f) => f.premultiplied.as_ptr(),
+                Err(_) => std::ptr::null(),
+            }
+        })
+    })
+    .unwrap_or(std::ptr::null())
+}

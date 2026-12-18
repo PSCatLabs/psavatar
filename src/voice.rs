@@ -87,6 +87,7 @@ impl Job<'_> {
         voice: &dyn Synthesizer,
     ) -> Result<(String, String, Clip)> {
         self.check()?;
+        let started = Instant::now();
         let user = if typed.is_empty() {
             stt.recognize(self)?
         } else {
@@ -94,15 +95,25 @@ impl Job<'_> {
         };
         valid(&user)?;
         self.check()?;
+        let recognized = Instant::now();
         let answer = chat.reply(self, &user, history)?;
         valid(&answer)?;
         self.check()?;
+        let answered = Instant::now();
         let c = voice.speak(
             self,
             &answer,
             ["happy", "dry", "skeptical"][self.actor as usize],
         )?;
         self.check()?;
+        if env::var_os("PSAVATAR_METRICS").is_some() {
+            eprintln!(
+                "STT {} chat {} TTS {} ms",
+                (recognized - started).as_millis(),
+                (answered - recognized).as_millis(),
+                answered.elapsed().as_millis()
+            );
+        }
         Ok((user, answer, c))
     }
 }
@@ -146,6 +157,13 @@ impl Conversation for Script {
     fn reply(&self, job: &Job, prompt: &str, _: &[(String, String)]) -> Result<String> {
         let word = prompt
             .split_whitespace()
+            .map(|s| s.trim_matches(|c: char| !c.is_alphabetic()))
+            .filter(|s| {
+                !matches!(
+                    *s,
+                    "about" | "there" | "something" | "could" | "would" | "please"
+                )
+            })
             .filter(|s| s.chars().all(char::is_alphabetic))
             .max_by_key(|s| s.len())
             .filter(|s| s.len() < 36)
@@ -205,6 +223,9 @@ impl Conversation for Endpoint {
         cmd.args([
             "-q",
             "-fsS",
+            "--globoff",
+            "--noproxy",
+            "127.0.0.1",
             "--max-time",
             "30",
             "--max-filesize",
@@ -236,7 +257,7 @@ pub fn align(c: &mut Clip, timing: &str, samples: &[i16], rate: u32) -> Result<(
     for token in timing.split_whitespace() {
         let (ph, t) = token.split_once(':').context("Invalid phoneme data")?;
         let t = t.parse::<f64>()?;
-        ensure!(t.is_finite() && t >= 0. && t < 120., "Invalid segment");
+        ensure!((0.0..120.).contains(&t), "Invalid segment");
         if offset + t < end {
             offset = end;
         }
