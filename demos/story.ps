@@ -1,0 +1,10 @@
+<< /PageSize [1240 420] >> setpagedevice
+(lib/actors.ps) run Avatar begin
+milk 0 0 1240 420 rectfill
+10 10 400 400 /companion /print << /view 1 /gx 1 /gy -.6 /asym .6 /tilt -.5 >> draw
+420 10 400 400 /companion /print << /gx .94 /gy .6 /brow .8 /jaw .9 /roundness 1 >> draw
+830 10 400 400 /companion /print << /tilt .6 /blink 1 /smile 1 /jaw .75 >> draw
+/firefly {gsave translate gold 0 0 13 gem milk 0 0 5 disk -8 8 6 3 oval 5 10 3 5 oval grestore} def
+371 135 firefly 765 290 firefly 956 348 firefly
+gold [3 6] 0 setdash 800 268 M 820 265 791 222 762 206 C 1.5 S
+end showpage

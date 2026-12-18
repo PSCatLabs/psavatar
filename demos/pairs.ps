@@ -1,0 +1,6 @@
+<< /PageSize [1080 720] >> setpagedevice
+(lib/actors.ps) run Avatar begin
+0 1 2 { /i exch def /who [/companion /concierge /machine] i get def
+ i 360 mul 360 360 360 who /auto << /smile .55 >> draw
+ i 360 mul 0 360 360 who /auto << /view 1 /smile .55 >> draw
+} for end showpage

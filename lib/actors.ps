@@ -1,0 +1,226 @@
+%!PS
+% Studio space is 320 units high. Neck pivot at (0,-72).
+/Avatar 160 dict def Avatar begin
+/M {moveto} bind def /L {lineto} bind def /C {curveto} bind def
+/F {closepath fill} bind def /S {setlinewidth stroke} bind def
+/rgb {dup 65536 idiv 255 div exch 65536 mod dup 256 idiv 255 div exch 256 mod 255 div setrgbcolor} bind def
+/disk {newpath 0 360 arc fill} bind def
+/oval {gsave 4 2 roll translate scale 0 0 1 disk grestore} def
+/gem {gsave 3 1 roll translate dup scale 0 1 M .26 .26 L 1 0 L .26 -.26 L 0 -1 L -.26 -.26 L -1 0 L -.26 .26 L F grestore} def
+/both {[-1 1] {gsave /side exch def side 1 scale dup exec grestore} forall pop} def
+/ink {16#251930 rgb} def /milk {16#FFF1CF rgb} def /gold {16#FFBA44 rgb} def
+/solid {F} def
+/etch {gsave F grestore gsave ink 2 S grestore newpath} def
+/engrave {hatch {gsave ink -10 5 12 {dup -4 M 6 add 5 L .8 S} for grestore} if} def
+/styles <<
+ /silk << /paint /solid load /elastic 0 /hatch false /eyeRatio .79 >>
+ /bounce << /paint /solid load /elastic .055 /hatch false /eyeRatio 1 >>
+ /print << /paint /etch load /elastic 0 /hatch true /eyeRatio .66 >>
+>> def
+/defaults << /jaw 0 /roundness 0 /smile 0 /brow 0 /asym 0 /blink 0 /lid 0 /gx 0 /gy 0 /tilt 0 /turn 0 /breath 0 /lift 0 /view 0 /transparent false >> def
+/stage {
+ bg rgb -400 -180 800 360 rectfill
+ halo rgb 0 0 151 disk
+ trim rgb newpath 0 0 161 0 360 arc 1 S
+ { 148 85 7 gem 166 68 3 gem 124 -101 5 gem
+  180 -32 2 disk 112 115 2 disk 210 24 4 gem } both
+} def
+% The far eye foreshortens. The near eye drifts less than the muzzle.
+/pair {
+ [-1 1] {
+  /side exch def gsave
+  side sep mul yaw sep mul .38 side .13 mul add mul add eyeY translate
+  1 yaw side 1 eq {.30}{.03} ifelse mul sub 1 scale
+  /raise brow asym side mul add def
+  /openEye 1 lid .55 mul add raise .14 mul add 1 blink sub mul dup 0 lt {pop 0} if def
+  eye grestore
+ } forall
+} def
+/brightEye {
+ gsave
+  /eyeh 18 eyeRatio mul openEye mul def
+  eyeh 2 gt {
+   milk 0 0 16 eyeh oval
+   gsave 16 eyeh scale newpath 0 0 1 0 360 arc clip newpath
+   1 16 div 1 eyeh div scale
+   gx 5 mul yaw 2 mul sub gy 5 mul translate
+   ink 0 0 12 17 oval 16#AE4930 rgb 0 -7 8 6 oval ink 0 1 8 12 oval
+   1 setgray -4 7 3.6 disk 5 -4 1.6 disk grestore
+  } if
+  ink -16 0 M -13 eyeh 1.38 mul 12 eyeh 1.38 mul 16 0 C 3.2 S
+ grestore
+} def
+/lips {
+ gsave
+  yaw 29 mul mouthY translate
+  1 roundness .55 mul sub yaw .13 mul sub 1 scale
+  /corn smile 10 mul def /drop jaw 24 mul def
+  /left corn asym 3 mul sub def /right corn asym 3 mul add def
+  ink -19 left M -10 -3 10 -3 19 right C
+  jaw .035 gt {
+   13 -3 drop sub -13 -3 drop sub -19 left C closepath
+   gsave fill grestore clip newpath
+   16#F66364 rgb 0 drop -.76 mul 14 drop .38 mul oval
+   1 setgray 0 1 14 6 oval
+  }{3.2 S} ifelse
+ grestore
+} def
+/actors 12 dict def
+/draw { % x y w h /actor /style <<controls>> draw
+  gsave 48 dict begin
+  /controls exch def /look exch def actors exch get /model exch def
+  /h exch def /w exch def translate newpath 0 0 w h rectclip newpath
+  w 2 div h 2 div translate h 320 div dup scale
+  1 setlinejoin 1 setlinecap
+  defaults begin model begin styles look known {styles look get}{styles preferred get} ifelse begin
+  controls begin 40 dict begin
+   /yaw view turn .24 mul add dup 1 gt {pop 1} if def
+   transparent false eq {stage} if
+   0 breath 2 mul lift 6 mul add translate
+   torso
+   0 -72 translate tilt 11 mul rotate 0 72 translate
+   /stretch jaw elastic mul def 1 stretch sub 1 stretch add scale
+   head
+  end end end end end end grestore
+} def
+% Pip, a red panda courier in a marigold neckerchief
+actors /companion <<
+ /preferred /bounce /bg 16#164554 /halo 16#20706D /trim 16#74CDB0
+ /sep 40 /eyeY 8 /mouthY -42
+ /torso {
+  ink -110 -180 M -104 -42 -50 -55 0 -55 C 50 -55 104 -42 110 -180 C paint
+  16#B83629 rgb 19 -98 M 55 -89 L 92 -127 L 53 -121 L 60 -163 L F
+  gold -76 -62 M 0 -40 89 -40 78 -81 C 59 -108 -9 -149 -57 -111 C -69 -98 -76 -83 -76 -62 C paint
+  16#EB652B rgb -69 -94 M -14 -111 24 -102 68 -86 C 18 -125 -41 -125 -69 -94 C F
+  milk -34 -124 M 3 -134 37 -111 53 -102 C 3 S
+  ink 48 -108 15 disk gold 48 -108 12 disk milk 48 -108 9 gem
+ }
+ /eye {
+  brightEye
+  gsave 0 29 raise 10 mul add translate side 1 scale brow -27 mul rotate
+  milk -16 -2 M -13 12 6 14 16 -4 C 6 -1 -3 4 -16 -2 C F grestore
+ }
+ /head {
+  {gsave 70 yaw side mul 10 mul add 57 translate
+    -22 rotate milk 0 0 33 47 oval ink 0 0 24 38 oval
+    16#C64B3D rgb 0 -7 17 25 oval grestore} both
+  16#D84A2A rgb
+  -100 -10 M -100 99 -35 75 -52 106 C -35 105 -28 98 -23 95 C
+  -21 107 -8 111 1 112 C -4 102 0 93 16 92 C
+  71 87 99 58 100 -15 C 104 -60 53 -83 0 -84 C -54 -85 -101 -58 -100 -10 C paint
+  16#FB7030 rgb yaw 17 mul 20 83 66 oval
+  { milk 0 -58 M 38 -64 67 -69 94 -60 C 111 -30 L 100 -33 L 111 -15 L
+    86 -21 84 35 77 43 C 71 20 68 -18 24 -25 C F } both
+  [-1 1] { /side exch def gsave
+    side sep mul yaw sep mul .38 side .13 mul add mul add 3 translate
+    side 1 scale -25 rotate 16#692537 rgb 0 0 29 39 oval
+    16#9F3231 rgb 1 -21 21 15 oval grestore } forall
+  milk yaw 26 mul -39 54 33 jaw 6 mul add oval
+  pair
+  {gsave 67 yaw side mul 12 mul add -27 translate 16#FF9170 rgb 0 0 12 6 oval engrave grestore} both
+  gsave yaw 34 mul -21 translate
+   ink -14 1 M -15 10 16 10 14 1 C 8 -13 -9 -13 -14 1 C F
+   16#955264 rgb -4 3 5 2 oval grestore
+  lips
+ }
+>> put
+% Vesper, night porter, gold sunburst comb and midnight bob
+actors /concierge <<
+ /preferred /silk /bg 16#442243 /halo 16#9D4050 /trim 16#F5AB62
+ /sep 32 /eyeY 8 /mouthY -44
+ /skin {16#C97956 rgb}
+ /torso {
+  ink -136 -180 M -120 -92 -83 -116 -32 -76 C 32 -76 L 83 -116 120 -92 136 -180 C paint
+  gold { 29 -80 M 100 -180 L 2 S 40 -87 M 121 -180 L 1 S 19 -95 M 57 -169 L 2 S } both
+  milk -43 -80 M 0 -155 L 43 -80 L 0 -69 L paint
+  16#8E3F3A rgb -22 -51 M -23 -100 L 0 -118 L 24 -100 L 23 -42 L F
+  gold -20 -97 M 0 -109 L 20 -97 L 3 S 0 -126 9 gem
+ }
+ /eye {
+  gsave side 1 scale
+   /eh openEye 11 mul def
+   /shape {-17 0 M -8 eh 1.1 mul 6 eh 1.5 mul 18 4 C 8 eh neg -6 eh neg -17 0 C closepath} def
+   eh 1 gt {
+    milk shape gsave fill grestore gsave clip newpath
+    side gx 5 mul yaw 3 mul sub mul gy 4 mul translate
+    ink 0 1 9 11 oval 16#438782 rgb 0 -1 6 disk ink 0 1 4 disk
+    milk side -3 mul 4 2 disk grestore newpath
+   } if
+   ink -18 -1 M -6 eh 1.65 mul 7 eh 1.5 mul 24 8 C 17 1 L
+   7 eh -3 add -7 eh -3 add -18 -1 C F
+   0 raise 10 mul 23 add translate
+   -18 -3 M 6 9 11 5 22 -3 C 9 2 3 1 -18 -9 C F
+  grestore
+ }
+ /head {
+  ink -98 -72 M -82 -13 -116 103 -24 112 C 100 139 80 14 97 -66 C
+  64 -87 -58 -92 -98 -72 C paint
+  16#533154 rgb -84 5 M -93 63 -57 102 -19 102 C -61 83 -71 57 -84 5 C F
+  gsave yaw 12 mul 0 translate
+   skin -70 15 M -70 124 67 101 67 21 C
+   68 -33 28 yaw 26 mul add -72 yaw 22 mul -75 C
+   -19 -77 -71 -33 -70 15 C paint
+   16#E6976A rgb yaw 17 mul 10 51 56 oval
+   {gsave 42 yaw side mul 11 mul add -16 translate
+     16#C6594A rgb 0 0 14 6 oval engrave grestore} both
+   pair
+   16#A54A3E rgb yaw 19 mul -2 M yaw 32 mul 8 add -24 L yaw 24 mul -4 add -25 L F
+   16#8F223B rgb yaw 29 mul -48 16 5 oval lips
+   ink -46 -23 2 disk
+  grestore
+  ink -76 -2 M -81 122 70 131 83 14 C 56 13 50 43 39 68 C
+  14 39 -30 56 -76 -2 C F
+  16#694063 rgb -71 27 M -43 72 16 56 40 83 C 6 66 -38 84 -71 27 C F
+  gold gsave -70 yaw 10 mul add 41 translate
+   -42 14 42 { gsave rotate 0 0 M 0 39 L 2 S 0 39 2 disk grestore } for
+   0 0 12 disk ink 0 0 9 disk milk 0 0 7 gem grestore
+  {gsave 71 yaw side mul 8 mul add -17 translate
+   gold 0 0 4 disk 0 -4 M 0 -26 L 1.5 S 0 -15 M 8 -33 L 0 -48 L -8 -33 L F
+   ink 0 -32 4 8 oval milk 0 -30 2 disk grestore} both
+ }
+>> put
+% Orbit, ceramic deep space receiver
+actors /machine <<
+ /preferred /silk /bg 16#10152E /halo 16#202955 /trim 16#697BD6
+ /sep 44 /eyeY 8 /mouthY -31
+ /ice {16#72FFED rgb} /shell {16#D1DDFC rgb} /shade {16#5867AD rgb}
+ /box { -96 26 M -75 56 L 75 56 L 96 26 L 87 -39 L 64 -59 L -64 -59 L -87 -39 L closepath }
+ /torso {
+  shade -122 -175 M -85 -111 L -54 -100 L 54 -100 L 85 -111 L 122 -175 L paint
+  shell -78 -108 M -50 -94 L 50 -94 L 78 -108 L 44 -170 L -44 -170 L paint
+  ink -39 -116 M 39 -116 L 19 -158 L -19 -158 L F
+  ice 0 -135 13 gem
+  {ice 51 -106 M 35 -113 L 4 S 64 -112 M 47 -120 L 3 S} both
+ }
+ /eye {
+  /eh 1 openEye 16 mul add def
+  ice gsave gx 10 mul gy 7 mul translate
+   -12 eh neg M 12 eh neg L 12 eh L -12 eh L F
+   1 setgray -9 eh .45 mul 15 2 rectfill grestore
+  gold gsave 0 30 raise 5 mul add translate side raise mul -16 mul rotate -17 -2 34 5 rectfill grestore
+ }
+ /head {
+  gsave yaw -38 mul 0 translate shade -54 61 M -54 103 L 4 S
+   gold -54 104 10 disk milk -57 107 3 disk grestore
+  {gsave 109 yaw side mul 9 mul sub 0 translate
+   shade -10 -26 M 17 -14 L 23 30 L -12 37 L paint
+   gold 8 -13 M 14 22 L 6 S grestore} both
+  gsave 1.18 1.32 scale shade box paint grestore
+  gsave 0 6 translate 1.16 1.29 scale shell box paint grestore
+  gsave yaw 21 mul 0 translate 1 yaw .12 mul sub 1 scale
+   ink box paint
+   gsave box clip newpath
+    16#1A3656 rgb -87 56 M 8 56 L -69 -60 L -100 -60 L F
+    pair
+    ice
+    -5 1 5 { /i exch def /v i abs 5 div dup mul smile mul 9 mul -34 add def
+     /dh 1.7 5 i abs sub jaw mul 2.9 mul add def
+     i 5 mul 1 roundness .53 mul sub mul 1.5 sub v dh sub 3 dh 2 mul rectfill
+    } for
+   grestore
+   ice box 1.6 S
+  grestore
+  ink -15 -70 30 6 rectfill ice -12 -69 10 4 rectfill
+ }
+>> put
+end

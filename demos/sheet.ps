@@ -1,0 +1,11 @@
+<< /PageSize [1440 864] >> setpagedevice
+(lib/actors.ps) run Avatar begin
+0 1 2 { /row exch def /who [/companion /concierge /machine] row get def
+ /col 0 def
+ [ << /smile .9 /jaw .6 /brow .6 /lid -.3 /tilt .4 >>
+   << /smile -.87 /brow .35 /gy -.8 /lid -.6 /tilt -.42 >>
+   << /brow -.85 /lid -.53 /smile -.75 /gx .36 >>
+   << /asym .86 /smile .4 /gx -.64 /lid -.42 /tilt .48 >>
+   << /jaw 1 /roundness .9 /lid .65 /brow .88 >> ]
+ { /p exch def col 288 mul 2 row sub 288 mul 288 288 who /auto p draw /col col 1 add def } forall
+} for end showpage
