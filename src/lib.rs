@@ -91,7 +91,7 @@ pub struct Pose {
     pub view: bool,
 }
 fn smooth(x: f64) -> f64 {
-    psanim::ease::by_name("smooth").unwrap()(x)
+    psanim::ease::ease("smooth", unit(x)).unwrap()
 }
 fn unit(x: f64) -> f64 {
     x.clamp(0., 1.)
