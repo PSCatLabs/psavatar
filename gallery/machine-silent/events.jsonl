@@ -1,0 +1,15 @@
+{"v":1,"turn":1,"seq":1,"at_us":0,"kind":"state","name":"listening","intensity":0.93,"duration_us":350000}
+{"v":1,"turn":1,"seq":2,"at_us":700000,"kind":"gesture","name":"nod","intensity":0.93,"duration_us":800000}
+{"v":1,"turn":1,"seq":3,"at_us":1850000,"kind":"gesture","name":"glance","intensity":0.93,"duration_us":820000}
+{"v":1,"turn":1,"seq":4,"at_us":2850000,"kind":"state","name":"thinking","intensity":0.93,"duration_us":490000}
+{"v":1,"turn":1,"seq":5,"at_us":3200000,"kind":"expression","name":"skeptical","intensity":0.93,"duration_us":650000}
+{"v":1,"turn":1,"seq":6,"at_us":3800000,"kind":"gesture","name":"pause","intensity":0.93,"duration_us":1000000}
+{"v":1,"turn":1,"seq":7,"at_us":4900000,"kind":"state","name":"idle","intensity":0.93,"duration_us":460000}
+{"v":1,"turn":1,"seq":8,"at_us":5150000,"kind":"gesture","name":"shake","intensity":0.93,"duration_us":1000000}
+{"v":1,"turn":1,"seq":9,"at_us":5400000,"kind":"expression","name":"surprised","intensity":0.93,"duration_us":320000}
+{"v":1,"turn":1,"seq":10,"at_us":6650000,"kind":"expression","name":"sad","intensity":0.93,"duration_us":820000}
+{"v":1,"turn":1,"seq":11,"at_us":7350000,"kind":"gesture","name":"sigh","intensity":0.93,"duration_us":1160000}
+{"v":1,"turn":1,"seq":12,"at_us":8700000,"kind":"mood","name":"bright","intensity":0.93,"duration_us":1300000}
+{"v":1,"turn":1,"seq":13,"at_us":8900000,"kind":"expression","name":"happy","intensity":0.93,"duration_us":550000}
+{"v":1,"turn":1,"seq":14,"at_us":9450000,"kind":"gesture","name":"nod","intensity":0.93,"duration_us":880000}
+{"v":1,"turn":1,"seq":15,"at_us":10900000,"kind":"expression","name":"neutral","intensity":0.93,"duration_us":840000}
