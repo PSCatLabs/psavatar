@@ -33,6 +33,7 @@ pub enum Kind {
     Mood,
     Expression,
     Gesture,
+    Intent,
     Viseme,
     State,
     Cancel,
@@ -214,7 +215,7 @@ impl Clip {
         self.push(Event {
             v: 1,
             turn: self.meta.turn,
-            seq: self.events.len() as u32 + 1,
+            seq: self.events.last().map_or(1, |e| e.seq.saturating_add(1)),
             at_us: at,
             kind,
             name: name.to_owned(),
@@ -261,7 +262,13 @@ impl Clip {
             let u = age as f64 / e.duration_us as f64;
             let a = e.intensity;
             match e.kind {
-                Kind::Cancel => return Self::new(actor, self.meta.turn, 1).pose(0, idle_us),
+                Kind::Cancel => {
+                    return Self {
+                        meta: self.meta.clone(),
+                        events: vec![],
+                    }
+                    .pose(0, idle_us);
+                }
                 Kind::State => {
                     for (v, name) in state.iter_mut().zip(["listening", "thinking"]) {
                         *v += (if e.name == name { a } else { 0. } - *v) * smooth(u)
@@ -301,6 +308,36 @@ impl Clip {
                     } else if age >= e.duration_us {
                         let w = 1. - smooth((age - e.duration_us) as f64 / 45000.);
                         speech = Some((j * a * w, r * w));
+                    }
+                }
+                Kind::Intent => {
+                    let hold = smooth(u / 0.25) * (1. - smooth((u - 0.64) / 0.36)) * a * amp;
+                    match e.name.as_str() {
+                        "reassure" => {
+                            p.smile += hold * 0.36;
+                            p.tilt += hold * 0.38;
+                        }
+                        "tease" => {
+                            p.smile += hold * 0.41;
+                            p.turn -= hold * 0.42;
+                        }
+                        "marvel" => {
+                            p.gy += hold * 0.48;
+                            p.lift += hold * 0.6;
+                        }
+                        "challenge" => {
+                            p.tilt -= hold * 0.61;
+                            p.gx += hold * 0.27;
+                        }
+                        "explain" => {
+                            p.lift += hold * 0.46;
+                            p.turn += hold * 0.57;
+                        }
+                        "sympathize" => {
+                            p.lift -= hold * 0.25;
+                            p.tilt += hold * 0.58;
+                        }
+                        _ => {}
                     }
                 }
                 Kind::Gesture => {

@@ -141,7 +141,10 @@ class Studio: NSObject, NSApplicationDelegate {
     send.isEnabled = next == 0
     talk.isEnabled = next <= 1
     talk.title = next == 1 ? "Finish" : "Talk"
-    if !avatar_state(actor, next, path) { status.stringValue = "Unable to load performance" }
+    if !avatar_state(actor, next, path) {
+      status.stringValue = "Unable to load performance"
+      if smoke { exit(5) }
+    }
   }
   @objc func change() {
     cancel()
@@ -329,6 +332,7 @@ class Studio: NSObject, NSApplicationDelegate {
         provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
     else {
       status.stringValue = "Render failed"
+      if smoke { exit(6) }
       return
     }
     picture.image = NSImage(cgImage: cg, size: NSSize(width: 1280, height: 720))

@@ -10,6 +10,8 @@ use std::{
 struct Surface {
     stage: render::Stage,
     clip: Clip,
+    last: Option<Pose>,
+    entering: Option<Pose>,
 }
 thread_local! {static SURFACE:RefCell<Option<Surface>>=const{RefCell::new(None)};}
 
@@ -99,11 +101,14 @@ unsafe extern "C" fn avatar_state(id: u32, mode: u32, path: *const c_char) -> bo
             if let Some(s) = surface
                 && s.clip.meta.actor == actor
             {
+                s.entering = s.last;
                 s.clip = clip;
             } else {
                 *surface = Some(Surface {
                     stage: render::Stage::new(actor, 1280)?,
                     clip,
+                    last: None,
+                    entering: None,
                 });
             }
             Ok(())
@@ -123,7 +128,16 @@ extern "C" fn avatar_frame(samples: u64, rate: u32, idle: u64, view: bool) -> *c
             if rate == 0 {
                 return std::ptr::null();
             }
-            let mut p = s.clip.pose(clock(samples, rate), idle);
+            let elapsed=clock(samples,rate);
+            let mut p = s.clip.pose(elapsed, idle);
+            // Ease changes of attention. Lip closure and blinking keep their own clocks.
+            if let Some(from)=s.entering{
+                let w=smooth(elapsed as f64/170000.);
+                macro_rules! blend {($($field:ident),*)=>{$(p.$field=from.$field*(1.-w)+p.$field*w;)*}}
+                blend!(tilt,turn,smile,brow,asym,lid,lift,gx,gy);
+                if w>=1.{s.entering=None;}
+            }
+            s.last=Some(p);
             p.view = view;
             match s.stage.frame(p) {
                 Ok(f) => f.premultiplied.as_ptr(),

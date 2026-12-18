@@ -100,12 +100,35 @@ impl Job<'_> {
         valid(&answer)?;
         self.check()?;
         let answered = Instant::now();
-        let c = voice.speak(
+        let mut c = voice.speak(
             self,
             &answer,
             ["happy", "dry", "skeptical"][self.actor as usize],
         )?;
         self.check()?;
+        // Choose a short semantic beat without putting drawing instructions in the prompt.
+        let intent = if answer.contains("sorry") {
+            "sympathize"
+        } else if answer.contains('!') {
+            "marvel"
+        } else if answer.contains('?') {
+            "challenge"
+        } else {
+            ["tease", "reassure", "explain"][self.actor as usize]
+        };
+        c.events.insert(
+            0,
+            Event {
+                v: 1,
+                turn: self.turn,
+                seq: 0,
+                at_us: 0,
+                kind: Kind::Intent,
+                name: intent.into(),
+                intensity: 0.8,
+                duration_us: 1_350_000,
+            },
+        );
         if env::var_os("PSAVATAR_METRICS").is_some() {
             eprintln!(
                 "STT {} chat {} TTS {} ms",
@@ -164,7 +187,7 @@ impl Conversation for Script {
                     "about" | "there" | "something" | "could" | "would" | "please"
                 )
             })
-            .filter(|s| s.chars().all(char::is_alphabetic))
+            .filter(|s| !s.is_empty() && s.chars().all(char::is_alphabetic))
             .max_by_key(|s| s.len())
             .filter(|s| s.len() < 36)
             .unwrap_or("that");
@@ -217,7 +240,7 @@ impl Conversation for Endpoint {
         }
         messages.push(json!({"role":"user","content":prompt}));
         let body = serde_json::to_vec(
-            &json!({"model":env::var("PSAVATAR_MODEL").context("Set PSAVATAR_MODEL")?,"messages":messages,"max_tokens":100}),
+            &json!({"model":env::var("PSAVATAR_MODEL").context("Set PSAVATAR_MODEL")?,"messages":messages,"max_tokens":56}),
         )?;
         let mut cmd = Command::new("/usr/bin/curl");
         cmd.args([

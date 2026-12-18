@@ -80,6 +80,7 @@ impl Clip {
             let wav = hound::WavReader::open(&path)?;
             ensure!(
                 wav.spec().channels == 1
+                    && (8000..=96000).contains(&wav.spec().sample_rate)
                     && clock(wav.duration().into(), wav.spec().sample_rate)
                         == self.meta.duration_us,
                 "audio mismatch"
