@@ -1,0 +1,22 @@
+%!PS-Adobe-3.0
+%%Title: A visit from Pip
+% Run with scripts/check-book.sh against the optional ArtColony checkout.
+<< /PageSize [612 612] >> setpagedevice
+/Seed 73 def Seed srand
+(lib/cb_book.ps) run
+(avatar.ps) run
+save
+cb-ground
+/cb-eyes /up def
+124 64 38 cb-moss
+gsave
+newpath 375 352 181 0 360 arc clip newpath
+cb-skylite cb-rgb 190 166 370 370 rectfill
+Avatar begin
+187 164 376 376 /companion /print << /transparent true /gx -.86 /gy -.9 /tilt .25 /smile .65 >> draw
+end
+grestore
+cb-ink cb-rgb newpath 375 352 181 0 360 arc 3 setlinewidth stroke
+/cb-face -1 def /cb-eyes /closed def
+476 64 31 cb-moss
+restore showpage

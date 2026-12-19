@@ -52,6 +52,16 @@ target/tools/bin/pscat --transparent --png target/portrait.png demos/portrait.ps
 
 Browse the [expressions](gallery/sheet.png), [style study](gallery/styles.png), [transparent portrait](gallery/portrait.png), [guest](gallery/guest.png) and [runnable examples](demos). Regenerate tracked outputs with `bash scripts/stills.sh`, `cargo run --locked --release -- silent` and `cargo run --locked --release -- talk`. Check streams with `bash scripts/check-gallery.sh`.
 
+### Try an ArtColony book page
+
+[An optional example](examples/book-page.ps) draws Pip between two appearances of Moss using ArtColony’s paper, palette and page binder. With a trusted [childrens_book checkout](https://github.com/ArtColony/childrens_book/tree/2b02b5d796d0f02d35d8d5154fb4cef7e25f0e6d) next door and its pinned PSCat on your PATH, run
+
+```sh
+bash scripts/check-book.sh ../childrens_book
+```
+
+Review `target/book-page.png` and `target/book-page.pdf`. The script stages the build under target/ and leaves the book checkout untouched. To test our PSCat 0.8.0 instead, run `CB_ALLOW_PSCAT=1 PATH="$PWD/target/tools/bin:$PATH" bash scripts/check-book.sh ../childrens_book`. The standard static demos have no ArtColony dependency.
+
 ## Build the HTML guide
 
 After setup, run `bash scripts/site.sh` to render the masthead and 24 poses with PSCat. For a standalone PSCat installation, set `PSCAT` to its executable. Preview with `python3 -m http.server 8000 --bind 127.0.0.1 --directory target/pages` and visit [localhost](http://127.0.0.1:8000/).
