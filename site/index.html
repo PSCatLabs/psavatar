@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSAvatar · Character studio &amp; field guide</title>
+<meta name="description" content="Meet Krampus and the PSAvatar cast. Direct a PostScript character, draw a storyboard and run a talking avatar locally on your Mac.">
+<meta name="theme-color" content="#142642">
+<link rel="icon" href="mark.svg">
+<link rel="preload" as="font" href="fonts/lilita.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="guide.js" defer></script>
+</head>
+<body id="top">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q23 12 21 13L8 21Q6 22 6 20Z" fill="currentColor"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="snow" viewBox="0 0 32 32"><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path id="ray" d="M16 2V30M12 5L16 9L20 5M12 27L16 23L20 27"/><use href="#ray" transform="rotate(60 16 16)"/><use href="#ray" transform="rotate(120 16 16)"/></g></symbol>
+</svg>
+<a class="skip" href="#main">Skip to guide</a>
+<header><div class="wrap bar">
+  <a class="wordmark" href="#top"><img alt="" src="mark.svg" width="40" height="38">PSAvatar</a>
+  <button class="menu" aria-controls="links" aria-expanded="false">Menu <span>☰</span></button>
+  <nav id="links" aria-label="Main">
+    <a href="#gallery">Gallery</a><a href="#characters">Characters</a><a href="#storyboards">Storyboards</a><a href="#architecture">Architecture</a><a href="#setup">Setup</a>
+    <a class="repo" href="https://github.com/PSCatLabs/psavatar">GitHub ↗</a>
+  </nav>
+</div></header>
+<main id="main">
+<div class="hero">
+  <img fetchpriority="high" class="night" src="night.png" alt="A grinning Krampus with striped horns, a bright nose ring and a bauble earring, framed by the full moon over a snowy forest.">
+  <div aria-hidden="true" class="sky"></div>
+  <div class="wrap intro">
+    <p class="kicker"><svg><use href="#snow"/></svg> Holiday special</p>
+    <h1>Meet <em>Krampus.</em></h1>
+    <p>He checked the list twice. You’re on it three times.</p>
+    <p class="sub">A talking holiday menace drawn in PostScript. Watch him work, then build a character of your own with PSAvatar.</p>
+    <div class="actions"><button class="cta" data-film="krampus-deadpan"><svg><use href="#play"/></svg> Play clip <span>0:05</span></button>
+    <a href="#setup">Run on Mac <svg><use href="#arrow"/></svg></a></div>
+  </div>
+  <svg class="bank" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#b8dedb" d="M0 17Q125 55 338 29T735 40T1120 33T1440 17V60H0Z"/><path fill="currentColor" d="M0 26Q134 8 299 32T649 31T990 44T1252 30T1440 29V60H0Z"/></svg>
+</div>
+<section class="wrap gallery" id="gallery">
+  <div class="heading"><div><p class="kicker">Screening room</p><h2>The cast</h2></div>
+    <div class="switch" role="group" aria-label="Performance type"><button aria-pressed="true" data-mode="talk">Talking</button><button aria-pressed="false" data-mode="silent">Silent</button></div>
+  </div>
+  <div class="cast">
+    <button class="card" data-actor="krampus" data-film="krampus-deadpan"><img alt="" src="poses/krampus-0-doubtful.png"><span><b>Krampus</b>Holiday auditor</span><i><svg><use href="#play"/></svg></i></button>
+    <button class="card" data-actor="companion" data-film="companion-happy"><img alt="" src="poses/companion-0-amused.png"><span><b>Pip</b>Red panda courier</span><i><svg><use href="#play"/></svg></i></button>
+    <button class="card" data-actor="concierge" data-film="concierge-dry"><img alt="" src="poses/concierge-1-doubtful.png"><span><b>Vesper</b>Night concierge</span><i><svg><use href="#play"/></svg></i></button>
+    <button class="card" data-actor="machine" data-film="machine-skeptical"><img alt="" src="poses/machine-0-surprised.png"><span><b>Orbit</b>Space receiver</span><i><svg><use href="#play"/></svg></i></button>
+  </div>
+  <div class="readings"><b>One line, three ways</b> <span>Hear Pip change the delivery.</span>
+   <button data-film="companion-happy">Enthusiastic</button>
+   <button data-film="companion-skeptical">Skeptical</button>
+   <button data-film="companion-dry">Dry</button>
+  </div>
+  <p class="note"><a href="gallery/krampus.png">Krampus portrait</a> · <a href="gallery/portrait.png">Transparent Pip</a> · <a href="gallery/pairs.png">Original cast turnarounds</a></p>
+  <p class="note">Every frame comes from PSCat and psanim. The voices are synthetic. Playback uses the recorded movies and never opens your microphone.</p>
+</section>
+<div class="band">
+<section id="characters" class="wrap">
+ <p class="kicker">Character studio</p><h2>Direct a face</h2>
+ <p class="lead">Choose an actor, turn the head and change the expression. Each combination has a matching PostScript file you can use in a book or film.</p>
+ <div class="lab">
+   <img id="pose" loading="lazy" width="640" height="640" alt="Krampus, front view, amused" src="poses/krampus-0-amused.png">
+   <div>
+    <div class="choices">
+      <label>Actor<select id="actor"><option value="krampus">Krampus</option><option value="companion">Pip</option><option value="concierge">Vesper</option><option value="machine">Orbit</option></select></label>
+      <label>View<select id="view"><option value="0">Front</option><option value="1">Three-quarter</option></select></label>
+      <label>Expression<select id="mood"><option>Amused</option><option>Doubtful</option><option>Surprised</option></select></label>
+    </div>
+    <pre><code id="example"></code></pre>
+    <a class="inline" download href="poses/krampus-0-amused.ps" id="download">Download pose .ps ↓</a>
+    <p class="note">These are 24 pre-rendered examples. Save the file as <code>pose.ps</code> in your checkout. Run the command below after <a href="#setup">setup</a>.</p>
+   </div>
+ </div>
+ <pre><code>target/tools/bin/pscat --png target/pose.png pose.ps</code></pre>
+ <div class="columns">
+  <article><h3>Define a character</h3>
+  <p>Open <a href="https://github.com/PSCatLabs/psavatar/blob/main/lib/actors.ps">lib/actors.ps</a>. Each entry under <code>actors</code> names a preferred style, landmarks and drawing procedures. Krampus places his bell in <code>torso</code>. His horns and nose ring belong in <code>head</code> so they turn with his eyes.</p>
+  <p>Inside <code>Avatar begin</code>, <code>draw</code> takes x, y, width, height, an actor name, a style name and a dictionary of controls. It clips the viewport and restores the drawing state. The local stage is 320 units tall with a neck pivot at (0, −72).</p></article>
+  <article><h3>Give it a style</h3>
+  <p>Try <code>/print</code> in place of <code>/auto</code> on Pip. His outline, eyelids and cheek texture change. A style supplies a paint procedure, stretch, eye proportions and hatching. Krampus’s <code>/midnight</code> style gives him a heavy ink contour.</p>
+  <p><a href="https://github.com/PSCatLabs/psavatar/blob/main/demos/guest.ps">Pebble, the guest radio</a>, shows how to register a character and style entirely in PostScript. To join the native cast, also register the actor in Rust and Swift.</p></article>
+ </div>
+ <details><summary>Rig controls and ranges</summary>
+ <p>Numeric controls default to zero. The live actor adds a resting expression. Use <code>/transparent true</code> with the CLI’s <code>--transparent</code> option for cutouts.</p>
+ <dl>
+ <dt>view</dt><dd>0 faces forward, 1 turns right. The far eye narrows as the muzzle shifts.</dd>
+ <dt>tilt, turn, gx, gy</dt><dd>−1 to 1 for neck roll, extra yaw and gaze. Positive gaze moves right and up.</dd>
+ <dt>smile, brow, asym, lid</dt><dd>−1 to 1 for mouth corners, brow height, lateral bias and eye opening.</dd>
+ <dt>jaw, roundness, blink</dt><dd>0 to 1 for mouth opening, narrowing and eyelid closure. Speech owns jaw and roundness.</dd>
+ <dt>lift, breath</dt><dd>−1 to 1 for posture and breathing.</dd>
+ <dt>tongue</dt><dd>Krampus only. Add <code>/tongue 1</code> to a silent pose with an open jaw for his signature taunt.</dd>
+ </dl></details>
+ <div class="studies">
+  <a href="gallery/styles.png"><img loading="lazy" alt="Pip with bouncy and inked features" src="gallery/styles.png">Style comparison ↗</a>
+  <a href="gallery/sheet.png"><img loading="lazy" alt="Fifteen expressions across Pip, Vesper and Orbit" src="gallery/sheet.png">Expression sheet ↗</a>
+  <a href="gallery/guest.png"><img loading="lazy" alt="Two views of Pebble the radio" src="gallery/guest.png">Custom actor ↗</a>
+ </div>
+</section>
+</div>
+<section class="wrap" id="storyboards">
+ <p class="kicker">Storyboarding</p><h2>Three beats, one actor</h2>
+ <p class="lead">Krampus scans the list, spots a familiar name and decides to enjoy himself. Keep the costume and lighting fixed. Let the eyes carry the setup.</p>
+ <a href="gallery/holiday.png"><img class="strip" loading="lazy" width="1440" height="480" alt="Krampus glances right, turns in surprise, then sticks out his tongue" src="gallery/holiday.png"></a>
+ <ol class="beats"><li><b>The setup</b>Lower the lids. Send the gaze toward the next panel with <code>/gx .84</code>.</li><li><b>The double take</b>Turn to <code>/view 1</code>, raise the brows and round the mouth.</li><li><b>The punchline</b>Return to the front. Tilt the head and add the tongue.</li></ol>
+ <p>Start with <a href="https://github.com/PSCatLabs/psavatar/blob/main/demos/holiday.ps">demos/holiday.ps</a>. Load the library once, then move each 480-unit viewport to the right. Here’s a complete page to save as <code>panels.ps</code>.</p>
+ <pre><code>&lt;&lt; /PageSize [1440 480] &gt;&gt; setpagedevice
+(lib/actors.ps) run Avatar begin
+0 0 480 480 /krampus /auto &lt;&lt; /lid -.42 /asym .6 /gx .84 /smile -.24 &gt;&gt; draw
+480 0 480 480 /krampus /auto &lt;&lt; /view 1 /jaw .75 /roundness .7 /lid .72 /brow .58 /gx .24 /tilt .23 &gt;&gt; draw
+960 0 480 480 /krampus /auto &lt;&lt; /jaw .7 /tongue .82 /smile .96 /asym -.42 /tilt -.3 &gt;&gt; draw
+end showpage</code></pre>
+ <pre><code>target/tools/bin/pscat --dpi 144 --png target/panels.png panels.ps</code></pre>
+ <details><summary>Illustrate a second story with a moving prop</summary>
+ <p>In <a href="https://github.com/PSCatLabs/psavatar/blob/main/demos/story.ps">demos/story.ps</a> the firefly lives on the page, outside Pip’s model. Move the prop first and then aim Pip’s gaze. Use narrow gutters to separate the shots.</p>
+ <img class="strip" loading="lazy" alt="Pip follows a firefly from surprise to laughter" src="gallery/story.png">
+ <pre><code>target/tools/bin/pscat --pdf target/story.pdf demos/story.ps</code></pre></details>
+</section>
+<div class="dark"><section class="wrap" id="architecture">
+ <p class="kicker">Architecture</p><h2>From a voice to a frame</h2>
+ <p class="lead">PSAvatar keeps conversation, acting and drawing separate. A live reply and a recorded scene both end at the same Rust pose evaluator.</p>
+ <ol class="flow">
+  <li><small>01 · Input</small><h3>Listen</h3>AppKit starts capture on request. Whisper converts 16 kHz mono audio into text. Typing skips both steps.</li>
+  <li><small>02 · Dialogue</small><h3>Reply</h3>A Rust job sends the persona and text to a chat model, or chooses a scripted response. The reply stays plain text.</li>
+  <li><small>03 · Performance</small><h3>Direct</h3>Flite produces a waveform and phoneme times. The director layers mouth shapes, expression and gestures over seeded idle motion.</li>
+  <li><small>04 · Image</small><h3>Draw</h3>Rust converts played samples to time. Numeric signals drive a psanim scene. PSCat draws the pixels for CoreGraphics or FFmpeg.</li>
+ </ol>
+ <details><summary>Timing, lip sync and interruption</summary>
+ <p>During speech, AVAudioPlayerNode supplies sample position and rate. If a frame runs late, the host draws the current pose. Idle gaze and breathing follow a monotonic clock. Stop flushes playback and changes the turn ID so late responses cannot resume the old performance.</p>
+ <p>Flite segment ends map to mouth shapes. M, B and P close the lips. Other shapes blend over 32 ms. The corners can keep smiling through a word. Without usable timings, a 40 ms audio envelope estimates only the opening. The character program sees numbers, never model text.</p></details>
+ <details><summary>Direct a performance with JSON Lines</summary>
+ <p>Copy a clip folder, edit its <code>events.jsonl</code>, then replay it. Each line has a version, turn ID, increasing sequence number and time in microseconds. Keep events in time order. The manifest stores the actor, seed, starting state, view, duration and audio reference.</p>
+ <pre><code>mkdir -p target
+cp -R gallery/krampus-silent target/take</code></pre>
+ <p>Replace line 2 with this cue to trade the early nod for an eye roll.</p>
+ <pre><code>{"v":1,"turn":1,"seq":2,"at_us":700000,"kind":"gesture","name":"roll","intensity":0.8,"duration_us":980000}</code></pre>
+ <pre><code>cargo run --locked --release -- replay target/take target/take.mp4</code></pre>
+ <p>Replay needs Rust and FFmpeg with libx264 and AAC. No microphone, voice model or API key is involved. For the holiday line, replay <code>gallery/krampus-deadpan</code> with its recorded <code>voice.wav</code>.</p>
+ <a href="https://github.com/PSCatLabs/psavatar/blob/main/docs/performance-schema.md">Full stream schema ↗</a></details>
+ <details><summary>What runs today and what comes next</summary>
+ <p>The desktop host is a development build for Apple Silicon. PSCat 0.8.0, psanim 0.3.0 and Cargo.lock pin the renderer. The same illustrations run under the PSCat CLI without the app. This website plays exported performances.</p>
+ <p>Hands-free interruption, ensemble scenes, an <a href="https://github.com/PSCatLabs/psavatar/blob/main/docs/agora-integration.md">Agora display adapter</a> and a browser runtime are future work. A future host could supply its own clock, input events and display while keeping the actor and stream.</p></details>
+</section></div>
+<section class="wrap" id="setup">
+ <p class="kicker">Mac setup</p><h2>Talk to Krampus</h2>
+ <div class="setup">
+ <div><p>Start on an Apple Silicon Mac with Git, current Rust and Cargo, CMake and the macOS Command Line Tools including Swift. The first launch builds the app, downloads about 580 MB of models and server files, and starts chat on this Mac.</p>
+ <pre><code>git clone https://github.com/PSCatLabs/psavatar.git
+cd psavatar
+bash scripts/start.sh</code></pre>
+ <p>Choose <strong>Krampus</strong>. Click <strong>Talk</strong>, grant microphone access and click <strong>Finish</strong> when you’re done. Each recording stops after 30 seconds. Or type a line and press Return. <strong>Stop</strong> or Escape cancels the turn.</p>
+ <p>Already have the checkout? Quit the app, update with <code>git pull --ff-only</code>, run <code>bash scripts/build.sh</code> and start again. Keep the app in the checkout.</p></div>
+ <figure><a href="gallery/krampus-window.png"><img loading="lazy" src="gallery/krampus-window.png" alt="PSAvatar with Krampus selected, replying to a scripted question about presents"></a><figcaption>Krampus in the Mac app, answering a scripted question in local mode.</figcaption></figure>
+ </div>
+ <h3 class="options">Choose your models</h3>
+ <p>Run these commands from the project root. Use <code>bash scripts/setup.sh</code> once if you skipped the first launch. The examples use English.</p>
+ <details open><summary>Change the speaking voice</summary>
+ <p>Flite runs locally. The default voices are <code>slt</code> for Pip, <code>rms</code> for Vesper, <code>awb</code> for Orbit and <code>kal16</code> for Krampus. Set one for the entire live session. The actor keeps its own delivery and timing.</p>
+ <pre><code>PSAVATAR_VOICE=rms bash scripts/start.sh</code></pre>
+ <p>Leave out the variable on the next launch to restore the cast. The gallery export always uses the original voices. A different speech engine needs a Rust <code>Synthesizer</code> adapter that supplies audio and timings.</p></details>
+ <details><summary>Switch the recognition model</summary>
+ <p>Whisper.cpp runs tiny.en on the CPU by default. To try the larger base.en model, download the verified 148 MB file and set its path.</p>
+ <pre><code>bash scripts/whisper-base.sh
+PSAVATAR_WHISPER_MODEL="$PWD/target/ggml-base.en.bin" bash scripts/start.sh</code></pre>
+ <p>Use an absolute path for another compatible whisper.cpp GGML file. Omit the variable to return to tiny.en.</p></details>
+ <details><summary>Connect another local or hosted language model</summary>
+ <p>The launcher runs Qwen2.5-0.5B-Instruct via llama.cpp at 127.0.0.1 on port 18825. To use your own server, launch the executable directly. Replace the example port and model ID with the values from your OpenAI-compatible chat server.</p>
+ <pre><code>PSAVATAR_URL=http://127.0.0.1:8080/v1/chat/completions \
+PSAVATAR_MODEL=my-model \
+target/PSAvatar.app/Contents/MacOS/PSAvatar</code></pre>
+ <p>For a hosted service, set the full HTTPS chat completions URL and provider model ID. If needed, supply <code>PSAVATAR_KEY</code> through the launching environment. Keep secrets out of the URL, repository and prompts. The adapter expects <code>choices[0].message.content</code> as plain text, up to 600 UTF-8 bytes.</p>
+ <p>The window shows where text goes. A configured endpoint receives your transcript, persona and up to four previous exchanges. Microphone audio stays local. Switch characters to clear the conversation context.</p></details>
+ <details><summary>Scripted replies, privacy and troubleshooting</summary>
+ <pre><code>bash scripts/setup.sh
+open target/PSAvatar.app</code></pre>
+ <p>This path uses scripted replies by default. If you see a port conflict with local chat, quit the existing session before restarting. For denied recording, check System Settings → Privacy &amp; Security → Microphone or use the text field.</p>
+ <p>Capture begins only with Talk. Normal completion and cancellation clean up temporary audio. A crash can leave temporary files. No conversation log is saved by default. A remote provider may retain text. The muted tests do not verify your physical microphone, speakers or perceived sync.</p></details>
+</section>
+</main>
+<footer><div class="wrap"><a class="wordmark" href="#top"><img alt="" src="mark.svg" width="36" height="34">PSAvatar</a>
+ <a href="https://github.com/PSCatLabs/psavatar/tree/main/skills">Agent skills</a>
+ <a href="https://github.com/PSCatLabs/psavatar/blob/main/docs/upstream-audit.md">Upstream audit</a>
+ <a href="https://github.com/PSCatLabs/psavatar/blob/main/docs/milestones.md">Benchmarks</a>
+ <a href="https://github.com/PSCatLabs/psavatar/blob/main/docs/attribution.md">Credits</a>
+ <a href="#top">Back to top ↑</a></div></footer>
+<dialog aria-labelledby="film-title">
+ <div class="dialog-bar"><h3 id="film-title"></h3><button id="close" aria-label="Close movie">×</button></div>
+ <video controls playsinline preload="none" aria-describedby="line"></video>
+ <p id="line"></p><a class="inline" id="movie-link" download>Download MP4 ↓</a>
+</dialog>
+</body></html>

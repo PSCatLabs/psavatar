@@ -1,8 +1,10 @@
 # PSAvatar
 
-A PostScript cast for illustration, animation and conversation on Apple Silicon. Pip carries letters, Vesper runs the night desk and Orbit listens from space. Each portrait is a program. The same face appears on a book page, in a recorded performance and in the native Mac window.
+A PostScript cast for illustration, animation and conversation on Apple Silicon. Pip carries letters, Vesper runs the night desk, Orbit listens from space and Krampus audits the naughty list. Each portrait is a program. The same face appears on a book page, in a recorded performance and in the native Mac window.
 
-![Three actors from the front and at three quarters](gallery/pairs.png)
+**[Visit the illustrated guide](https://pscatlabs.github.io/psavatar/)** · [Watch the cast](https://pscatlabs.github.io/psavatar/#gallery) · [Direct a pose](https://pscatlabs.github.io/psavatar/#characters) · [Draw a storyboard](https://pscatlabs.github.io/psavatar/#storyboards) · [Configure models](https://pscatlabs.github.io/psavatar/#setup)
+
+![Krampus spots a familiar name](gallery/holiday.png)
 
 ## Talk to the cast
 
@@ -24,11 +26,12 @@ Each link opens an exported MP4. The adjacent folder with the same stem contains
 
 | Actor | 12-second silent performance | Spoken performance |
 |---|---|---|
+| Krampus, holiday auditor | [Listen and react](gallery/krampus-silent.mp4) | [Deadpan](gallery/krampus-deadpan.mp4) |
 | Pip, companion | [Listen and react](gallery/companion-silent.mp4) | [Enthusiastic](gallery/companion-happy.mp4) · [Skeptical](gallery/companion-skeptical.mp4) · [Dry](gallery/companion-dry.mp4) |
 | Vesper, concierge | [Listen and react](gallery/concierge-silent.mp4) | [Night desk](gallery/concierge-dry.mp4) |
 | Orbit, machine | [Listen and react](gallery/machine-silent.mp4) | [Incoming signal](gallery/machine-skeptical.mp4) |
 
-All five recordings use “Well, that changes everything. Shall we try it again?” They use Flite synthesis timings. The artwork comes from PSCat 0.8.0 through psanim 0.3.0. Rust and FFmpeg suffice for replay.
+Krampus delivers “I checked the list twice. You’re on it three times. That’s impressive.” The other five recordings use “Well, that changes everything. Shall we try it again?” They use Flite synthesis timings. The artwork comes from PSCat 0.8.0 through psanim 0.3.0. Rust and FFmpeg suffice for replay.
 
 ```sh
 cargo run --locked --release -- replay gallery/companion-happy target/replay.mp4
@@ -42,11 +45,18 @@ cargo test --locked --release
 From the repository root, use the PSCat CLI alone. After setup its path is target/tools/bin/pscat.
 
 ```sh
-target/tools/bin/pscat --dpi 144 --png target/panels.png demos/story.ps
+target/tools/bin/pscat --dpi 144 --png target/panels.png demos/holiday.ps
+target/tools/bin/pscat --dpi 144 --png target/firefly.png demos/story.ps
 target/tools/bin/pscat --transparent --png target/portrait.png demos/portrait.ps
 ```
 
 Browse the [expressions](gallery/sheet.png), [style study](gallery/styles.png), [transparent portrait](gallery/portrait.png), [guest](gallery/guest.png) and [runnable examples](demos). Regenerate tracked outputs with `bash scripts/stills.sh`, `cargo run --locked --release -- silent` and `cargo run --locked --release -- talk`. Check streams with `bash scripts/check-gallery.sh`.
+
+## Build the HTML guide
+
+After setup, run `bash scripts/site.sh` to render the masthead and 24 poses with PSCat. For a standalone PSCat installation, set `PSCAT` to its executable. Preview with `python3 -m http.server 8000 --bind 127.0.0.1 --directory target/pages` and visit [localhost](http://127.0.0.1:8000/).
+
+The source is in [site/](site). After reviewing the public examples, maintainers can run `bash scripts/publish-site.sh` to rebuild and push just the static output to the root of the `gh-pages` branch. Only publish scripted fixtures. The site uses local fonts and exported media. It never starts the microphone or a model server.
 
 ## Project notes
 

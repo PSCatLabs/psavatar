@@ -11,6 +11,12 @@
 | M4 | [Actual AppKit content](../gallery/window.png), generation cancellation, scripted typed turns, ten completed muted local model turns and one interruption. | [#2](https://github.com/PSCatLabs/psavatar/issues/2) covers the physical microphone and speakers. |
 | M5–M7 | Planned only. | Ensemble work, hands-free, Stage and WASM. |
 
+## Holiday edition · [#4](https://github.com/PSCatLabs/psavatar/issues/4)
+
+Krampus adds a fourth native actor, [portrait](../gallery/krampus.png), [storyboard](../gallery/holiday.png), [silent reaction](../gallery/krampus-silent.mp4), [spoken take](../gallery/krampus-deadpan.mp4) and [scripted app capture](../gallery/krampus-window.png). The [HTML guide](https://pscatlabs.github.io/psavatar/) includes 24 downloadable poses and all ten movies.
+
+The muted scripted test completed four turns and interrupted Krampus. The separate four-character test with Whisper base.en, the checkout's running Qwen server and cast voices completed ten synthetic turns and interrupted one. It measured 2,747 UI ticks with p95 submission time 10.41 ms. Neither test covers microphone input, listening quality or perceived lip sync. The original three-actor baseline follows.
+
 ## Measured results
 
 `cargo run --locked --release --example soak` rendered 27,000 1280×720 frames in 92.83 s, representing 900 s of logical time. The standalone process used 90.15 s user CPU and 1.97 s system CPU, max RSS 26,574,848 bytes. No encoding, window or audio device here. Two draws exceeded 33.33 ms during this run. This is an accelerated session, so power use, scheduling, and real-time audio drift need a separate live run.
