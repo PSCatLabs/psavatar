@@ -14,11 +14,17 @@ pub enum Actor {
     Companion,
     Concierge,
     Machine,
+    Krampus,
 }
-pub const CAST: [Actor; 3] = [Actor::Companion, Actor::Concierge, Actor::Machine];
+pub const CAST: [Actor; 4] = [
+    Actor::Companion,
+    Actor::Concierge,
+    Actor::Machine,
+    Actor::Krampus,
+];
 impl Actor {
     pub fn id(self) -> &'static str {
-        ["companion", "concierge", "machine"][self as usize]
+        ["companion", "concierge", "machine", "krampus"][self as usize]
     }
     pub fn parse(name: &str) -> Result<Self> {
         CAST.into_iter()
@@ -232,6 +238,7 @@ impl Clip {
             Actor::Companion => (1., 1.13, 0.27, 3.1),
             Actor::Concierge => (0.58, 0.82, 0.1, 4.1),
             Actor::Machine => (0.8, 1.45, 0., 4.8),
+            Actor::Krampus => (0.94, 0.91, -0.08, 3.65),
         };
         let seed = self.meta.seed;
         let time = idle_us as f64 / 1e6;
@@ -384,7 +391,7 @@ impl Clip {
         p.smile = signed(p.smile + smile + mood * 0.18);
         p.brow = signed(brow + listen * 0.42);
         p.asym = signed(asym + think * 0.5);
-        p.lid = signed(lid + listen * 0.23);
+        p.lid = signed(lid + listen * 0.23 - if actor == Actor::Krampus { 0.19 } else { 0. });
         p.tilt = signed(p.tilt + listen * 0.36 - think * 0.27 + asym * 0.23);
         p.turn = signed(p.turn);
         p.blink = unit(p.blink);

@@ -13,7 +13,7 @@ fn main() -> Result<()> {
             use voice::*;
             for (actor, reading) in CAST
                 .into_iter()
-                .zip(["happy", "dry", "skeptical"])
+                .map(|a| (a, a.delivery()))
                 .chain([(Actor::Companion, "dry"), (Actor::Companion, "skeptical")])
             {
                 let dir = Path::new("gallery").join(format!("{}-{reading}", actor.id()));
@@ -24,7 +24,11 @@ fn main() -> Result<()> {
                         actor,
                         turn: 0,
                     },
-                    LINE,
+                    if actor == Actor::Krampus {
+                        HOLIDAY_LINE
+                    } else {
+                        LINE
+                    },
                     reading,
                 )?;
                 c.save(&dir)?;

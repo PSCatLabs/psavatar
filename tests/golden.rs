@@ -2,7 +2,9 @@ use anyhow::Result;
 
 #[test]
 fn pinned_stills() -> Result<()> {
-    for name in ["pairs", "story", "sheet", "guest", "styles", "portrait"] {
+    for name in [
+        "pairs", "story", "sheet", "guest", "styles", "portrait", "krampus", "holiday",
+    ] {
         let mut ps = pscat::Interp::new();
         ps.gfx_mut().set_transparent_background();
         let src = std::fs::read_to_string(format!("demos/{name}.ps"))?;

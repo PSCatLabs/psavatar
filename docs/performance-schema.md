@@ -1,6 +1,6 @@
 # Performance stream v1
 
-A directory identifies one clip. [Example manifest](../gallery/companion-happy/clip.json) and [JSONL](../gallery/companion-happy/events.jsonl). clip.json carries v=1, asset=1, actor (companion, concierge, machine), turn and seed (u64), duration_us (1 through 900 million), view (boolean), initial (neutral), and audio (absent, null or voice.wav). PCM starts at time zero. The renderer checks mono audio duration and rate.
+A directory identifies one clip. [Example manifest](../gallery/companion-happy/clip.json) and [JSONL](../gallery/companion-happy/events.jsonl). clip.json carries v=1, asset=1, actor (companion, concierge, machine, krampus), turn and seed (u64), duration_us (1 through 900 million), view (boolean), initial (neutral), and audio (absent, null or voice.wav). PCM starts at time zero. The renderer checks mono audio duration and rate.
 
 ```json
 {"v":1,"turn":1,"seq":2,"at_us":700000,"kind":"gesture","name":"roll","intensity":0.7,"duration_us":980000}

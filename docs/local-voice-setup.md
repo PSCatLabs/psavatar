@@ -11,6 +11,21 @@ Run from the repo root on Apple Silicon with cargo, cmake, Git, Swift and macOS 
 | `bash scripts/smoke.sh` | Muted native rendering and playback, text input, no microphone or LLM. |
 | `bash scripts/start.sh --test` | Muted native test with generated questions, Whisper, Qwen and Flite. No microphone. |
 
+## Change the local voices or recognition model
+
+Set `PSAVATAR_VOICE` to `slt`, `rms`, `awb` or `kal16` to use one Flite voice for every live character. Timing and effects still belong to the character. To change recognition, set `PSAVATAR_WHISPER_MODEL` to the absolute path of an English-compatible whisper.cpp GGML model. Try either example from a fresh terminal after quitting PSAvatar.
+
+```sh
+PSAVATAR_VOICE=rms bash scripts/start.sh
+```
+
+```sh
+bash scripts/whisper-base.sh
+PSAVATAR_WHISPER_MODEL="$PWD/target/ggml-base.en.bin" bash scripts/start.sh
+```
+
+Omit both variables for cast voices and tiny.en. Gallery generation always uses the cast voices.
+
 ## Use another chat provider
 
 Set an OpenAI-compatible **full chat completions URL** and model on the executable. An existing local service might look like this.
@@ -25,7 +40,7 @@ Use HTTPS for remote services. Supply an optional PSAVATAR_KEY through the launc
 ## Speech boundary and privacy
 
 * Capture is click-to-start and click-to-finish. No passive listening. A 30 s timer ends capture. AVAudioRecorder requests mono 16 kHz signed PCM. Whisper runs locally in a fresh CPU process per request. The quiet-input check is a basic threshold. Use short, clear phrases in English. Very quiet speech can be rejected and noise can produce bad transcripts.
-* Flite -psdur emits segment end times. The adapter adds offsets across sentence boundaries and fits the resulting track to the rendered waveform. Missing or inconsistent timing selects the 40 ms RMS approximation. Pip uses slt, Vesper rms and Orbit awb with local modulation. These are compact synthetic voices.
+* Flite -psdur emits segment end times. The adapter adds offsets across sentence boundaries and fits the resulting track to the rendered waveform. Missing or inconsistent timing selects the 40 ms RMS approximation. Pip uses slt, Vesper rms, Orbit awb with local modulation and Krampus kal16 with a slower delivery. These are compact synthetic voices.
 * Microphone audio stays in a private temporary directory. The worker removes input after processing. Playback assets are deleted on normal completion or Stop. Abnormal termination may leave temporary files. There is no conversation log. A configured remote provider receives transcript text and may retain it. Changing character clears memory. SpeechRecognizer and Synthesizer are extension points. No cloud speech route is active.
 * PSAVATAR_METRICS opts into duration output only. The explicit test harness writes generated questions and its view snapshot to target/. Avoid real personal data during these tests.
 

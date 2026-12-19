@@ -14,7 +14,7 @@ class Studio: NSObject, NSApplicationDelegate {
     styleMask: [.titled, .closable, .miniaturizable], backing: .buffered, defer: false)
   let picture = NSImageView()
   let select = NSSegmentedControl(
-    labels: ["Pip", "Vesper", "Orbit"], trackingMode: .selectOne, target: nil, action: nil)
+    labels: ["Pip", "Vesper", "Orbit", "Krampus"], trackingMode: .selectOne, target: nil, action: nil)
   let angle = NSButton(checkboxWithTitle: "Three-quarter", target: nil, action: nil)
   let status = NSTextField(labelWithString: "Ready")
   let transcript = NSTextField(wrappingLabelWithString: "")
@@ -39,7 +39,7 @@ class Studio: NSObject, NSApplicationDelegate {
   var testIndex = 0
   var time: Double { ProcessInfo.processInfo.systemUptime }
   let worker = DispatchQueue(label: "studio.speech", qos: .userInitiated)
-  let names = ["Pip", "Vesper", "Orbit"]
+  let names = ["Pip", "Vesper", "Orbit", "Krampus"]
 
   func applicationDidFinishLaunching(_ notification: Notification) {
     window.title = "PSAvatar"
@@ -59,7 +59,7 @@ class Studio: NSObject, NSApplicationDelegate {
     select.target = self
     select.action = #selector(change)
     select.segmentDistribution = .fillEqually
-    place(select, 284, 679, 312, 32)
+    place(select, 235, 679, 410, 32)
     place(angle, 728, 682, 147, 25)
     picture.imageScaling = .scaleProportionallyUpOrDown
     place(picture, 0, 170, 880, 495)
@@ -154,6 +154,7 @@ class Studio: NSObject, NSApplicationDelegate {
         "Pip   •   Red panda courier. Always ready for a detour.",
         "Vesper   •   Night concierge. No request too improbable.",
         "Orbit   •   Deep space receiver. Collecting clues.",
+        "Krampus   •   Holiday auditor. Checking the list under protest.",
       ][Int(actor)])
   }
   @objc func cancel() {
@@ -358,7 +359,7 @@ class Studio: NSObject, NSApplicationDelegate {
     }
   }
   func testTurn() {
-    if testIndex == (loopback ? 11 : 4) {
+    if testIndex == (loopback ? 11 : names.count + 1) {
       guard testedStop && frames > 10 else { exit(4) }
       print(
         "Presented", frames, "ticks, p95 submission ms", costs.sorted()[costs.count * 95 / 100],
@@ -367,7 +368,7 @@ class Studio: NSObject, NSApplicationDelegate {
       return
     }
     if loopback {
-      let next = max(0, testIndex - 1) % 3
+      let next = max(0, testIndex - 1) % names.count
       if select.selectedSegment != next {
         select.selectedSegment = next
         change()
@@ -383,9 +384,10 @@ class Studio: NSObject, NSApplicationDelegate {
       } catch { self.error(error.localizedDescription) }
       return
     }
-    select.selectedSegment = max(0, testIndex - 1)
+    // Interrupt the holiday take first, then complete one turn with each actor.
+    select.selectedSegment = testIndex == 0 ? names.count - 1 : testIndex - 1
     change()
-    input.stringValue = "Tell me about the stars."
+    input.stringValue = testIndex == 0 ? "Do I get presents?" : "Tell me about the stars."
     testIndex += 1
     submit()
   }

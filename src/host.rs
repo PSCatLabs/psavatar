@@ -52,7 +52,7 @@ unsafe extern "C" fn avatar_reply(
             &history,
             &Local,
             provider,
-            &Local,
+            &LiveVoice,
         )?;
         c.save(job.dir)?;
         Ok(serde_json::to_string(&[u, a])?)

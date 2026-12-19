@@ -52,7 +52,8 @@ fn stack_and_graphics_isolation() -> Result<()> {
     ps.run_str("Avatar begin 73 1 2 translate /base countdictstack def
   /before matrix currentmatrix def
   2 { 0 0 320 320 /companion /print << /bogus 9 >> draw
-  320 0 320 320 /machine /auto << /view 1 >> draw } repeat
+  320 0 320 320 /machine /auto << /view 1 >> draw
+  0 0 320 320 /krampus /auto << /view 1 /tongue .8 /jaw .7 >> draw } repeat
   countdictstack base ne {dictLeak} if
   /after matrix currentmatrix def 0 1 5 {dup before exch get exch after exch get ne {ctmLeak} if} for
   count 1 ne {operandLeak} if 73 ne {changedStack} if end showpage")?;
@@ -92,6 +93,7 @@ fn timed_and_untimed_audio() -> Result<()> {
         "companion-skeptical",
         "companion-dry",
         "machine-skeptical",
+        "krampus-deadpan",
         "concierge-dry",
     ] {
         let dir = Path::new("gallery").join(name);
@@ -106,6 +108,23 @@ fn timed_and_untimed_audio() -> Result<()> {
     }
     Ok(())
 }
+#[test]
+fn holiday_delivery_preserves_phonemes_with_small_timing_offsets() -> Result<()> {
+    let actor = Actor::parse("krampus")?;
+    assert_eq!(actor.voice(), "kal16");
+    assert_eq!(actor.delivery(), "deadpan");
+    let samples = vec![0; 64000];
+    let mut clip = Clip::new(actor, 1, 4_000_000);
+    align(&mut clip, "iy:1.85 m:3.7", &samples, 16000)?;
+    assert!(clip.lines().contains("\"EE\""));
+    assert_eq!(clip.sample(2_000_000).jaw, 0.);
+    let mut off = Clip::new(actor, 1, 4_000_000);
+    align(&mut off, "iy:1.85 m:3.1", &samples, 16000)?;
+    assert!(!off.lines().contains("\"EE\""));
+    assert_eq!(off.sample(1_000_000).jaw, 0.);
+    Ok(())
+}
+
 struct Fixture;
 impl SpeechRecognizer for Fixture {
     fn recognize(&self, _: &Job) -> Result<String> {

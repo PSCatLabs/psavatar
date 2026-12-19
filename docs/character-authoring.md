@@ -23,5 +23,6 @@ Inspect `Avatar /actors get /companion get` for geometry and preferred style and
 | brow, asym, lid | −1…1 | Brow height, right-minus-left bias, eye aperture |
 | jaw, roundness, blink | 0…1 | Opening, narrowing and lid closure |
 | smile, breath, lift | −1…1 | Corners, respiration and shoulder offset |
+| tongue | 0…1 | Krampus only, a static tongue extension with an open jaw |
 
-Static numeric defaults are zero. The evaluator adds personality. The head maps these differentially. Orbit uses a level display and has no physical cheeks. See [Pebble](../demos/guest.ps) for a new actor without app edits. Adding a fourth live actor also requires registering its ID, voice, behavior and selector. Keep names in trusted dictionaries. Run the isolation and golden tests after edits.
+Static numeric defaults are zero. The evaluator adds personality. The head maps these differentially. Orbit uses a level display and has no physical cheeks. See [Pebble](../demos/guest.ps) for a new actor without app edits. See [Krampus](../demos/holiday.ps) for a custom stage, independent clipped lids and horns attached to the head. His `/stage` overrides the default backdrop. Adding a live actor also requires registering its ID and pose profile in src/lib.rs, voice and persona in src/voice.rs and selector in mac/main.swift. Keep names in trusted dictionaries. Run the isolation and golden tests after edits.

@@ -27,6 +27,40 @@ pub trait Conversation {
     fn reply(&self, job: &Job, prompt: &str, history: &[(String, String)]) -> Result<String>;
 }
 pub struct Local;
+pub const HOLIDAY_LINE: &str =
+    "I checked the list twice. You're on it three times. That's impressive.";
+
+// The live route may override timbre. Scripted exports always use the cast defaults.
+pub struct LiveVoice;
+impl Synthesizer for LiveVoice {
+    fn speak(&self, job: &Job, text: &str, reading: &str) -> Result<Clip> {
+        let override_voice = env::var("PSAVATAR_VOICE").ok();
+        synthesize(
+            job,
+            text,
+            reading,
+            override_voice.as_deref().unwrap_or(job.actor.voice()),
+        )
+    }
+}
+impl Actor {
+    pub fn voice(self) -> &'static str {
+        match self {
+            Self::Companion => "slt",
+            Self::Concierge => "rms",
+            Self::Machine => "awb",
+            Self::Krampus => "kal16",
+        }
+    }
+    pub fn delivery(self) -> &'static str {
+        match self {
+            Self::Companion => "happy",
+            Self::Concierge => "dry",
+            Self::Machine => "skeptical",
+            Self::Krampus => "deadpan",
+        }
+    }
+}
 pub struct Script;
 pub struct Endpoint;
 fn valid(text: &str) -> Result<()> {
@@ -100,11 +134,7 @@ impl Job<'_> {
         valid(&answer)?;
         self.check()?;
         let answered = Instant::now();
-        let mut c = voice.speak(
-            self,
-            &answer,
-            ["happy", "dry", "skeptical"][self.actor as usize],
-        )?;
+        let mut c = voice.speak(self, &answer, self.actor.delivery())?;
         self.check()?;
         // Choose a short semantic beat without putting drawing instructions in the prompt.
         let intent = if answer.contains("sorry") {
@@ -114,7 +144,7 @@ impl Job<'_> {
         } else if answer.contains('?') {
             "challenge"
         } else {
-            ["tease", "reassure", "explain"][self.actor as usize]
+            ["tease", "reassure", "explain", "tease"][self.actor as usize]
         };
         c.events.insert(
             0,
@@ -159,13 +189,17 @@ impl SpeechRecognizer for Local {
                 == 160,
             "No speech detected"
         );
+        let model = env::var_os("PSAVATAR_WHISPER_MODEL")
+            .unwrap_or_else(|| "target/ggml-tiny.en.bin".into());
         ensure!(
-            Path::new("target/ggml-tiny.en.bin").is_file(),
+            Path::new(&model).is_file(),
             "Missing Whisper model. Run bash scripts/setup.sh"
         );
         let s = job.run(
             Command::new("target/whisper/build/bin/whisper-cli")
-                .args(["-np", "-nt", "-m", "target/ggml-tiny.en.bin", "-f"])
+                .args(["-np", "-nt", "-m"])
+                .arg(model)
+                .arg("-f")
                 .arg(file),
             &[],
         )?;
@@ -198,6 +232,9 @@ impl Conversation for Script {
             Actor::Concierge => {
                 format!("I shall put {word} on the list. Right after the impossible.")
             }
+            Actor::Krampus => {
+                format!("Ah, {word}. I checked the list twice. You are on it three times.")
+            }
             Actor::Machine => {
                 format!("Analyzing {word}. Interesting. Could you give me one more clue?")
             }
@@ -228,6 +265,7 @@ impl Conversation for Endpoint {
             "Pip, a mischievous, kind red panda courier",
             "Vesper, an observant hotel concierge with dry wit",
             "Orbit, a curious analytical satellite",
+            "Krampus, a weary Alpine holiday auditor. Deliver sly deadpan jokes about the naughty list, union rules and holiday paperwork. Be playful and never threatening.",
         ][job.actor as usize];
         let mut messages = vec![
             json!({"role":"system","content":format!("You are {persona}. Reply in two short spoken English sentences. Plain text only.")}),
@@ -297,7 +335,12 @@ pub fn align(c: &mut Clip, timing: &str, samples: &[i16], rate: u32) -> Result<(
         times.push((name, end));
     }
     let mut start = 0;
-    if end > 0. && (end * 1e6 - c.meta.duration_us as f64).abs() < 200000. {
+    // kal16 segment durations can differ slightly from the final waveform.
+    // Normalize modest offsets and use the envelope for larger mismatches.
+    if end > 0.
+        && (end * 1e6 - c.meta.duration_us as f64).abs()
+            < (c.meta.duration_us as f64 * 0.10).max(200000.)
+    {
         for (name, t) in times {
             let next = (t / end * c.meta.duration_us as f64).round() as u64;
             if next > start {
@@ -326,82 +369,115 @@ pub fn align(c: &mut Clip, timing: &str, samples: &[i16], rate: u32) -> Result<(
 }
 impl Synthesizer for Local {
     fn speak(&self, job: &Job, text: &str, reading: &str) -> Result<Clip> {
-        valid(text)?;
-        let file = job.dir.join("voice.wav");
-        let voice = ["slt", "rms", "awb"][job.actor as usize];
-        let speed = match reading {
-            "happy" => 1.065,
-            "dry" => 0.92,
-            _ => 1.0,
-        };
-        let timing = job.run(
-            Command::new("target/flite/bin/flite")
-                .args(["-voice", voice, "-psdur", "-f", "/dev/stdin", "-o"])
-                .arg(&file),
-            text.as_bytes(),
-        )?;
-        let mut wav = hound::WavReader::open(&file)?;
-        let rate = wav.spec().sample_rate;
-        ensure!(
-            wav.spec().channels == 1
-                && rate >= 8000
-                && wav.duration() > 0
-                && wav.duration() < rate * 60,
-            "Unexpected speech format"
-        );
-        let mut samples = wav
-            .samples::<i16>()
-            .collect::<std::result::Result<Vec<_>, _>>()?;
-        let mut spec = wav.spec();
-        drop(wav);
-        spec.sample_rate = (rate as f64 * speed) as u32;
-        {
-            let mut out = hound::WavWriter::create(file, spec)?;
-            for (i, s) in samples.iter_mut().enumerate() {
-                if job.actor == Actor::Machine {
-                    *s = (f64::from(*s)
-                        * (0.76 + 0.34 * (TAU * 37. * i as f64 / rate as f64).sin()))
-                        as i16;
-                }
-                out.write_sample(*s)?;
+        synthesize(job, text, reading, job.actor.voice())
+    }
+}
+fn synthesize(job: &Job, text: &str, reading: &str, voice: &str) -> Result<Clip> {
+    valid(text)?;
+    ensure!(
+        matches!(voice, "kal16" | "slt" | "rms" | "awb"),
+        "Choose kal16, slt, rms or awb for PSAVATAR_VOICE"
+    );
+    let file = job.dir.join("voice.wav");
+    let speed = match reading {
+        "happy" => 1.065,
+        "dry" => 0.92,
+        "deadpan" => 0.84,
+        _ => 1.0,
+    };
+    let timing = job.run(
+        Command::new("target/flite/bin/flite")
+            .args(["-voice", voice, "-psdur", "-f", "/dev/stdin", "-o"])
+            .arg(&file),
+        text.as_bytes(),
+    )?;
+    let mut wav = hound::WavReader::open(&file)?;
+    let rate = wav.spec().sample_rate;
+    ensure!(
+        wav.spec().channels == 1
+            && rate >= 8000
+            && wav.duration() > 0
+            && wav.duration() < rate * 60,
+        "Unexpected speech format"
+    );
+    let mut samples = wav
+        .samples::<i16>()
+        .collect::<std::result::Result<Vec<_>, _>>()?;
+    let mut spec = wav.spec();
+    drop(wav);
+    spec.sample_rate = (rate as f64 * speed) as u32;
+    {
+        let mut out = hound::WavWriter::create(file, spec)?;
+        for (i, s) in samples.iter_mut().enumerate() {
+            if job.actor == Actor::Machine {
+                *s = (f64::from(*s) * (0.76 + 0.34 * (TAU * 37. * i as f64 / rate as f64).sin()))
+                    as i16;
             }
-            out.finalize()?;
+            out.write_sample(*s)?;
         }
-        let mut c = Clip::new(job.actor, job.turn, clock(samples.len() as u64, rate));
-        c.meta.audio = Some("voice.wav".into());
-        let (gesture, delay) = match reading {
-            "happy" => ("nod", 0.13),
-            "dry" => ("roll", 0.37),
-            _ => ("shake", 0.23),
-        };
-        c.cue(0, Kind::Expression, reading, 0.87, 320000)?;
-        align(&mut c, &timing, &samples, rate)?;
-        c.meta.duration_us = clock(samples.len() as u64, spec.sample_rate);
-        for e in &mut c.events {
-            e.at_us = (e.at_us as f64 / speed).round() as u64;
-            e.duration_us = (e.duration_us as f64 / speed).round() as u64;
-        }
-        // Interleave authored beats with synthesis time, then assign wire order.
-        for (frac, kind, name, len) in [
-            (delay, Kind::Gesture, gesture, 990000),
-            (0.62, Kind::Gesture, "glance", 740000),
-            (0.84, Kind::Expression, "neutral", 600000),
-        ] {
+        out.finalize()?;
+    }
+    let mut c = Clip::new(job.actor, job.turn, clock(samples.len() as u64, rate));
+    c.meta.audio = Some("voice.wav".into());
+    let (gesture, delay) = match reading {
+        "happy" => ("nod", 0.13),
+        "dry" => ("roll", 0.37),
+        "deadpan" => ("roll", 0.26),
+        _ => ("shake", 0.23),
+    };
+    let deadpan = reading == "deadpan";
+    c.cue(
+        0,
+        Kind::Expression,
+        if deadpan { "dry" } else { reading },
+        0.87,
+        320000,
+    )?;
+    align(&mut c, &timing, &samples, rate)?;
+    c.meta.duration_us = clock(samples.len() as u64, spec.sample_rate);
+    for e in &mut c.events {
+        e.at_us = (e.at_us as f64 / speed).round() as u64;
+        e.duration_us = (e.duration_us as f64 / speed).round() as u64;
+    }
+    // Interleave authored beats with synthesis time, then assign wire order.
+    for (frac, kind, name, len) in [
+        (delay, Kind::Gesture, gesture, 990000),
+        (
+            0.62,
+            Kind::Gesture,
+            if deadpan { "nod" } else { "glance" },
+            740000,
+        ),
+        (0.84, Kind::Expression, "neutral", 600000),
+    ] {
+        c.events.push(Event {
+            turn: job.turn,
+            v: 1,
+            at_us: (c.meta.duration_us as f64 * frac) as u64,
+            kind,
+            name: name.into(),
+            duration_us: len,
+            intensity: 0.85,
+            seq: 0,
+        });
+    }
+    if deadpan {
+        for (frac, name) in [(0.38, "skeptical"), (0.71, "happy")] {
             c.events.push(Event {
                 turn: job.turn,
                 v: 1,
                 at_us: (c.meta.duration_us as f64 * frac) as u64,
-                kind,
+                kind: Kind::Expression,
                 name: name.into(),
-                duration_us: len,
-                intensity: 0.85,
+                duration_us: 260000,
+                intensity: 0.87,
                 seq: 0,
             });
         }
-        c.events.sort_by_key(|e| e.at_us);
-        for (i, e) in c.events.iter_mut().enumerate() {
-            e.seq = i as u32 + 1;
-        }
-        Ok(c)
     }
+    c.events.sort_by_key(|e| e.at_us);
+    for (i, e) in c.events.iter_mut().enumerate() {
+        e.seq = i as u32 + 1;
+    }
+    Ok(c)
 }
