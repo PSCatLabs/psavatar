@@ -1,0 +1,5 @@
+{"v":1,"turn":1,"seq":1,"at_us":0,"kind":"expression","name":"sad","intensity":0.8,"duration_us":410000}
+{"v":1,"turn":1,"seq":2,"at_us":800000,"kind":"gesture","name":"glance","duration_us":3000000}
+{"v":1,"turn":1,"seq":3,"at_us":1110000,"kind":"expression","name":"surprised","duration_us":280000}
+{"v":1,"turn":1,"seq":4,"at_us":2430000,"kind":"expression","name":"happy","duration_us":510000}
+{"v":1,"turn":1,"seq":5,"at_us":3200000,"kind":"gesture","name":"nod","intensity":0.8,"duration_us":800000}

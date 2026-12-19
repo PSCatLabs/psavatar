@@ -1,0 +1,58 @@
+/Seed 123 def Seed srand
+(lib/cb_book.ps) run
+(cast/lumen/load.ps) run
+cb-ground
+Avatar begin
+1 setlinecap 1 setlinejoin
+gsave 0 120 612 500 rectclip newpath
+16#202550 rgb 0 120 612 500 rectfill
+16#373679 rgb 0 331 M 140 410 315 568 615 479 C 615 120 L 0 120 L F
+milk 467 532 44 disk 16#202550 rgb 486 548 40 disk
+milk 70 531 7 gem 90 556 3 gem 355 478 4 gem 109 462 3 gem 285 535 6 gem
+376 562 2 disk 167 510 2 disk 559 463 6 gem 55 426 2 disk 312 577 2 disk
+16#1B254C rgb 0 313 M 157 431 220 302 319 325 C 426 334 492 360 612 385 C 612 118 L 0 118 L F
+16#21658A rgb 0 118 612 194 rectfill
+16#76C5CD rgb 20 290 M 120 290 L 3 S 515 276 M 574 276 L 3 S 548 260 M 593 260 L 2 S
+/actorDir direction dup /transparent true put def
+gsave 0 177 612 435 rectclip newpath
+26 164 365 365 /lumen /felt actorDir draw grestore
+16#A54239 rgb 36 212 M 181 177 431 191 574 235 C 552 176 495 146 410 135 C 260 106 109 131 36 212 C etch
+gold 36 212 M 181 177 431 191 574 235 C 8 S
+milk 85 179 M 237 151 410 166 543 203 C 2 S
+16#104569 rgb 0 156 M 70 185 103 125 176 147 C 308 184 322 116 445 152 C 521 175 570 137 620 166 C 620 113 L 0 113 L F
+16#5088A9 rgb 2 149 M 70 178 103 118 176 140 C 308 177 322 109 445 145 C 521 168 570 130 620 159 C 3 S
+gsave 461 268 translate
+lit {gold 0 7 57 disk} if
+ink newpath 0 56 19 0 360 arc 5 S
+lit {milk}{16#558DA2 rgb} ifelse
+-34 -36 M -27 36 L 27 36 L 34 -36 L etch
+ink -42 33 M -12 58 L 12 58 L 42 33 L F
+-41 -38 M 41 -38 L 46 -57 L -46 -57 L F
+gold -29 -45 M 29 -45 L 3 S
+lit {16#FC8023 rgb 0 0 26 gem}{ink -5 -36 10 17 rectfill} ifelse
+grestore
+/bug {
+  gsave translate -18 rotate
+  milk -6 11 5 9 oval 5 13 5 10 oval
+  ink 3 0 14 8 oval gold -6 0 10 disk milk -6 0 7 gem 12 3 1.6 disk grestore
+} def
+arrival {
+ gold 442 340 7 gem 410 377 4 gem 376 336 4 gem
+ 408 365 bug
+} if
+lit {
+ 512 398 bug 563 351 bug 540 439 6 gem 373 295 bug
+ gold 454 413 6 gem 501 364 3 gem
+ 0 1 95 {
+ /stepNum exch def
+ /riseY stepNum 1.38 mul def
+ /windX stepNum 4 mul cos 78 mul 432 add def
+ windX rand 40 mod add 18 sub 404 riseY add rand 27 mod add
+ 1 rand 4 mod .48 mul add disk
+ } for
+} if
+grestore
+16#202550 rgb
+cb-font 25 cb-type lineOne 306 72 /center cb-say
+cb-fontit 24 cb-type lineTwo 306 38 /center cb-say
+end

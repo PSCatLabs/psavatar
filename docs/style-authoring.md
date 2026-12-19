@@ -14,6 +14,6 @@ actors /companion get /compatible get /etching true put
 end showpage
 ```
 
-`/companion describe /styles get` lists compatibility. `/machine /midnight resolveStyle` returns /silk even when Krampus has loaded midnight. An unknown, incompatible or unloaded style falls back to the preferred style, as does /auto. In a reviewed package, put the style module under lib/styles and declare it in the [descriptor and loader](catalog.md). Compare [Pip in two styles](../gallery/styles.png) or read [Pebble's stamp](../lib/styles/stamp.ps).
+`/companion describe /styles get` lists compatibility. `/machine /midnight resolveStyle` returns /silk even when Krampus has loaded midnight. An unknown, incompatible or unloaded style falls back to the preferred style, as does /auto. In a reviewed package, put the style module under lib/styles and declare it in the [descriptor and loader](catalog.md). Compare [Pip in two styles](../gallery/styles.png) or read [Lumen’s stitched felt](../lib/styles/felt.ps) and [Pebble's stamp](../lib/styles/stamp.ps).
 
 The [wash example](../examples/wash.ps) adds [a page-only treatment](../lib/styles/wash.ps) using the same paintkit operators as the book. Load PSCat's artkit and paintkit first, seed before painting, and keep the page's paper, style opt-in and model calls together. The wash and liner consume random values. The native packages have no paintkit imports. Render twice with `target/tools/bin/pscat --lint-strict --png target/wash.png examples/wash.ps` and inspect the contour and far eye at 144 dpi.

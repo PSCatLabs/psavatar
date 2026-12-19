@@ -108,5 +108,44 @@ Avatar begin
       /gaze -1 eyeX 1 eyeX add 2 div eyeY pagePoint >>
  } compose
 } def
+% Page direction helpers return fresh dictionaries. They add no replay channels.
+/mixPose { % /actor from to amount -> normalized pose
+ 12 dict begin
+ /amount exch [0 1] limitChannel def /to exch def /from exch def /who exch def
+ /a who from pose def /b who to pose def
+ % Keep the view and backdrop discrete. Independent brow overrides are optional.
+ /result amount .5 lt {a}{b} ifelse 20 dict copy def
+ a {
+   /value exch def /key exch def
+   key /view ne key /transparent ne and b key known and {
+     result key value 1 amount sub mul b key get amount mul add put
+   } if
+ } forall
+ result end
+} def
+/lookAt { % x y w h /actor /style direction [pageX pageY] -> normalized pose
+ 1 dict begin /aimPoint exch def
+ {
+   bodyFrame headFrame faceFrame
+   % Bring the target into the eye frame, including roll and foreshortening.
+   aimPoint aload pop pageCTM transform itransform
+   /dy exch eyeY sub def /dx exch -1 eyeX 1 eyeX add 2 div sub def
+   /distance dx dup mul dy dup mul add sqrt def
+   distance 64 lt {/distance 64 def} if
+   controls /gx dx distance div put controls /gy dy distance div put
+   controls
+ } compose end
+} def
+/attachment { % x y w h /actor /style direction /frame [localX localY] -> [pageX pageY]
+ 2 dict begin /localPoint exch def /part exch def
+ {
+   bodyFrame
+   part /torso ne {
+     headFrame
+     part /face eq {faceFrame}{part /head ne {unknownAttachmentFrame} if} ifelse
+   } if
+   localPoint aload pop pagePoint
+ } compose end
+} def
 } if
 end

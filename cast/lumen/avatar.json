@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "id": "lumen",
+  "name": "Lumen",
+  "role": "Lantern keeper",
+  "description": "Lumen the sea otter wears a star clasp and a coral scarf.",
+  "asset": 1,
+  "core": 1,
+  "tags": [
+    "otter",
+    "night",
+    "seaside"
+  ],
+  "preview": "preview.png",
+  "provenance": "Original model drawn for PSAvatar using the Pebble starter",
+  "dependencies": [
+    "core",
+    "expressions",
+    "features/face",
+    "styles/felt",
+    "styles/print"
+  ],
+  "preferred": "felt",
+  "styles": [
+    "felt",
+    "print"
+  ],
+  "views": [
+    0,
+    1
+  ],
+  "bounds": [
+    -160,
+    -160,
+    160,
+    160
+  ],
+  "anchors": {
+    "leftEye": [
+      -36,
+      9
+    ],
+    "rightEye": [
+      36,
+      9
+    ],
+    "neck": [
+      0,
+      -72
+    ],
+    "prop": [
+      0,
+      -107
+    ],
+    "gaze": [
+      0,
+      9
+    ]
+  },
+  "controls": {
+    "smile": [
+      -1,
+      1
+    ],
+    "brow": [
+      -1,
+      1
+    ],
+    "asym": [
+      -1,
+      1
+    ],
+    "lid": [
+      -1,
+      1
+    ],
+    "jaw": [
+      0,
+      1
+    ],
+    "roundness": [
+      0,
+      1
+    ],
+    "gx": [
+      -1,
+      1
+    ],
+    "gy": [
+      -1,
+      1
+    ],
+    "tilt": [
+      -1,
+      1
+    ],
+    "turn": [
+      -1,
+      1
+    ],
+    "blink": [
+      0,
+      1
+    ],
+    "breath": [
+      -1,
+      1
+    ],
+    "lift": [
+      -1,
+      1
+    ],
+    "view": [
+      0,
+      1
+    ],
+    "leftBrow": [
+      -1,
+      1
+    ],
+    "rightBrow": [
+      -1,
+      1
+    ]
+  }
+}

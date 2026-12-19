@@ -1,0 +1,40 @@
+%!PS-Adobe-3.0
+%%Title: Follow the light
+<< /PageSize [1128 390] >> setpagedevice
+(cast/companion/load.ps) run
+Avatar begin 24 dict begin
+/dusk {16#123747 rgb} def
+/lake {16#17616C rgb} def
+/leaf {
+ gsave translate rotate
+ 0 0 M -5 38 -26 46 -29 62 C -9 54 6 35 0 0 C F grestore
+} def
+/bug {
+ gsave translate
+ 16#337574 rgb 0 0 25 disk 16#78AA81 rgb 0 0 17 disk
+ gsave 25 rotate milk -4 7 4 9 oval 42 rotate 9 2 9 4 oval grestore
+ ink -6 3 5 disk gold 2 -2 10 disk milk 4 -3 6 disk
+ gold -28 18 4 gem 27 -14 3 gem 12 31 2 disk grestore
+} def
+/from << /expression /dry /tilt .35 /transparent true >> def
+/to << /expression /surprised /intensity .86 /view 1 /tilt -.5 /transparent true >> def
+/shot { % x amount [target]
+ /light exch def /t exch def gsave 15 translate 0 0 354 360 rectclip
+ dusk 0 0 354 360 rectfill
+ lake 0 0 M 0 136 L 140 80 147 232 354 152 C 354 0 L F
+ 16#268281 rgb 0 0 M 0 50 L 96 129 140 36 354 100 C 354 0 L F
+ gold 49 286 3 gem 95 322 2 disk 231 329 4 gem 309 224 2 disk 158 337 3 gem
+ /portrait {0 0 344 344 /companion /bounce} def
+ /cue portrait /companion from to t mixPose light lookAt def
+ portrait cue draw
+ % A little blue flower rides on the near ear.
+ gsave portrait cue /head [-74 67] attachment aload pop translate
+ 16#65EBDC rgb 5 {72 rotate 0 9 5 9 oval} repeat gold 0 0 6 disk grestore
+ dusk -22 23 0 leaf 10 40 -6 leaf -15 62 -25 leaf 42 337 -10 leaf 6 316 -9 leaf
+ light aload pop bug grestore
+} def
+milk 0 0 1128 390 rectfill
+15 0 [299 59] shot
+387 .5 [312 181] shot
+759 1 [310 313] shot
+end end showpage

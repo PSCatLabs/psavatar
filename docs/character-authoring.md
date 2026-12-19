@@ -42,7 +42,7 @@ Inside Avatar, `/companion describe` returns a dictionary with numeric ranges un
 
 ## Place a prop or aim a look
 
-Replace `draw` with `anchors` to get a dictionary of [x y] pairs. The neck pivot at (0,−72) and prop attachment follow the torso’s breath and lift. The prop is Pip’s clasp, Vesper’s pendant, Orbit’s chest light or Krampus’s bell. The eye centers and their midpoint `/gaze` also follow the head's tilt, jaw stretch, yaw and face placement. They describe eye sockets before pupil motion. Compare a page target with the midpoint to choose gx and gy. The page still controls scale and line of sight.
+Replace `draw` with `anchors` to get a dictionary of [x y] pairs. The neck pivot at (0,−72) and prop attachment follow the torso’s breath and lift. The prop is Pip’s clasp, Vesper’s pendant, Orbit’s chest light or Krampus’s bell. The eye centers and their midpoint `/gaze` also follow the head's tilt, jaw stretch, yaw and face placement. They describe eye sockets before pupil motion. Compare a page target with the midpoint to choose gx and gy. Use [lookAt](illustration-api.md#blend-aim-and-attach) for automatic gaze in face coordinates. [Follow the light](../examples/firefly.ps) uses mixPose to blend expressions and attachment to locate a flower on the head.
 
 [Special delivery](../examples/airmail.ps) uses the same outfit for three beats and draws a flying envelope in front. The second panel imports the [held glance](../examples/letter-beat.ps) from frame 42 of the [silent clip](../examples/letter-silent). The direction test checks the portrait pixels before page composition, idle and personality.
 

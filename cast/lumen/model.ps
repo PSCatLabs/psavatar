@@ -1,0 +1,45 @@
+Avatar begin
+actors /lumen <<
+ /prop [0 -107] /compatible << /felt true /print true >>
+ /preferred /felt /bg 16#1C2044 /halo 16#324077 /trim 16#FFE38D
+ /sep 36 /eyeY 9 /mouthY -33
+ /eye {
+   brightEye
+   ink gsave 0 27 raise 9 mul add translate side 1 scale
+   -10 0 M -5 6 4 6 11 -1 C 4 S grestore
+ }
+ /torso {
+   16#138F8D rgb -110 -172 M -108 -119 -66 -77 0 -77 C 66 -77 108 -119 110 -172 C paint
+   ink 0 -110 M 0 -170 L 3 S
+   {16#5BC9AC rgb 0 -105 M 26 -76 L 56 -82 L 75 -125 L 49 -119 L 39 -133 L paint} both
+   16#FF7246 rgb -72 -82 M -79 -43 -37 -51 2 -51 C 51 -51 78 -55 72 -82 C
+   68 -115 -69 -118 -72 -82 C paint
+   ink 0 -107 16 disk gold 0 -107 12 gem 0 -143 5 disk
+ }
+ /faceFrame {yaw 7 mul 0 translate}
+ /head {
+   {
+     gsave 72 yaw side mul 6 mul sub 66 translate
+     16#9E503D rgb newpath 0 0 29 0 360 arc paint
+     16#602D39 rgb 0 0 18 disk grestore
+   } both
+   16#B45634 rgb
+   0 105 M -60 105 -88 60 -101 7 C -121 -63 -54 -80 0 -80 C
+   54 -80 121 -63 101 7 C 88 60 60 105 0 105 C paint
+   faceFrame
+   16#F8BB72 rgb
+   0 39 M -31 70 -73 51 -84 0 C -106 -73 -29 -70 0 -70 C
+   29 -70 106 -73 84 0 C 73 51 31 70 0 39 C F
+   gold -38 80 15 gem milk -57 67 5 gem -21 87 4 gem
+   {16#F18A5D rgb 65 -19 15 9 oval
+    ink 75 -25 M 113 -20 L 2 S 76 -32 M 107 -38 L 2 S
+   } both
+   gsave yaw 29 mul 0 translate
+   milk 0 -35 44 yaw 6 mul sub 30 oval
+   ink 0 -22 M -19 -8 -13 -5 0 -5 C 13 -5 19 -8 0 -22 C F
+   milk -4 -9 2 disk
+   ink 0 -21 M 0 -33 L 2 S
+   grestore
+   pair lips
+ }
+>> put end

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PSAvatar optional live profile v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["voice", "delivery", "modulate", "intent", "persona", "script"],
+  "properties": {
+    "voice": {"enum": ["slt", "rms", "awb", "kal16"]},
+    "delivery": {"enum": ["happy", "dry", "skeptical", "deadpan"]},
+    "modulate": {"type": "boolean"},
+    "intent": {"enum": ["tease", "reassure", "explain", "challenge", "sympathize", "marvel"]},
+    "persona": {"$ref": "#/$defs/label"},
+    "script": {"$ref": "#/$defs/label", "pattern": "\\{word\\}", "not": {"pattern": "\\{word\\}.*\\{word\\}"}}
+  },
+  "$defs": {
+    "label": {"type": "string", "maxLength": 512, "pattern": "\\S", "not": {"pattern": "[\\u0000-\\u001f\\u007f-\\u009f]"}}
+  }
+}
