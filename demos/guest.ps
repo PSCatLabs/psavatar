@@ -1,17 +1,5 @@
 << /PageSize [800 400] >> setpagedevice
-(lib/actors.ps) run Avatar begin
-% Pebble, a visiting pocket radio. Inherit only the needed vocabulary.
-styles /stamp << /paint /etch load /elastic .09 /eyeRatio .8 /hatch true >> put
-actors /pebble <<
- /preferred /stamp /bg 16#603661 /halo 16#90558A /trim 16#FBC57B
- /sep 35 /eyeY 5 /mouthY -40 /eye /brightEye load
- /torso {ink 0 -145 98 52 oval}
- /head {
-   gold -88 -81 M -102 52 L 0 108 L 102 52 L 88 -81 L paint
-   ink -14 72 M 14 72 L 4 S pair lips
-   {gsave 66 -32 translate engrave grestore} both
- }
->> put
+(cast/pebble/load.ps) run Avatar begin
 0 0 400 400 /pebble /stamp << /smile .85 /jaw .4 >> draw
 400 0 400 400 /pebble /stamp << /view 1 /gx -.4 /lid -.7 /tilt -.6 >> draw
 end showpage

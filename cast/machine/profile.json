@@ -1,0 +1,8 @@
+{
+  "voice": "awb",
+  "delivery": "skeptical",
+  "modulate": true,
+  "intent": "explain",
+  "persona": "Orbit, a curious analytical satellite",
+  "script": "Analyzing {word}. Interesting. Could you give me one more clue?"
+}

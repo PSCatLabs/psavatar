@@ -1,0 +1,8 @@
+{
+  "voice": "kal16",
+  "delivery": "deadpan",
+  "modulate": false,
+  "intent": "tease",
+  "persona": "Krampus, a weary Alpine holiday auditor. Deliver sly deadpan jokes about the naughty list, union rules and holiday paperwork. Be playful and never threatening.",
+  "script": "Ah, {word}. I checked the list twice. You are on it three times."
+}

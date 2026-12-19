@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "pebble",
+  "name": "Pebble",
+  "role": "Pocket radio",
+  "description": "Tuning in from the beach.",
+  "asset": 1,
+  "core": 1,
+  "tags": ["radio", "portrait"],
+  "preview": "preview.png",
+  "provenance": "PSAvatar original",
+  "dependencies": ["core", "expressions", "features/face", "styles/stamp", "styles/print"],
+  "preferred": "stamp",
+  "styles": ["stamp", "print"],
+  "views": [0, 1],
+  "bounds": [-160, -160, 160, 160],
+  "anchors": {
+    "leftEye": [-35, 5],
+    "rightEye": [35, 5],
+    "neck": [0, -72],
+    "prop": [0, -85],
+    "gaze": [0, 5]
+  },
+  "controls": {
+    "smile": [-1, 1],
+    "brow": [-1, 1],
+    "asym": [-1, 1],
+    "lid": [-1, 1],
+    "jaw": [0, 1],
+    "roundness": [0, 1],
+    "gx": [-1, 1],
+    "gy": [-1, 1],
+    "tilt": [-1, 1],
+    "turn": [-1, 1],
+    "blink": [0, 1],
+    "breath": [-1, 1],
+    "lift": [-1, 1],
+    "view": [0, 1],
+    "leftBrow": [-1, 1],
+    "rightBrow": [-1, 1]
+  }
+}

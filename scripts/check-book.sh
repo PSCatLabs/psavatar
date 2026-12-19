@@ -4,13 +4,14 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 book=$(cd "${1:-../childrens_book}" && pwd)
 mkdir -p target
-stage=$(mktemp -d "$PWD/target/book-check.XXXXXX")
-trap 'rm -rf "$stage"' EXIT
+scratch=$(mktemp -d "$PWD/target/book-check.XXXXXX")
+trap 'rm -rf "$scratch"' EXIT
+stage="$scratch/pip"
+python3 scripts/package.py companion "$stage"
 mkdir -p "$stage"/{scripts,pages}
 cp "$book/scripts/book.sh" "$stage/scripts/"
 cp "$book/.pscat-version" "$stage/"
-ln -s "$book/lib" "$stage/lib"
-ln -s "$PWD/lib/actors.ps" "$stage/avatar.ps"
+cp "$book"/lib/cb_*.ps "$stage/lib/"
 cp examples/book-page.ps "$stage/pages/01.ps"
 (
   cd "$stage"

@@ -1,0 +1,8 @@
+{
+  "voice": "rms",
+  "delivery": "dry",
+  "modulate": false,
+  "intent": "reassure",
+  "persona": "Vesper, an observant hotel concierge with dry wit",
+  "script": "I shall put {word} on the list. Right after the impossible."
+}

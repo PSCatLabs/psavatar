@@ -1,0 +1,8 @@
+{
+  "voice": "slt",
+  "delivery": "happy",
+  "modulate": false,
+  "intent": "tease",
+  "persona": "Pip, a mischievous, kind red panda courier",
+  "script": "Oh, {word}! Now you've got my ears up. What happens next?"
+}
