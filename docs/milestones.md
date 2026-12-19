@@ -2,6 +2,8 @@
 
 [Tracking issue](https://github.com/PSCatLabs/psavatar/issues/1). Apple Silicon Mac mini with 16 GiB RAM, macOS 27.2.1. This is a development POC. Device and human acceptance are open.
 
+See the [handoff and INIT audit](../HANDOFF.md) for the four-character benchmark, ArtColony compatibility check and proposed package work. The table below records the initial three-character baseline.
+
 | Gate | Built and exercised | Remaining review |
 |---|---|---|
 | M0 | [Upstream audit](upstream-audit.md), 297-frame Muse render, fixed-time signal mutation and native playback clock. | Recheck NeWS when it ships. |

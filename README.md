@@ -70,6 +70,8 @@ The source is in [site/](site). After reviewing the public examples, maintainers
 
 ## Project notes
 
+Read the [handoff and INIT audit](HANDOFF.md) for the open acceptance checks, current illustration limits and the proposed individual avatar packages and catalog.
+
 [Milestones and measured limits](docs/milestones.md) · [Architecture](docs/architecture.md) · [Audit](docs/upstream-audit.md) · [Character](docs/character-authoring.md) · [Style](docs/style-authoring.md) · [Acting](docs/acting-and-performance.md) · [Stream](docs/performance-schema.md) · [Agora](docs/agora-integration.md) · [Attribution](docs/attribution.md) · [Agent skills](skills)
 
 The native test uses generated speech and muted playback. Human microphone, listening and long-session acceptance remains open in [#2](https://github.com/PSCatLabs/psavatar/issues/2) and [#3](https://github.com/PSCatLabs/psavatar/issues/3).
