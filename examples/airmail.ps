@@ -1,0 +1,68 @@
+%!PS-Adobe-3.0
+%%Title: Special delivery
+<< /PageSize [1280 408] >> setpagedevice
+(cast/companion/load.ps) run
+Avatar begin 32 dict begin
+1 setlinejoin 1 setlinecap
+/paper {16#FFF0C6 rgb} def
+/water {16#14787B rgb} def
+/night {16#142F4C rgb} def
+/wing { % feathered wings, folded or open
+ gsave 47 0 translate spread rotate
+ paper 0 -13 M 23 -11 44 4 52 25 C 36 19 14 21 4 11 C F
+ gold 4 -10 M 21 -10 35 -4 43 8 C 20 0 L F
+ paper 0 -9 M 14 -22 33 -17 38 -4 C 14 -7 L F
+ night 6 -5 M 21 1 33 3 38 11 C 1.6 S grestore
+} def
+/letter { % x y angle size wing-angle
+ gsave /spread exch def 4 2 roll translate exch rotate dup scale
+ spread 0 gt {{wing} both} if
+ night -55 -36 110 72 rectfill
+ paper -52 -33 104 66 rectfill
+ 16#E8A15F rgb -52 -33 M 0 12 L 52 -33 L F
+ 16#FFD799 rgb -49 -33 M 0 6 L 49 -33 L F
+ night -52 29 M 0 -12 L 52 29 L 2 S
+ paper -52 33 M 52 33 L 0 -10 L F
+ 16#CA3439 rgb 0 -6 11 disk gold 0 -5 8 gem grestore
+} def
+/sprig {
+ gsave translate
+ 0 0 M 14 24 0 62 32 91 C 2 S
+ 0 0 M -19 30 -7 53 8 60 C 6 34 L F
+ 9 33 M 20 47 33 58 47 57 C 37 38 23 31 9 33 C F
+ 12 54 M 7 71 6 99 17 110 C 21 90 19 71 12 54 C F
+ 20 72 M 30 95 42 102 57 105 C 45 84 30 73 20 72 C F
+ gold 32 91 4 disk 37 84 3 disk grestore
+} def
+/panel { % x pose
+ /cue exch def gsave 12 translate 0 0 408 384 rectclip
+ night 0 0 408 384 rectfill
+ 16#17516A rgb 0 0 M 0 210 L 88 240 282 193 408 287 C 408 0 L F
+ water 0 0 M 0 109 L 110 192 330 42 408 119 C 408 0 L F
+ 16#59BBA3 rgb 0 0 M 0 61 L 105 104 260 15 408 79 C 408 0 L F
+ gold 42 296 5 gem 76 325 2 disk 106 360 4 gem 22 203 2 disk
+ 248 347 2 disk 382 271 3 gem 303 309 6 gem 352 364 3 gem
+ 16#54AE9E rgb 34 -6 sprig 366 -20 sprig
+ cue /transparent true put
+ -32 -4 368 368 /companion /auto cue draw
+ % Brooch chain follows the torso, including the lifted last pose.
+ gsave -32 -4 368 368 /companion /auto cue anchors /prop get aload pop translate
+ gold 0 -13 M 0 -26 L 1.6 S 0 -32 7 gem grestore
+ night -10 -12 sprig gsave 410 0 translate -1 1 scale 5 -13 sprig grestore
+} def
+paper 0 0 1280 408 rectfill
+16 << /expression /dry /gx .92 /gy -1 /tilt -.33 >> panel
+ 286 76 -9 1 0 letter
+ gold 344 125 6 gem 361 109 3 gem
+grestore
+436 (examples/letter-beat.ps) run panel
+ 344 184 7 .73 48 letter
+ gold 321 124 M 327 141 L 2 S 362 131 M 357 142 L 2 S
+grestore
+856 << /expression /happy /gx .93 /gy 1 /tilt .49 /lift .55 /jaw .67 >> panel
+ gsave gold [2 6] 0 setdash 343 128 M 244 155 388 172 359 208 C
+ 330 239 299 162 339 161 C 377 161 391 239 334 273 C 2 S grestore
+ 333 302 19 .76 18 letter
+ gold 284 336 7 gem 306 364 3 gem 387 233 8 gem
+grestore
+end end showpage

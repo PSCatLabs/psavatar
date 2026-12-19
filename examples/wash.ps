@@ -1,0 +1,14 @@
+<< /PageSize [800 400] >> setpagedevice
+(lib/artkit.ps) run
+(lib/paintkit.ps) run
+(cast/companion/load.ps) run
+(lib/styles/wash.ps) run
+save
+Avatar begin
+actors /companion get /compatible get /wash true put
+73 srand 0 0 800 400 << /Tone [.975 .96 .925] /Grain .55 >> pkpaper
+0 0 400 400 /companion /wash << /transparent true /expression /happy /gx .8 >> draw
+73 srand
+400 0 400 400 /companion /wash << /transparent true /expression /skeptical /view 1 /gx -.6 >> draw
+end
+restore showpage

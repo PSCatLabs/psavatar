@@ -1,0 +1,15 @@
+<< /PageSize [1152 576] >> setpagedevice
+(cast/machine/load.ps) run
+(cast/companion/load.ps) run
+Avatar begin 10 dict begin
+0 1 1 {
+ /row exch def /who [/machine /companion] row get def
+ /col 0 def
+ [ << /expression /skeptical /intensity .4 /gx -.6 >>
+   << /expression /skeptical /view 1 /gx -.6 >>
+   << /expression /surprised /intensity .4 /leftBrow .85 /gy .6 >>
+   << /expression /surprised /view 1 /gy .6 >> ]
+ { /cue exch def col 288 mul row 288 mul 288 288 who /print cue draw
+   /col col 1 add def
+ } forall
+} for end end showpage

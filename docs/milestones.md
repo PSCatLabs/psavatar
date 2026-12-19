@@ -1,6 +1,28 @@
-# Implementation ledger · December 18, 2026
+# Implementation ledger
 
 [Tracking issue](https://github.com/PSCatLabs/psavatar/issues/1). Apple Silicon Mac mini with 16 GiB RAM, macOS 27.2.1. This is a development POC. Device and human acceptance are open.
+
+## Character packages · December 19, 2026
+
+[Individual packages #5](https://github.com/PSCatLabs/psavatar/issues/5) · [Catalog #6](https://github.com/PSCatLabs/psavatar/issues/6) · [Direction #7](https://github.com/PSCatLabs/psavatar/issues/7)
+
+Pip was extracted first. His portrait and silent v1 replay matched the holiday baseline before migrating Vesper, Orbit and Krampus. The [export](catalog.md) now contains core, the expression table, shared face procedures, bounce, print, silk and Pip’s model. All five packages render in isolation. The four original actors retain asset 1. The app uses an approved package index, ID-based search and per-actor motion and live profiles. Pebble is illustration-only in the normal build.
+
+* Formatting, strict Clippy, 19 release tests, ten gallery stream checks, five isolated package previews and the transparent portrait passed. All eight original PNGs and all ten re-encoded MP4s matched their tracked files byte for byte on this Mac. The guide built 24 poses with named expressions. No publication.
+* The [ArtColony binder](../scripts/check-book.sh) at 2b02b5d796d0f02d35d8d5154fb4cef7e25f0e6d produced one strictly linted page on PSCat 0.7.0-rc.4 and 0.8.0 using the exported Pip package. Both previews were inspected. No edits to the book checkout.
+* [Special delivery](../examples/airmail.ps), [the expression comparison](../examples/direction.ps) and [the optional paintkit treatment](../examples/wash.ps) were rendered at 72 and 144 dpi. The page's letter was moved clear of the ear. The isolated directed pose at 1.4 s matched the middle panel’s direction before background and props. Forty Pip and Orbit comparisons matched exactly, covering nine named targets and the unknown fallback at two intensities.
+* Muted scripted Mac runs completed four normal voices and five in a reversed test catalog. Both stopped the first take and checked history reset. The normal run presented 621 ticks with p95 submission 10.72 ms. The final reversed run presented 726 with p95 10.73 ms. No physical microphone, listening or sustained real-time acceptance. The remaining device and listening gates below still apply.
+
+`cargo run --locked --release -- bench` sampled 360 frames per actor at 1280×720. Each actor stayed within 33.33 ms for this short run.
+
+| Actor | Median ms | p95 ms |
+|---|---:|---:|
+| Pip | 3.722 | 4.275 |
+| Vesper | 3.523 | 3.744 |
+| Orbit | 3.151 | 3.667 |
+| Krampus | 8.621 | 10.383 |
+
+## Original gates
 
 See the [handoff and INIT audit](../HANDOFF.md) for the four-character benchmark, ArtColony compatibility check and proposed package work. The table below records the initial three-character baseline.
 

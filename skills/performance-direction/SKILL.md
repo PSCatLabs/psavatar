@@ -8,3 +8,5 @@ Copy gallery/companion-silent to target/take and edit events.jsonl. For example,
 Run `target/release/psavatar replay target/take target/take.mp4`. A stale error usually means order or cancellation. If jaw stays closed, inspect the latest viseme. Use expression for the corners. For a guest illustration, carry the peak through `/pebble /stamp << /gy .8 /tilt .2 >> draw` after the viewport coordinates.
 
 Watch at normal speed, then check the gaze lead, head recovery, blink duration, and consonant closures frame by frame.
+
+For a silent beat, compare examples/letter-beat.ps with examples/letter-silent at frame 42. Run `cargo test --locked --release --test direction`. Change targets in lib/expressions.ps and keep each literal array on one line.

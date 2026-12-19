@@ -1,0 +1,4 @@
+{
+  "v": 1, "actor": "companion", "asset": 1, "turn": 1, "seed": 73,
+  "duration_us": 3500000, "view": true, "audio": null, "initial": "neutral"
+}

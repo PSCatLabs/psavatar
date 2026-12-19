@@ -1,0 +1,12 @@
+% Optional page extension. Load artkit and paintkit before this file.
+Avatar begin
+styles /wash <<
+ /elastic .025 /hatch true /eyeRatio .82
+ /paint {
+   closepath
+   gsave << /Alpha .48 /Layers 4 /Wet 3 /Bloom .45 /Grain .22 >> pkwash grestore
+   gsave ink << /Width 2.2 /Waver .5 /Taper .35 /Depletion .18 >> pkliner grestore
+   newpath
+ }
+>> put
+end
