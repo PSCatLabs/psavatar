@@ -8,7 +8,7 @@ fn pinned_stills() -> Result<()> {
         let mut ps = pscat::Interp::new();
         ps.gfx_mut().set_transparent_background();
         let src = std::fs::read_to_string(format!("demos/{name}.ps"))?;
-        ps.run_str(&src.replace("(lib/actors.ps) run", include_str!("../lib/actors.ps")))?;
+        ps.run_str(&src)?;
         let actual = ps.pages()[0].to_png().unwrap();
         let golden = std::fs::read(format!("gallery/{name}.png"))?;
         assert!(

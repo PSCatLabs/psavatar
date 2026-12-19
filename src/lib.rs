@@ -7,31 +7,9 @@ pub fn clock(samples: u64, rate: u32) -> u64 {
     ((samples as u128 * 1_000_000) / rate as u128) as u64
 }
 
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "lowercase")]
-pub enum Actor {
-    #[default]
-    Companion,
-    Concierge,
-    Machine,
-    Krampus,
-}
-pub const CAST: [Actor; 4] = [
-    Actor::Companion,
-    Actor::Concierge,
-    Actor::Machine,
-    Actor::Krampus,
-];
-impl Actor {
-    pub fn id(self) -> &'static str {
-        ["companion", "concierge", "machine", "krampus"][self as usize]
-    }
-    pub fn parse(name: &str) -> Result<Self> {
-        CAST.into_iter()
-            .find(|a| a.id() == name)
-            .ok_or_else(|| anyhow::anyhow!("Unknown actor"))
-    }
-}
+mod catalog;
+pub mod package;
+pub use catalog::{Actor, CAST, Entry, catalog};
 
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]
@@ -112,20 +90,7 @@ fn noise(seed: u64, n: u64) -> f64 {
     k = (k ^ (k >> 27)).wrapping_mul(0x94d049bb133111eb);
     (k ^ (k >> 31)) as f64 / u64::MAX as f64
 }
-fn face(name: &str) -> [f64; 5] {
-    // corners, brow height, lateral difference, lid opening, silent jaw
-    match name {
-        "happy" => [0.95, 0.48, 0.15, -0.12, 0.38],
-        "sad" => [-0.86, 0.45, -0.25, -0.65, 0.],
-        "angry" => [-0.7, -0.94, 0.08, -0.44, 0.],
-        "fearful" => [-0.69, 0.77, 0.27, 0.7, 0.22],
-        "surprised" => [0., 0.91, 0., 0.72, 0.88],
-        "disgusted" => [-0.54, -0.36, 0.59, -0.55, 0.16],
-        "skeptical" => [0.19, -0.19, 0.94, -0.54, 0.],
-        "dry" => [0.42, -0.37, -0.44, -0.61, 0.],
-        _ => [0.; 5],
-    }
-}
+include!(concat!(env!("OUT_DIR"), "/targets.rs"));
 fn mouth(name: &str) -> (f64, f64) {
     match name {
         "AA" => (0.92, 0.08),
@@ -141,7 +106,7 @@ impl Clip {
         Self {
             meta: Manifest {
                 v: 1,
-                asset: 1,
+                asset: actor.entry().descriptor.asset,
                 actor,
                 turn,
                 seed: 73,
@@ -161,12 +126,12 @@ impl Clip {
         let meta: Manifest = serde_json::from_str(manifest)?;
         ensure!(
             meta.v == 1
-                && meta.asset == 1
                 && meta.initial == "neutral"
                 && (1..=900_000_000).contains(&meta.duration_us)
                 && meta.audio.as_deref().is_none_or(|a| a == "voice.wav"),
             "unsupported manifest"
         );
+        meta.actor.require_asset(meta.asset)?;
         let mut c = Self {
             meta,
             events: vec![],
@@ -233,31 +198,52 @@ impl Clip {
         self.pose(t, t)
     }
     pub fn pose(&self, t: u64, idle_us: u64) -> Pose {
+        self.evaluate(t, Some(idle_us))
+    }
+
+    /// Directed beats without baseline expression, idle motion or personality gain.
+    pub fn directed(&self, t: u64) -> Pose {
+        self.evaluate(t, None)
+    }
+
+    fn evaluate(&self, t: u64, idle: Option<u64>) -> Pose {
         let actor = self.meta.actor;
-        let (amp, speed, rest, period) = match actor {
-            Actor::Companion => (1., 1.13, 0.27, 3.1),
-            Actor::Concierge => (0.58, 0.82, 0.1, 4.1),
-            Actor::Machine => (0.8, 1.45, 0., 4.8),
-            Actor::Krampus => (0.94, 0.91, -0.08, 3.65),
+        let neutral = package::Motion {
+            amplitude: 1.,
+            speed: 1.,
+            smile: 0.,
+            period: 4.,
+            lid: 0.,
         };
-        let seed = self.meta.seed;
-        let time = idle_us as f64 / 1e6;
-        let epoch = (time / period) as u64;
-        let phase = time % period - period * (0.28 + 0.53 * noise(seed, epoch + 5));
-        let blink = smooth(1. - phase.abs() / 0.115);
-        let k = (time * speed / 1.85) as u64;
-        let look = |n| noise(seed, n) * 2. - 1.;
-        let x = look(k) + (look(k + 1) - look(k)) * smooth((time * speed % 1.85 - 0.7) * 5.);
-        let mut p = Pose {
-            view: self.meta.view,
-            blink,
-            breath: (time * 1.79).sin() * amp,
-            gx: x * 0.39,
-            gy: 0.12 * (time * 0.82).sin(),
-            tilt: 0.12 * x * amp,
-            turn: x * 0.19,
-            smile: rest,
-            ..Pose::default()
+        let m = idle
+            .and_then(|_| actor.entry().descriptor.motion.as_ref())
+            .unwrap_or(&neutral);
+        let (amp, speed, rest, period) = (m.amplitude, m.speed, m.smile, m.period);
+        let mut p = if let Some(idle_us) = idle {
+            let seed = self.meta.seed;
+            let time = idle_us as f64 / 1e6;
+            let epoch = (time / period) as u64;
+            let phase = time % period - period * (0.28 + 0.53 * noise(seed, epoch + 5));
+            let blink = smooth(1. - phase.abs() / 0.115);
+            let k = (time * speed / 1.85) as u64;
+            let look = |n| noise(seed, n) * 2. - 1.;
+            let x = look(k) + (look(k + 1) - look(k)) * smooth((time * speed % 1.85 - 0.7) * 5.);
+            Pose {
+                view: self.meta.view,
+                blink,
+                breath: (time * 1.79).sin() * amp,
+                gx: x * 0.39,
+                gy: 0.12 * (time * 0.82).sin(),
+                tilt: 0.12 * x * amp,
+                turn: x * 0.19,
+                smile: rest,
+                ..Pose::default()
+            }
+        } else {
+            Pose {
+                view: self.meta.view,
+                ..Pose::default()
+            }
         };
         let mut expression = [0.; 5];
         let mut speech = None;
@@ -274,7 +260,7 @@ impl Clip {
                         meta: self.meta.clone(),
                         events: vec![],
                     }
-                    .pose(0, idle_us);
+                    .evaluate(0, idle);
                 }
                 Kind::State => {
                     for (v, name) in state.iter_mut().zip(["listening", "thinking"]) {
@@ -391,7 +377,7 @@ impl Clip {
         p.smile = signed(p.smile + smile + mood * 0.18);
         p.brow = signed(brow + listen * 0.42);
         p.asym = signed(asym + think * 0.5);
-        p.lid = signed(lid + listen * 0.23 - if actor == Actor::Krampus { 0.19 } else { 0. });
+        p.lid = signed(lid + listen * 0.23 + m.lid);
         p.tilt = signed(p.tilt + listen * 0.36 - think * 0.27 + asym * 0.23);
         p.turn = signed(p.turn);
         p.blink = unit(p.blink);

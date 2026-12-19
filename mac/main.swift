@@ -8,13 +8,27 @@ let smoke = loopback || CommandLine.arguments.contains("--smoke")
 let app = NSApplication.shared
 let fm = FileManager.default
 
-class Studio: NSObject, NSApplicationDelegate {
+struct CharacterInfo: Decodable {
+  let id, name, role, description: String
+  let tags, styles: [String]
+
+  static func load() -> [CharacterInfo] {
+    let raw = avatar_catalog()!
+    defer { avatar_free(raw) }
+    let data = Data(String(cString: raw).utf8)
+    return (try? JSONDecoder().decode([CharacterInfo].self, from: data)) ?? []
+  }
+}
+
+class Studio: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
   let window = NSWindow(
     contentRect: NSRect(x: 0, y: 0, width: 880, height: 724),
     styleMask: [.titled, .closable, .miniaturizable], backing: .buffered, defer: false)
   let picture = NSImageView()
-  let select = NSSegmentedControl(
-    labels: ["Pip", "Vesper", "Orbit", "Krampus"], trackingMode: .selectOne, target: nil, action: nil)
+  let cast = CharacterInfo.load()
+  let search = NSSearchField()
+  let select = NSPopUpButton()
+  var actor = ""
   let angle = NSButton(checkboxWithTitle: "Three-quarter", target: nil, action: nil)
   let status = NSTextField(labelWithString: "Ready")
   let transcript = NSTextField(wrappingLabelWithString: "")
@@ -22,7 +36,6 @@ class Studio: NSObject, NSApplicationDelegate {
   let talk = NSButton(title: "Talk", target: nil, action: nil)
   let send = NSButton(title: "Send", target: nil, action: nil)
   let stop = NSButton(title: "Stop", target: nil, action: nil)
-  var actor: UInt32 { UInt32(select.selectedSegment) }
   var turn: UInt64 = 0
   var mode: UInt32 = 0
   var started = ProcessInfo.processInfo.systemUptime
@@ -39,7 +52,6 @@ class Studio: NSObject, NSApplicationDelegate {
   var testIndex = 0
   var time: Double { ProcessInfo.processInfo.systemUptime }
   let worker = DispatchQueue(label: "studio.speech", qos: .userInitiated)
-  let names = ["Pip", "Vesper", "Orbit", "Krampus"]
 
   func applicationDidFinishLaunching(_ notification: Notification) {
     window.title = "PSAvatar"
@@ -55,11 +67,16 @@ class Studio: NSObject, NSApplicationDelegate {
     let brand = NSTextField(labelWithString: "PSAvatar")
     brand.font = .systemFont(ofSize: 21, weight: .bold)
     place(brand, 22, 681, 150, 30)
-    select.selectedSegment = 0
+    guard let first = cast.first else { fatalError("No approved voices") }
+    actor = cast.first(where: { $0.id == "companion" })?.id ?? first.id
+    search.placeholderString = "Search cast, tag or style"
+    search.delegate = self
+    place(search, 195, 682, 224, 27)
+    select.autoenablesItems = false
     select.target = self
     select.action = #selector(change)
-    select.segmentDistribution = .fillEqually
-    place(select, 235, 679, 410, 32)
+    place(select, 428, 679, 267, 32)
+    filterCast()
     place(angle, 728, 682, 147, 25)
     picture.imageScaling = .scaleProportionallyUpOrDown
     place(picture, 0, 170, 880, 495)
@@ -146,16 +163,37 @@ class Studio: NSObject, NSApplicationDelegate {
       if smoke { exit(5) }
     }
   }
+  func controlTextDidChange(_ notification: Notification) { filterCast() }
+
+  func filterCast() {
+    let query = search.stringValue.trimmingCharacters(in: .whitespacesAndNewlines)
+    select.removeAllItems()
+    for item in cast {
+      let keys = [item.id, item.name, item.role] + item.tags + item.styles
+      guard query.isEmpty || keys.contains(where: { $0.localizedCaseInsensitiveContains(query) })
+        else { continue }
+      let option = NSMenuItem(title: item.name + "  ·  " + item.role, action: nil, keyEquivalent: "")
+      option.representedObject = item.id
+      select.menu?.addItem(option)
+    }
+    select.isEnabled = select.numberOfItems > 0
+    select.selectItem(at: select.indexOfItem(withRepresentedObject: actor))
+    if select.selectedItem == nil {
+      select.insertItem(withTitle: select.isEnabled ? "Choose a character" : "No matches", at: 0)
+      select.item(at: 0)?.isEnabled = false
+      select.selectItem(at: 0)
+    }
+  }
+
   @objc func change() {
+    guard let id = select.selectedItem?.representedObject as? String,
+      let info = cast.first(where: { $0.id == id }) else { return }
+    actor = id
     cancel()
     history.removeAll()
-    text(
-      [
-        "Pip   •   Red panda courier. Always ready for a detour.",
-        "Vesper   •   Night concierge. No request too improbable.",
-        "Orbit   •   Deep space receiver. Collecting clues.",
-        "Krampus   •   Holiday auditor. Checking the list under protest.",
-      ][Int(actor)])
+    search.stringValue = ""
+    filterCast()
+    text(info.name + "   •   " + info.role + ". " + info.description)
   }
   @objc func cancel() {
     turn += 1
@@ -245,6 +283,7 @@ class Studio: NSObject, NSApplicationDelegate {
     state(2, prompt.isEmpty ? "Transcribing locally and thinking…" : "Thinking…")
     let id = turn
     let who = actor
+    let name = cast.first(where: { $0.id == who })!.name
     let context = String(data: try! JSONEncoder().encode(history), encoding: .utf8)!
     worker.async {
       let raw = avatar_reply(id, who, dir.path, prompt, context)!
@@ -264,7 +303,7 @@ class Studio: NSObject, NSApplicationDelegate {
           return
         }
         self.history = Array((self.history + [pair]).suffix(4))
-        self.text("You    " + pair[0] + "\n" + self.names[Int(who)] + "    " + pair[1])
+        self.text("You    " + pair[0] + "\n" + name + "    " + pair[1])
         do { try self.play(dir, id) } catch { self.error(error.localizedDescription) }
       }
     }
@@ -359,7 +398,7 @@ class Studio: NSObject, NSApplicationDelegate {
     }
   }
   func testTurn() {
-    if testIndex == (loopback ? 11 : names.count + 1) {
+    if testIndex == (loopback ? 11 : cast.count + 1) {
       guard testedStop && frames > 10 else { exit(4) }
       print(
         "Presented", frames, "ticks, p95 submission ms", costs.sorted()[costs.count * 95 / 100],
@@ -368,9 +407,9 @@ class Studio: NSObject, NSApplicationDelegate {
       return
     }
     if loopback {
-      let next = max(0, testIndex - 1) % names.count
-      if select.selectedSegment != next {
-        select.selectedSegment = next
+      let next = max(0, testIndex - 1) % cast.count
+      if actor != cast[next].id {
+        select.selectItem(at: select.indexOfItem(withRepresentedObject: cast[next].id))
         change()
       }
       cancel()
@@ -385,8 +424,12 @@ class Studio: NSObject, NSApplicationDelegate {
       return
     }
     // Interrupt the holiday take first, then complete one turn with each actor.
-    select.selectedSegment = testIndex == 0 ? names.count - 1 : testIndex - 1
+    let next = testIndex == 0 ? (cast.firstIndex(where: { $0.id == "krampus" }) ?? 0) : testIndex - 1
+    search.stringValue = cast[next].id
+    filterCast()
+    select.selectItem(at: select.indexOfItem(withRepresentedObject: cast[next].id))
     change()
+    guard actor == cast[next].id && history.isEmpty else { exit(7) }
     input.stringValue = testIndex == 0 ? "Do I get presents?" : "Tell me about the stars."
     testIndex += 1
     submit()

@@ -45,10 +45,7 @@
     <div class="switch" role="group" aria-label="Performance type"><button aria-pressed="true" data-mode="talk">Talking</button><button aria-pressed="false" data-mode="silent">Silent</button></div>
   </div>
   <div class="cast">
-    <button class="card" data-actor="krampus" data-film="krampus-deadpan"><img alt="" src="poses/krampus-0-doubtful.png"><span><b>Krampus</b>Holiday auditor</span><i><svg><use href="#play"/></svg></i></button>
-    <button class="card" data-actor="companion" data-film="companion-happy"><img alt="" src="poses/companion-0-amused.png"><span><b>Pip</b>Red panda courier</span><i><svg><use href="#play"/></svg></i></button>
-    <button class="card" data-actor="concierge" data-film="concierge-dry"><img alt="" src="poses/concierge-1-doubtful.png"><span><b>Vesper</b>Night concierge</span><i><svg><use href="#play"/></svg></i></button>
-    <button class="card" data-actor="machine" data-film="machine-skeptical"><img alt="" src="poses/machine-0-surprised.png"><span><b>Orbit</b>Space receiver</span><i><svg><use href="#play"/></svg></i></button>
+    <!-- cards -->
   </div>
   <div class="readings"><b>One line, three ways</b> <span>Hear Pip change the delivery.</span>
    <button data-film="companion-happy">Enthusiastic</button>
@@ -66,7 +63,7 @@
    <img id="pose" loading="lazy" width="640" height="640" alt="Krampus, front view, amused" src="poses/krampus-0-amused.png">
    <div>
     <div class="choices">
-      <label>Actor<select id="actor"><option value="krampus">Krampus</option><option value="companion">Pip</option><option value="concierge">Vesper</option><option value="machine">Orbit</option></select></label>
+      <label>Actor<select id="actor"><!-- actors --></select></label>
       <label>View<select id="view"><option value="0">Front</option><option value="1">Three-quarter</option></select></label>
       <label>Expression<select id="mood"><option>Amused</option><option>Doubtful</option><option>Surprised</option></select></label>
     </div>
@@ -78,14 +75,14 @@
  <pre><code>target/tools/bin/pscat --png target/pose.png pose.ps</code></pre>
  <div class="columns">
   <article><h3>Define a character</h3>
-  <p>Open <a href="https://github.com/PSCatLabs/psavatar/blob/main/lib/actors.ps">lib/actors.ps</a>. Each entry under <code>actors</code> names a preferred style, landmarks and drawing procedures. Krampus places his bell in <code>torso</code>. His horns and nose ring belong in <code>head</code> so they turn with his eyes.</p>
+  <p>Open <a href="https://github.com/PSCatLabs/psavatar/blob/main/cast/krampus/model.ps">cast/krampus/model.ps</a>. Each entry under <code>actors</code> names a preferred style, landmarks and drawing procedures. Krampus places his bell in <code>torso</code>. His horns and nose ring belong in <code>head</code> so they turn with his eyes.</p>
   <p>Inside <code>Avatar begin</code>, <code>draw</code> takes x, y, width, height, an actor name, a style name and a dictionary of controls. It clips the viewport and restores the drawing state. The local stage is 320 units tall with a neck pivot at (0, −72).</p></article>
   <article><h3>Give it a style</h3>
   <p>Try <code>/print</code> in place of <code>/auto</code> on Pip. His outline, eyelids and cheek texture change. A style supplies a paint procedure, stretch, eye proportions and hatching. Krampus’s <code>/midnight</code> style gives him a heavy ink contour.</p>
-  <p><a href="https://github.com/PSCatLabs/psavatar/blob/main/demos/guest.ps">Pebble, the guest radio</a>, shows how to register a character and style entirely in PostScript. To join the native cast, also register the actor in Rust and Swift.</p></article>
+  <p><a href="https://github.com/PSCatLabs/psavatar/blob/main/demos/guest.ps">Pebble, the guest radio</a>, shows how to register a character and style entirely in PostScript. To join the native cast, add a reviewed profile to the approved package and rebuild.</p></article>
  </div>
  <details><summary>Rig controls and ranges</summary>
- <p>Numeric controls default to zero. The live actor adds a resting expression. Use <code>/transparent true</code> with the CLI’s <code>--transparent</code> option for cutouts.</p>
+ <p>Use <code>/expression /skeptical /intensity .4</code> for a subtle reaction. Explicit numeric controls take precedence. The live actor adds a resting expression. Use <code>/transparent true</code> with the CLI’s <code>--transparent</code> option for cutouts.</p>
  <dl>
  <dt>view</dt><dd>0 faces forward, 1 turns right. The far eye narrows as the muzzle shifts.</dd>
  <dt>tilt, turn, gx, gy</dt><dd>−1 to 1 for neck roll, extra yaw and gaze. Positive gaze moves right and up.</dd>

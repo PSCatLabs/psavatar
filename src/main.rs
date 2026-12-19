@@ -4,6 +4,28 @@ use std::{env, path::Path};
 fn main() -> Result<()> {
     let args = env::args().skip(1).collect::<Vec<_>>();
     match args.first().map(String::as_str) {
+        Some("catalog") => {
+            let entries: Vec<_> = catalog()
+                .iter()
+                .filter(|e| {
+                    args[1..].iter().all(|q| {
+                        let d = &e.descriptor;
+                        match q.as_str() {
+                            "--live" => e.live.is_some(),
+                            "--gallery" => CAST.iter().any(|a| a.id() == d.id),
+                            _ => [&d.id, &d.name, &d.role]
+                                .into_iter()
+                                .chain(&d.tags)
+                                .chain(&d.styles)
+                                .chain(d.controls.keys())
+                                .any(|s| s.to_lowercase().contains(&q.to_lowercase())),
+                        }
+                    })
+                })
+                .collect();
+            println!("{}", serde_json::to_string_pretty(&entries)?);
+            Ok(())
+        }
         Some("bench") => render::benchmark(),
         Some("replay") if args.len() == 3 => {
             let dir = Path::new(&args[1]);
@@ -58,6 +80,8 @@ fn main() -> Result<()> {
             }
             Ok(())
         }
-        _ => bail!("use bench | talk | smoke INPUT.wav | silent | replay DIR OUT.mp4"),
+        _ => bail!(
+            "use catalog [--live] [--gallery] [QUERY...] | bench | talk | smoke INPUT.wav | silent | replay DIR OUT.mp4"
+        ),
     }
 }

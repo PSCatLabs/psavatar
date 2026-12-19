@@ -45,20 +45,10 @@ impl Synthesizer for LiveVoice {
 }
 impl Actor {
     pub fn voice(self) -> &'static str {
-        match self {
-            Self::Companion => "slt",
-            Self::Concierge => "rms",
-            Self::Machine => "awb",
-            Self::Krampus => "kal16",
-        }
+        self.profile().map_or("", |p| &p.voice)
     }
     pub fn delivery(self) -> &'static str {
-        match self {
-            Self::Companion => "happy",
-            Self::Concierge => "dry",
-            Self::Machine => "skeptical",
-            Self::Krampus => "deadpan",
-        }
+        self.profile().map_or("", |p| &p.delivery)
     }
 }
 pub struct Script;
@@ -121,6 +111,7 @@ impl Job<'_> {
         voice: &dyn Synthesizer,
     ) -> Result<(String, String, Clip)> {
         self.check()?;
+        let profile = self.actor.profile()?;
         let started = Instant::now();
         let user = if typed.is_empty() {
             stt.recognize(self)?
@@ -144,7 +135,7 @@ impl Job<'_> {
         } else if answer.contains('?') {
             "challenge"
         } else {
-            ["tease", "reassure", "explain", "tease"][self.actor as usize]
+            &profile.intent
         };
         c.events.insert(
             0,
@@ -225,20 +216,7 @@ impl Conversation for Script {
             .max_by_key(|s| s.len())
             .filter(|s| s.len() < 36)
             .unwrap_or("that");
-        Ok(match job.actor {
-            Actor::Companion => {
-                format!("Oh, {word}! Now you've got my ears up. What happens next?")
-            }
-            Actor::Concierge => {
-                format!("I shall put {word} on the list. Right after the impossible.")
-            }
-            Actor::Krampus => {
-                format!("Ah, {word}. I checked the list twice. You are on it three times.")
-            }
-            Actor::Machine => {
-                format!("Analyzing {word}. Interesting. Could you give me one more clue?")
-            }
-        })
+        Ok(job.actor.profile()?.script.replace("{word}", word))
     }
 }
 pub fn parse_reply(s: &str) -> Result<String> {
@@ -261,12 +239,7 @@ impl Conversation for Endpoint {
                         .is_some_and(|v| v.parse::<u16>().is_ok())),
             "Use HTTPS or HTTP on 127.0.0.1 with a port"
         );
-        let persona = [
-            "Pip, a mischievous, kind red panda courier",
-            "Vesper, an observant hotel concierge with dry wit",
-            "Orbit, a curious analytical satellite",
-            "Krampus, a weary Alpine holiday auditor. Deliver sly deadpan jokes about the naughty list, union rules and holiday paperwork. Be playful and never threatening.",
-        ][job.actor as usize];
+        let persona = &job.actor.profile()?.persona;
         let mut messages = vec![
             json!({"role":"system","content":format!("You are {persona}. Reply in two short spoken English sentences. Plain text only.")}),
         ];
@@ -373,6 +346,7 @@ impl Synthesizer for Local {
     }
 }
 fn synthesize(job: &Job, text: &str, reading: &str, voice: &str) -> Result<Clip> {
+    let modulate = job.actor.profile()?.modulate;
     valid(text)?;
     ensure!(
         matches!(voice, "kal16" | "slt" | "rms" | "awb"),
@@ -409,7 +383,7 @@ fn synthesize(job: &Job, text: &str, reading: &str, voice: &str) -> Result<Clip>
     {
         let mut out = hound::WavWriter::create(file, spec)?;
         for (i, s) in samples.iter_mut().enumerate() {
-            if job.actor == Actor::Machine {
+            if modulate {
                 *s = (f64::from(*s) * (0.76 + 0.34 * (TAU * 37. * i as f64 / rate as f64).sin()))
                     as i16;
             }

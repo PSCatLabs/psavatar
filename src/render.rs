@@ -15,13 +15,14 @@ impl Stage {
         let source = format!(
             "<< /Size [{width} {h}] /Duration 1 /FPS 30 >> animation
   {}
-  /scene {{ Avatar begin 0 0 {width} {h} /{} /auto <<
+  Avatar begin actors length 1 ne {{ invalidPackage }} if
+  actors {{ pop /selected exch def }} forall end
+  /scene {{ Avatar begin 0 0 {width} {h} selected /auto <<
   /smile /smile signal /brow /brow signal /asym /asym signal /lid /lid signal
   /gx /gx signal /gy /gy signal /tilt /tilt signal /turn /turn signal
   /blink /blink signal /breath /breath signal /lift /lift signal /view /view signal
   /jaw /jaw signal /roundness /roundness signal >> draw end }} def",
-            include_str!("../lib/actors.ps"),
-            actor.id()
+            actor.entry().modules.join("\n")
         );
         let options = psanim::Options {
             budget: psanim::Budget::untrusted(),
@@ -41,6 +42,7 @@ impl Stage {
 }
 impl Clip {
     pub fn save(&self, dir: &Path) -> Result<()> {
+        self.meta.actor.require_asset(self.meta.asset)?;
         fs::create_dir_all(dir)?;
         fs::write(
             dir.join("clip.json"),
@@ -58,6 +60,7 @@ impl Clip {
         Self::decode(&load("clip.json", 4096)?, &load("events.jsonl", 2_000_000)?)
     }
     pub fn movie(&self, dir: &Path, out: &Path) -> Result<()> {
+        self.meta.actor.require_asset(self.meta.asset)?;
         let mut stage = Stage::new(self.meta.actor, 960)?;
         let mut cmd = Command::new("ffmpeg");
         cmd.args([

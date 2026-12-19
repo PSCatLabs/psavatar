@@ -20,6 +20,24 @@ pub extern "C" fn avatar_reset(turn: u64) {
     GENERATION.store(turn, Ordering::Release);
 }
 
+#[unsafe(no_mangle)]
+extern "C" fn avatar_catalog() -> *mut c_char {
+    let live: Vec<_> = catalog()
+        .iter()
+        .filter(|e| e.live.is_some())
+        .map(|e| &e.descriptor)
+        .collect();
+    CString::new(serde_json::to_string(&live).unwrap_or_default())
+        .unwrap_or_default()
+        .into_raw()
+}
+
+fn live_actor(id: &str) -> Result<Actor> {
+    let actor = Actor::parse(id)?;
+    actor.profile()?;
+    Ok(actor)
+}
+
 // All string arguments come from scoped Swift withCString calls.
 unsafe fn string(p: *const c_char) -> Result<String> {
     ensure!(!p.is_null(), "null input");
@@ -29,7 +47,7 @@ unsafe fn string(p: *const c_char) -> Result<String> {
 #[unsafe(no_mangle)]
 unsafe extern "C" fn avatar_reply(
     turn: u64,
-    id: u32,
+    id: *const c_char,
     path: *const c_char,
     input: *const c_char,
     history: *const c_char,
@@ -38,7 +56,7 @@ unsafe extern "C" fn avatar_reply(
         let path = unsafe { string(path)? };
         let job = Job {
             dir: Path::new(&path),
-            actor: *CAST.get(id as usize).context("Invalid cast")?,
+            actor: live_actor(&unsafe { string(id)? })?,
             turn,
         };
         let history: Vec<(String, String)> = serde_json::from_str(&unsafe { string(history)? })?;
@@ -64,7 +82,7 @@ unsafe extern "C" fn avatar_reply(
     };
     CString::new(message).unwrap_or_default().into_raw()
 }
-use anyhow::Context;
+
 #[unsafe(no_mangle)]
 unsafe extern "C" fn avatar_free(s: *mut c_char) {
     if !s.is_null() {
@@ -73,10 +91,10 @@ unsafe extern "C" fn avatar_free(s: *mut c_char) {
 }
 
 #[unsafe(no_mangle)]
-unsafe extern "C" fn avatar_state(id: u32, mode: u32, path: *const c_char) -> bool {
+unsafe extern "C" fn avatar_state(id: *const c_char, mode: u32, path: *const c_char) -> bool {
     let result = std::panic::catch_unwind(|| {
         SURFACE.with_borrow_mut(|surface| -> Result<()> {
-            let actor = *CAST.get(id as usize).context("invalid actor")?;
+            let actor = live_actor(&unsafe { string(id)? })?;
             let mut clip = Clip::new(actor, GENERATION.load(Ordering::Acquire), 900_000_000);
             match mode {
                 1 | 2 => clip.cue(

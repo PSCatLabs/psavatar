@@ -1,12 +1,12 @@
 # Architecture
 
-The application has one Rust library, a replay CLI and a thin AppKit host. src/lib.rs defines the semantic channel and event boundary. src/render.rs loads a single psanim Movie per stage from the trusted embedded lib/actors.ps. Its scene reads numeric signals. Rust owns the timeline and psanim evaluates curves and redraws the scene at a fixed local time. A seek costs one pose evaluation and one render. There is no second tick history inside the movie.
+The application has one Rust library, a replay CLI and a thin AppKit host. src/lib.rs defines the semantic channel and event boundary. src/render.rs loads a single psanim Movie per stage from the selected [package](catalog.md) and its reviewed dependencies. Its scene reads numeric signals. Rust owns the timeline and psanim evaluates curves and redraws the scene at a fixed local time. A seek costs one pose evaluation and one render. There is no second tick history inside the movie.
 
 ## Three uses of the contract
 
 * Book. demos/story.ps loads Avatar once. Each panel translates and clips independently. The firefly belongs to the story. The illustrated actor has no microphone or session dependency.
-* Film. A Clip manifest plus JSONL describes the performance. The CLI evaluates each movie timestamp at 30 fps and pipes frames to FFmpeg with the recorded WAV. A producer can change the delivery by editing gestures in a copy. A new drawing can reuse the pose vocabulary. The Rust live cast is explicitly allowlisted.
-* Window. mac/main.swift owns AppKit and AVFoundation devices. src/host.rs keeps a thread-local render stage and uses a narrow C ABI. The borrowed RGBA image is copied into a CGImage provider before another draw. A 30 Hz timer pulls current samples from AVAudioPlayerNode. Swift hands Rust sample position, rate and monotonic uptime. Rendering has no audio callback and no queued frames.
+* Film. A Clip manifest plus JSONL describes the performance. The CLI evaluates each movie timestamp at 30 fps and pipes frames to FFmpeg with the recorded WAV. A producer can change the delivery by editing gestures in a copy. A new drawing can reuse the pose vocabulary. The [approved catalog](../cast/approved.json) and [public gallery](../cast/gallery.json) have separate allowlists.
+* Window. mac/main.swift owns AppKit and AVFoundation devices. src/host.rs keeps a thread-local render stage and uses a narrow C ABI. Swift reads the live descriptors from Rust and passes stable IDs for both stage changes and replies. The borrowed RGBA image is copied into a CGImage provider before another draw. A 30 Hz timer pulls current samples from AVAudioPlayerNode. Swift hands Rust sample position, rate and monotonic uptime. Rendering has no audio callback and no queued frames.
 
 ## Resource ownership
 

@@ -48,7 +48,7 @@ fn clock_drift_and_easing() -> Result<()> {
 #[test]
 fn stack_and_graphics_isolation() -> Result<()> {
     let mut ps = pscat::Interp::with_page(640, 320).unwrap();
-    ps.run_str(include_str!("../lib/actors.ps"))?;
+    ps.run_str("(lib/actors.ps) run")?;
     ps.run_str("Avatar begin 73 1 2 translate /base countdictstack def
   /before matrix currentmatrix def
   2 { 0 0 320 320 /companion /print << /bogus 9 >> draw
