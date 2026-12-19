@@ -2,6 +2,14 @@
 
 [Tracking issue](https://github.com/PSCatLabs/psavatar/issues/1). Apple Silicon Mac mini with 16 GiB RAM, macOS 27.2.1. This is a development POC. Device and human acceptance are open.
 
+## Illustration and movie handoff · December 19, 2026
+
+* [Portable illustration library #8](https://github.com/PSCatLabs/psavatar/issues/8). Start with the [manual](illustration-library.md) and [stack reference](illustration-api.md). All six exported examples and the editable starter reproduce their previews under isolated read roots. The standalone API examples rendered with strict lint. JSON Schema 2020-12 checks covered the descriptors and profiles, including invalid controls and duplicate script slots.
+* [Author workflows #9](https://github.com/PSCatLabs/psavatar/issues/9). All eight [skills](../skills/README.md) passed quick_validate. A separate agent used the starter in a temporary checkout to create Lumen and felt. The [three-page book](../examples/river-lights) and Pip cameo passed ArtColony's binder on PSCat 0.7.0-rc.4 and 0.8.0. Page two matches the isolated directed portrait at 2 seconds in the [silent take](../examples/lumen-silent). Lumen and Pebble have no native profiles.
+* [Standalone movies #10](https://github.com/PSCatLabs/psavatar/issues/10). See the [guide](talking-movie.md) and [Lumen example](../examples/lantern.mp4). Three locally synthesized movies had H.264 video, nonempty AAC audio and duration differences below one frame. Pip's editable clip replayed byte for byte. Frames sampled at 300, 433 and 767 ms showed closure, rounding and opening.
+* [Page direction #11](https://github.com/PSCatLabs/psavatar/issues/11). [Follow the light](../examples/firefly.ps) exercises pose blending, prop-directed gaze and attachments. Reviewed at 72 and 144 dpi. Further anatomical controls and material studies remain open.
+* Formatting, strict Clippy, 22 release tests, reversed catalog, six package exports and ten gallery checks passed. All original stills and re-encoded movies retained their pinned bytes. The rebuilt Mac app completed a scripted muted run with interruption and 620 presentation ticks (p95 submission 10.94 ms). Human listening, physical capture and sustained device checks remain open under #2 and #3. No publication to Pages.
+
 ## Character packages · December 19, 2026
 
 [Individual packages #5](https://github.com/PSCatLabs/psavatar/issues/5) · [Catalog #6](https://github.com/PSCatLabs/psavatar/issues/6) · [Direction #7](https://github.com/PSCatLabs/psavatar/issues/7)

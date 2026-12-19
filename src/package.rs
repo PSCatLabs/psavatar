@@ -154,19 +154,18 @@ impl Descriptor {
     }
 }
 
+pub fn valid_voice(voice: &str) -> bool {
+    matches!(voice, "slt" | "rms" | "awb" | "kal16")
+}
+
+pub fn valid_delivery(delivery: &str) -> bool {
+    matches!(delivery, "happy" | "dry" | "skeptical" | "deadpan")
+}
+
 impl Profile {
     pub fn validate(&self) -> Result<()> {
-        ensure!(
-            matches!(self.voice.as_str(), "slt" | "rms" | "awb" | "kal16"),
-            "unknown voice"
-        );
-        ensure!(
-            matches!(
-                self.delivery.as_str(),
-                "happy" | "dry" | "skeptical" | "deadpan"
-            ),
-            "unknown delivery"
-        );
+        ensure!(valid_voice(&self.voice), "unknown voice");
+        ensure!(valid_delivery(&self.delivery), "unknown delivery");
         ensure!(
             matches!(
                 self.intent.as_str(),

@@ -34,6 +34,7 @@ pub const HOLIDAY_LINE: &str =
 pub struct LiveVoice;
 impl Synthesizer for LiveVoice {
     fn speak(&self, job: &Job, text: &str, reading: &str) -> Result<Clip> {
+        job.actor.profile()?;
         let override_voice = env::var("PSAVATAR_VOICE").ok();
         synthesize(
             job,
@@ -345,11 +346,12 @@ impl Synthesizer for Local {
         synthesize(job, text, reading, job.actor.voice())
     }
 }
-fn synthesize(job: &Job, text: &str, reading: &str, voice: &str) -> Result<Clip> {
-    let modulate = job.actor.profile()?.modulate;
+/// Offline takes can cast a local voice without configuring a live persona.
+pub fn synthesize(job: &Job, text: &str, reading: &str, voice: &str) -> Result<Clip> {
+    let modulate = job.actor.entry().live.as_ref().is_some_and(|p| p.modulate);
     valid(text)?;
     ensure!(
-        matches!(voice, "kal16" | "slt" | "rms" | "awb"),
+        package::valid_voice(voice),
         "Choose kal16, slt, rms or awb for PSAVATAR_VOICE"
     );
     let file = job.dir.join("voice.wav");

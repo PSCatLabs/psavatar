@@ -1,6 +1,7 @@
 use anyhow::{Result, bail};
 use psavatar::*;
 use std::{env, path::Path};
+mod movie;
 fn main() -> Result<()> {
     let args = env::args().skip(1).collect::<Vec<_>>();
     match args.first().map(String::as_str) {
@@ -26,6 +27,7 @@ fn main() -> Result<()> {
             println!("{}", serde_json::to_string_pretty(&entries)?);
             Ok(())
         }
+        Some("movie") => movie::export(&args[1..]),
         Some("bench") => render::benchmark(),
         Some("replay") if args.len() == 3 => {
             let dir = Path::new(&args[1]);
@@ -81,7 +83,7 @@ fn main() -> Result<()> {
             Ok(())
         }
         _ => bail!(
-            "use catalog [--live] [--gallery] [QUERY...] | bench | talk | smoke INPUT.wav | silent | replay DIR OUT.mp4"
+            "use catalog [--live] [--gallery] [QUERY...] | bench | movie --help | talk | smoke INPUT.wav | silent | replay DIR OUT.mp4"
         ),
     }
 }

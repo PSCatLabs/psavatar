@@ -6,6 +6,17 @@ A PostScript cast for illustration, animation and conversation on Apple Silicon.
 
 ![Krampus spots a familiar name](gallery/holiday.png)
 
+## Make one talking movie
+
+From the checkout with Rust, Git, Make, a C compiler and FFmpeg installed, give a character your own short English script. This path uses local synthesis without the microphone, app or conversation models.
+
+```sh
+bash scripts/setup.sh --movie
+target/release/psavatar movie companion target/postcard.mp4 --turned --delivery skeptical --save-clip < examples/postcard.txt
+```
+
+Play `target/postcard.mp4` by itself. Omit `--save-clip` to skip the editable replay folder. Use fresh output names. See [Lumen’s movie](examples/lantern.mp4), the [movie guide](docs/talking-movie.md) and [agent skill](skills/talking-avatar-movie/SKILL.md).
+
 ## Talk to the cast
 
 Use a current Rust toolchain, macOS Command Line Tools (Swift, Git and Make) and CMake. Install FFmpeg with ffprobe for movie export. From a checkout on Apple Silicon, run
@@ -39,6 +50,8 @@ cargo test --locked --release
 ```
 
 ## Illustrate
+
+[Illustration manual and visual cast](docs/illustration-library.md) · [PostScript API](docs/illustration-api.md) · [Package a character](docs/catalog.md) · [Agent workflows](skills/README.md)
 
 ![A firefly surprises Pip](gallery/story.png)
 
@@ -76,7 +89,7 @@ python3 scripts/package.py companion target/pip
 bash scripts/check-packages.sh
 ```
 
-The [package guide](docs/catalog.md) covers standalone export, catalog search, the optional voice profile and a fifth-actor rebuild. The four live actors and illustration-only Pebble use the same package format. The legacy `lib/actors.ps` entry point still loads the original cast.
+The [package guide](docs/catalog.md) covers standalone export, catalog search, the optional voice profile and a fifth-actor rebuild. The four live actors and illustration-only Pebble and Lumen use the same package format. The legacy `lib/actors.ps` entry point still loads the original cast.
 
 ### Try an ArtColony book page
 
@@ -86,7 +99,7 @@ The [package guide](docs/catalog.md) covers standalone export, catalog search, t
 bash scripts/check-book.sh ../childrens_book
 ```
 
-Review `target/book-page.png` and `target/book-page.pdf`. The script uses Python 3 to export Pip, stages the build under target/ and leaves the book checkout untouched. To test our PSCat 0.8.0 instead, run `CB_ALLOW_PSCAT=1 PATH="$PWD/target/tools/bin:$PATH" bash scripts/check-book.sh ../childrens_book`. The standard static demos have no ArtColony dependency.
+Review `target/book-page.png`, `target/book-page.pdf` and the three-page [Lumen story](examples/river-lights) in `target/river-lights.pdf`. The script uses Python 3 to export Pip and Lumen separately, stages the build under target/ and leaves the book checkout untouched. To test our PSCat 0.8.0 instead, run `CB_ALLOW_PSCAT=1 PATH="$PWD/target/tools/bin:$PATH" bash scripts/check-book.sh ../childrens_book`. The standard static demos have no ArtColony dependency.
 
 ## Build the HTML guide
 
@@ -98,6 +111,6 @@ The source is in [site/](site). After reviewing the public examples, maintainers
 
 The [original handoff](HANDOFF.md) records the pre-package baseline. See the [implementation ledger](docs/milestones.md) for the latest checks.
 
-[Milestones and measured limits](docs/milestones.md) · [Architecture](docs/architecture.md) · [Audit](docs/upstream-audit.md) · [Character](docs/character-authoring.md) · [Style](docs/style-authoring.md) · [Acting](docs/acting-and-performance.md) · [Stream](docs/performance-schema.md) · [Agora](docs/agora-integration.md) · [Attribution](docs/attribution.md) · [Agent skills](skills)
+[Milestones and measured limits](docs/milestones.md) · [Architecture](docs/architecture.md) · [Audit](docs/upstream-audit.md) · [Character](docs/character-authoring.md) · [Style](docs/style-authoring.md) · [Acting](docs/acting-and-performance.md) · [Stream](docs/performance-schema.md) · [Agora](docs/agora-integration.md) · [Attribution](docs/attribution.md) · [Agent skills](skills/README.md)
 
 The native test uses generated speech and muted playback. Human microphone, listening and long-session acceptance remains open in [#2](https://github.com/PSCatLabs/psavatar/issues/2) and [#3](https://github.com/PSCatLabs/psavatar/issues/3).
