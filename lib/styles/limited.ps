@@ -1,0 +1,43 @@
+Avatar begin
+% Limited television cel: a confident even contour, flat fills, a sliding lid and a mouth
+% that is the only part redrawn while talking. A model may supply lidTone for its eyelids.
+styles /limited <<
+ /elastic 0 /eyeRatio 1 /hatch false
+ /paint {closepath gsave fill grestore gsave ink 4 S grestore newpath}
+ /brightEye {
+  gsave
+   /capY openEye 27 mul 19 sub def
+   gsave 15 19 scale newpath 0 0 1 0 360 arc closepath clip newpath 1 15 div 1 19 div scale
+    16#FFFDF2 rgb -16 -20 32 40 rectfill
+    ink gx 5.6 mul yaw add gy 7 mul 2 sub capY 9 sub 2 copy gt {exch} if pop 7.4 9.6 oval
+    /lidTone where {pop lidTone}{ink} ifelse
+    -18 capY M -8 capY 3 add 8 capY 3 add 18 capY C 18 24 L -18 24 L F
+    ink -18 capY M -8 capY 3 add 8 capY 3 add 18 capY C 3.4 S
+   grestore
+   gsave 15 19 scale newpath 0 0 1 0 360 arc closepath 1 15 div 1 19 div scale ink 3.6 S grestore
+  grestore
+ }
+ /lips {
+  gsave
+   yaw 29 mul mouthY translate
+   1 roundness .5 mul sub yaw .13 mul sub 1 scale
+   /corn smile 11 mul def /drop jaw 27 mul def
+   /left corn asym 5 mul sub def /right corn asym 5 mul add def
+   jaw .04 gt {
+    /cavity {-25 left M -13 -4 13 -4 25 right C
+     19 -5 drop sub 11 -7 drop sub 0 -7 drop sub C -11 -7 drop sub -19 -5 drop sub -25 left C closepath} def
+    16#4A1626 rgb cavity gsave fill grestore
+    gsave clip newpath
+     16#E8604F rgb 0 -9 drop sub 15 5 drop .3 mul add oval
+     16#FFFDF2 rgb -17 -5 34 5 rectfill
+    grestore newpath
+    ink cavity 3.8 S
+   }{
+    ink -25 left M -13 -4 13 -4 25 right C 4 S
+   } ifelse
+   ink -28 left 4 add M -26 left -23 left 1 sub -21 left 3 sub C 3 S
+   28 right 4 add M 26 right 23 right 1 sub 21 right 3 sub C 3 S
+  grestore
+ }
+>> put
+end

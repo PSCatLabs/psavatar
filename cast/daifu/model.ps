@@ -1,0 +1,98 @@
+Avatar begin
+% Daifu, a toasted rice cake who reads the weather for a very small town. The puff on
+% top swells with every breath and every word. The salted leaf keeps the rain off.
+actors /daifu <<
+ /faceFrame {yaw 9 mul 0 translate}
+ /prop [0 -112] /compatible << /kawaii true >> /preferred /kawaii
+ /bg 16#CDE6F6 /halo 16#FFF3DC /trim 16#F7B7B2 /sep 42 /eyeY -14 /mouthY -29
+ /eyeInk {16#5B3350 rgb} /eyeGlow {16#A9608E rgb} /mouthInk {16#A24560 rgb}
+ /rice {16#FFF0DA rgb} /steam {16#F6D8C6 rgb} /toast {16#F6C68E rgb} /char {16#E39C5E rgb}
+ /leaf {16#8FCDA4 rgb} /vein {16#62AB86 rgb} /tender {16#BCE6BE rgb}
+ /dome {-98 -54 M -110 -4 -92 58 -34 72 C 14 82 80 66 97 10 C 105 -18 107 -44 98 -60 C 84 -94 -84 -96 -98 -54 C closepath}
+ /house { % x y size wall roof
+  gsave 5 2 roll 3 1 roll translate dup scale /roof exch def rgb
+  -15 0 M -15 20 L 15 20 L 15 0 L paint
+  roof rgb -20 19 M 0 36 L 20 19 L paint
+  16#FFE9A8 rgb -9 7 7 8 rectfill 3 7 7 8 rectfill grestore
+ }
+ /stage {
+  << /ShadingType 2 /ColorSpace /DeviceRGB /Coords [0 -90 0 180] /Extend [true true]
+   /Function << /FunctionType 3 /Domain [0 1] /Bounds [.45] /Encode [0 1 0 1] /Functions [
+     << /FunctionType 2 /Domain [0 1] /C0 [1 .93 .84] /C1 [.93 .86 .96] /N 1 >>
+     << /FunctionType 2 /Domain [0 1] /C0 [.93 .86 .96] /C1 [.62 .82 .97] /N 1 >> ] >> >> shfill
+  % A pastel rainbow for a halo
+  [[151 16#FFC2BD] [139 16#FFDDB0] [127 16#FFF4C0] [115 16#CDEBC8] [103 16#C6DDF7] [91 16#E9EEF6]] {
+   aload pop rgb 0 -8 3 -1 roll disk } forall
+  gsave gx -3 mul breath 2 mul translate
+   1 setgray 122 116 .86 cloud
+   16#8CC4EE rgb 104 92 .62 drop 121 86 .62 drop 138 92 .62 drop
+   16#FFD37A rgb -122 112 1.06 sunny
+   1 setgray -212 92 1.25 cloud 16#FFD37A rgb -208 78 M -219 58 L -211 58 L -216 42 L -198 64 L -206 64 L -200 78 L paint
+   16#8FB9E8 rgb 226 104 1.1 flake 16#A8C8EE rgb 196 66 .7 flake 252 58 .6 flake
+   % Umbrella
+   gsave 236 -10 translate 14 rotate
+    16#B07A72 rgb 0 -30 M 0 6 L 4 S 0 -30 M 0 -39 11 -39 11 -31 C 4 S
+    16#FFA9A3 rgb -32 0 M -30 40 30 40 32 0 C 24 6 16 6 11 0 C 5 6 -5 6 -11 0 C -16 6 -24 6 -32 0 C paint
+    16#FFD0C6 rgb -11 3 M -11 18 -6 27 0 30 C 6 27 11 18 11 3 C 5 7 -5 7 -11 3 C F
+   grestore
+   % A breeze, clearly labelled as such
+   16#7FB2DC rgb -262 6 M -232 14 -214 -4 -196 6 C -182 16 -198 28 -204 17 C 4 S
+   -254 -8 M -226 -2 -206 -18 -178 -8 C 4 S
+  grestore
+  % The entire broadcast area
+  16#A9DDB9 rgb -400 -190 M -400 -76 L -300 -34 -200 -56 -120 -84 C -30 -110 60 -110 130 -80 C 210 -48 320 -44 400 -84 C 400 -190 L F
+  -248 -56 1 16#FFF3E0 16#F49C93 house -204 -68 .8 16#FBE3EC 16#8FB3E0 house
+  206 -66 .9 16#FFF3E0 16#8CC8A8 house 252 -62 1.1 16#F5E8FA 16#F7BE7C house
+  16#7CC39B rgb {162 -72 13 16 oval 178 -78 10 12 oval 276 -66 12 18 oval} both
+  16#C9EBC4 rgb -400 -190 M -400 -112 L -280 -84 -180 -96 -80 -128 C 60 -160 220 -120 400 -112 C 400 -190 L F
+  16#FFF6D8 rgb -230 -128 2.4 disk -196 -138 2 disk 214 -134 2.4 disk 246 -124 2 disk 268 -146 2.4 disk -262 -150 2.4 disk
+ }
+ /torso {
+  rice -104 -206 M -120 -150 -112 -104 -78 -80 C 78 -80 L 112 -104 120 -150 104 -206 C paint
+  steam -40 -206 M -46 -150 -30 -120 0 -112 C 30 -120 46 -150 40 -206 C F
+  rice -30 -206 M -32 -160 -20 -130 6 -122 C 26 -136 32 -160 30 -206 C F
+  % Leaf cape, serrated down the front
+  {leaf 0 -74 M 50 -62 94 -66 110 -88 C 142 -112 152 -156 150 -206 C 62 -206 L 68 -192 L 54 -186 L 60 -172 L 46 -164 L 50 -150 L 35 -142 L 38 -129 L 18 -124 L 0 -108 L paint
+   tender 24 -84 M 60 -76 92 -80 104 -96 C 122 -114 134 -140 136 -170 C 120 -136 90 -104 24 -84 C F
+   vein 14 -92 M 62 -108 92 -148 100 -206 C 3.4 S 48 -108 M 60 -118 62 -128 61 -140 C 2.6 S 71 -129 M 82 -142 82 -152 80 -166 C 2.6 S
+   66 -122 M 88 -120 106 -126 118 -138 C 2.6 S 86 -152 M 104 -152 118 -160 128 -172 C 2.6 S} both
+  leaf -3 -104 6 32 rectfill
+  % Cloud clasp with one dependable raindrop
+  1 setgray 1 -110 .84 cloud
+  gsave 0 -122 translate gx 6 mul rotate 16#8CC4EE rgb 0 -10 .9 drop grestore
+ }
+ /head {
+  % The leaf folds up behind as a hood
+  gsave yaw -4 mul 0 translate
+   leaf -104 -66 M -114 -48 L -108 -38 L -120 -22 L -112 -10 L -121 8 L -111 18 L -116 38 L -103 46 L -104 66 L -90 70 L
+    -92 86 -108 96 -128 92 C -112 112 -86 116 -66 100 C -40 112 30 108 62 86 C 80 74 L 80 66 L 92 62 L 90 52 L 104 42 L 102 28 L 114 14 L 107 2 L 119 -14 L 110 -26 L 117 -44 L 104 -66 L
+    paint
+   vein -120 92 M -100 96 -84 90 -72 76 C 3.4 S
+   16#B98A6A rgb -66 98 M -58 112 -62 120 -52 128 C 7 S 16#D9AE86 rgb -66 98 M -58 112 -62 120 -52 128 C 3 S
+  grestore
+  % The toasted puff
+  /swell jaw .16 mul breath .045 mul add 1 add def
+  gsave 34 yaw 8 mul sub 66 translate swell dup scale
+   rice -36 -12 M -44 22 -22 46 4 45 C 34 44 46 16 34 -12 C paint
+   gsave newpath -36 -12 M -44 22 -22 46 4 45 C 34 44 46 16 34 -12 C closepath clip newpath
+    toast 2 40 38 20 oval char 6 45 26 13 oval
+    1 setgray -21 17 4 8 oval grestore
+   gsave rice tint -36 -12 M -44 22 -22 46 4 45 C 34 44 46 16 34 -12 C 4 S grestore
+  grestore
+  rice dome paint
+  gsave dome clip newpath
+   steam -110 -100 M -110 -40 L -70 -84 60 -88 110 -30 C 110 -110 L F
+   % Grill scorches: one broad, three stray
+   toast gsave -14 73 translate -4 rotate 0 0 52 21 oval grestore
+   gsave 62 47 translate -38 rotate 0 0 19 9 oval grestore gsave -70 48 translate 46 rotate 0 0 10 5.6 oval grestore 32 42 7 4 oval
+   char gsave -10 76 translate -4 rotate 0 0 38 14 oval grestore gsave 64 48 translate -38 rotate 0 0 11 4.4 oval grestore
+   1 setgray -78 26 6.5 11 oval -84 5 3.4 disk
+  grestore
+  gsave rice tint dome 4 S grestore
+  gsave faceFrame
+   -59 yaw 14 mul add -33 blush 59 yaw 3 mul add -33 blush
+   pair lips
+  grestore
+ }
+>> put
+end

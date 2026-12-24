@@ -1,0 +1,161 @@
+Avatar begin
+% Dollop, village baker, sculpted from lilac clay by somebody in a hurry
+actors /dollop <<
+ /faceFrame {yaw 15 mul 0 translate 1 yaw .05 mul sub 1 scale}
+ /prop [-2 -139] /compatible << /clay true >>
+ /preferred /clay /bg 16#F3C98B /halo 16#FFE3AE /trim 16#B5673B
+ /sep 31 /eyeY 6 /mouthY -44
+ /lidTone 16#A588D6 /browTone 16#A8335C
+ /skin {16#B99BE3 rgb} /cloth {16#F0B32E rgb} /wool {16#2E8F8B rgb} /linen {16#F9E2B8 rgb} /crust {16#D98A3C rgb}
+ /fall 4
+ % A cut card layer: shadow, raw edge, printed face. Expects a path procedure and two colours.
+ /card { % {path} edge face
+  /face exch def /raw exch def /cut exch def
+  gsave .25 .08 .2 setrgbcolor .14 setalpha 2 fall 1.4 mul translate cut fill 2.5 fall .9 mul translate cut fill grestore
+  gsave 0 2.6 translate raw rgb cut fill grestore
+  face rgb cut fill
+ }
+ % A far hill cut from board: {path} edge face
+ /ridge {/face exch def /raw exch def
+  gsave .25 .08 .2 setrgbcolor .13 setalpha dup exec 12 S grestore
+  raw rgb dup exec 5 S face rgb exec fill}
+ /loaf {gsave 3 1 roll translate dup scale
+  crust -1 0 M -1.1 .9 1.1 .9 1 0 C closepath fill
+  16#F6C878 rgb -.7 .25 M -.5 .7 .1 .7 .2 .55 C -.1 .5 -.4 .4 -.7 .25 C fill
+  grestore}
+ /shrub { % x y r
+  /sr exch def /sy exch def /sx exch def
+  16#6B4530 rgb sx 3 sub sy sr 2.1 mul sub 6 sr 1.5 mul rectfill
+  sx sy sr sub sr 1 mul sr .2 mul dusk
+  16#6FA05A rgb newpath sx sy sr 0 360 arc paint
+ }
+ /cottage {
+  gsave -152 -66 translate gx -1.2 mul 0 translate
+   0 -4 62 8 dusk
+   16#F8DDB0 rgb -44 -4 M -46 58 L 42 60 L 44 -4 L paint
+   % crooked chimney and roof
+   16#B5673B rgb 18 74 M 17 106 L 34 107 L 35 66 L paint
+   16#C8503F rgb -58 52 M -30 98 L 24 102 L 57 54 L 20 47 -24 46 -58 52 C paint
+   [-34 -12 11 33] {/rx exch def rx 62 rx .82 mul 1 add 86 1.8 groove} forall
+   % glowing window, loaves on the sill
+   16#8A4A2E rgb -31 6 M -31 42 L 13 43 L 13 6 L paint
+   << /ShadingType 3 /ColorSpace /DeviceRGB /BBox [-27 10 9 39] /Coords [-9 22 0 -9 22 26] /Extend [true true]
+      /Function << /FunctionType 2 /Domain [0 1] /N 1 /C0 [1 .97 .72] /C1 [1 .68 .24] >> >>
+   shfill
+   16#8A4A2E rgb -10.5 10 3 29 rectfill -27 25 36 2.4 rectfill
+   -18 10 7 loaf 0 10 7 loaf -17 27 5 loaf 1 27 5 loaf
+   linen -36 45 M 18 46 L 21 36 L 15 32 12 32 9 36 C 5 32 1 32 -2 36 C -6 32 -10 32 -13 36 C
+    -17 32 -21 32 -24 36 C -28 32 -33 32 -39 36 C paint
+   % door
+   16#3F8C8A rgb 21 -4 M 20 32 L 26 41 35 41 38 32 C 38 -4 L paint gold 25 14 1.8 disk
+  grestore
+ }
+ /stage {
+  << /ShadingType 3 /ColorSpace /DeviceRGB /BBox [-400 -10 400 200] /Coords [-90 90 0 -20 0 440] /Extend [true true]
+     /Function << /FunctionType 2 /Domain [0 1] /N 1 /C0 [1 .92 .68] /C1 [.80 .46 .36] >> >>
+  shfill
+  % Paper clouds on threads
+  [[-262 108 1.1] [118 124 .62] [288 92 1.25] [-118 132 .5]] {
+   aload pop gsave /cs exch def translate /fall -4 def
+    .45 .25 .25 setrgbcolor 0 0 M 0 120 L .6 S cs cs scale
+    {-36 -8 M -46 8 -26 18 -18 12 C -12 28 12 28 16 14 C 30 20 44 4 34 -8 C closepath} 16#FFFFFF 16#FFF3DC card
+   grestore
+  } forall
+  % Cardboard hills
+  gsave gx -1 mul 0 translate
+   {-410 -80 M -410 6 L -340 46 -270 44 -200 8 C -120 -28 -60 40 20 34 C 100 28 150 -8 220 14 C 300 40 350 36 410 0 C 410 -80 L closepath}
+    16#F2DFB4 16#C9B25C ridge
+  grestore
+  cottage
+  {-410 -156 M -410 -60 L -330 -30 -250 -66 -170 -66 C -60 -66 60 -84 130 -52 C 220 -14 330 -30 410 -64 C 410 -156 L closepath}
+   16#F2DFB4 16#93A548 ridge
+  262 14 26 shrub 254 11 8 20 thumb 214 -8 19 shrub 129 -14 17 shrub -300 -8 24 shrub
+  % A few pinched flowers
+  [[-124 -96 16#F6D95A] [-146 -112 16#FFF3DC] [-101 -116 16#F2937E] [139 -88 16#FFF3DC] [152 -104 16#F6D95A] [120 -106 16#F2937E]
+   [-232 -100 16#F2937E] [218 -72 16#F2937E]] {
+   aload pop /tone exch def gsave translate
+   16#5E7A34 rgb 0 0 M 1 -10 L 2 S
+   tone rgb 1 1 5 {pop 0 4 3.1 disk 72 rotate} for 16#B5673B rgb 0 0 2 disk grestore
+  } forall
+  % Corrugation showing along the front board
+  16#B5673B rgb -400 -200 800 46 rectfill
+  16#E0A566 rgb -400 -158 800 5 rectfill
+ }
+ /torso {
+  % Ribbed jumper
+  wool -128 -190 M -128 -128 -104 -106 -62 -96 C -30 -88 30 -88 62 -96 C 106 -106 130 -128 130 -190 C paint
+  [-112 -96 -80 80 96 112] {/rx exch def rx -182 rx .86 mul -118 2.2 groove} forall
+  -98 -132 9 -30 thumb
+  % Apron
+  linen -58 -190 M -62 -150 -56 -130 -50 -124 C -20 -132 20 -132 50 -124 C 58 -132 64 -150 60 -190 C paint
+  linen -50 -122 M -56 -108 -50 -96 -46 -90 C -36 -88 L -40 -100 -42 -112 -38 -126 C paint
+  linen 50 -122 M 56 -108 50 -96 46 -90 C 36 -88 L 40 -100 42 -112 38 -126 C paint
+  crust -44 -125 4.4 disk 44 -125 4.4 disk
+  % Rolled collar
+  16#48AFA5 rgb -60 -90 M -64 -74 -40 -66 0 -66 C 40 -66 64 -74 60 -90 C 50 -108 -50 -108 -60 -90 C paint
+  -40 -96 -36 -80 2 groove -14 -101 -13 -83 2 groove 14 -101 13 -83 2 groove 40 -96 36 -80 2 groove
+  % Pretzel brooch
+  gsave -2 -141 translate
+   0 -3 22 15 dusk
+   16#9A5423 rgb 0 -9 M -26 8 -20 18 -10 14 C 0 10 2 -4 10 -9 C -10 -9 M -2 -4 0 10 10 14 C 20 18 26 8 0 -9 C 7.4 S
+   crust 0 -9 M -26 8 -20 18 -10 14 C 0 10 2 -4 10 -9 C -10 -9 M -2 -4 0 10 10 14 C 20 18 26 8 0 -9 C 5 S
+   linen -15 9 1.2 disk -7 11 1.2 disk 14 11 1.2 disk 4 3 1.2 disk -3 -3 1.2 disk 8 12 1.2 disk
+  grestore
+ }
+ % The hat is a brioche. The cap is presumably in the oven.
+ /brioche {
+  gsave yaw 5 mul 50 translate -5 rotate
+   16#DB8C3A rgb -70 14 M -90 34 -82 72 4 73 C 88 72 90 34 70 14 C paint
+   gsave 6 62 translate 0 -3 30 14 dusk
+    16#D07A2C rgb newpath 0 9 23 0 360 arc paint
+    16#F2B65C rgb -8 18 8 5 oval -7 19 4 2 glint 8 8 5 -20 thumb
+   grestore
+   % Fluted sides, wider at the lip than at the brow
+   16#E9A548 rgb
+   [[-62 .86] [62 .86] [-33 1.18] [33 1.18] [0 1.3]] {
+    aload pop /fat exch def /fx exch def
+    fx .84 mul 10.5 fat mul sub fx abs .085 mul 9 sub M
+    fx 15.5 fat mul sub 14 fx 17 fat mul sub 34 fx 38 C
+    fx 17 fat mul add 34 fx 15.5 fat mul add 14 fx .84 mul 10.5 fat mul add fx abs .085 mul 9 sub C
+    paint
+   } forall
+   [-62 -33 0 33] {.97 mul 3 sub 27 2.6 4.4 glint} forall
+   % Pearl sugar
+   linen -40 50 3 disk -24 58 2.4 disk -34 60 2 disk 40 52 3 disk 50 45 2.4 disk 34 60 2 disk -54 45 2.2 disk 14 74 2.4 disk 2 70 1.8 disk
+  grestore
+ }
+ /head {
+  gsave yaw -7 mul 0 translate
+   % Ears by two different schools of thought
+   skin -76 14 M -104 28 -114 6 -106 -10 C -98 -24 -82 -20 -74 -14 C paint
+   lidTone rgb -84 6 M -98 12 -102 0 -96 -6 C -92 -12 -86 -10 -82 -6 C paint
+   gsave yaw -12 mul 0 translate /loop {74 14 M 118 28 116 -30 72 -22 C} def
+    16#83629F rgb loop 14 S lidTone rgb loop 11.5 S skin -.8 .8 translate loop 8.5 S
+    1 .95 .85 setrgbcolor .3 setalpha -1.5 1.5 translate loop 2.5 S grestore
+  grestore
+  0 -77 50 8 dusk
+  skin -80 -28 M -87 6 -80 36 -62 56 C -44 76 44 78 62 56 C 80 34 88 0 82 -30 C
+  76 -66 44 -86 2 -86 C -42 -86 -74 -66 -80 -28 C paint
+  % shade cast by the hat
+  gsave .2 .05 .22 setrgbcolor .09 setalpha
+   [36 40 43] {/hy exch def newpath -70 47 M -34 hy 6 sub 34 hy 12 sub 70 43 C 40 62 -40 62 -70 47 C fill} forall grestore
+  brioche
+  gsave faceFrame
+   % Cheeks, one with a little of yesterday's pink batch still in it
+   gsave .93 .42 .52 setrgbcolor .16 setalpha
+    [16 13 10 7] {/cr exch def newpath -54 -28 cr 0 360 arc fill newpath 56 -28 cr 0 360 arc fill} forall grestore
+   38 -62 8 -35 thumb
+   pair
+   lips
+   % Nose, the one feature Dollop never misplaces
+   gsave yaw 24 mul -14 translate
+    2 -5 18 13 dusk
+    16#FF8A6E rgb -17 -1 M -17 13 -7 17 1 17 C 12 17 18 9 17 -1 C 16 -12 7 -15 0 -15 C -9 -15 -17 -11 -17 -1 C paint
+    -6 7 4 3 glint
+   grestore
+   % Flour
+   gsave linen .75 setalpha -66 -14 4 disk -60 -8 2.4 disk -70 -6 1.8 disk -62 -18 1.6 disk grestore
+  grestore
+ }
+>> put
+end

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "plume",
+  "name": "Octave Plume",
+  "asset": 1,
+  "core": 1,
+  "tags": ["1950s", "balloonist", "botanist", "comic album", "clear line", "moustache"],
+  "collection": "Comic books",
+  "era": "1950s",
+  "preview": "preview.png",
+  "provenance": "PSAvatar original",
+  "dependencies": ["core", "expressions", "features/face", "styles/clearline", "styles/print"],
+  "preferred": "clearline",
+  "styles": ["clearline", "print"],
+  "views": [0, 1],
+  "bounds": [-160, -160, 160, 160],
+  "anchors": {
+    "leftEye": [-25.0, 7.0],
+    "rightEye": [25.0, 7.0],
+    "neck": [0.0, -72.0],
+    "prop": [58.0, -140.0],
+    "gaze": [0.0, 7.0]
+  },
+  "controls": {
+    "smile": [-1, 1],
+    "brow": [-1, 1],
+    "asym": [-1, 1],
+    "lid": [-1, 1],
+    "gx": [-1, 1],
+    "gy": [-1, 1],
+    "tilt": [-1, 1],
+    "turn": [-1, 1],
+    "breath": [-1, 1],
+    "lift": [-1, 1],
+    "leftBrow": [-1, 1],
+    "rightBrow": [-1, 1],
+    "jaw": [0, 1],
+    "roundness": [0, 1],
+    "blink": [0, 1],
+    "view": [0, 1]
+  },
+  "role": "Airmail balloonist and botanist",
+  "description": "Delivers the post wherever the wind had in mind.",
+  "motion": {
+    "amplitude": 1.0,
+    "speed": 1.05,
+    "smile": 0.3,
+    "period": 3.6,
+    "lid": 0.05
+  },
+  "profile": "profile.json"
+}

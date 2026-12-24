@@ -1,0 +1,208 @@
+Avatar begin
+% Tansy keeps the windmill running and wears a tin pinwheel to argue with the forecast.
+% /vista belongs to the pastoral style. Other styles fall back to the plain halo.
+actors /tansy <<
+ /faceFrame {yaw 7 mul 0 translate}
+ /prop [3 -109] /compatible << /pastoral true /print true >>
+ /preferred /pastoral /bg 16#8FC3D8 /halo 16#F6E7B4 /trim 16#FFF7DD
+ /sep 26 /eyeY 1 /mouthY -45
+ /skin {16#D3986D rgb} /dusky {16#B4714E rgb} /locks {16#54332C rgb} /sheen {16#7D5140 rgb}
+ /clay {16#B9553A rgb} /linen {16#F6EBD2 rgb} /mustard {16#EDB23A rgb} /teal {16#2F7F83 rgb}
+ /vista {
+  200 -20 16#2A7FC2 16#E3F1E2 firmament
+  gsave 1 setgray .22 setalpha
+   -140 158 M 20 178 180 170 330 188 C 200 164 60 160 -140 158 C F
+   40 128 M 170 146 280 138 400 152 C 280 130 170 132 40 128 C F
+  grestore
+  % The afternoon tower climbs in four tiers, then its lower neighbours
+  [[-300 150 18 -276 168 24 -248 180 19 -226 164 27 -196 152 17 -322 134 15]
+   [-318 122 26 -280 116 36 -238 128 24 -208 108 33 -172 96 18 -152 84 11 -362 100 20]
+   [-396 60 24 -362 70 19 -336 60 32 -290 76 25 -252 58 38 -206 66 24 -174 48 30 -136 44 16 -116 32 10]
+   [-398 4 30 -358 26 27 -318 12 40 -268 26 29 -226 8 42 -176 18 26 -140 0 32 -104 2 13]]
+   16#FFFEF7 16#C4D2EA cumulus
+  [[228 58 15 250 70 22 280 60 26 308 48 15 208 48 10]
+   [112 14 9 132 22 16 166 28 25 200 40 18 234 28 32 278 36 22 310 22 27 344 10 14
+    104 2 17 142 -2 24 186 4 25 226 0 31 270 2 22 312 -4 26 352 -4 18]]
+   16#FFFDF4 16#CBD8EC cumulus
+  gsave 16#E8F2E0 rgb .36 setalpha -400 -2 800 14 rectfill grestore
+  newpath -400 -34 M -400 14 L -340 30 -300 4 -240 8 C -170 14 -120 -8 -60 -6 C 20 -2 60 12 130 4 C
+   210 -6 270 28 400 8 C 400 -34 L closepath 36 16#7DAEBB 16#AFD4B6 rolling
+  newpath -400 -76 M -400 -14 L -330 10 -250 4 -170 -22 C -110 -40 -40 -34 30 -26 C 110 -18 200 -6 260 -20 C
+   320 -32 360 -22 400 -14 C 400 -76 L closepath 50 16#A6CF8F 16#5C9F69 rolling
+  gsave .55 setalpha
+   16#E7D477 rgb -330 -14 M -290 -4 -260 -4 -232 -10 C -250 -26 L -286 -20 -316 -26 -348 -34 C F
+   16#CBE084 rgb -226 -11 M -200 -14 -184 -19 -166 -25 C -176 -44 L -204 -36 -224 -30 -244 -27 C F
+   16#7DB36C rgb -350 -37 M -310 -28 -280 -24 -250 -29 C -266 -46 L -300 -42 -330 -48 -366 -56 C F
+  grestore
+  % A village no bigger than a thumb, with its orchard
+  16#5B9B5D rgb [-166 -30 4 -160 -31 5 -153 -29 4 -106 -36 5 -99 -37 4 -92 -38 3.4 -134 -26 4] 0 0 0 spots
+  {-6 0 M 6 0 L 6 8 L -6 8 L closepath} 16#FFF3D8 cottages
+  {-8 8 M -4 14 L 6 14 L 9 8 L closepath} 16#CC6C4C cottages
+  {-8 8 M -4 14 L -1 8 L closepath 1 2 M 4 2 L 4 5 L 1 5 L closepath} 16#7E4A42 cottages
+  % Mill hill
+  newpath -400 -136 M -400 -58 L -290 -30 -200 -60 -90 -66 C 0 -70 50 -44 116 -28 C 166 -16 220 -28 280 -50 C
+   330 -66 370 -60 400 -52 C 400 -136 L closepath 66 16#C3DE78 16#47895A rolling
+  gsave .3 setalpha 16#F1F2A6 rgb
+   64 -43 M 110 -26 160 -20 214 -34 C 160 -34 110 -40 64 -43 C F
+   180 -60 M 240 -50 300 -70 360 -68 C 300 -84 240 -74 180 -60 C F
+   -380 -72 M -320 -50 -250 -60 -190 -72 C -250 -76 -320 -80 -380 -72 C F
+   16#2F7A58 rgb 40 -80 M 120 -58 200 -66 290 -96 C 210 -84 120 -86 40 -80 C F
+   -400 -110 M -320 -86 -220 -92 -130 -112 C -220 -112 -310 -122 -400 -110 C F
+  grestore
+  16#F0DFAE rgb 128 -24 M 120 -44 162 -56 152 -80 C 146 -100 182 -120 222 -140 C 192 -118 172 -100 170 -80 C
+   174 -54 134 -44 136 -24 C F
+  mill
+  [[338 -52 14 358 -46 18 382 -50 16] [320 -66 14 342 -66 20 370 -66 24 394 -68 16]
+   [-396 -62 20 -374 -70 16 -354 -78 10]] 16#9CCB63 16#2F6F50 cumulus
+  newpath -400 -200 M -400 -112 L -280 -92 -180 -118 -60 -124 C 60 -128 200 -104 400 -122 C 400 -200 L
+   closepath 66 16#6FA84F 16#2E6B48 rolling
+  16#5E9A49 rgb -400 9 400 -124 18 blades
+  16#93C45C rgb -396 15 400 -136 20 blades
+  16#2C6A48 rgb -400 14 400 -180 34 blades
+  % The yellow buttons she was named after
+  16#D08A1E rgb buttons 1 -1 .7 spots
+  16#F9C846 rgb buttons 0 0 0 spots
+ }
+ % Small clustered flower heads, thick enough to read from the road
+ /buttons [ 2 dict begin
+  -390 26 400 {/fx exch def /fy fx 53 mul abs cvi 41 mod 150 sub def
+   fx abs 100 gt {fx fy 3 fx 5 add fy 4 add 2.2} if} for end
+ ]
+ /cottages { % {path} colour
+  rgb /cottage exch def newpath
+  [[-142 -32 1] [-128 -38 .8] [-116 -34 1.1] [-154 -39 .8]] {
+   aload pop /size exch def 2 copy translate size dup scale cottage
+   1 size div dup scale neg exch neg exch translate
+  } forall fill
+ }
+ /mill {
+  gsave 129 -26 translate .92 dup scale
+   gsave .2 setalpha 16#2C5A4A rgb 16 -1 34 4 oval grestore
+   newpath -17 0 M -11 52 L 11 52 L 17 0 L closepath -14 20 16 20 16#FFF8E2 16#D2B49C grade
+   16#9A4A38 rgb -14 50 M -11 64 -4 70 1 70 C 8 69 12 60 14 50 C F
+   16#CC6C4C rgb -14 50 M -11 64 -4 70 1 70 C -2 62 -3 56 -3 50 C F
+   16#6D4A3C rgb -4 0 M -4 13 L 0 16 L 4 13 L 4 0 L F -3 28 6 8 rectfill
+   0 57 translate breath 7 mul gx 4 mul add 24 add rotate
+   % Each colour visits all four sails in one path
+   16#FFFBEA rgb newpath 4 {1 10 M 11 10 L 11 41 L 1 41 L closepath 90 rotate} repeat fill
+   16#A07A60 rgb newpath 4 {1 10 M 11 10 L 11 41 L 1 41 L closepath 1 18 M 11 18 L 1 26 M 11 26 L 1 34 M 11 34 L 6 10 M 6 41 L 90 rotate} repeat .7 S
+   16#6D4A3C rgb newpath 4 {0 0 M 0 42 L 90 rotate} repeat 1.6 S
+   16#6D4A3C rgb 0 0 3.2 disk
+  grestore
+ }
+ /torso {
+  linen -132 -186 M -130 -126 -104 -106 -34 -84 C 34 -84 L 104 -106 130 -126 132 -186 C paint
+  dusky -22 -40 M 22 -40 L 23 -76 26 -86 34 -92 C 20 -124 -20 -124 -34 -92 C -26 -86 -23 -76 -22 -40 C paint
+  ink {101 -122 M 94 -140 93 -160 95 -184 C 1.3 S 116 -140 M 112 -152 112 -164 115 -176 C 1.1 S} both
+  clay -44 -89 M -64 -94 -80 -100 -89 -106 C -82 -130 -88 -156 -86 -186 C 86 -186 L 88 -156 82 -130 89 -106 C
+   80 -100 64 -94 44 -89 C 40 -116 20 -140 0 -146 C -20 -140 -40 -116 -44 -89 C paint
+  ink 0 -146 M 0 -186 L 1.4 S
+  gsave 16#F0A273 rgb .6 setalpha [3 3] 0 setdash
+   {79 -112 M 74 -134 79 -160 78 -184 C 1.2 S 40 -98 M 34 -120 20 -140 6 -147 C 1.2 S} both grestore
+  mustard 10 -170 4 disk ink 10 -170 4 0 360 arc 1.2 S
+  % Folding rule, pencil, pocket
+  16#D8B07A rgb -62 -150 M -65 -121 L -57 -120 L -54 -150 L paint
+  teal -48 -150 M -49 -126 L -44 -119 L -39 -126 L -38 -150 L paint
+  ink -63 -138 M -60 -138 L -62 -132 M -59 -132 L -62 -126 M -59 -126 L 1 S
+  16#A34831 rgb -70 -146 M -32 -146 L -33 -172 L -51 -178 L -69 -172 L paint
+  % Neckerchief, tails downwind
+  16#D5932B rgb 6 -110 M 24 -110 42 -118 64 -112 C 56 -120 53 -126 56 -134 C 38 -134 20 -128 2 -114 C paint
+  mustard 2 -110 M 12 -122 24 -134 42 -146 C 32 -147 25 -152 21 -159 C 9 -146 0 -130 -4 -114 C paint
+  mustard -40 -76 M -22 -92 22 -92 40 -76 C 42 -94 22 -112 2 -116 C -22 -112 -42 -94 -40 -76 C paint
+  16#FFD873 rgb -31 -88 M -18 -99 0 -103 14 -101 C 0 -108 -21 -104 -31 -88 C F
+  mustard -8 -103 M -4 -100 10 -100 14 -104 C 15 -112 10 -118 3 -119 C -6 -118 -10 -110 -8 -103 C paint
+  gold 3 -109 4.4 disk ink 3 -109 4.4 0 360 arc 1.3 S milk 1.6 -107.6 1.4 disk
+ }
+ /eye {
+  gsave side 1 scale
+   /open1 openEye 1 gt {1}{openEye} ifelse def
+   /eh openEye 10.4 mul def /cheek smile 0 gt {smile .45 mul}{0} ifelse def
+   /top eh 1.32 mul 1 open1 sub 6.5 mul sub def /low eh -.98 1 cheek sub mul mul def
+   /lash {-11.5 -1 M -7 top 6 top 1.5 add 12.5 2 C} def
+   eh 2 gt {
+    16#FFF9EC rgb lash 9 low -7 low -11.5 -1 C closepath gsave fill grestore
+    gsave clip newpath
+     gsave .16 setalpha 16#4C2A5C rgb -14 eh .36 mul 30 14 rectfill grestore
+     side gx 4.2 mul yaw 1.4 mul sub mul gy 3.6 mul .4 add translate
+     16#3A211E rgb 0 0 7.8 9.6 oval 16#94562C rgb 0 -3.2 5.6 5.4 oval
+     16#2A1717 rgb 0 0 3.9 5.2 oval
+     1 setgray side -2.8 mul 4 2.4 disk .75 setalpha side 2.8 mul -4.4 1.3 disk
+    grestore newpath
+   } if
+   % Laughing creases earned outdoors
+   ink gsave .34 setalpha -5 low 3.4 sub M 0 low 5 sub 5 low 4.4 sub 8 low 2.4 sub C 1 S
+    smile .3 gt {16 -2 M 20 -3 L 15.5 -5 M 19 -8 L 1.1 S} if grestore
+   16#3A211E rgb -12.5 -2 M -7 top 1.4 add 6 top 3.4 add 15 3 C 12 1 L 6 top .2 sub -7 top 1 sub -12.5 -2 C F
+   locks 0 raise 9 mul 22 add translate
+   brow brow 0 lt {-15}{smile 0 lt {-20}{-5} ifelse} ifelse mul rotate
+   -13 -2 M -6 4.6 6 5 15 -2 C 6 1.6 -4 1 -12.4 -5 C F
+  grestore
+ }
+ /wheel {
+  gsave -74 0 translate
+   16#8A6A50 rgb 6 -8 M -25 58 L 2.6 S
+   -25 58 translate gx 34 mul breath 26 mul add jaw 30 mul add 14 add rotate
+   4 {
+    mustard 0 0 M 0 30 L 9 31 22 25 25 15 C paint
+    linen 0 0 M 25 15 L 16 16 8 14 0 0 C closepath gsave fill grestore ink 1.6 S
+    90 rotate} repeat
+   teal 0 0 4.6 disk ink 0 0 4.6 0 360 arc 1.4 S 16#CDEBE0 rgb -1.4 1.4 1.4 disk
+  grestore
+ }
+ /head {
+  gsave yaw 14 mul 0 translate wheel grestore
+  % Wind-pulled crop. The far side tucks in as she turns.
+  gsave yaw -7 mul 0 translate
+  locks -48 -50 M -52 -53 -56 -56 -62 -56 C -61 -53 -62 -50 -64 -49 C -69 -52 -76 -53 -80 -51 C -76 -48 -73 -44 -72 -39 C -88 -26 -94 40 -72 76 C -56 102 -26 116 8 110 C
+   34 122 72 120 100 104 C 88 104 82 101 77 96 C 94 92 108 80 113 66 C 100 73 91 71 84 65 C
+   94 56 99 42 98 27 C 91 36 82 34 76 26 C 78 4 77 -14 73 -28 C 78 -34 84 -38 90 -39 C 82 -46 72 -46 65 -43 C 64 -48 62 -51 58 -54 C paint
+  grestore
+  yaw .6 lt {skin gsave 65 yaw 12 mul sub -5 translate 0 0 9 14 oval ink
+   gsave 9 14 scale newpath 0 0 1 0 360 arc grestore 1.6 S grestore} if
+  skin -62 16 M -64 74 66 76 yaw -2 mul 63 add 18 C
+   yaw -4 mul 63 add 8 yaw -7 mul 64 add 2 yaw -1 mul 63 add -10 C
+   62 -34 yaw 14 mul 38 add -66 yaw 15 mul 9 add -78 C
+   yaw 14 mul 3 add -81 yaw 14 mul -3 add -81 yaw 14 mul -9 add -78 C
+   yaw 9 mul -36 add -68 -58 -40 -62 16 C paint
+  yaw .05 gt {
+   locks -76 62 M -92 20 -86 -26 -72 -44 C -66 -48 -62 -50 -56 -48 C
+    yaw 14 mul -64 add -40 yaw 18 mul -66 add -20 yaw 22 mul -66 add 6 C
+    yaw 30 mul -66 add 40 L -60 66 L closepath fill
+  } if
+  gsave yaw 23 mul -65 add -6 translate
+   skin 5 12 M -2 20 -13 14 -11 0 C -10 -12 -2 -19 5 -13 C paint
+   ink gsave .7 setalpha 0 8 M -7 8 -7 0 -2 -2 C -5 -6 -2 -9 1 -8 C 1.2 S grestore
+   % A sideburn softens the join
+   locks 0 46 M -6 24 0 12 3 0 C 8 12 12 26 12 46 C F
+   teal -3 -15 2.8 disk milk -4 -14 .9 disk
+  grestore
+  gsave faceFrame
+   gsave .13 setalpha 16#D9472F rgb
+    [14 11 8] {/br exch def yaw 6 mul -36 add -23 br br .56 mul oval yaw 5 mul 36 add -23 br yaw 3 mul sub br .56 mul oval} forall
+   grestore
+   dusky [[-42 -18] [-35 -21] [-29 -17] [31 -17] [37 -21] [43 -17]] {
+    aload pop exch yaw 6 mul add exch 1.25 disk
+   } forall
+   pair
+  grestore
+  gsave yaw 21 mul -20 translate
+   ink yaw .5 gt {0 13 M 4 6 10 0 9.5 -4 C 8 -7 4 -7 1 -6 C}{-4 -5 M -1 -7.5 3 -7.5 5 -4.5 C} ifelse 1.6 S
+   gsave .5 setalpha 16#FFE1BD rgb 1 0 2.4 3 oval grestore
+  grestore
+  lips
+  % Forelock, combed over by the same wind
+  gsave yaw 3 mul 0 translate
+   locks -72 8 M -84 50 -68 88 -24 96 C 26 104 70 76 yaw -5 mul 72 add 14 C 66 30 60 40 50 46 C 50 38 48 30 43 24 C
+    40 40 28 53 13 57 C 15 47 12 36 6 29 C 4 45 -12 58 -32 60 C -29 50 -31 42 -36 35 C
+    -44 48 -56 44 -62 20 C -64 14 -69 10 -72 8 C F
+   ink yaw -5 mul 71 add 16 M 66 30 60 40 50 46 C 50 38 48 30 43 24 C 40 40 28 53 13 57 C 15 47 12 36 6 29 C
+    4 45 -12 58 -32 60 C -29 50 -31 42 -36 35 C yaw .5 lt {-44 48 -56 44 -62 20 C} if 1.6 S
+   sheen -56 62 M -40 82 -4 88 26 74 C 2 78 -32 74 -56 62 C F
+    -10 65 M 12 66 38 58 51 40 C 44 62 16 72 -10 65 C F
+    8 104 M 38 112 60 108 78 102 C 58 104 36 106 8 104 C F
+    62 86 M 76 86 88 80 95 73 C 84 80 74 82 62 86 C F
+   16#D9CDBB rgb -26 89 M 4 89 34 74 43 25 C 47 62 24 93 -10 96 C F
+  grestore
+ }
+>> put
+end

@@ -1,0 +1,84 @@
+Avatar begin
+% Cut-paper shadow play on a lamplit screen. Cards fill even-odd, so a subpath inside
+% a shape becomes a real hole. Faces stay dark; eyes, brows and mouth are windows.
+% Copy the helpers into a model to use them there. Leaves and stems wind the same way.
+styles /silhouette <<
+ /ink {16#0A0F16 rgb} /milk {16#FFF0C4 rgb} /amber {16#F3A83E rgb}
+ % A hairline of lamplight leaks round every card before the card itself.
+ /paint {closepath gsave .38 setalpha 16#FFD58A rgb 2.4 S grestore eofill}
+ /elastic .012 /eyeRatio .8 /hatch false
+ /mx {yaw mul add}
+ % x y rx ry angle almond, x y r dot, both append to the current path
+ /almond {
+  matrix currentmatrix 6 1 roll 5 -2 roll translate rotate scale
+  0 -1 M 1 -.35 .8 .45 0 1 C -.8 .45 -1 -.35 0 -1 C closepath setmatrix
+ }
+ /dot {/r_ exch def 2 copy exch r_ add exch M r_ 0 360 arc closepath}
+ % x y size angle curl count bough: a pinnate branch, appended
+ /bough {
+  /count exch def /curl exch def /turnby exch def /size exch def
+  matrix currentmatrix 3 1 roll translate turnby rotate size dup scale
+  count {
+   1.5 0 M 1.3 13 L -1.3 13 L -1.5 0 L closepath
+   8.5 10 3.6 10 -58 almond -8.5 7 3.6 10 58 almond
+   0 12 translate curl rotate .94 dup scale
+  } repeat
+  0 9 3.6 11 0 almond setmatrix
+ }
+ /lanternEye {
+  gsave side 1 scale
+   /eh openEye 12.5 mul def
+   /window {-20 -3 M -10 eh 1.1 mul 7 eh 1.5 mul 22 5 C 11 eh -.75 mul -8 eh -.85 mul -20 -3 C closepath} def
+   openEye .13 gt {
+    milk window gsave fill grestore gsave clip newpath
+     side gx 6.5 mul yaw 1.5 mul sub mul 1 add gy 4.5 mul 1.5 add translate
+     amber 0 0 11 disk ink 0 0 8.8 disk milk 0 0 5.4 gem
+    grestore newpath
+   }{
+    milk -20 -1 M -9 -11 9 -11 22 3 C 9 -6 -8 -6.5 -20 -1 C F
+   } ifelse
+   % lash slits; the turned eye loses its outer wing
+   amber newpath yaw side mul .5 lt {26 9 1.5 5 -58 almond} if
+   /low openEye .13 gt {eh -.62 mul 7 sub}{-14} ifelse def
+   -7 low 1.2 3.4 14 almond 1 low 1.5 sub 1.3 4 -4 almond 9 low 1.2 3.4 -20 almond fill
+   % brow window
+   0 27 raise 10 mul add translate raise -17 mul rotate
+   amber -20 -5 M -8 6 8 8 24 -3 C 10 3.6 -6 1.8 -18.5 -8.6 C F
+  grestore
+ }
+ /lanternMouth {
+  gsave yaw 15 mul mouthY translate
+   /wide 20 1 roundness .5 mul sub mul 1 yaw .16 mul sub mul def
+   /plump 1 roundness .5 mul add def /drop jaw 23 mul def
+   /lc smile 8 mul asym 4 mul sub def /rc smile 8 mul asym 4 mul add def
+   /sag -1.5 smile -4 mul add def
+   /lift_ sag roundness jaw mul 11 mul add def   % the upper lip rises into an O
+   /belly .72 roundness .42 mul add def
+   jaw .03 gt {
+    milk wide neg 2 add lc M wide -.45 mul lift_ wide .45 mul lift_ wide 2 sub rc C
+     wide belly mul sag drop 1.3 mul sub wide belly neg mul sag drop 1.3 mul sub wide neg 2 add lc C F
+    amber 0 sag drop .88 mul sub wide .4 mul drop .11 mul oval
+   } if
+   % tinted gel lips with a dark seam
+   16#E9912F rgb
+   /up lift_ sag sub .8 mul def
+   wide neg lc M wide -.5 mul 3 plump mul up add wide -.3 mul 6.4 plump mul up add 0 3.4 plump mul up add C
+    wide .3 mul 6.4 plump mul up add wide .5 mul 3 plump mul up add wide rc C
+    wide .45 mul lift_ .6 add wide -.45 mul lift_ .6 add wide neg lc C F
+   /base sag 1.6 sub drop 1.24 mul sub def
+   wide neg 2.5 add lc 1.6 sub M
+    wide belly .17 sub mul dup neg base 3 -1 roll base wide 2.5 sub rc 1.6 sub C
+    wide belly .12 sub mul base 7.4 plump mul sub wide belly .12 sub mul neg base 7.4 plump mul sub wide neg 2.5 add lc 1.6 sub C F
+  grestore
+ }
+ % Brass joint pin
+ /pin {gsave translate milk 0 0 3.4 disk 16#A8641F rgb 0 0 2.2 disk milk -.7 .8 .8 disk grestore}
+ % A lamp behind stacked tissue: every sheet a little smaller and warmer.
+ % Flat sheets render several times faster than a radial shading.
+ /lamplight {
+  16#0E4854 rgb -400 -200 800 400 rectfill
+  [16#175A62 256 16#2A6C6B 236 16#4C7E6E 217 16#77906B 199 16#A29D65 182 16#C5A65C 166 16#DDB058 151
+   16#F2C56F 137 16#FBDD9C 125 16#FFE9B8 96] 0 2 18 {2 copy get rgb 1 add 1 index exch get 0 8 3 -1 roll disk} for pop
+ }
+>> put
+end

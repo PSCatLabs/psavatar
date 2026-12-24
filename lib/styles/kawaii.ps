@@ -1,0 +1,83 @@
+Avatar begin
+% Soft goods. Every contour is a thick line tinted from its own fill, features are
+% tiny and low, and the lids are always on the point of closing. Optional model
+% colours /eyeInk /eyeGlow /mouthInk.
+styles /kawaii <<
+ /elastic .05 /eyeRatio .6 /hatch false
+ /tint {currentrgbcolor dup mul .64 mul 3 1 roll dup mul .60 mul 3 1 roll dup mul .72 mul 3 1 roll setrgbcolor}
+ /paint {closepath gsave fill grestore gsave tint 4 S grestore newpath}
+ /unit {dup 0 lt {pop 0} if dup 1 gt {pop 1} if} bind
+ /hue {1 index where {pop pop load exec}{exch pop exec} ifelse} bind
+ /blush { % x y: two-tone cheek with a pair of soft ticks
+  gsave translate 16#FFB3A8 rgb 0 0 15 8.4 oval 16#FF9C98 rgb 0 -1 10.5 5.4 oval
+  16#FFE3DA rgb -5 -2.6 M -3 2.4 L 2.2 S 2 -2.6 M 4 2.4 L 2.2 S grestore
+ }
+ /cloud { % x y size
+  gsave 3 1 roll translate dup scale
+  -26 -9 M -39 -9 -39 9 -25 9 C -23 24 -2 25 3 14 C 14 22 27 13 24 4 C 38 4 38 -9 26 -9 C paint grestore
+ }
+ /drop { % x y size
+  gsave 3 1 roll translate dup scale 0 9 M 3 3 6 0 6 -4 C 6 -11 -6 -11 -6 -4 C -6 0 -3 3 0 9 C paint grestore
+ }
+ /flake { % x y size
+  gsave 3 1 roll translate dup scale 3 {60 rotate 0 -12 M 0 12 L 3 S -4 11 M 0 7 L 4 11 L 2.6 S -4 -11 M 0 -7 L 4 -11 L 2.6 S} repeat grestore
+ }
+ /sunny { % x y size
+  gsave 3 1 roll translate dup scale
+  gsave 10 {36 rotate 0 17 M 0 22 L 4.4 S} repeat grestore
+  newpath 12 0 M 0 0 12 0 360 arc paint grestore
+ }
+ /eye {
+  gsave side 1 scale
+   /joy smile .72 sub 6 mul unit def
+   /wide openEye dup 1.5 gt {pop 1.5} if def
+   /size wide 1.15 gt {wide 1.15 sub .7 mul 1 add}{1} ifelse def
+   /eyeInk {16#5B3350 rgb} hue
+   joy .5 gt {
+    -11 -4 M -6 7 6 7 11 -4 C 4.2 S
+   }{ wide .2 lt {
+    -11 1 M -6 -6 6 -6 11 1 C 4.2 S
+   }{
+    /droop brow 0 lt {brow 2.6 mul 1 add}{smile 0 lt {1 smile sub}{1} ifelse} ifelse def
+    /lidY wide 17 mul 9.5 sub dup 11.5 gt {pop 14} if def
+    gsave size dup scale
+     gsave newpath -16 -16 M -16 lidY droop 4 mul add L 16 lidY droop 4 mul sub L 16 -16 L closepath clip newpath
+      gx 2.6 mul side mul gy 2.2 mul translate
+      0 0 9.2 11.6 oval
+      /eyeGlow {16#A9608E rgb} hue 0 -5.6 6 4.4 oval
+      16#F3B6C8 rgb 0 -8 3.4 1.8 oval
+     grestore
+     gsave newpath -16 -16 M -16 lidY droop 4 mul add L 16 lidY droop 4 mul sub L 16 -16 L closepath clip newpath
+      1 setgray side -3.2 mul lidY 12 gt {4}{lidY 4.4 sub} ifelse 3.3 3.5 oval side 3.6 mul -4 1.5 disk grestore
+    grestore
+    lidY 13 lt {
+     /eyeInk {16#5B3350 rgb} hue
+     -11 lidY droop 2.8 mul 1 sub add M -4 lidY droop add 2.4 add 6 lidY droop sub 2.4 add 13 lidY droop 3.2 mul 1 add sub C 3.8 S
+    } if
+   } ifelse } ifelse
+   0 23 raise 7 mul add translate raise raise 0 lt {-36}{-20} ifelse mul smile 0 lt brow 0 gt and {smile 14 mul add} if rotate
+   gsave .75 setalpha -7 1 M -2 3 3 2 7 -2 C 3.6 S grestore
+  grestore
+ }
+ /lips {
+  gsave yaw 24 mul mouthY translate
+   1 roundness .34 mul sub yaw .08 mul sub 1 scale
+   /half smile 0 gt {smile 2.5 mul 9 add}{9} ifelse jaw 4 mul add def
+   /bend smile 0 lt {smile 5 mul}{smile 3 mul} ifelse def
+   /lc bend asym 2 mul sub def /rc bend asym 2 mul add def
+   /sag bend -1.7 mul .6 sub def
+   jaw .035 gt {
+    /deep jaw 27 mul 2 add bend 0 lt {bend .5 mul sub} if def
+    /arch roundness jaw mul 8 mul def
+    half neg lc M half -.5 mul sag .3 mul arch add half .5 mul sag .3 mul arch add half rc C
+    half 1.1 mul deep -1.12 mul half -1.1 mul deep -1.12 mul half neg lc C closepath
+    gsave /mouthInk {16#A24560 rgb} hue fill grestore
+    gsave clip newpath 16#FF9FA4 rgb 0 deep -.78 mul half .7 mul deep .3 mul oval grestore
+    /eyeInk {16#5B3350 rgb} hue 3.2 S
+   }{
+    /eyeInk {16#5B3350 rgb} hue half neg lc M half -.5 mul sag half .5 mul sag half rc C 3.4 S
+   } ifelse
+  grestore
+ }
+>> put
+end

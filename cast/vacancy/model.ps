@@ -1,0 +1,140 @@
+Avatar begin
+% Dusty Vacancy, an armadillo innkeeper at dusk. The snout is its own cel.
+actors /vacancy <<
+ /faceFrame {yaw 9 mul 0 translate}
+ /prop [0 -112] /compatible << /limited true /print true >>
+ /preferred /limited /bg 16#F79A5B /halo 16#FFE0A0 /trim 16#8E3B4E
+ /sep 26 /eyeY 20 /mouthY -53
+ /ink {16#2E1A2E rgb}
+ /hide {16#BE97A8 rgb} /plate {16#80587A rgb} /scute {16#9C7394 rgb}
+ /snout {16#F2CDBB rgb} /lidTone {16#A67C94 rgb}
+ % Neon tubes on a unit grid, one procedure per letter
+ /tubes [
+  {0 0 M 0 1 L .5 .45 L 1 1 L 1 0 L}
+  {.5 .5 .5 90 450 arc}
+  {0 1 M 1 1 L .5 1 M .5 0 L}
+  {1 1 M 0 1 L 0 0 L 1 0 L 0 .5 M .8 .5 L}
+  {0 1 M 0 0 L 1 0 L}
+ ]
+ /tube { % index lit
+  {[16#FF4F6D 16#FFE3DC]}{[16#5B3A5C 16#80587A]} ifelse /glow exch def
+  /letter tubes 3 -1 roll get def
+  newpath letter glow 0 get rgb .30 S newpath letter glow 1 get rgb .11 S
+ }
+ /saguaro { % x y scale
+  gsave 3 1 roll translate dup scale
+  1 setlinecap
+  0 0 M 0 62 L 13 S -20 44 M -20 25 L 0 20 L 9 S 20 52 M 20 33 L 0 28 L 9 S
+  grestore
+ }
+ /mesa {
+  0 0 M 6 34 L 14 38 L 18 72 L 62 74 L 67 40 L 80 34 L 84 14 L 112 10 L 122 0 L F
+ }
+ /stage {
+  bg rgb -400 -200 800 400 rectfill
+  16#F2774F rgb -400 60 800 140 rectfill
+  16#D9544F rgb -400 118 800 82 rectfill
+  16#F2774F rgb -400 118 M -330 128 -290 128 -230 118 C F 60 118 M 130 130 190 130 250 118 C F
+  16#F79A5B rgb -250 60 M -190 70 -150 70 -80 60 C F 180 60 M 250 72 300 72 380 60 C F
+  halo rgb 0 16 118 disk
+  % One panorama cel, repeated
+  -480 160 480 {gsave -44 translate
+   16#B5485A rgb mesa
+   16#8E3B4E rgb gsave 92 -4 translate .6 .62 scale mesa grestore
+  grestore} for
+  16#6B2D4A rgb -400 -50 800 12 rectfill
+  -430 160 430 {gsave -40 translate
+   16#6B2D4A rgb 0 0 M 0 86 L 4 S -14 76 M 14 76 L 3 S -11 66 M 11 66 L 3 S
+   1.2 setlinewidth 0 76 M 50 58 110 58 160 76 C stroke
+  grestore} for
+  16#E0905A rgb -400 -200 800 162 rectfill
+  16#C9704E rgb -400 -78 M -200 -62 -100 -90 0 -76 C 130 -60 240 -92 400 -74 C 400 -92 L
+   240 -106 130 -78 0 -92 C -120 -104 -220 -78 -400 -94 C F
+  16#2F6B5E rgb 140 -84 1.05 saguaro -262 -96 1.35 saguaro 292 -100 1.5 saguaro
+  16#6B2D4A rgb -200 -112 16 4 oval 214 -98 13 3.4 oval 252 -130 20 5 oval -330 -128 18 4 oval
+  % Half of the sign still works
+  16#4A2140 rgb -129 -90 9 130 rectfill -116 -90 5 130 rectfill
+  gsave -121 82 translate
+   16#4A2140 rgb -19 -52 M -19 62 L 15 62 L 15 -52 L closepath gsave fill grestore gsave 4 S grestore newpath
+   16#2D8C8C rgb -15 -48 26 106 rectfill 16#3B1B38 rgb -13 -46 22 102 rectfill
+   16#FFC44D rgb 15 66 M 34 62 38 44 26 28 C 27 46 20 52 -19 52 C -28 60 -28 68 -22 70 C F
+   0 1 4 {/slot exch def gsave -8.5 34 slot 19.4 mul sub translate 13 dup scale
+     slot slot 1 eq {breath .55 gt}{slot 3 ne} ifelse tube grestore} for
+  grestore
+ }
+ /torso {
+  % Shell
+  plate -108 -186 M -134 -112 -106 -38 -54 -22 C -20 -12 20 -12 54 -22 C 106 -38 134 -112 108 -186 C paint
+  scute -98 -186 M -118 -112 -94 -52 -50 -36 C -20 -28 20 -28 50 -36 C 94 -52 118 -112 98 -186 C F
+  {plate 58 -34 M 96 -62 108 -112 93 -186 C 6 S
+   ink 64 -27 M 106 -58 118 -112 102 -186 C 2.6 S 51 -36 M 86 -64 98 -112 84 -186 C 2.6 S
+   ink 101 -77 M 110 -80 L 2.6 S 106 -104 M 116 -105 L 2.6 S 107 -131 M 117 -131 L 2.6 S 89 -53 M 97 -59 L 2.6 S
+  } both
+  % Camp shirt
+  16#1F8A8A rgb -98 -186 M -104 -130 -84 -100 -40 -84 C 40 -84 L 84 -100 104 -130 98 -186 C paint
+  16#FFF0CF rgb -34 -186 M -34 -84 L 34 -84 L 34 -186 L F
+  ink {34 -96 M 34 -186 L 2.6 S} both
+  {16#FFC44D rgb 40 -98 M 40 -186 L 3 S} both
+  % Key fob on the pocket
+  ink 50 -121 M 82 -121 L 3.4 S
+  16#FFC44D rgb newpath 66 -122 5 0 360 arc 2.8 S
+  gsave 66 -144 translate 8 rotate
+   16#E5463C rgb 0 18 M 15 0 L 0 -18 L -15 0 L paint
+   16#FFF0CF rgb -5 6 M 5 6 L -2 -8 L 3 S
+  grestore
+  % Collar, wide enough to hide the neck at every tilt
+  hide -31 -30 M 31 -30 L 36 -84 L 0 -106 L -36 -84 L paint
+  {16#1F8A8A rgb 40 -58 M 62 -84 L 44 -116 L 4 -96 L 26 -72 L paint
+   16#FFC44D rgb 57 -86 M 43 -108 L 14 -95 L 2.4 S} both
+  ink -5 -108 M -3 -150 -9 -166 -8 -186 C 3.4 S 5 -108 M 3 -150 9 -166 8 -186 C 3.4 S
+  16#E9E2D4 rgb 0 -112 13 15 oval ink newpath 0 -112 14 0 360 arc 3.2 S
+  16#35B8B0 rgb 0 -112 8.5 10 oval 16#BFF0E2 rgb -3 -107 2.6 disk
+ }
+ /eye {
+  brightEye
+  % Bushy brows, highest at the bridge, so he always looks sorry about the plumbing
+  gsave 0 28 raise 9 mul add translate side 1 scale
+   raise 0 lt {raise -32 mul}{smile 0 lt {smile raise mul 30 mul}{0} ifelse} ifelse 7 sub rotate
+   16#FFF0CF rgb -15 -2 M -19 7 -7 14 1 11 C 8 12 18 7 21 -2 C 15 1 L 11 -3 L 5 0 L -1 -4 L -6 0 L paint
+  grestore
+ }
+ /muzzle {
+  /mx yaw 29 mul def /chin jaw 17 mul def
+  snout mx .7 mul 13 sub 20 M mx 17 sub -2 mx 32 sub -14 mx 34 sub -46 C
+   mx 35 sub -74 chin sub mx 20 sub -88 chin sub mx -88 chin sub C
+   mx 20 add -88 chin sub mx 35 add -74 chin sub mx 34 add -46 C
+   mx 32 add -14 mx 17 add -2 mx .7 mul 13 add 20 C paint
+    % Armour runs down the bridge, plate by plate
+  /bx yaw 17 mul def
+  /visor {bx 11 sub 44 M bx 7 sub 30 bx 7 sub 16 mx 8 sub 2 C mx 7 sub -7 mx 7 add -7 mx 8 add 2 C
+   bx 7 add 16 bx 7 add 30 bx 11 add 44 C} def
+  plate visor bx 11 add 49 L bx 11 sub 49 L F ink visor 3.6 S
+  scute bx .9 mul 41 6 4.6 oval bx 28 5 4.2 oval bx .6 mul mx .4 mul add 15.5 5 4 oval mx .9 mul 4 4.6 3.4 oval
+  gsave mx -24 translate
+   16#E58D95 rgb -13 2 M -13 12 13 12 13 2 C 13 -6 6 -10 0 -10 C -6 -10 -13 -6 -13 2 C paint
+   ink -5 -2 2.2 2.8 oval 5 -2 2.2 2.8 oval 16#FFD9D2 rgb -4 6 4 1.8 oval
+  grestore
+ }
+ /head {
+  gsave yaw -9 mul 0 translate
+  {gsave 1 yaw side mul .14 mul sub .9 mul 1 scale
+   hide 20 78 M 14 116 26 148 46 151 C
+   side 0 lt {55 150 62 143 66 134 C 53 128 L 69 117 L 70 98 64 78 52 62 C}{72 150 78 104 52 62 C} ifelse paint
+   16#E58D95 rgb 32 84 M 26 116 34 136 43 139 C 57 130 58 104 48 74 C F
+  grestore} both
+  grestore
+  /px yaw 17 mul def
+  hide -66 40 M -66 88 -36 100 0 100 C 36 100 66 88 66 40 C
+   66 8 58 -34 px 34 add -58 C px 18 add -76 px 18 sub -76 px 34 sub -58 C -58 -34 -66 8 -66 40 C paint
+  % Bony forehead shield
+  plate -70 26 M -74 88 -42 112 0 112 C 42 112 74 88 70 26 C
+   62 44 50 53 36 50 C px 22 add 49 px 15 add 48 px 11 add 44 C px 11 sub 44 L
+   px 15 sub 48 px 22 sub 49 -36 50 C -50 53 -62 44 -70 26 C paint
+  scute
+  [[0 52 9 6][-24 63 9 6][24 63 9 6][0 69 10 6][-49 60 7 6][49 60 7 6][-19 80 9 6][19 80 9 6][-41 77 7 6][41 77 7 6][0 87 10 5][-28 95 8 4.4][28 95 8 4.4][0 102 9 3]]
+  {aload pop 4 2 roll exch yaw -.13 mul 1 add mul px .55 mul add exch 4 2 roll oval} forall
+  gsave faceFrame pair grestore
+  muzzle lips
+ }
+>> put
+end

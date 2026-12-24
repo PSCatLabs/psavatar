@@ -16,6 +16,11 @@ pub struct Descriptor {
     pub provenance: String,
     pub preview: String,
     pub tags: Vec<String>,
+    /// Picker heading and period label. Older packages omit both.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub collection: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub era: Option<String>,
     pub dependencies: Vec<String>,
     pub preferred: String,
     pub styles: Vec<String>,
@@ -46,6 +51,43 @@ pub struct Profile {
     pub intent: String,
     pub persona: String,
     pub script: String,
+    /// Tape speed applied to the shared voices, 0.75 deep to 1.35 small.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pitch: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub personality: Option<Personality>,
+}
+
+/// The conversational part of GamingDen's persona contract, as data.
+#[derive(Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields, rename_all = "camelCase")]
+pub struct Personality {
+    pub bio: String,
+    pub speech_style: String,
+    pub traits: Traits,
+    pub lines: Lines,
+    pub max_words: u8,
+    pub topics_avoid: Vec<String>,
+}
+
+#[derive(Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Traits {
+    pub warmth: f64,
+    pub mischief: f64,
+    pub patience: f64,
+    pub talkativeness: f64,
+    pub competitiveness: f64,
+}
+
+#[derive(Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields, rename_all = "camelCase")]
+pub struct Lines {
+    pub greet_new: Vec<String>,
+    pub thinking: Vec<String>,
+    pub idle: Vec<String>,
+    pub farewell: Vec<String>,
+    pub fallback: Vec<String>,
 }
 
 pub fn identifier(id: &str) -> bool {
@@ -85,7 +127,12 @@ impl Descriptor {
             [&self.name, &self.role, &self.description, &self.provenance]
                 .into_iter()
                 .all(|s| label(s))
-                && self.tags.iter().all(|s| label(s)),
+                && self
+                    .tags
+                    .iter()
+                    .chain(&self.collection)
+                    .chain(&self.era)
+                    .all(|s| label(s)),
             "invalid display metadata"
         );
         check_ids(&self.styles)?;
@@ -179,6 +226,54 @@ impl Profile {
                 && self.script.matches("{word}").count() == 1,
             "invalid persona or script"
         );
+        ensure!(
+            self.pitch.is_none_or(|p| (0.75..=1.35).contains(&p)),
+            "invalid pitch"
+        );
+        self.personality.as_ref().map_or(Ok(()), |p| p.validate())
+    }
+}
+
+/// Local synthesis reads these lines aloud, so they stay short and plain.
+fn spoken(line: &str) -> bool {
+    label(line) && line.is_ascii() && line.split_whitespace().count() <= 18
+}
+
+impl Personality {
+    pub fn validate(&self) -> Result<()> {
+        ensure!(
+            label(&self.bio)
+                && label(&self.speech_style)
+                && self.topics_avoid.iter().all(|s| label(s)),
+            "invalid biography or speech style"
+        );
+        let t = &self.traits;
+        ensure!(
+            [
+                t.warmth,
+                t.mischief,
+                t.patience,
+                t.talkativeness,
+                t.competitiveness
+            ]
+            .iter()
+            .all(|v| (0.0..=1.).contains(v)),
+            "invalid traits"
+        );
+        ensure!((8..=45).contains(&self.max_words), "invalid word limit");
+        let l = &self.lines;
+        for (name, lines) in [
+            ("greetNew", &l.greet_new),
+            ("thinking", &l.thinking),
+            ("idle", &l.idle),
+            ("farewell", &l.farewell),
+            ("fallback", &l.fallback),
+        ] {
+            ensure!(
+                (1..=12).contains(&lines.len()) && lines.iter().all(|s| spoken(s)),
+                "invalid {name} lines"
+            );
+        }
         Ok(())
     }
 }

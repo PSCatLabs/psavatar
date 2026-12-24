@@ -34,6 +34,89 @@ fn data_only_validation() -> Result<()> {
     let mut p: Profile = serde_json::from_str(include_str!("../cast/companion/profile.json"))?;
     p.voice = "unknown".into();
     assert!(p.validate().is_err());
+    let profile = serde_json::to_value(entry.live.as_ref().unwrap())?;
+    for (path, value) in [
+        ("/pitch", json!(2)),
+        ("/personality/bio", json!(" ")),
+        ("/personality/traits/warmth", json!(1.2)),
+        ("/personality/maxWords", json!(200)),
+        ("/personality/lines/idle", json!([])),
+        ("/personality/lines/greetNew/0", json!("caf\u{e9}")),
+        ("/personality/lines/greetNew/0", json!("word ".repeat(19))),
+    ] {
+        let mut data = profile.clone();
+        data["pitch"] = json!(1);
+        *data.pointer_mut(path).unwrap() = value;
+        assert!(
+            serde_json::from_value::<Profile>(data)?.validate().is_err(),
+            "{path}"
+        );
+    }
+    Ok(())
+}
+
+#[test]
+fn a_cast_worth_browsing() -> Result<()> {
+    let live: Vec<_> = catalog().iter().filter(|e| e.live.is_some()).collect();
+    let mut names = std::collections::HashSet::new();
+    let mut lines = std::collections::HashSet::new();
+    for e in &live {
+        let (d, profile) = (&e.descriptor, e.live.as_ref().unwrap());
+        assert!(names.insert(&d.name), "two characters named {}", d.name);
+        assert!(e.preview.starts_with(b"\x89PNG"));
+        assert!(e.matches(&[d.name.as_str()]));
+        assert!(!e.matches(&[d.name.as_str(), "no such term"]));
+        let prompt = voice::instructions(profile);
+        assert!(prompt.contains(&profile.persona) && prompt.contains("Plain text only."));
+        // The alternate catalog check gives Pebble a minimal version 1 profile.
+        let Some(p) = &profile.personality else {
+            assert_eq!(d.id, "pebble");
+            continue;
+        };
+        assert!(d.collection.is_some() && d.era.is_some() && d.motion.is_some());
+        assert!(prompt.contains(&p.bio) && prompt.contains(&p.speech_style));
+        for line in p.lines.greet_new.iter().chain(&p.lines.fallback) {
+            assert!(lines.insert(line), "{} repeats {line:?}", d.id);
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn authored_lines_answer_without_a_model() -> Result<()> {
+    use psavatar::voice::{Conversation, Greeting, Job, Script};
+    let actor = Actor::Companion;
+    let profile = actor.profile()?;
+    let lines = &profile.personality.as_ref().unwrap().lines;
+    let say = |turn, text: &str, history: &[(String, String)]| {
+        let job = Job {
+            dir: Path::new("."),
+            actor,
+            turn,
+        };
+        Script.reply(&job, text, history)
+    };
+    for turn in 0..9 {
+        let job = Job {
+            dir: Path::new("."),
+            actor,
+            turn,
+        };
+        assert!(
+            lines
+                .greet_new
+                .contains(&Greeting.reply(&job, "Hello", &[])?)
+        );
+        assert!(lines.greet_new.contains(&say(turn, "Hi, Pip!", &[])?));
+        assert!(lines.farewell.contains(&say(turn, "Goodbye", &[])?));
+        let first = say(turn, "Tell me about lanterns", &[])?;
+        assert_eq!(first, profile.script.replace("{word}", "lanterns"));
+        // Later turns alternate the authored fallbacks with the echoed word.
+        let second = say(turn, "And boats?", &[("lanterns".into(), first.clone())])?;
+        assert!(lines.fallback.contains(&second));
+        let third = say(turn, "And boats?", &[("boats".into(), second)])?;
+        assert!(third.contains("boats"));
+    }
     Ok(())
 }
 

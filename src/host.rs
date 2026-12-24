@@ -22,14 +22,38 @@ pub extern "C" fn avatar_reset(turn: u64) {
 
 #[unsafe(no_mangle)]
 extern "C" fn avatar_catalog() -> *mut c_char {
+    #[derive(Serialize)]
+    struct Card<'a> {
+        #[serde(flatten)]
+        descriptor: &'a package::Descriptor,
+        personality: Option<&'a package::Personality>,
+    }
     let live: Vec<_> = catalog()
         .iter()
-        .filter(|e| e.live.is_some())
-        .map(|e| &e.descriptor)
+        .filter_map(|e| {
+            Some(Card {
+                descriptor: &e.descriptor,
+                personality: e.live.as_ref()?.personality.as_ref(),
+            })
+        })
         .collect();
     CString::new(serde_json::to_string(&live).unwrap_or_default())
         .unwrap_or_default()
         .into_raw()
+}
+
+// Static PNG bytes. The caller never frees them.
+#[unsafe(no_mangle)]
+unsafe extern "C" fn avatar_preview(id: *const c_char, length: *mut usize) -> *const u8 {
+    let found = unsafe { string(id) }.and_then(|id| Actor::parse(&id));
+    match found {
+        Ok(actor) if !length.is_null() => {
+            let png = actor.entry().preview;
+            unsafe { *length = png.len() };
+            png.as_ptr()
+        }
+        _ => std::ptr::null(),
+    }
 }
 
 fn live_actor(id: &str) -> Result<Actor> {
@@ -51,6 +75,7 @@ unsafe extern "C" fn avatar_reply(
     path: *const c_char,
     input: *const c_char,
     history: *const c_char,
+    greeting: bool,
 ) -> *mut c_char {
     let result = std::panic::catch_unwind(|| -> Result<String> {
         let path = unsafe { string(path)? };
@@ -60,7 +85,9 @@ unsafe extern "C" fn avatar_reply(
             turn,
         };
         let history: Vec<(String, String)> = serde_json::from_str(&unsafe { string(history)? })?;
-        let provider: &dyn Conversation = if std::env::var_os("PSAVATAR_URL").is_some() {
+        let provider: &dyn Conversation = if greeting {
+            &Greeting
+        } else if std::env::var_os("PSAVATAR_URL").is_some() {
             &Endpoint
         } else {
             &Script

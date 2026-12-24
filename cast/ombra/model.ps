@@ -1,0 +1,101 @@
+Avatar begin
+% Ombra, a shadow-theatre seer: ink-dark cards, a comb of moon phases, a lamp behind.
+actors /ombra <<
+ styles /silhouette get {} forall
+ /faceFrame {yaw 11 mul 0 translate}
+ /prop [0 -134] /compatible << /silhouette true >>
+ /preferred /silhouette /bg 16#0F4A55 /halo 16#F7C062 /trim 16#FFF0C4
+ /sep 24 /eyeY 6 /mouthY -47
+ /face {16#153440 rgb} /veil {16#1D5B63 rgb}
+ /stage {
+  lamplight
+  % distant paper: hills and pale ferns
+  16#1B5F66 rgb
+   -400 -200 M -400 -64 L -330 -20 -270 -92 -196 -92 C -120 -92 -80 -128 0 -128 C
+    80 -128 120 -92 196 -92 C 270 -92 330 -20 400 -64 C 400 -200 L F
+   {newpath 168 -150 1.5 -14 -4 14 bough 262 -140 1.9 -4 4 13 bough 345 -150 1.7 8 3 14 bough fill} both
+  % near paper: an arbour cut from one sheet
+  {16#0C2A33 rgb newpath
+   400 -200 M 400 -96 L 340 -118 300 -150 214 -152 C 180 -153 150 -170 140 -200 C closepath
+   178 -160 1.35 18 5 12 bough 232 -156 2.1 -10 5 15 bough 330 -130 2.2 10 6 15 bough
+   392 204 1.9 118 6 13 bough 300 204 1.5 150 -6 10 bough 214 206 1.15 128 8 10 bough 400 60 1.7 72 7 10 bough
+   fill
+   16#CF9A44 rgb newpath
+    196 -166 4 dot 222 -164 5 dot 250 -164 4 dot 278 -158 6 dot 308 -146 5 dot 336 -136 6 dot 366 -124 5 dot
+    236 -182 3 8 90 almond 270 -180 3 9 86 almond 308 -170 3 9 76 almond 344 -158 3 9 74 almond fill} both
+ }
+ /torso {
+  % fan collar, a paler card behind the neck
+  veil newpath 0 -150 M -60 -150 L -112 -112 L
+   -120 -96 -118 -84 -108 -78 C -112 -66 -104 -54 -92 -54 C -90 -42 -78 -36 -66 -42 C
+   -50 -70 -30 -88 0 -92 C 30 -88 50 -70 66 -42 C 78 -36 90 -42 92 -54 C 104 -54 112 -66 108 -78 C
+   118 -84 120 -96 112 -112 C 60 -150 L closepath
+   [-1 1] {/s exch def
+    s 72 mul -54 3 9 s 34 mul almond s 86 mul -68 3.2 10 s 48 mul almond s 95 mul -86 3.2 10 s 62 mul almond s 98 mul -104 2.8 8 s 74 mul almond
+    s 58 mul -72 2 dot s 70 mul -84 2 dot s 78 mul -98 2 dot} forall
+  paint
+  % lamplight behind the lace, then neck and shoulders
+  amber -20 -118 M -60 -118 L -118 -150 L -128 -200 L 128 -200 L 118 -150 L 60 -118 L 20 -118 L F
+  ink newpath -15 -40 M -15 -86 L -20 -112 -60 -112 -92 -126 C -118 -138 -130 -162 -136 -200 C
+   136 -200 L 130 -162 118 -138 92 -126 C 60 -112 20 -112 15 -86 C 15 -40 L closepath
+   % lace yoke
+   [-1 1] {/s exch def
+    [[30 -123 -76][50 -128 -70][70 -136 -62][88 -148 -50][101 -164 -36]] {aload pop /a exch def /y exch def /x exch def
+     s x mul y 2.8 7.6 s a mul almond} forall
+    [[40 -137][60 -143][78 -154][91 -169][21 -132]] {aload pop /y exch def s mul y 1.9 dot} forall
+    [[30 -152 -72][50 -160 -62][67 -173 -48]] {aload pop /a exch def /y exch def /x exch def
+     s x mul y 3.4 9 s a mul almond} forall
+   } forall
+  paint
+  % moon pendant on a thread of light
+  amber -14 -94 M -10 -112 -4 -118 0 -121 C 4 -118 10 -112 14 -94 C 1.4 S
+  milk 0 -134 12 disk ink 4.5 -131 9.6 disk amber 0 -152 4.5 gem 0 -146.5 1.2 disk
+  -104 -140 pin 104 -140 pin
+ }
+ /eye {lanternEye}
+ /head {
+  % comb of moon phases
+  gsave yaw -7 mul 38 translate
+   ink newpath 0 15 180 {/a exch def a cos 84 mul a sin 84 mul 10 dot} for fill
+   newpath 30 -46 M 60 -46 84 -30 86 0 C 0 0 86 0 180 arc -84 -30 -60 -46 -30 -46 C closepath
+    18 24 162 {/a exch def a cos 69 mul a sin 69 mul 7.6 dot} for
+    30 24 150 {/a exch def a cos 70 mul a sin 70 mul 1.8 7 a 90 sub almond} for
+    7.5 15 172.5 {/a exch def a cos 84 mul a sin 84 mul 1.9 dot} for
+   paint
+   newpath 0 15 180 {/a exch def a cos 86 mul a sin 86 mul 2 dot} for milk fill
+   % phases wax and wane from left to right
+   ink newpath [[162 -5][138 -3][114 0][66 0][42 3][18 5]] {aload pop /slide exch def /a exch def
+    slide 0 ne {a cos 69 mul slide add a sin 69 mul 7.4 dot} if} forall fill
+   milk 0 69 5.5 gem
+  grestore
+  % tendrils fall behind the cheeks
+  ink {gsave yaw side mul -5 mul 0 translate
+   46 -14 M 60 -40 58 -66 78 -68 C 93 -68 94 -49 81 -48 C 73 -48 72 -58 79 -59 C 4.6 S
+   grestore} both
+  % hair, one dark card combed from a centre parting
+  ink newpath 0 -62 M -66 -62 -70 4 -64 34 C -58 74 -34 91 0 91 C 34 91 58 74 64 34 C 70 4 66 -62 0 -62 C paint
+  gsave .75 setalpha amber yaw 7 mul 0 translate
+   {6 84 M 34 78 56 56 60 22 C 53 52 34 73 6 84 C closepath 12 74 M 34 65 50 48 55 22 C 47 44 32 62 12 74 C fill} both
+  grestore
+  % crescent earrings swing from the shadow
+  {gsave 59 yaw side 1 eq {13}{4} ifelse mul sub -26 translate
+    ink 0 4 M 0 -8 L 1.6 S 0 -17 10 disk 0 -33 3 disk 0 -26 M 0 -31 L 1.6 S
+    milk 0 -17 7 disk ink 2.6 -15 5.8 disk grestore} both
+  gsave faceFrame
+   /chin jaw -13 mul def
+   face newpath 0 64 M 22 52 48 42 52 1 mx 12 C
+    50 1 mx 2 52 5 mx -12 45 6 mx -28 C
+    38 5 mx -50 20 -82 chin add 2 7 mx -84 chin add C
+    -19 7 mx -84 chin add -38 -52 -46 -28 C -53 -10 -52 42 0 64 C paint
+   pair
+   % moonlight along one side of the nose
+   amber 5 10 mx 6 M 5.5 11.5 mx -8 10 12.5 mx -17 8.5 11 mx -23 C 7 9 mx -26 2 9 mx -25 -2 8 mx -24 C
+    7 9 mx -22 9 8 mx -17 5 10 mx 4 C F
+   % third eye, a new moon; tears of lace on the cheeks
+   milk yaw 9 mul 41 6.6 disk face yaw 9 mul 2 add 43 5.6 disk
+   amber newpath {34 yaw side mul 5 mul sub -21 1.5 dot 40 yaw side mul 6 mul sub -15 1.2 dot 28 yaw side mul 4 mul sub -26 1.2 dot fill} both
+   lanternMouth
+  grestore
+ }
+>> put
+end

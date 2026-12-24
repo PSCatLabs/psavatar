@@ -1,0 +1,169 @@
+Avatar begin
+% Lady Barometer, weather hero of four city blocks: thunderhead bouffant, anemometer pin,
+% stationary-front trim and a brass dial whose needle follows her mood
+actors /barometer <<
+ /faceFrame {yaw 10 mul 0 translate 1 yaw .06 mul sub 1 scale}
+ /prop [0 -133] /compatible << /benday true /print true >>
+ /preferred /benday /bg 16#58B9D6 /halo 16#FFD23C /trim 16#1B1430
+ /sep 29 /eyeY 8 /mouthY -47
+ /ink {16#15111F rgb} /paper {16#FFF4DA rgb}
+ /skin {16#DE9A68 rgb} /flush {16#BE5236 rgb}
+ /suit {16#16807C rgb} /deep {16#0B4A52 rgb} /slicker {16#F47C2C rgb} /brass {16#E9B23A rgb} /sheen {16#4C7FD0 rgb}
+ % Engraved stand-ins for styles without a dot screen
+ /screen {
+   7 dict begin pop /p exch def /h exch def /w exch def /y0 exch def /x0 exch def newpath
+   x0 h sub p 1.1 mul x0 w add {dup y0 M h add y0 h add L} for 1.2 S end}
+ /fadeScreen {pop screen}
+ /feather {8 {pop} repeat}
+ /ticks {/n exch def /len exch def /r1 exch def 0 1 n 1 sub {
+    gsave 270 n 1 sub div mul 135 sub rotate 0 r1 M 0 r1 len sub L 1.6 S grestore} for}
+ /stage {
+  16#6CC5DB rgb -400 -200 800 400 rectfill
+  16#2E8FC0 rgb -400 -60 285 260 18 7.6 1.8 fadeScreen 110 -60 290 260 18 7.6 1.8 fadeScreen
+  % burst panel
+  gsave 0 10 translate
+   ink newpath 0 1 43 {/k exch def /r k 2 mod 0 eq {k 4 mod 0 eq {222}{190} ifelse}{146} ifelse def
+     k 360 mul 44 div dup cos r mul 1.12 mul exch sin r mul k 0 eq {M}{L} ifelse} for closepath gsave 6 S grestore
+   16#FFD23C rgb fill
+   16#FFF0A8 rgb newpath 0 0 118 0 360 arc fill
+   16#FFF0A8 rgb newpath 0 6 359 {dup cos 125 mul 5.6 add 1 index sin 125 mul M dup cos 125 mul exch sin 125 mul 5.6 0 360 arc closepath} for
+   3 6 359 {dup cos 135 mul 4 add 1 index sin 135 mul M dup cos 135 mul exch sin 135 mul 4 0 360 arc closepath} for
+   0 6 359 {dup cos 144 mul 2.2 add 1 index sin 144 mul M dup cos 144 mul exch sin 144 mul 2.2 0 360 arc closepath} for fill
+  grestore
+  % one personal storm cloud on the left, sunshine on the right
+  ink [[-304 122 46] [-254 134 48] [-210 116 34] [-350 126 50] [-280 92 34] [-236 90 30] [-190 98 22]] {aload pop disk} forall
+  16#7488B4 rgb [[-306 129 38] [-256 142 40] [-212 122 27] [-352 134 42]] {aload pop disk} forall
+  ink -352 100 -196 100 13 8 26 6 feather
+  paper [[-306 46] [-284 58] [-262 40] [-240 52] [-218 38] [-292 12] [-268 0] [-246 14] [-314 -14]]
+   {aload pop M -8 -20 rlineto} forall 3.4 S
+  % four city blocks
+  16#C8326B rgb -400 -190 M -400 -72 L -350 -72 L -350 -36 L -300 -36 L -300 -88 L -262 -88 L -262 -22 L -244 -8 L -226 -22 L
+   -226 -96 L -180 -96 L -180 -60 L -138 -60 L -138 -190 L F
+  138 -190 M 138 -84 L 176 -84 L 176 -44 L 214 -44 L 214 -92 L 246 -92 L 246 -20 L 290 -20 L 290 -70 L 336 -70 L 336 -40 L 400 -40 L 400 -190 L F
+  ink -400 -190 M -400 -112 L -372 -112 L -372 -92 L -330 -92 L -330 -120 L -284 -120 L -284 -68 L -250 -68 L -250 -128 L -206 -128 L
+   -206 -104 L -166 -104 L -166 -132 L -130 -132 L 130 -132 L 130 -110 L 168 -110 L 168 -128 L 204 -128 L 204 -76 L 240 -76 L 240 -116 L
+   296 -116 L 296 -96 L 340 -96 L 340 -124 L 400 -124 L 400 -190 L F
+  16#FFD23C rgb [[-364 -108] [-350 -108] [-350 -124] [-278 -84] [-264 -84] [-278 -102] [-264 -138] [-196 -120] [-182 -136] [-320 -140] [-392 -132]
+   [210 -92] [224 -92] [224 -110] [210 -144] [308 -112] [322 -112] [322 -128] [156 -126] [254 -132] [268 -132] [356 -140] [378 -140]]
+   {aload pop 6 9 rectfill} forall
+  % drifting fair weather on the sunny side
+  ink [[222 106 18] [246 122 26] [274 114 23] [296 104 16]] {aload pop disk} forall 222 88 74 20 rectfill
+  paper [[222 106 14.6] [246 122 22.6] [274 114 19.6] [296 104 12.6]] {aload pop disk} forall 222 91.4 74 18 rectfill
+ }
+ /torso {
+  suit -140 -186 M -138 -128 -112 -106 -58 -94 C 58 -94 L 112 -106 138 -128 140 -186 C paint
+  gsave newpath -140 -186 M -138 -128 -112 -106 -58 -94 C 58 -94 L 112 -106 138 -128 140 -186 C closepath clip newpath
+   deep
+   gsave newpath -144 -186 M -144 -90 L -70 -94 L -84 -130 -70 -150 -62 -186 C closepath clip newpath -142 -186 80 92 10 3 screen grestore
+   gsave newpath 144 -186 M 144 -90 L 80 -100 L 92 -130 84 -150 74 -186 C closepath clip newpath 76 -186 68 92 10 3 screen grestore
+   ink -98 -182 M -96 -160 -100 -146 -108 -132 C -88 -146 -86 -164 -88 -182 C F
+   98 -182 M 98 -160 102 -146 110 -132 C 88 -146 86 -164 88 -182 C F
+  grestore
+  % neck
+  skin -27 -40 M -28 -100 L 28 -100 L 27 -40 L paint
+  gsave newpath -27 -102 54 62 rectclip newpath
+   ink -30 -40 M -30 -84 L -10 -96 14 -92 30 -72 C 30 -40 L F
+   -20 -88 26 -78 8 -6 -14 2.2 feather
+  grestore
+  % storm collar and yoke
+  slicker -34 -66 M -66 -76 -84 -92 -92 -106 C -62 -130 L -36 -146 -14 -153 0 -154 C
+   14 -153 36 -146 62 -130 C 92 -106 L 84 -92 66 -76 34 -66 C 30 -92 16 -104 0 -110 C -16 -104 -30 -92 -34 -66 C paint
+  gsave ink -34 -68 M -30 -94 -16 -106 0 -112 C 16 -106 30 -94 34 -68 C 5 S grestore
+  % stationary front: cold triangles and warm domes, stitched on the collar
+  {[[86 -110.8 38.6 0][68 -125.2 38.6 1][53 -134.5 26.5 0][36 -143 26.5 1]] {
+    gsave aload pop /dome exch def 3 1 roll translate rotate
+     dome 1 eq {16#C32B35 rgb newpath 0 2 8 0 180 arc}{16#1D5FA8 rgb -8.5 2 M 0 16 L 8.5 2 L} ifelse
+     closepath gsave fill grestore ink 1.8 S
+    grestore} forall} both
+  % the dial. Fair weather or foul depends on her.
+  gsave 0 -133 translate
+   ink 1.5 -2 27 disk 0 0 26 disk brass 0 0 23.6 disk ink 0 0 18.6 disk paper 0 0 17 disk
+   16#E94B35 rgb newpath 0 0 14 150 200 arc 0 0 10 200 150 arcn fill
+   16#2E8FC0 rgb newpath 0 0 14 -20 30 arc 0 0 10 30 -20 arcn fill
+   ink 16 4 9 ticks
+   gsave smile -78 mul jaw 14 mul add rotate -2.6 -5 M 0 14 L 2.6 -5 L F grestore
+   brass 0 0 3 disk ink 0 0 3 0 360 newpath arc 1 S
+   paper newpath 0 0 21.4 110 150 arc 2 S
+  grestore
+ }
+ /domino {
+   -56 16 M -50 28 -26 30 -8 20 C -3 17 3 17 8 20 C 26 30 50 28 56 16 C 60 20 63 24 67 27 C
+   66 10 58 -10 36 -12 C 20 -13 10 -5 0 -4 C -10 -5 -20 -13 -36 -12 C -58 -10 -68 10 -69 28 C -64 25 -60 21 -56 16 C closepath}
+ /eye {
+  gsave side 1 scale
+   /eh openEye 11.5 mul def
+   eh 1.6 gt {
+    paper -17 -2 M -9 eh 1.15 mul 6 eh 1.45 mul 18 4 C 10 eh -.95 mul -7 eh -.95 mul -17 -2 C
+    closepath gsave fill grestore gsave clip newpath
+    side gx 5.5 mul yaw 2 mul sub mul gy 4 mul 1.5 add translate
+    ink 0 0 9.6 disk 16#8C4A20 rgb 0 -1 7 disk 16#C87A34 rgb 0 -3.6 5 3 oval ink 0 0 4.6 disk
+    1 setgray side -3 mul 4 3 disk 3 side mul -3.4 1.3 disk
+    grestore newpath
+   } if
+   ink -19 -4 M -8 eh 1.65 mul 6 eh 1.75 mul 21 9 C 29 13 L 24 6 21 3 17 1 C
+   8 eh 1.05 mul 1 sub -7 eh .95 mul 1 sub -19 -4 C F
+   eh 1.6 le {-21 -1 M -9 -9 10 -10 24 0 C 4 S -8 -7 M -11 -12 L 2 S 14 -6 M 19 -11 L 2 S} if
+   eh 4 gt {-9 eh -.72 mul M -1 eh -.95 mul 7 eh -.8 mul 13 eh -.4 mul C 1.8 S} if
+   % brow: one loaded stroke
+   0 raise 10 mul 29 add translate raise dup 0 lt {-16}{-7} ifelse mul rotate
+   -21 -7 M -14 4 4 11 27 0 C 27 -2 L 8 3 -6 0 -18 -10 C F
+  grestore
+ }
+ /skull {-63 24 M -63 100 63 100 65 34 C 65 22 yaw -5 mul 63 add 14 yaw -4 mul 63 add 6 C
+   yaw 65 add -8 yaw 2 mul 64 add -22 yaw 3 mul 56 add -38 C
+   yaw 7 mul 46 add -58 yaw 20 mul 29 add -74 yaw 21 mul 17 add -81 C
+   yaw 22 mul 9 add -88 yaw 22 mul 9 sub -88 yaw 20 mul 18 sub -80 C
+   yaw 14 mul 40 sub -66 -61 -36 -63 24 C closepath}
+ /head {
+  % anemometer pin, turning as she thinks
+  gsave yaw -6 mul 0 translate
+   gsave 34 112 translate -14 rotate
+    ink 0 -10 M 0 27 L 4.6 S brass 0 -10 M 0 26 L 1.8 S
+    0 27 translate
+    /spin breath 40 mul gx 35 mul add def
+    [0 120 240] {spin add dup cos 23 mul exch sin 8 mul
+     2 copy 0 0 M L gsave ink 3.6 S grestore
+     gsave translate ink 0 0 8 disk 16#E94B35 rgb 0 0 5.8 disk paper -1.6 1.8 1.8 disk grestore} forall
+    ink 0 0 5 disk brass 0 0 3 disk
+   grestore
+   % thunderhead bouffant
+   ink [[-70 -46 25] [-90 -14 25] [-92 24 27] [-78 62 30] [-46 92 32] [-4 106 32] [40 96 32] [74 66 30] [90 28 27] [88 -12 25] [70 -46 25]]
+    {aload pop disk} forall 0 30 88 74 oval -58 -24 26 disk 60 -24 20 disk
+   sheen [[-70 -46 19] [-90 -14 19] [-92 24 21] [-78 62 24] [-46 92 26] [-4 106 26] [40 96 26] [74 66 24] [90 28 21] [88 -12 19]]
+    {aload pop newpath 100 178 arc 3 S} forall
+  grestore
+  gsave faceFrame
+  skin skull paint
+  gsave skull clip newpath
+   % one crescent of dots down the shaded side, a blush on the cheeks
+   gsave newpath 70 40 M 36 20 yaw 24 mul 40 add -40 yaw 26 mul 6 add -90 C 80 -90 L closepath clip newpath
+    flush 14 -92 62 132 7 2.1 screen grestore
+   gsave newpath yaw 6 mul 40 sub -26 15 0 360 arc clip newpath flush yaw 6 mul 56 sub -42 32 32 6 1.5 screen grestore
+   ink -68 90 M 68 90 L 68 58 L 40 60 8 58 -14 62 C -34 58 -54 34 -58 -10 C -70 0 L F
+   -14 60 50 58 9 2 -12 2 feather
+   -56 34 -58 2 5 9 -5 2 feather
+  grestore ink skull 2.6 S
+  suit domino paint
+  gsave domino clip newpath 16#2FA79B rgb -80 14 160 20 6 1.7 screen grestore
+  ink domino 2.4 S
+  pair
+  % nose and cheek plane
+  gsave yaw 21 mul 0 translate
+   ink yaw 4 mul 2 add -8 M yaw 6 mul 8 add -16 yaw 6 mul 11 add -21 yaw 6 mul 9 add -25 C yaw 4 mul 4 add -29 -2 -28 -7 -25 C
+   -2 -26 2 -26 yaw 4 mul 4 add -24 C yaw 4 mul 6 add -21 yaw 3 mul 5 add -14 yaw 4 mul 2 add -8 C F
+  grestore
+  lips
+  grestore
+  % front hair: a cold front rolling in over the brow
+  gsave yaw 4 mul 0 translate
+  ink -72 -6 M -82 40 -70 84 -34 92 C 0 106 52 102 70 66 C 76 50 74 30 68 10 C
+    66 34 60 50 48 58 C 40 48 32 48 26 56 C 14 44 0 46 -6 56 C -18 46 -32 48 -36 56 C -52 44 -58 20 -60 0 C F
+  sheen -58 34 M -54 60 -42 74 -22 80 C -36 68 -46 54 -58 34 C F
+   -12 72 M -4 84 12 90 28 86 C 14 84 4 78 -2 68 C F
+   36 70 M 46 74 56 68 60 56 C 54 64 46 68 38 66 C F
+  grestore
+  % barometric-isobar earrings
+  {gsave 68 yaw side mul 5 mul add -36 translate ink 0 0 9 disk brass 0 0 6.6 disk ink 0 0 3.4 disk paper 0 0 1.6 disk grestore} both
+ }
+>> put
+end

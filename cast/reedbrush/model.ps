@@ -1,0 +1,184 @@
+Avatar begin
+% Old Reedbrush, a crane who writes. His bill is the mouth: two mandibles hinged at
+% one gape, foreshortened in front and drawn long when he turns.
+actors /reedbrush <<
+ /faceFrame {yaw 8 mul 0 translate}
+ /prop [0 -126] /compatible << /inkwash true >>
+ /preferred /inkwash /bg 16#F5EDDC /halo 16#E9DEC8 /trim 16#B9B1A4
+ /sep 23 /eyeY 21 /mouthY -24
+ /bill {16#A79E84 rgb} /billDark {16#857C66 rgb} /robe {16#E7DECB rgb}
+ % Strokes that never change are written once, at load
+ styles /inkwash get begin
+ /reedsGrey {
+   [-236 -200 -240 -130 -226 -60 -196 -4] 5 3.4 .6 0 sweep
+   [-300 -200 -296 -140 -306 -90 -330 -44] 4.6 3 .6 0 sweep
+   [-228 -96 -206 -72 -176 -70 -146 -92] 1 7 .6 .5 sweep
+ } written
+ /reedsBlack {
+   [-262 -204 -262 -120 -270 -30 -292 48] 7 4.4 .8 0 sweep
+   [-204 -204 -196 -150 -190 -100 -172 -50] 6 3.6 .6 0 sweep
+   [-265 -92 -286 -58 -318 -52 -352 -78] 1.4 11 .6 .7 sweep
+   [-267 -52 -248 -18 -222 -12 -192 -34] 1.2 10 .6 .8 sweep
+   [-193 -128 -174 -100 -150 -98 -126 -118] 1 7.6 .5 .6 sweep
+   [-200 -160 -224 -136 -250 -140 -272 -162] 1 7 .5 .5 sweep
+   [-292 46 -297 58 -304 68 -314 76] 2 8 1 0 sweep
+   [-172 -51 -168 -40 -160 -30 -150 -25] 1.6 7 1 0 sweep
+ } written
+ /farCranes {
+   [212 92 222 104 230 100 236 94] .6 2.8 .6 0 sweep [236 94 244 102 254 104 264 96] .6 2.8 .4 0 sweep
+   [262 116 269 124 275 121 279 117] .5 2 .5 0 sweep [279 117 285 122 292 124 299 118] .5 2 .3 0 sweep
+ } written
+ /carving {
+   [128 -166 129 -160 129 -153 127 -147] 1.6 1.8 1.4 0 sweep [129 -156 132 -152 135 -151 139 -153] .8 2.4 .8 0 sweep
+   [132 -166 136 -160 139 -168 144 -162] 1.2 2 1.2 0 sweep
+ } written
+ /sleeves {
+   [-33 -93 -64 -108 -110 -124 -106 -206] 2 13 9 0 sweep
+   [35 -93 66 -106 112 -122 105 -206] 2 9 12 0 sweep
+   % Folded wings: black plumes laid over the sleeve
+   [-88 -138 -84 -160 -80 -180 -82 -206] 2 9 7 0 sweep
+   [-72 -146 -66 -164 -62 -184 -64 -206] 1.6 8 6 0 sweep
+   [88 -136 84 -160 78 -180 80 -206] 2 9 7 0 sweep
+   [72 -142 66 -164 60 -184 62 -206] 1.6 8 6 0 sweep
+ } written
+ /folds {
+   [46 -128 44 -156 40 -180 42 -206] 1 5 4 0 sweep [-50 -130 -48 -146 -46 -160 -48 -176] 1 4 .8 .6 sweep
+ } written
+ /crest {
+   [6 60 -30 78 -74 66 -98 28] 9 13 .8 .9 sweep
+    [16 62 -22 100 -76 98 -106 66] 6 11 .6 .8 sweep
+    [-26 46 -52 48 -70 32 -78 2] 6 10 .6 .7 sweep
+ } written
+ /plume {
+   [20 56 12 90 -10 100 -34 92] 5 9 .6 .7 sweep
+ } written
+ end
+ /vista {
+  % Two ranges, one of them mostly forgotten
+  newpath 160 -112 M 192 -70 214 -56 236 -30 C 250 -12 262 -10 276 -28 C 300 -56 330 -48 352 -30 C 370 -14 386 -20 400 -26 C
+   400 -112 L closepath 16#DAD2C4 mist
+  newpath -400 -116 M -400 34 L -376 58 -352 50 -332 82 C -318 108 -304 112 -290 88 C -272 58 -254 72 -236 48 C
+   -212 18 -186 24 -160 -4 C -138 -26 -106 -60 -76 -116 C closepath 16#D8D0C1 mist
+  newpath -400 -152 M -400 -30 L -370 -14 -350 -22 -322 2 C -304 18 -288 8 -270 -10 C -246 -34 -220 -30 -190 -58 C
+   -166 -78 -140 -106 -118 -152 C closepath 16#BFB7A8 mist
+  % Reeds, written from the root up
+  16#8E877C rgb newpath reedsGrey fill
+  ink newpath reedsBlack fill
+  % Far cranes, three thoughts wide
+  halfInk newpath farCranes fill
+  % A little carved mark: a reed, a wave and a full stop
+  gsave 8 25 translate
+  cinnabar newpath 122 -170 M 146 -170 L 149 -168 L 148 -145 L 146 -143 L 123 -144 L 121 -147 L closepath fill
+  16#F9EBDA rgb newpath carving
+   144 -149.4 M 142.4 -149.4 1.6 0 360 arc closepath fill
+  grestore
+ }
+ /torso {
+  % The long dark throat drops into a pale robe
+  ink -10 -58 M -16 -76 -17 -96 -30 -116 C 30 -116 L 17 -96 16 -76 10 -58 C F
+  bone -104 -204 M -106 -160 -92 -128 -62 -112 C -48 -105 -36 -100 -25 -90 C -14 -112 10 -126 25 -90 C
+   36 -100 48 -105 62 -112 C 92 -128 106 -160 104 -204 C F
+  robe 104 -204 M 106 -160 92 -128 62 -112 C 52 -108 46 -106 40 -102 C 56 -132 40 -170 8 -204 C F
+   -104 -204 M -106 -170 -96 -140 -78 -122 C -84 -150 -76 -180 -70 -204 C F
+  % Neckbands, his left side folded over his right
+  halfInk -28 -87 M -34 -92 L -26 -124 -10 -148 8 -166 C 20 -156 L 2 -138 -12 -116 -28 -87 C F
+  ink 28 -86 M 36 -92 L 26 -134 -10 -172 -48 -206 C -68 -206 L -24 -164 8 -132 28 -86 C F
+  gsave .55 setalpha paleInk 31 -97 M 20 -134 -14 -168 -50 -203 C 1 S grestore
+  % Shoulders in two breaths of the brush
+  ink newpath sleeves fill
+  paleInk newpath folds fill
+ }
+ /eye {
+  gsave side 1 scale
+   /open1 openEye 1 gt {1}{openEye} ifelse def
+   /eh openEye 7.6 mul def /cheek smile 0 gt {smile .5 mul}{0} ifelse def
+   /top eh 1.4 mul 1 open1 sub 5 mul sub def /low eh -.95 1 cheek sub mul mul def
+   % A breath of grey sits the eye in its socket
+   yaw side mul .4 lt {gsave .3 setalpha paleInk 1 -1 15 11 oval grestore} if
+   eh 1.6 gt {
+    bone -10 -1 M -6 top 5 top 1 add 11 1 C 7 low -6 low -10 -1 C closepath gsave fill grestore
+    gsave clip newpath
+     side gx 3.6 mul yaw 1.2 mul sub mul gy 2.8 mul .4 add translate
+     16#7A5B3C rgb 0 0 6.6 disk ink 0 .4 4.6 disk bone side -2 mul 2.6 1.7 disk
+    grestore newpath
+   } if
+   ink newpath [-12 -2 -6 top .6 add 5 top 1.6 add 14 2.6] 1.2 3.8 1.4 0 sweep fill
+   % Scholar's brows, long enough to dip in the well
+   0 raise 9 mul 15 add translate brow brow 0 lt {-16}{smile 0 lt {-26}{-6} ifelse} ifelse mul rotate
+   newpath yaw side mul .5 gt {[-17 -4 -9 6 1 8 9 0] 2 6 .8 .3}{[-11 -2 2 9 20 9 37 -20] 2.2 7.4 .8 .8} ifelse sweep fill
+  grestore
+ }
+ % One set of joints drives both views, so the bill never leaves the face.
+ /hinge {
+  /pinch 1 roundness .34 mul sub def /long 1 roundness .13 mul sub def
+  /tx yaw 21 mul def /ty 13 def
+  /lx yaw 27 mul 17 pinch mul sub def /ly smile 4.5 mul asym 2.5 mul sub 13 sub def
+  /rx yaw 25 mul 17 pinch mul add def /ry smile 4.5 mul asym 2.5 mul add 13 sub yaw 7 mul add def
+  /ux yaw 106 long mul mul def /uy yaw 24 mul 51 long mul sub jaw 9 yaw 4 mul sub mul add def
+  /dx yaw 100 jaw 14 mul sub long mul mul def /dy yaw 20 jaw 3 mul add mul 47 sub jaw 27 mul sub def
+  /kx rx def /ky ry yaw 9 mul add def
+  /gapeW jaw 3 mul 1 yaw sub mul def
+ }
+ /beak {
+  hinge
+  % Lower mandible, then the warm dark inside it
+  billDark lx gapeW sub ly M
+   lx gapeW sub yaw 16 mul add ly 10 sub jaw 7 mul sub  dx 6 sub yaw 28 mul sub dy 7 add yaw 1 mul add  dx dy C
+   dx 6 add yaw 30 mul sub dy 7 add yaw 8 mul add  rx gapeW add yaw 8 mul add ry 10 sub jaw 7 mul 1 yaw sub mul sub  rx gapeW add ry C paint
+  jaw .035 gt {
+   ink lx ly 1 sub M
+    lx yaw 16 mul add 4 add ly 7 sub jaw 4 mul sub  dx 3 sub yaw 28 mul sub dy 13 add yaw 5 mul sub  dx yaw 7 mul sub dy 8 add yaw 4 mul sub C
+    dx 3 add yaw 30 mul sub dy 13 add yaw 6 mul add  rx yaw 8 mul add 4 sub ry 7 sub jaw 4 mul sub  rx ry 1 sub C F
+   % A slim tongue, for the difficult consonants
+   16#B98B7C rgb lx 6 add ly 6 sub M
+    lx yaw 24 mul add 7 add ly 12 sub jaw 6 mul sub  dx 3.4 sub yaw 40 mul sub dy 20 add  dx yaw 22 mul sub dy 13 add yaw 2 mul sub C
+    dx 3.4 add yaw 32 mul sub dy 21 add yaw 5 mul add  rx 6 sub ry 12 sub  rx 6 sub ry 6 sub C F
+  } if
+  % Upper mandible
+  bill tx ty M tx 9 add ty 4 sub  kx 1 add yaw 9 mul sub ky 9 add yaw 5 mul sub  kx ky C
+   kx 3 sub yaw 23 mul add ky 12 sub yaw 2 mul add  ux 5 add yaw 31 mul sub uy 16 add yaw 2 mul sub  ux uy C
+   ux 5 sub yaw 24 mul sub uy 16 add yaw 10 mul sub  lx yaw 18 mul add 3 add ly 12 sub yaw 9 mul add  lx ly C
+   lx 1 sub ly 9 add tx 9 sub ty 4 sub tx ty C paint
+  % Light along the ridge, nostril, and the line that says what he thinks
+  gsave .6 setalpha 16#D9D1B8 rgb newpath
+   [tx 1 sub ty 6 sub  tx yaw 14 mul add 2 sub ty 16 sub  ux yaw 40 mul sub 1 sub uy 22 add yaw 7 mul sub  ux yaw 16 mul sub uy 9 add yaw 4 mul sub] 1 5 .8 0 sweep fill grestore
+  ink newpath
+   [tx yaw 13 mul add 5 yaw 5 mul sub sub -2 yaw 1 mul sub  tx yaw 18 mul add 5 yaw 5 mul sub sub -6 tx yaw 22 mul add 4 sub -8 tx yaw 27 mul add 4 sub -11] .8 2.6 .6 0 sweep
+   yaw .5 lt {[tx 5 add -2 tx 5 add -6 tx 4 add -8 tx 4 add -11] .8 2.6 .6 0 sweep} if
+   [lx 5 add ly 3 sub lx 1 sub ly 1 sub lx 5 sub ly smile 3 mul add lx 9 sub ly smile 9 mul add] 2.4 3 .5 0 sweep
+   yaw .6 lt {[rx 5 sub ry 3 sub rx 1 add ry 1 sub rx 5 add ry smile 3 mul add rx 9 add ry smile 9 mul add] 2.4 3 .5 0 sweep} if
+   fill
+ }
+ /head {
+  gsave yaw -5 mul 0 translate
+   % Crest gathered in a knot and pinned with a spare brush
+   ink newpath crest fill
+   gsave 6 -16 translate
+   16#CDB98C rgb -70 70 M 44 98 L 43 102.4 L -71 74.4 L closepath gsave fill grestore ink 1.6 nib
+   ink newpath -38 77 M -39 82.6 L -5 86 M -6 91 L 1.6 S
+   halfInk 43 96.6 M 52 99 L 51 105 L 42 103.4 L F
+   ink 51 97.6 M 62 97 72 103 84 113 C 70 113 58 109 50 105.8 C F
+   grestore
+   % One plume holds the brush in place
+   ink newpath plume fill
+  grestore
+  % Throat, painted wet so it meets the robe at any tilt
+  ink yaw 9 mul 30 sub -14 M yaw 6 mul 26 sub -42 -16 -56 -15.6 -72 C -14 -88 14 -88 15.6 -72 C 16 -56 yaw 8 mul 24 add -42 yaw 8 mul 28 add -14 C F
+  % Head: bare paper inside one long contour
+  bone yaw 3 mul 48 sub 16 M -48 48 -30 67 yaw 4 mul 67 C 30 67 yaw 2 mul 48 add 46 yaw 2 mul 48 add 16 C
+   yaw 3 mul 47 add -10 yaw 11 mul 27 add yaw 12 mul 40 sub yaw 10 mul yaw 14 mul 43 sub C
+   yaw 1 mul 27 sub yaw 12 mul 40 sub yaw 3 mul 47 sub -10 yaw 3 mul 48 sub 16 C paint
+  gsave .5 setalpha paleInk yaw 3 mul 45 sub 6 M -42 -16 -26 yaw 12 mul 38 sub yaw 10 mul yaw 14 mul 40 sub C yaw 8 mul 27 add yaw 12 mul 37 sub yaw 3 mul 43 add -12 yaw 2 mul 45 add 4 C
+   36 -14 20 -26 yaw 10 mul yaw 6 mul 28 sub C -20 -26 -36 -12 yaw 3 mul 45 sub 6 C F grestore
+  % Vermilion crown
+  cinnabar yaw 8 mul 25 sub 53 M yaw 8 mul 18 sub 66 yaw 7 mul 9 sub 71 yaw 8 mul 71 C
+   yaw 7 mul 11 add 71 yaw 6 mul 21 add 65 yaw 5 mul 26 add 52 C
+   yaw 9 mul 17 add 50 yaw 12 mul 8 add 44 yaw 14 mul 34 C
+   yaw 12 mul 8 sub 44 yaw 10 mul 16 sub 51 yaw 8 mul 25 sub 53 C F
+  gsave .55 setalpha 16#8E2415 rgb newpath [yaw 6 mul 20 add 56 yaw 8 mul 14 add 50 yaw 11 mul 8 add 45 yaw 13 mul 1 add 37] 1 5 .6 .6 sweep fill
+   .6 setalpha 16#F08A66 rgb newpath [yaw 8 mul 16 sub 58 yaw 8 mul 11 sub 65 yaw 8 mul 4 sub 67 yaw 8 mul 3 add 67] .8 3 .5 0 sweep fill grestore
+  gsave faceFrame pair grestore
+  beak
+ }
+>> put
+end

@@ -27,7 +27,8 @@ fn entry(id: &str, public: bool) -> Result<String> {
         !public || d.profile.is_some(),
         "public movie needs a live profile"
     );
-    checked(&format!("{dir}/preview.png"))?;
+    let preview = format!("{dir}/preview.png");
+    checked(&preview)?;
     let profile = if d.profile.is_some() {
         let path = format!("{dir}/profile.json");
         serde_json::from_str::<Profile>(&read(&path)?)?.validate()?;
@@ -52,7 +53,7 @@ fn entry(id: &str, public: bool) -> Result<String> {
         "load.ps must match declared imports\n{loader}"
     );
     Ok(format!(
-        "Entry::new(resource!({descriptor:?}), {profile}, &[{sources}]),\n"
+        "Entry::new(resource!({descriptor:?}), {profile}, &[{sources}], image!({preview:?})),\n"
     ))
 }
 

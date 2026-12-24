@@ -9,21 +9,53 @@ pub struct Entry {
     pub live: Option<Profile>,
     #[serde(skip)]
     pub(crate) modules: &'static [&'static str],
+    /// The reviewed 192-pixel portrait, embedded with the sources.
+    #[serde(skip)]
+    pub preview: &'static [u8],
 }
 
 impl Entry {
-    fn new(descriptor: &str, profile: Option<&str>, modules: &'static [&'static str]) -> Self {
+    fn new(
+        descriptor: &str,
+        profile: Option<&str>,
+        modules: &'static [&'static str],
+        preview: &'static [u8],
+    ) -> Self {
         Self {
             descriptor: serde_json::from_str(descriptor).expect("build checked descriptor"),
             live: profile.map(|s| serde_json::from_str(s).expect("build checked profile")),
             modules,
+            preview,
         }
+    }
+
+    /// Every term must match some display field, ignoring case.
+    pub fn matches<S: AsRef<str>>(&self, terms: &[S]) -> bool {
+        let d = &self.descriptor;
+        let fields: Vec<String> = [&d.id, &d.name, &d.role, &d.description]
+            .into_iter()
+            .chain(&d.collection)
+            .chain(&d.era)
+            .chain(&d.tags)
+            .chain(&d.styles)
+            .chain(d.controls.keys())
+            .map(|s| s.to_lowercase())
+            .collect();
+        terms.iter().all(|term| {
+            let term = term.as_ref().to_lowercase();
+            fields.iter().any(|f| f.contains(&term))
+        })
     }
 }
 
 macro_rules! resource {
     ($path:literal) => {
         include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/", $path))
+    };
+}
+macro_rules! image {
+    ($path:literal) => {
+        include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"), "/", $path))
     };
 }
 

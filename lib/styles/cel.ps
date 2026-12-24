@@ -1,0 +1,86 @@
+Avatar begin
+% Inked and painted cel over a soft gouache backdrop. The contour is drawn with a tilted
+% flat nib, so it swells and thins with direction. cel paints a shape in three tones.
+% Models using celEye supply /lidTone and /lidEdge. Copy helpers to use them elsewhere.
+styles /cel <<
+ /ink {16#1C1226 rgb} /milk {16#FFF6E0 rgb}
+ /nib {gsave 38 rotate 1 .4 scale setlinewidth stroke grestore} % width nib, keeps the path
+ /paint {closepath gsave fill grestore ink 4.8 nib newpath}
+ /elastic .06 /eyeRatio 1.1 /hatch false
+ /mx {yaw mul add}
+ /ellipse {matrix currentmatrix 5 1 roll 4 2 roll translate scale newpath 0 0 1 0 360 arc closepath setmatrix}
+ % {closed path} base shade rim cel: rim up and left, form shadow down and right
+ /cel {
+  /rim_ exch def /shade_ exch def /base_ exch def /form_ exch def
+  newpath form_ rim_ rgb gsave fill grestore
+  gsave clip newpath
+   2.4 -2.8 translate form_ shade_ rgb gsave fill grestore clip newpath
+   -10 10.5 translate form_ base_ rgb fill
+  grestore
+  newpath form_ ink 4.8 nib newpath
+ }
+ /celEye {
+  gsave
+   /tall openEye dup 1.55 gt {pop 1.55} if dup .82 lt {pop .82} if 22 mul def
+   /capY openEye tall 22 div div dup 1 gt {pop 1} if 2.1 mul 1 sub tall mul def
+   gsave 0 0 18 tall ellipse
+    gsave milk fill grestore gsave clip newpath
+     16#CFC0DC rgb 0 tall 1 sub 20 7 oval
+     gsave gx 7 mul yaw 2 mul sub gy 7 mul translate
+      ink 0 0 11 13.5 oval 16#B5642A rgb 0 -.6 9.2 11.4 oval 16#F2B14B rgb 1.4 -5 6.4 6 oval
+      ink 0 0 5.8 7.8 oval 1 setgray -3.8 5 3.4 disk 4 -4.6 1.5 disk
+     grestore
+     % slanted upper lid follows the brow
+     /slant side raise mul 11 mul def
+     capY tall 1 sub lt {
+      lidTone rgb -20 capY slant add M 0 capY 6 add 0 capY 6 add 20 capY slant sub C 22 40 L -22 40 L closepath
+      gsave fill grestore lidEdge rgb 2.4 S
+     } if
+     % cheek pushing up
+     smile .4 gt {lidTone rgb 0 tall neg 15 sub smile 12 mul add 26 13 oval} if
+    grestore
+    ink 4.4 nib newpath
+   grestore
+   openEye .16 lt {
+    lidEdge rgb -15 -5 M -8 -13 8 -13 15 -5 C 2.6 S
+   }{
+    ink side 17 mul 7 M side 21 mul 9 side 25 mul 12 side 28 mul 17 C side 22 mul 17 side 18 mul 15 side 14 mul 13 C F
+   } ifelse
+  grestore
+ }
+ /celMouth {
+  gsave yaw 24 mul mouthY translate
+   /wide 27 1 roundness .52 mul sub mul 1 yaw .16 mul sub mul def
+   /drop jaw 31 mul def
+   /lc smile 9 mul asym 4 mul sub def /rc smile 9 mul asym 4 mul add def
+   /top smile 0 lt {smile -9 mul 3 sub}{-4 smile 3 mul sub} ifelse roundness jaw mul 9 mul add def
+   /upper {wide neg lc M wide -.5 mul top wide .5 mul top wide rc C} def
+   jaw .035 gt {
+    /open_ {upper wide top drop 1.38 mul sub wide neg top drop 1.38 mul sub wide neg lc C closepath} def
+    16#5E1730 rgb newpath open_ gsave fill grestore
+    gsave clip newpath
+     16#D9566A rgb 2 top drop 1.02 mul sub wide .72 mul drop .5 mul oval
+     16#F48A8C rgb -2 top drop .98 mul sub wide .5 mul drop .33 mul oval
+     milk wide neg 30 M wide neg lc 3 sub L wide -.5 mul top drop .22 mul 3 add sub
+      wide .5 mul top drop .22 mul 3 add sub wide rc 3 sub C wide 30 L F
+    grestore
+    newpath open_ ink 4.2 nib newpath
+   }{newpath upper ink 4.6 nib newpath} ifelse
+  grestore
+ }
+ % x y r glow: a lamp halo in the current colour
+ /glow {gsave .1 setalpha 4 {3 copy disk .7 mul} repeat pop pop pop grestore}
+ % Sky wash laid in narrow strips, which is far cheaper than a shading
+ /duskwash {
+  0 1 39 {
+   /k exch def /t k 39 div def
+   t .42 lt {/u t .42 div def [.13 .13 .34][.42 .24 .50]}{
+    t .74 lt {/u t .42 sub .32 div def [.42 .24 .50][.88 .45 .46]}
+     {/u t .74 sub .26 div def [.88 .45 .46][.99 .77 .48]} ifelse} ifelse
+   /to_ exch def /from_ exch def
+   0 1 2 {/n exch def from_ n get 1 u sub mul to_ n get u mul add} for setrgbcolor
+   -400 200 k 1 add 9 mul sub 800 k 39 eq {-60}{12} ifelse rectfill % generous overlap hides the seams
+  } for
+ }
+>> put
+end

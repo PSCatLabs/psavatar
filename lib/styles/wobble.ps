@@ -1,0 +1,162 @@
+Avatar begin
+% Off-beat late-night cartoon line. Every contour is resampled, shaken by two sine tremors and
+% inked at an uneven weight. The tremor steps with breath, so a living pose boils slightly.
+% Wearers supply the integers /lidTone /bagTone /browTone /irisTone and /bulge, the [left right] eye radii.
+styles /wobble <<
+ /wobbleWalk { % current path, points wstep apart -> arrays wx wy, count wn, signed area
+  currentflat 2.5 setflat flattenpath setflat
+  /wx 300 array def /wy 300 array def /wn 0 def /acc 0 def /area 0 def
+  /emit {wn 300 lt {wy wn 3 -1 roll put wx wn 3 -1 roll put /wn wn 1 add def}{pop pop} ifelse} def
+  /leg {
+   /ny exch def /nx exch def /dx nx px sub def /dy ny py sub def
+   /area px ny mul nx py mul sub area add def
+   /len dx dup mul dy dup mul add sqrt def
+   len 0 gt {
+    /at wstep acc sub def
+    {at len gt {exit} if at len div dup dx mul px add exch dy mul py add emit /at at wstep add def} loop
+    /acc len at sub wstep add def
+   } if
+   /px nx def /py ny def
+  } def
+  {/py exch def /px exch def /mx px def /my py def px py emit}
+  {leg} {6 {pop} repeat} {mx my leg} pathforall
+  newpath
+ }
+ /wobbleEdge { % closed? -> arrays ax ay (outside) bx by (inside), using wstep heavy shake boil
+  /shut exch def /phase boil def
+  /ax wn array def /ay wn array def /bx wn array def /by wn array def
+  /hand area 0 lt {-1}{1} ifelse def
+  0 1 wn 1 sub {
+   /i exch def /s i wstep mul def
+   /p shut {i wn 1 sub add wn mod}{i 1 sub dup 0 lt {pop 0} if} ifelse def
+   /q shut {i 1 add wn mod}{i 1 add dup wn ge {pop wn 1 sub} if} ifelse def
+   /tx wx q get wx p get sub def /ty wy q get wy p get sub def
+   /tl tx dup mul ty dup mul add sqrt .01 add hand mul def
+   /ux ty tl div def /uy tx tl div neg def
+   /near i wn 1 sub i sub 2 copy gt {exch} if pop def
+   /o s 9.3 mul phase add sin .8 mul s 24 mul phase sub sin .45 mul add shake mul
+      near 3 lt {near 3 div mul} if def
+   /half s 5.1 mul phase add 40 add sin .42 mul 1 add heavy mul
+      shut not {near 5 div .25 add dup 1 gt {pop 1} if mul} if def
+   ax i wx i get ux o half add mul add put ay i wy i get uy o half add mul add put
+   bx i wx i get ux o half sub mul add put by i wy i get uy o half sub mul add put
+  } for
+ }
+ /wobbleLoop { % xs ys: append a smooth closed loop through the midpoints
+  /ys exch def /xs exch def
+  /cx xs wn 1 sub get def /cy ys wn 1 sub get def
+  /ex cx xs 0 get add 2 div def /ey cy ys 0 get add 2 div def ex ey M
+  0 1 wn 1 sub {
+   /i exch def /cx xs i get def /cy ys i get def /q i 1 add wn mod def
+   /fx cx xs q get add 2 div def /fy cy ys q get add 2 div def
+   ex cx dup add add 3 div ey cy dup add add 3 div fx cx dup add add 3 div fy cy dup add add 3 div fx fy C
+   /ex fx def /ey fy def
+  } for closepath
+ }
+ /elastic .06 /eyeRatio 1.05 /hatch false
+ /ink {16#2B1230 rgb}
+ /heavy 1.55 /shake 1 /wstep 8.2
+ /boil {breath 2 mul round 57 mul}
+ /paint {
+  closepath currentrgbcolor 3 array astore /hue exch def
+  16 dict begin
+   wobbleWalk wn 5 gt {
+    true wobbleEdge
+    ink newpath ax ay wobbleLoop fill
+    hue aload pop setrgbcolor bx by wobbleLoop fill
+   } if
+  end newpath
+ }
+ % Open path to a tapering, shivering pen line in the current colour
+ /scrawl {
+  /heavy exch def
+  20 dict begin
+   /wstep 6 def wobbleWalk wn 3 gt {
+    false wobbleEdge newpath
+    ax 0 get ay 0 get M 1 1 wn 1 sub {dup ax exch get exch ay exch get L} for
+    wn 1 sub -1 0 {dup bx exch get exch by exch get L} for closepath fill
+   } if
+  end newpath
+ }
+ % x y w h count: a scatter of dry, split bristle marks in the current colour
+ /drybrush {
+  /marks exch def /bh exch def /bw exch def /by0 exch def /bx0 exch def
+  newpath
+  0 1 marks 1 sub {
+   /i exch def
+   /mx i 197 mul 31 add 503 mod 503 div bw mul bx0 add def
+   /my i 89 mul i dup mul 7 mul add 397 mod 397 div bh mul by0 add def
+   /ml i 53 mul 101 mod .55 mul 14 add def /mt i 7 mod .22 mul .5 add def
+   mx my M ml .3 mul mt ml .7 mul mt .4 mul ml mt 2 mul rlineto pop pop rlineto
+   ml -.35 mul mt -2.3 mul rlineto closepath
+  } for fill
+ }
+ /eye {
+  gsave
+   /slot side 0 lt {0}{1} ifelse def /r bulge slot get def
+   /open openEye 1.12 div dup 1.25 gt {pop 1.25} if def
+   % ball
+   16#F6EBC0 rgb newpath 0 0 r 0 360 arc paint
+   gsave newpath 0 0 r 1.6 sub 0 360 arc clip newpath
+    16#E9B7A2 rgb newpath 0 0 r .5 add 0 360 arc side r mul -.16 mul r .1 mul r .93 mul 360 0 arcn fill
+    % veins creep in from the outer corner
+    16#C8465A rgb gsave side r 21 div mul r 21 div scale
+     21 -3 M 16 -2 L 14 -5 L 10 -4 L .95 S 16 -2 M 13 1 L 1 S
+     18 -11 M 13 -10 L 11 -13 L 7 -12 L .9 S 20 7 M 15 6 L 13 9 L .9 S grestore
+    % small nervous pupil
+    gsave gx r .42 mul mul yaw r .13 mul mul sub gy r .38 mul mul translate
+     irisTone rgb 0 0 r .37 mul disk
+     ink 0 0 r .37 mul 0 360 newpath arc 1.3 S
+     ink 0 0 r .37 mul openEye 1.2 gt {.42}{.56} ifelse mul disk
+     1 1 .92 setrgbcolor r -.13 mul r .14 mul r .1 mul disk
+    grestore
+    % upper lid, then the exhausted lower one
+    /capY open 1.36 mul .36 sub r mul def
+    /cup blink .9 gt {capY r .3 mul add}{r -1 openEye .35 mul add mul dup capY 1 sub gt {pop capY 1 sub} if} ifelse def
+    % the upper lid slants with the brow
+    /slant raise r .34 mul mul side mul def /capL capY slant add def /capR capY slant sub def
+    lidTone rgb r -1.2 mul capL M r -.4 mul capL r .13 mul add r .4 mul capR r .13 mul add r 1.2 mul capR C
+     r 1.2 mul r 1.3 mul L r -1.2 mul r 1.3 mul L F
+    ink r -1.1 mul capL M r -.4 mul capL r .13 mul add r .4 mul capR r .13 mul add r 1.1 mul capR C 1.4 scrawl
+    lidTone rgb r -1.2 mul cup M r -.4 mul cup r .22 mul sub r .4 mul cup r .22 mul sub r 1.2 mul cup C
+     r 1.2 mul r -1.3 mul L r -1.2 mul r -1.3 mul L F
+    ink r -1.1 mul cup M r -.4 mul cup r .22 mul sub r .4 mul cup r .22 mul sub r 1.1 mul cup C 1 scrawl
+   grestore
+   % bags
+   bagTone rgb
+   r -.82 mul r -.86 mul M r -.4 mul r -1.28 mul r .4 mul r -1.28 mul r .82 mul r -.86 mul C
+   r .5 mul r -1.62 mul r -.5 mul r -1.62 mul r -.82 mul r -.86 mul C F
+   ink r -.7 mul r -1.2 mul M r -.3 mul r -1.52 mul r .3 mul r -1.52 mul r .7 mul r -1.2 mul C .9 scrawl
+   % a brow with nothing to hold on to
+   0 r 8 add raise 9 mul add translate side 1 scale 1.25 dup scale raise -29 mul 7 sub rotate
+   browTone rgb -15 -4 M -15 3 -6 8 3 7 C 10 6 16 3 17 -3 C 11 0 6 1 1 1 C -5 1 -10 -2 -15 -4 C paint
+  grestore
+ }
+ /lips {
+  gsave
+   yaw 17 mul mouthY translate
+   1 roundness .52 mul sub yaw .2 mul sub 1 scale
+   /corn smile 13 mul def /drop jaw 27 mul def
+   /lc corn asym 5 mul sub def /rc corn asym 5 mul add def
+   % The closed line trembles harder as the mood drops
+   /dither 1.2 smile sub 1.3 mul def
+   /top {-42 lc M -30 lc .35 mul dither add -22 lc .1 mul dither sub -12 dither neg C
+    -4 dither 6 dither neg 14 dither .4 mul C 24 rc .12 mul dither add 32 rc .4 mul dither sub 42 rc C} def
+   jaw .035 gt {
+    ink top 30 -9 drop 1.25 mul sub -30 -9 drop 1.25 mul sub -42 lc C closepath
+    gsave fill grestore
+    gsave clip newpath
+     16#6B1F3F rgb 0 -4 drop .8 mul sub 27 drop .62 mul oval
+     16#E07C86 rgb 0 -5 drop sub 19 drop .42 mul oval
+     16#F3E6B4 rgb -26 5 M -26 -4 L -17 -5 L -16 -3 L -8 -4 L -7 -6 L 2 -5 L 3 -3 L 12 -4 L 12 -5 L 20 -4 L 21 6 L F
+     ink -16.5 6 M -16.5 -4 L .9 S -7.5 6 M -7.5 -5 L .9 S 2.5 6 M 2.5 -4 L .9 S 12 6 M 12 -4 L .9 S
+    grestore newpath
+    ink top 1.5 scrawl
+    ink -42 lc M -30 -9 drop 1.25 mul sub 30 -9 drop 1.25 mul sub 42 rc C 1.5 scrawl
+   }{ink top 1.75 scrawl} ifelse
+   ink -46 lc 4 add M -44 lc 1 add -42 lc 2 sub -41 lc 5 sub C 1.2 scrawl
+   46 rc 4 add M 44 rc 1 add 42 rc 2 sub 41 rc 5 sub C 1.2 scrawl
+  grestore
+ }
+>> put
+end

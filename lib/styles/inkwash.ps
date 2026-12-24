@@ -1,0 +1,87 @@
+Avatar begin
+% Brush and ink on warm paper. Contours come from an oval nib, so a line swells
+% and thins as it turns. Loose strokes are filled shapes with split, dry ends.
+% A model may add /vista for its own scene in front of the mist.
+styles /inkwash <<
+ /elastic 0 /eyeRatio .6 /hatch false
+ /ink {16#26211F rgb} /paper {16#F5EDDC rgb} /bone {16#FFFBF0 rgb}
+ /halfInk {16#6E6861 rgb} /paleInk {16#B9B1A4 rgb} /cinnabar {16#C8391F rgb}
+ /nib { % width -> strokes the current path with a slanted oval brush
+  gsave /girth exch def 38 rotate 1 .34 scale girth setlinewidth stroke grestore newpath
+ }
+ /paint {closepath gsave fill grestore ink 3.6 nib}
+ /onCurve { % t -> loads px py, unit normal nx ny and half width hw of the current stroke
+  /t exch def /m 1 t sub def
+  /a0 m m mul m mul def /a1 m m mul t mul 3 mul def /a2 m t mul t mul 3 mul def /a3 t t mul t mul def
+  /px spine 0 get a0 mul spine 2 get a1 mul add spine 4 get a2 mul add spine 6 get a3 mul add def
+  /py spine 1 get a0 mul spine 3 get a1 mul add spine 5 get a2 mul add spine 7 get a3 mul add def
+  /b0 m m mul def /b1 m t mul 2 mul def /b2 t t mul def
+  /vx spine 2 get spine 0 get sub b0 mul spine 4 get spine 2 get sub b1 mul add spine 6 get spine 4 get sub b2 mul add def
+  /vy spine 3 get spine 1 get sub b0 mul spine 5 get spine 3 get sub b1 mul add spine 7 get spine 5 get sub b2 mul add def
+  /vl vx dup mul vy dup mul add sqrt .001 add def /nx vy vl div neg def /ny vx vl div def
+  /hw w0 m m mul mul w1 m t mul 2 mul mul add w2 t t mul mul add t 1290 mul sin .05 mul 1 add mul def
+ }
+ /edge {hw mul /reach exch def px nx reach mul add py ny reach mul add} % side -> x y
+ /sweep { % [x0 y0 x1 y1 x2 y2 x3 y3] startWidth middleWidth endWidth dryness -> adds one stroke to the path
+  /dry exch def /w2 exch 2 div def /w1 exch def /w0 exch 2 div def /spine exch def
+  /body 1 dry .3 mul sub def
+  0 onCurve 1 edge M
+  1 1 18 {18 div body mul onCurve 1 edge L} for
+  18 -1 0 {18 div body mul onCurve -1 edge L} for closepath
+  dry 0 gt {
+   % The last of the ink parts into bristles
+   -3 1 3 {/hair exch def
+    /tipT body hair 2 add dup mul 5 mod 7 div .3 add dry mul .3 mul add def
+    body .08 sub onCurve px nx hw mul hair .3 mul .15 add mul add py ny hw mul hair .3 mul .15 add mul add M
+    body tipT add 2 div onCurve px nx hw mul hair .3 mul .13 add mul add py ny hw mul hair .3 mul .13 add mul add L
+    tipT onCurve px nx hw mul hair .3 mul mul add py ny hw mul hair .3 mul mul add L
+    body tipT add 2 div onCurve px nx hw mul hair .3 mul .13 sub mul add py ny hw mul hair .3 mul .13 sub mul add L
+    body .08 sub onCurve px nx hw mul hair .3 mul .15 sub mul add py ny hw mul hair .3 mul .15 sub mul add L closepath
+   } for
+  } if
+ }
+ /written { % {strokes} -> the same strokes as ready path data, for parts that never change
+  60 dict begin /M {/moveto cvx} def /L {/lineto cvx} def /closepath {/closepath cvx} def
+  mark exch exec ] cvx end
+ }
+ /stroke1 {newpath sweep fill} % same operands, painted at once
+ /puddle { % path; colour is set -> a flat wash with a darker drying edge
+  closepath gsave fill grestore gsave .35 setalpha halfInk .9 S grestore newpath
+ }
+ /tint { % colourA colourB t -> selects the mixed colour
+  /mixT exch def /mixB exch def /mixA exch def
+  [65536 256 1] {/place exch def mixA place idiv 256 mod 1 mixT sub mul mixB place idiv 256 mod mixT mul add 255 div} forall setrgbcolor
+ }
+ /mist { % path; colour -> a far ridge dissolving downward into the paper
+  /shade exch def /ridge0 false upath def pathbbox /peak exch def pop /foot exch def pop newpath
+  0 1 5 {/step exch def
+   gsave 0 foot translate 1 1 step .1 mul sub scale 0 foot neg translate
+   shade 16#F5EDDC step 5 div sqrt tint /ridge0 load uappend fill grestore
+  } for
+  % Hide the seam where every layer ends
+  paper -400 foot 1 sub 800 2.4 rectfill
+ }
+ /sheet { % paper, its fibres and a slow darkening toward the edges
+  paper -400 -200 800 400 rectfill
+  16#EFE4CE rgb -400 -200 800 22 rectfill -400 178 800 22 rectfill
+  16#E9DEC8 rgb newpath
+  0 1 70 {/n exch def n 173 mul 797 mod 398 sub n 89 mul 353 mod 176 sub M
+   n 37 mul 13 mod 6 sub n 53 mul 7 mod 3 sub rlineto} for .7 S
+ }
+ /mountains {
+  newpath -400 -120 M -400 20 L -372 44 -350 40 -330 66 C -312 92 -300 96 -286 74 C -268 50 -252 62 -236 38 C
+   -214 10 -190 14 -168 -14 C -150 -36 -120 -60 -90 -120 C closepath 16#CFC7B8 mist
+ }
+ /stage {sheet model /vista known {vista}{mountains} ifelse}
+ /lips {
+  gsave yaw 26 mul mouthY translate 1 roundness .5 mul sub yaw .14 mul sub 1 scale
+   /corn smile 7 mul def /drop jaw 21 mul def
+   /left corn asym 3 mul sub def /right corn asym 3 mul add def
+   ink jaw .035 gt {
+    -17 left M -8 -3 8 -3 17 right C 12 -3 drop 1.3 mul sub -12 -3 drop 1.3 mul sub -17 left C
+    closepath gsave fill grestore gsave clip newpath halfInk 0 -3 drop sub 10 drop .36 mul oval grestore 2.6 nib
+   }{[-17 left -8 -3 8 -3 17 right] 1.5 3 1 0 stroke1} ifelse
+  grestore
+ }
+>> put
+end

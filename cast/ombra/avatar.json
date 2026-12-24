@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "ombra",
+  "name": "Ombra",
+  "asset": 1,
+  "core": 1,
+  "tags": ["silhouette", "shadow play", "cut paper", "1920s", "fortune teller", "moon"],
+  "collection": "Early animation",
+  "era": "1920s",
+  "preview": "preview.png",
+  "provenance": "PSAvatar original",
+  "dependencies": ["core", "expressions", "features/face", "styles/silhouette"],
+  "preferred": "silhouette",
+  "styles": ["silhouette"],
+  "views": [0, 1],
+  "bounds": [-160, -160, 160, 160],
+  "anchors": {
+    "leftEye": [-24.0, 6.0],
+    "rightEye": [24.0, 6.0],
+    "neck": [0.0, -72.0],
+    "prop": [0.0, -134.0],
+    "gaze": [0.0, 6.0]
+  },
+  "controls": {
+    "smile": [-1, 1],
+    "brow": [-1, 1],
+    "asym": [-1, 1],
+    "lid": [-1, 1],
+    "gx": [-1, 1],
+    "gy": [-1, 1],
+    "tilt": [-1, 1],
+    "turn": [-1, 1],
+    "breath": [-1, 1],
+    "lift": [-1, 1],
+    "leftBrow": [-1, 1],
+    "rightBrow": [-1, 1],
+    "jaw": [0, 1],
+    "roundness": [0, 1],
+    "blink": [0, 1],
+    "view": [0, 1]
+  },
+  "role": "Shadow-theatre fortune teller",
+  "description": "Sees your whole future, but mostly the part about umbrellas.",
+  "motion": {
+    "amplitude": 0.5,
+    "speed": 0.7,
+    "smile": 0.12,
+    "period": 5,
+    "lid": -0.1
+  },
+  "profile": "profile.json"
+}

@@ -1,0 +1,131 @@
+Avatar begin
+% Rubber-hose inking: one fat uniform contour, pie-cut pupils, a springy mouth,
+% and a grey theatre with an iris and film wear. A model using hoseEye supplies
+% /hide (face colour) and /lidTone. Copy the helpers into a model to use them elsewhere.
+styles /rubberhose <<
+ /ink {16#171412 rgb} /milk {16#F8F3E7 rgb}
+ /paint {closepath gsave fill grestore ink 4.2 S}
+ /elastic .085 /eyeRatio 1.25 /hatch false
+ % value slope mx -> value + slope * yaw
+ /mx {yaw mul add}
+ % Tube limb over the current path: /tone width hose
+ /hose {gsave dup 8 add setlinewidth ink stroke grestore setlinewidth cvx exec stroke} bind
+ % x y rx ry -> ellipse path in the current frame
+ /ring {matrix currentmatrix 5 1 roll 4 2 roll translate scale newpath 0 0 1 0 360 arc closepath setmatrix}
+ /hoseEye {
+  gsave
+   /tall openEye dup 1.3 gt {pop 1.3} if .74 lt {.74}{openEye 1.3 gt {1.3}{openEye} ifelse} ifelse 26 mul def
+   /capY openEye tall 26 div div dup 1 gt {pop 1} if 2 mul 1 sub tall mul def
+   openEye .17 gt {
+    milk 0 0 17 tall oval
+    gsave 0 0 17 tall ring clip newpath
+     gsave gx 7 mul yaw 2 mul add gy 9 mul 4 sub translate
+      ink 0 0 9.5 15 oval
+      milk 0 1 M 13 15 L -1 19 L F
+     grestore
+     capY tall 1 sub lt {
+      /slant side raise mul 10 mul def
+      lidTone -20 capY slant add M 0 capY 5 add 0 capY 5 add 20 capY slant sub C 20 50 L -20 50 L closepath
+      gsave fill grestore ink 3 S
+     } if
+     smile .35 gt {
+      /push smile .35 sub 19 mul 1 sub def % the cheek squashes up under the eye
+      hide 0 tall neg 15 sub push add 27 15 oval
+      ink newpath 0 tall neg 15 sub push add translate 27 15 scale 0 0 1 20 160 arc .13 S
+     } if
+    grestore
+    ink 0 0 17 tall ring 3.6 S
+   }{
+    ink -17 -3 M -9 -14 9 -14 17 -3 C 4.6 S
+    side 17 mul -4 M side 23 mul -1 L 3.4 S
+   } ifelse
+   % a floating, bendy brow
+   0 34 raise 6 mul add translate side 1 scale raise -24 mul rotate
+   ink -13 -2 M -5 6 7 6 15 -3 C 5.2 S
+  grestore
+ }
+ /hoseMouth {
+  gsave
+   yaw 23 mul mouthY yaw 4 mul sub translate
+   /wide 32 roundness .6 mul 1 exch sub mul 1 yaw .24 mul sub mul def
+   /drop jaw 33 mul def
+   /lc smile 12 mul asym 4 mul sub def /rc smile 12 mul asym 4 mul add def
+   /top -8 roundness jaw mul 16 mul add smile dup 0 lt {-13}{-3} ifelse mul add def
+   /mouthTop {wide neg lc M wide -.5 mul top wide .5 mul top wide rc C} def
+   jaw .035 gt {
+    ink mouthTop wide .98 mul top drop 1.36 mul sub wide -.98 mul top drop 1.36 mul sub wide neg lc C closepath
+    gsave fill grestore
+    gsave clip newpath
+     16#8E877B rgb wide .1 mul top drop 1.04 mul sub wide .66 mul drop .46 mul oval
+     ink wide .1 mul top drop 1.04 mul sub M 0 drop .3 mul rlineto 2 S
+     % upper teeth, shy when the lips purse
+     /gum top 1 roundness .6 mul sub drop .2 mul 3 add mul sub def
+     milk wide rc 5 sub M wide .5 mul gum wide -.5 mul gum wide neg lc 5 sub C wide neg 30 L wide 30 L F
+    grestore
+    4 S
+   }{ink mouthTop 4.2 S} ifelse
+   % dimples cap the corners
+   smile .2 gt {
+    ink wide neg 4 sub lc 5 sub M wide neg 6 sub lc 1 add wide neg 2 sub lc 6 add wide neg 4 add lc 6 add C 3.4 S
+    wide 4 add rc 5 sub M wide 6 add rc 1 add wide 2 add rc 6 add wide 4 sub rc 6 add C 3.4 S
+   } if
+  grestore
+ }
+ % Heavy house curtain with hand-inked folds, one path per tone
+ /folds {/dx exch def
+  -400 46 400 {/at exch dx add def
+   at 200 M at 13 add 60 at 6 sub -60 at 9 add -200 C
+   at 24 add -200 L at 14 add -60 at 24 add 60 at 12 add 200 C closepath
+  } for fill}
+ /drapes {
+  16#57514A rgb -400 -200 800 400 rectfill
+  newpath 16#3B3631 rgb 0 folds
+  16#6D665C rgb 25 folds
+ }
+ /swags {
+  /arcs {/deep exch def /in exch def
+   -400 100 300 {/at exch def
+    at in add 200 M at in add 6 add 200 deep .8 mul sub at 32 add 200 deep sub at 50 add 200 deep sub C
+    at 68 add 200 deep sub at 94 add in sub 200 deep .8 mul sub at 100 add in sub 200 C closepath
+   } for} def
+  16#2B2723 rgb newpath -5 78 arcs fill
+  16#C9C1B2 rgb newpath -1 71 arcs fill
+  16#6B645A rgb newpath 1 64 arcs fill
+  16#4A453E rgb newpath 17 46 arcs fill
+  16#6B645A rgb newpath 28 36 arcs fill
+  16#C9C1B2 rgb newpath -400 100 400 {dup 186 M 154 L} for 7 S
+ }
+ /footlights {
+  16#211D1A rgb -400 -200 800 44 rectfill
+  16#A79F91 rgb -400 -158 800 4 rectfill
+  gsave .2 setalpha milk newpath -360 60 360 {dup 40 add -154 M -154 40 0 180 arc closepath} for fill grestore
+  milk newpath -360 60 360 {dup 13 add -157 M -157 13 0 180 arc closepath} for fill
+  ink newpath -360 60 360 {/at exch def at 17 sub -163 M at 17 sub -145 at 17 add -145 at 17 add -163 C closepath} for fill
+ }
+ % Nested iris blades: darker with every ring out
+ /iris {
+  [214 .55 296 .82] 0 2 2 {
+   gsave 2 copy get /hole exch def 1 add 1 index exch get setalpha
+    16#0E0C0B rgb newpath -400 -200 M 400 -200 L 400 200 L -400 200 L closepath
+    hole -6 M 0 -6 hole 0 360 arc closepath eofill
+   grestore
+  } for pop
+ }
+ /filmwear {
+  gsave milk
+   .34 setalpha -118 breath 5 mul add dup 200 M 2 add -200 L .8 S
+   137 breath 9 mul sub dup 200 M -40 L 1 S
+   .2 setalpha -262 200 M -259 -200 L 1.4 S 244 60 M 246 -200 L 1 S
+   .5 setalpha newpath
+   0 1 46 {
+    /speck exch def
+    speck 173 mul 797 mod 398 sub speck dup mul 59 mul speck 31 mul add 373 mod 186 sub
+    2 copy moveto speck 4 mod .4 mul .5 add 0 360 arc closepath
+   } for fill
+   1.1 setlinewidth
+   -92 118 M -84 125 -78 112 -71 119 C 112 -52 M 117 -40 126 -46 122 -57 C
+   188 96 M 199 102 205 92 199 88 C -204 -36 M -196 -28 -186 -34 -190 -42 C stroke
+  grestore
+ }
+>> put
+end

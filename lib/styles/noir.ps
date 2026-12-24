@@ -1,0 +1,56 @@
+Avatar begin
+% Two inks and one spot. Shapes meet edge to edge, and lines turn white where they cross into shadow.
+% A model may supply /penumbra (the path of the shaded half of the face) and /spot (its one colour).
+styles /noir <<
+ /elastic .012 /eyeRatio .8 /hatch false
+ /ink {16#0B0B0F rgb} /paper {16#F7F4EA rgb} /milk {16#F7F4EA rgb}
+ /paint {closepath gsave fill grestore gsave ink 2.6 S grestore newpath}
+ % Current path as a black mass with a white cut edge
+ /mass {closepath gsave paper 6 S grestore ink fill}
+ % Draw once in ink, then again in paper wherever the shade falls. The procedure uses /tone and /shaded.
+ /counter {
+   4 dict begin /mark exch def
+    /shaded false def /tone {ink} def mark
+    model /penumbra known {gsave newpath penumbra clip newpath /shaded true def /tone {paper} def mark grestore newpath} if
+   end
+ }
+ % x0 y0 x1 y1 count rise thin thick: light through slats, thinnest at the bottom
+ /slats {
+   9 dict begin /b1 exch def /b0 exch def /rise exch def /n exch def
+   /y1 exch def /x1 exch def /y0 exch def /x0 exch def newpath
+   0 1 n 1 sub {
+     n div dup y1 y0 sub mul y0 add /yy exch def b1 b0 sub mul b0 add /b exch def
+     x0 yy M x1 yy rise add L x1 yy rise add b add L x0 yy b add L closepath
+   } for fill end
+ }
+ % The parted mouth keeps its teeth in the dark
+ /lips {
+   /mx yaw 23 mul def
+   /pinch 1 roundness .46 mul sub yaw .1 mul sub def
+   /cl smile 10 mul asym 5 mul sub def /cr smile 10 mul asym 5 mul add def
+   /dp jaw 21 mul def /mid jaw 4 mul cl cr add .17 mul add def
+   /mouthFrame {gsave mx mouthY translate pinch 1 scale} def
+   /upper {-23 cl M -13 cl .35 mul 1 sub mid add 13 cr .35 mul 1 sub mid add 23 cr C} def
+   /gape {newpath upper 15 -4 dp 1.05 mul sub -15 -4 dp 1.05 mul sub -23 cl C closepath} def
+   /low dp .78 mul 5 add neg def
+   jaw .035 gt {
+    mouthFrame ink gape gsave fill grestore gsave clip newpath
+     paper -24 mid 3 sub cl cr add .2 mul add dp .2 mul sub 48 22 rectfill
+    grestore newpath grestore
+   } if
+   { mouthFrame tone
+      shaded {
+       jaw .035 gt {gape 2.2 S}{upper 2.8 S} ifelse
+       -10 low 7 sub M -5 low 10 sub 5 low 10 sub 12 low 5 sub C 2 S
+      }{
+       -23 cl M -14 cl .4 mul 6 add mid add -6 8 mid add 0 5 mid add C
+       6 8 mid add 14 cr .4 mul 6 add mid add 23 cr C
+       13 cr .35 mul 1 sub mid add -13 cl .35 mul 1 sub mid add -23 cl C F
+       -14 low 1 add M -8 low 1.5 sub 8 low 1.5 sub 14 low 1 add C 9 low 9 sub -9 low 9 sub -14 low 1 add C F
+       jaw .035 gt {gsave paper -15 low 2.4 add M -8 low .1 sub 8 low .1 sub 15 low 2.4 add C 1.6 S grestore} if
+      } ifelse
+      tone upper 2.4 S -26 cl 2 add M -23 cl L 2.4 S 26 cr 2 add M 23 cr L 2.4 S
+     grestore } counter
+ }
+>> put
+end

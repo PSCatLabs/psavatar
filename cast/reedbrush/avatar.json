@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "reedbrush",
+  "name": "Old Reedbrush",
+  "asset": 1,
+  "core": 1,
+  "tags": ["1960s", "ink", "brush", "calligraphy", "crane", "bird"],
+  "collection": "Painted worlds",
+  "era": "1960s",
+  "preview": "preview.png",
+  "provenance": "PSAvatar original",
+  "dependencies": ["core", "expressions", "features/face", "styles/inkwash"],
+  "preferred": "inkwash",
+  "styles": ["inkwash"],
+  "views": [0, 1],
+  "bounds": [-160, -160, 160, 160],
+  "anchors": {
+    "leftEye": [-23.0, 21.0],
+    "rightEye": [23.0, 21.0],
+    "neck": [0.0, -72.0],
+    "prop": [0.0, -126.0],
+    "gaze": [0.0, 21.0]
+  },
+  "controls": {
+    "smile": [-1, 1],
+    "brow": [-1, 1],
+    "asym": [-1, 1],
+    "lid": [-1, 1],
+    "gx": [-1, 1],
+    "gy": [-1, 1],
+    "tilt": [-1, 1],
+    "turn": [-1, 1],
+    "breath": [-1, 1],
+    "lift": [-1, 1],
+    "leftBrow": [-1, 1],
+    "rightBrow": [-1, 1],
+    "jaw": [0, 1],
+    "roundness": [0, 1],
+    "blink": [0, 1],
+    "view": [0, 1]
+  },
+  "role": "Crane calligrapher",
+  "description": "One stroke, forty years, and it still leans left.",
+  "motion": {
+    "amplitude": 0.55,
+    "speed": 0.62,
+    "smile": 0.06,
+    "period": 5.2,
+    "lid": -0.1
+  },
+  "profile": "profile.json"
+}

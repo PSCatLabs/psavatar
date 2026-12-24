@@ -5,6 +5,8 @@
   "asset": 1,
   "core": 1,
   "tags": ["holiday", "portrait"],
+  "collection": "Studio originals",
+  "era": "2020s",
   "preview": "preview.png",
   "provenance": "PSAvatar original",
   "dependencies": ["core", "expressions", "features/face", "styles/midnight", "styles/print", "styles/silk", "styles/bounce"],

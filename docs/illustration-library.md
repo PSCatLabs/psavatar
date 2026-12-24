@@ -4,6 +4,8 @@ A page needs PSCat and one exported folder. No Rust build, native application, m
 
 ## Choose a cast member
 
+See [all twenty-seven characters](cast.md). These six show the range of props and compatible styles.
+
 | Preview | ID and model | Preferred style | Other styles | Prop |
 |---|---|---|---|---|
 | ![Pip](../cast/companion/preview.png) | [companion](../cast/companion/model.ps) · Pip | bounce | print, silk | Clasp |

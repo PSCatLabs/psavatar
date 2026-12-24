@@ -1,0 +1,212 @@
+Avatar begin
+% Grandmother Lichen carries a small hillside, its weather and one lit lantern.
+% Drawn for the pastoral style, whose helpers paint the wood behind her.
+actors /lichen <<
+ /faceFrame {yaw 6 mul 0 translate}
+ /prop [2 -121] /compatible << /pastoral true >>
+ /preferred /pastoral /bg 16#5F8F7C /halo 16#DCE7B0 /trim 16#F4F2CC
+ /sep 36 /eyeY 6 /mouthY -36 /lipSpan 1.75
+ /hide {16#B9AC86 rgb} /pale {16#D9CDA4 rgb} /fold {16#8F8462 rgb}
+ /moss {16#5E8E45 rgb} /mossLit {16#93B656 rgb} /mossDim {16#3C6B45 rgb}
+ /rosette {16#CFE0C4 rgb} /ember {16#FFC861 rgb} /rock {16#8C8C80 rgb}
+ % x root width top lean, one column per tree, as a single path
+ /trunks {
+  /grove exch def newpath
+  0 4 grove length 4 sub {
+   grove exch 4 getinterval aload pop /lean exch def /foot exch def /girth exch def /tx exch def
+   tx girth 1.9 mul sub foot M
+   tx girth sub foot 26 add tx girth sub lean .4 mul add 60 tx girth .8 mul sub lean add 200 C
+   tx girth .8 mul add lean add 200 L
+   tx girth add lean .4 mul add 60 tx girth add foot 26 add tx girth 2.1 mul add foot C closepath
+  } for fill
+ }
+ % x y length angle -> a fern frond added to the current path
+ /frond {
+  /home matrix currentmatrix def 4 2 roll translate rotate /len exch def
+  0 -1.4 M len .4 mul len .05 mul len .78 mul len .02 mul len len -.1 mul C
+   len .8 mul len .06 mul len .4 mul len .1 mul 0 0 C closepath
+  1 1 8 {/leaf exch def
+   /lx leaf 9 div len mul def /ly len .3 mul leaf 9 div dup 1 exch sub mul mul len .1 mul leaf 9 div dup mul mul sub def
+   /ls 1 leaf 11 div sub 1.15 mul .12 add len .3 mul mul def
+   lx ly M lx ls .3 mul add ly ls .45 mul add lx ls .34 mul add ly ls .8 mul add lx ls .62 mul add ly ls add C
+    lx ls .62 mul add ly ls .55 mul add lx ls .5 mul add ly ls .2 mul add lx len .085 mul add ly C closepath
+   lx len .085 mul add ly M lx ls .5 mul add ly ls .2 mul sub lx ls .64 mul add ly ls .45 mul sub lx ls .7 mul add ly ls .86 mul sub C
+    lx ls .4 mul add ly ls .7 mul sub lx ls .34 mul add ly ls .4 mul sub lx ly C closepath
+  } for home setmatrix
+ }
+ /vista {
+  200 -64 16#CFDDA6 16#74A283 firmament
+  % Light finds a gap above, to the right
+  16#D2DFAE rgb 186 186 96 disk
+  16#A3C29A rgb [-372 7 -60 8 -318 5 -60 -6 -262 8 -60 6 -214 5 -60 -4 -150 7 -60 4 -92 5 -60 0 96 5 -60 6 140 8 -60 -5 204 6 -60 8 262 5 -60 4 306 8 -60 -6 366 6 -60 5] trunks
+  16#A9C79A rgb newpath -400 -70 M -400 -30 L -300 -14 -200 -40 -80 -30 C 80 -20 220 -44 400 -20 C 400 -70 L closepath fill
+  16#6F9F83 rgb [-346 13 -90 -14 -236 11 -90 8 -172 14 -90 -10 158 12 -90 10 236 15 -90 -8 334 12 -90 14] trunks
+  % Shafts
+  gsave 16#FFF7C4 rgb .15 setalpha
+   newpath 150 200 M 206 200 L 24 -200 L -90 -200 L closepath fill
+   newpath 236 200 M 268 200 L 156 -200 L 96 -200 L closepath fill
+  grestore
+  newpath -400 -124 M -400 -58 L -280 -40 -200 -66 -80 -60 C 60 -54 200 -74 400 -46 C 400 -124 L closepath
+   30 16#8DB67C 16#5A8F6C rolling
+  % Two old trunks frame the clearing
+  16#2F5A50 rgb [-372 36 -170 -18 384 40 -170 20 286 17 -130 -12] trunks
+  16#3F7261 rgb newpath -398 -150 M -372 -60 -392 60 -404 200 C -380 200 L -370 60 -350 -60 -366 -150 C closepath
+   372 -150 M 356 -40 378 60 388 200 C 404 200 L 392 60 380 -60 396 -150 C closepath fill
+  16#83B06A rgb [-344 -84 11 -330 -92 8 -352 -40 8 -336 -34 6 346 -70 12 360 -60 9 338 -8 7 352 0 9] 0 0 0 spots
+  16#5B8F5C rgb [-344 -84 11 -330 -92 8 -352 -40 8 -336 -34 6 346 -70 12 360 -60 9 338 -8 7 352 0 9] 1 -3 -3 spots
+  newpath -400 -200 M -400 -104 L -300 -92 -220 -122 -100 -120 C 40 -118 200 -128 400 -98 C 400 -200 L closepath
+   30 16#5F9358 16#2C5A48 rolling
+  16#3B7352 rgb newpath -250 -122 62 118 frond -250 -124 70 84 frond -248 -124 62 46 frond
+   218 -122 66 128 frond 220 -124 74 92 frond 224 -124 66 54 frond fill
+  16#234B42 rgb newpath -322 -176 100 112 frond -318 -178 104 70 frond -300 -180 88 34 frond
+   316 -178 104 66 frond 322 -178 104 108 frond 300 -180 84 148 frond fill
+  % Spores drift with her breath, never quite falling
+  gsave 0 breath 5 mul translate 16#BFD5A6 rgb spores 0 0 2.2 spots 16#FFFBDC rgb spores 0 0 0 spots grestore
+ }
+ /spores [ 3 dict begin
+  0 1 38 {/n exch def /sx n 211 mul 760 mod 380 sub def /sy n 97 mul 330 mod 150 sub def
+   sx abs 74 gt sy 90 gt or {sx sy n 4 mod .45 mul 1 add} if} for end
+ ]
+ /mushroom { % x y size lean
+  gsave 4 2 roll translate rotate dup scale
+   16#F4E7C6 rgb -2.6 0 M -2 5 -2 8 -2.4 12 C 2.6 12 L 2 8 2.2 4 3 0 C paint
+   16#D88445 rgb -10 11 M -9 21 9 22 10 11 C 5 8.6 -5 8.6 -10 11 C paint
+   16#FFE3B0 rgb [-4 15.4 1.6 2 17.4 1.3 5.6 13.6 1.1] 0 0 0 spots
+  grestore
+ }
+ /lantern {
+  gsave translate 4 rotate
+   ember 0 21 44 .12 halos
+   rock -15 -6 M -12 2 L -5.5 2 L -5 10 L -14 10 L -14 15 L 14 15 L 14 10 L 5 10 L 5.5 2 L 12 2 L 15 -6 L paint
+   ink newpath -5.5 2 M 5.5 2 L -5 10 M 5 10 L 1.2 S
+   16#5A5148 rgb -10.5 15 M -10.5 31 L 10.5 31 L 10.5 15 L paint
+   16#FFD978 rgb newpath -7 17 M -7 27 -5 29 -1 29 C -1 17 L closepath 7 17 M 7 27 5 29 1 29 C 1 17 L closepath fill
+   16#FFF6CF rgb newpath -4.4 18 M -5 22 -3 24 -2.4 26 C -1.4 22 -1.4 20 -2 18 C closepath 2 18 M 1.4 21 2 24 3.4 26 C 5 22 5 20 4.4 18 C closepath fill
+   rock -20 30 M -14 36 -8 39 -4 43 C -5 49 -2 52 0 54 C 2 52 5 49 4 43 C 8 39 14 36 20 30 C paint
+   mossLit newpath -20 31 M -15 37 -9 40 -5 43 C -2 43 L -4 38 -6 39 -8 35 C -11 35 -12 33 -20 31 C closepath fill
+  grestore
+ }
+ /halos { % colour is set; x y radius strength
+  gsave setalpha /reach exch def translate [1 .62] {reach mul 0 0 3 -1 roll disk} forall grestore
+ }
+
+ /laceA [-90 10 90 {dup sin 132 mul exch cos -132 mul 34 sub 14.6} for]
+ /laceB [-85 10 85 {dup sin 111 mul exch cos -111 mul 34 sub 12.4} for]
+ /laceC [-90 10 90 {dup sin 91 mul exch cos -91 mul 34 sub 10.6} for]
+ /shellPath {
+  -152 -190 M -160 -120 -156 -30 -132 28 C -112 74 -82 102 -48 104 C -10 106 26 86 58 54 C
+  92 18 122 -8 140 -52 C 152 -86 154 -140 150 -190 C
+ }
+ % Clumps set once along the shell's edge. arcn winds with the shell, so the union has no holes.
+ /rim [ 8 dict begin
+  [[-152 -150 -160 -120 -156 -30 -132 28] [-132 28 -112 74 -82 102 -48 104] [-48 104 -10 106 26 86 58 54]
+   [58 54 92 18 122 -8 140 -52] [140 -52 152 -86 154 -120 151 -160]] {
+   aload pop 8 array astore /q exch def
+   0 1 5 {/i exch def /t i 6 div def /m 1 t sub def
+    0 1 1 {/k exch def q k get m mul m mul m mul q k 2 add get 3 mul m mul m mul t mul add
+     q k 4 add get 3 mul m mul t mul t mul add q k 6 add get t mul t mul t mul add} for
+    i 5 mul 7 mod 1 mul 8 add} for
+  } forall end
+ ]
+ /mound { % the whole hill as one fill in the current colour
+  newpath shellPath closepath
+  0 3 rim length 3 sub {rim exch 3 getinterval aload pop
+   /mr exch def /my exch def /mx exch def mx mr add my M mx my mr 360 0 arcn closepath} for fill
+ }
+ /torso {
+  % The hill she carries, in clumps that catch light from the upper left
+  ink rim 0 0 1.7 spots mossDim mound
+  [[-8 .91 .97 16#5E8E45] [-32 .62 .82 16#82AA50]] {
+   gsave aload pop rgb /sy exch def /sx exch def -190 translate sx sy scale 0 190 translate mound grestore
+  } forall
+  % Tiny stars of moss in flower
+  16#F2EFC4 rgb [-118 4 1.6 -98 30 1.8 -128 -14 1.3 -104 -8 1.4 -84 52 1.6 -112 -84 1.5 -132 -70 1.3 -96 -110 1.6 -20 90 1.6 6 82 1.4
+   96 -28 1.6 112 -10 1.4 118 -112 1.6 134 -60 1.3 104 -120 1.4 -120 -140 1.5] 0 0 0 spots
+  16#4A8048 rgb newpath -66 98 40 100 frond -62 98 36 66 frond
+   34 70 46 72 frond 38 68 42 38 frond 96 14 34 54 frond 100 8 30 22 frond fill
+    -142 -2 .8 20 mushroom -133 10 1.1 12 mushroom
+  70 40 .9 -14 mushroom
+  -102 68 lantern
+  mossLit [-116 62 5 -108 60 6 -99 61 6 -90 63 5 -83 67 4] 0 0 0 spots
+  % Neck folds
+  fold -46 -36 M -58 -80 -64 -110 -78 -190 C 78 -190 L 64 -110 58 -80 46 -36 C paint
+  ink gsave .5 setalpha newpath -50 -84 M -20 -96 20 -96 50 -84 C -54 -94 M -20 -108 20 -108 54 -94 C 1.6 S grestore
+  % A shawl of lichen lace, three scalloped rows
+  16#8DAE9B rgb -126 -190 M -124 -146 -100 -110 -56 -96 C -30 -112 30 -112 56 -96 C 100 -110 124 -146 126 -190 C paint
+  gsave newpath -126 -190 M -124 -146 -100 -110 -56 -96 C -30 -112 30 -112 56 -96 C 100 -110 124 -146 126 -190 C closepath clip newpath
+   16#A6C5AD rgb laceA 0 0 0 spots
+   16#7FA38F rgb laceB 0 -1.4 1.2 spots 16#C6DCBF rgb laceB 0 0 0 spots
+   16#86A892 rgb laceC 0 -1.4 1.2 spots 16#E9F1D6 rgb laceC 0 0 0 spots
+   16#86A892 rgb laceB 0 0 -9.6 spots
+   16#6B9080 rgb laceC 0 0 -8 spots
+  grestore
+  % Acorn clasp
+  16#C98A45 rgb -8 -118 M -8 -128 -3 -133 2 -137 C 7 -133 12 -128 12 -118 C paint
+  16#7A5A38 rgb -10 -118 M -9 -108 13 -108 14 -118 C paint
+ }
+ /eye {
+  gsave side 1 scale
+   /open1 openEye 1 gt {1}{openEye} ifelse def
+   /eh openEye 13 mul def
+      % Deep, soft sockets
+   gsave .28 setalpha fold 0 0 24 20 oval grestore
+   eh 2 gt {
+    16#FFF5D8 rgb 0 0 15 eh .5 mul 7 add oval
+    gsave 15 eh .5 mul 7 add scale newpath 0 0 1 0 360 arc clip newpath 1 15 div 1 eh .5 mul 7 add div scale
+     side gx 5 mul yaw 1.6 mul sub mul gy 4 mul translate
+     16#8A5A1E rgb 0 0 10.4 disk 16#E0A03A rgb 0 -2 8.6 7.6 oval
+     16#2B2119 rgb 0 0 5.4 disk
+     1 setgray side -3.4 mul 4 2.6 disk side 3 mul -4 1.3 disk
+    grestore newpath
+   } if
+   % Heavy lids do most of the talking
+   /capY eh 1.16 mul 8.8 sub def
+   hide -19 -3 M -19 24 19 24 20 -1 C 12 capY 5 add -9 capY 6 add -19 -3 C closepath gsave fill grestore newpath
+   ink -19 -3 M -9 capY 6 add 12 capY 5 add 20 -1 C 2.8 S
+   gsave .5 setalpha newpath -15 9 M -7 17 9 17 17 9 C
+    -12 -13 M -5 -17 6 -17 13 -12 C -7 -19 M -1 -21 5 -21 10 -18 C
+    yaw side mul .5 lt {24 2 M 30 5 L 24 -3 M 31 -3 L 23 -8 M 29 -11 L} if 1.2 S grestore
+   % Moss for brows
+   0 raise 9 mul 24 add translate brow brow 0 lt {-14}{smile 0 lt {-34}{-3} ifelse} ifelse mul rotate
+   mossDim [-14 0 5 -6 3 6.4 3 4 6.6 11 2 5.8 18 -2 4.4] 0 -1 1.4 spots
+   mossLit [-14 0 5 -6 3 6.4 3 4 6.6 11 2 5.8 18 -2 4.4] -.6 1 -1 spots
+  grestore
+ }
+ /feeler { % x lean -> an uncurled frond she listens with
+  gsave exch 50 translate
+   /bend exch def bend 0 lt {-.8 .84 scale}{.94 dup scale} ifelse
+   16#A9BF62 rgb -5 0 M -6 22 0 38 12 50 C 26 62 42 54 40 40 C 38 28 22 28 22 38 C 22 45 31 46 32 40 C
+    31 50 14 46 16 36 C 18 20 46 22 48 40 C 50 62 24 70 8 57 C -8 44 -14 24 -13 0 C paint
+  grestore
+ }
+ /head {
+  gsave yaw 8 mul 0 translate -30 -1 feeler 32 1 feeler grestore
+  % Broad, weathered head
+  hide -87 -8 M -85 40 -52 66 yaw 6 mul 66 C yaw 4 mul 52 add 66 yaw -4 mul 85 add 40 yaw -4 mul 87 add -8 C
+   yaw -2 mul 89 add -46 yaw 6 mul 52 add -78 yaw 12 mul -80 C
+   yaw 6 mul -52 add -78 yaw 4 mul -89 add -46 -87 -8 C paint
+  gsave .5 setalpha pale yaw 14 mul -20 add 34 40 18 oval grestore
+  % Lace cap of lichen
+  gsave yaw 9 mul 0 translate
+   16#8FB3A0 rgb [-46 48 10 -32 57 12 -14 62 13 6 63 13 25 59 12 42 50 10 -22 47 9 0 50 10 20 47 8] 1.4 -1.6 1 spots
+   rosette [-46 48 10 -32 57 12 -14 62 13 6 63 13 25 59 12 42 50 10 -22 47 9 0 50 10 20 47 8] 0 0 0 spots
+   16#9DC0A6 rgb [-46 48 4 -32 57 5 -14 62 5 6 63 5.4 25 59 5 42 50 4 -22 47 3.4 0 50 4 20 47 3] 0 0 0 spots
+   16#E7B64C rgb [-46 48 1.8 -32 57 2.2 -14 62 2.4 6 63 2.4 25 59 2.2 42 50 1.8 0 50 1.8] 0 0 0 spots
+  grestore
+  gsave faceFrame
+   gsave .16 setalpha 16#C8553A rgb -52 -22 15 9 oval 52 yaw 3 mul sub -22 15 yaw 4 mul sub 9 oval grestore
+   pair
+  grestore
+  % Soft muzzle, two breaths wide
+  gsave yaw 25 mul -28 translate
+   gsave .75 setalpha pale 0 -4 yaw -8 mul 46 add 27 oval grestore
+   fold -8 14 2.6 3.4 oval 8 14 2.6 3.4 oval
+   ink gsave .6 setalpha newpath -12 17 M -9 20 -6 19 -4 16 C 12 17 M 9 20 6 19 4 16 C 1.4 S grestore
+  grestore
+  % Her resting face already knows the ending
+  2 dict begin /smile smile .24 add def lips end
+  ink gsave .4 setalpha newpath yaw 22 mul 38 sub -24 M yaw 22 mul 45 sub -34 yaw 22 mul 44 sub -46 yaw 22 mul 38 sub -54 C
+   yaw 20 mul 40 add -24 M yaw 18 mul 46 add -34 yaw 18 mul 45 add -46 yaw 18 mul 39 add -54 C 1.5 S grestore
+ }
+>> put
+end

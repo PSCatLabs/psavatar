@@ -1,0 +1,82 @@
+Avatar begin
+% Four-colour newsprint: weighted ink contour, spotted blacks, screen dots and tapered feathering.
+styles /benday <<
+ /elastic .02 /eyeRatio .9 /hatch false
+ % Heavier line on the lower right, like a loaded brush
+ /paint {
+   closepath
+   gsave ink 1.8 -2 translate gsave fill grestore 2.4 S grestore
+   gsave fill grestore gsave ink 2.4 S grestore newpath
+ }
+ % x y w h pitch radius: one path of staggered dots in the current colour. Clip first.
+ /screen {
+   8 dict begin /r exch def /k r 1.3333 mul def /p exch def /h exch def /w exch def /y0 exch def /x0 exch def
+   newpath /odd 0 def
+   y0 p 2 div y0 h add {
+     /yy exch def
+     x0 odd p 2 div mul add p x0 w add {
+       r add yy moveto 0 k r neg dup add k r neg dup add 0 rcurveto
+       0 k neg r dup add k neg r dup add 0 rcurveto closepath
+     } for
+     /odd 1 odd sub def
+   } for fill end
+ }
+ % x y w h pitch rTop rBottom: the same screen, fading down the page
+ /fadeScreen {
+   9 dict begin /r1 exch def /r0 exch def /p exch def /h exch def /w exch def /y0 exch def /x0 exch def
+   newpath /odd 0 def
+   y0 p 2 div y0 h add {
+     /yy exch def /r yy y0 sub h div dup r0 mul exch 1 exch sub r1 mul add def /k r 1.3333 mul def
+     x0 odd p 2 div mul add p x0 w add {
+       r add yy moveto 0 k r neg dup add k r neg dup add 0 rcurveto
+       0 k neg r dup add k neg r dup add 0 rcurveto closepath
+     } for
+     /odd 1 odd sub def
+   } for fill end
+ }
+ % Painted comic mouth. The model may supply /lipTone; it seals on a single brush line.
+ /lipTone {16#D8323C rgb}
+ /lips {
+   gsave
+    yaw 23 mul mouthY translate
+    1 roundness .5 mul sub yaw .12 mul sub 1 roundness .12 mul add scale
+    /cl smile 10 mul asym 4 mul sub def /cr smile 10 mul asym 4 mul add def
+    /dp jaw 21 mul def /mid jaw 4 mul cl cr add .19 mul add def
+    jaw .035 gt {
+      ink -22 cl M -14 cl .4 mul 3 add mid add 14 cr .4 mul 3 add mid add 22 cr C
+      15 -4 dp sub -15 -4 dp sub -22 cl C closepath
+      gsave fill grestore gsave clip newpath
+       16#E8505B rgb 0 dp -.98 mul 13 dp .42 mul oval
+       16#FFF9EA rgb -24 mid 4 sub dp .12 mul sub 48 24 rectfill
+      grestore newpath
+    } if
+    % upper lip with a cupid's bow
+    lipTone -23 cl M -13 cl .4 mul 7 add mid add -6 8 mid add 0 5 mid add C
+    6 8 mid add 13 cr .4 mul 7 add mid add 23 cr C
+    14 cr .3 mul 1 add mid add -14 cl .3 mul 1 add mid add -23 cl C F
+    % lower lip
+    lipTone -17 cl .5 mul 2 sub dp .52 mul sub M -9 -3.5 dp .97 mul sub 9 -3.5 dp .97 mul sub 17 cr .5 mul 2 sub dp .52 mul sub C
+    11 -13 dp .97 mul sub -11 -13 dp .97 mul sub -17 cl .5 mul 2 sub dp .52 mul sub C F
+    ink -26 cl 1.5 add M -22 cl -14 cl .3 mul 1 add mid add 0 mid .4 add C
+    14 cr .3 mul 1 add mid add 22 cr 26 cr 1.5 add C 2.6 S
+    -7 -13 dp .97 mul sub M -2 -14.5 dp .97 mul sub 3 -14.5 dp .97 mul sub 7 -13 dp .97 mul sub C 2 S
+    1 setgray 3 -6.6 dp .97 mul sub 4 1.3 oval
+   grestore
+ }
+ % x0 y0 x1 y1 count dx dy width: tapered brush ticks growing off a line
+ /feather {
+   10 dict begin /fw exch def /fy exch def /fx exch def /n exch def
+   /y1 exch def /x1 exch def /y0 exch def /x0 exch def newpath
+   0 1 n 1 sub {
+     /k exch def /u k n 1 sub div def
+     /px x1 x0 sub u mul x0 add def /py y1 y0 sub u mul y0 add def
+     /reach 1 u 2 mul 1 sub dup mul .55 mul sub k 2 mod .28 mul sub def
+     /len fx fx mul fy fy mul add sqrt def
+     /ox fy neg len div fw mul def /oy fx len div fw mul def
+     px ox add py oy add moveto
+     px fx reach mul add py fy reach mul add lineto
+     px ox sub py oy sub lineto closepath
+   } for fill end
+ }
+>> put
+end

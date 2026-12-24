@@ -53,6 +53,8 @@ impl Actor {
     }
 }
 pub struct Script;
+/// An authored introduction. The visitor asked for it with a button, so nothing is transcribed.
+pub struct Greeting;
 pub struct Endpoint;
 fn valid(text: &str) -> Result<()> {
     ensure!(
@@ -202,23 +204,77 @@ impl SpeechRecognizer for Local {
         Ok(s.trim().into())
     }
 }
+impl Conversation for Greeting {
+    fn reply(&self, job: &Job, _: &str, _: &[(String, String)]) -> Result<String> {
+        let profile = job.actor.profile()?;
+        Ok(match &profile.personality {
+            Some(p) => pick(&p.lines.greet_new, job.turn).into(),
+            None => format!("Hello. I am {}.", profile.persona),
+        })
+    }
+}
+fn pick(lines: &[String], turn: u64) -> &str {
+    &lines[(turn % lines.len() as u64) as usize]
+}
 impl Conversation for Script {
-    fn reply(&self, job: &Job, prompt: &str, _: &[(String, String)]) -> Result<String> {
-        let word = prompt
+    fn reply(&self, job: &Job, prompt: &str, history: &[(String, String)]) -> Result<String> {
+        let profile = job.actor.profile()?;
+        let words: Vec<_> = prompt
             .split_whitespace()
             .map(|s| s.trim_matches(|c: char| !c.is_alphabetic()))
+            .filter(|s| !s.is_empty() && s.chars().all(char::is_alphabetic))
+            .collect();
+        // Hellos, goodbyes and every later turn can use the character's own lines.
+        if let Some(lines) = profile.personality.as_ref().map(|p| &p.lines) {
+            let said = |options: &[&str]| {
+                words.len() <= 4
+                    && words
+                        .iter()
+                        .any(|w| options.contains(&w.to_lowercase().as_str()))
+            };
+            if said(&["bye", "goodbye", "farewell", "goodnight"]) {
+                return Ok(pick(&lines.farewell, job.turn).into());
+            }
+            if said(&["hello", "hi", "hey", "greetings"]) {
+                return Ok(pick(&lines.greet_new, job.turn).into());
+            }
+            if let Some((_, last)) = history.last()
+                && !lines.fallback.contains(last)
+            {
+                return Ok(pick(&lines.fallback, job.turn).into());
+            }
+        }
+        let word = words
+            .iter()
             .filter(|s| {
                 !matches!(
-                    *s,
+                    **s,
                     "about" | "there" | "something" | "could" | "would" | "please"
                 )
             })
-            .filter(|s| !s.is_empty() && s.chars().all(char::is_alphabetic))
             .max_by_key(|s| s.len())
             .filter(|s| s.len() < 36)
-            .unwrap_or("that");
-        Ok(job.actor.profile()?.script.replace("{word}", word))
+            .unwrap_or(&"that");
+        Ok(profile.script.replace("{word}", word))
     }
+}
+/// Everything a chat model is told about a character.
+pub fn instructions(profile: &package::Profile) -> String {
+    let persona = &profile.persona;
+    let Some(p) = &profile.personality else {
+        return format!(
+            "You are {persona}. Reply in two short spoken English sentences. Plain text only."
+        );
+    };
+    let avoid = if p.topics_avoid.is_empty() {
+        String::new()
+    } else {
+        format!(" Politely avoid {}.", p.topics_avoid.join(", "))
+    };
+    format!(
+        "You are {persona}.\nAbout you: {}\nHow you speak: {}\nStay in character.{avoid} Reply in one or two short spoken English sentences, at most {} words. Plain text only.",
+        p.bio, p.speech_style, p.max_words
+    )
 }
 pub fn parse_reply(s: &str) -> Result<String> {
     let value: Value = serde_json::from_str(s).map_err(|_| anyhow::anyhow!("Invalid chat JSON"))?;
@@ -240,10 +296,14 @@ impl Conversation for Endpoint {
                         .is_some_and(|v| v.parse::<u16>().is_ok())),
             "Use HTTPS or HTTP on 127.0.0.1 with a port"
         );
-        let persona = &job.actor.profile()?.persona;
-        let mut messages = vec![
-            json!({"role":"system","content":format!("You are {persona}. Reply in two short spoken English sentences. Plain text only.")}),
-        ];
+        let profile = job.actor.profile()?;
+        // Two tokens a word leaves room for punctuation and names within the authored limit.
+        let budget = profile
+            .personality
+            .as_ref()
+            .map_or(56, |p| u32::from(p.max_words) * 2)
+            .max(56);
+        let mut messages = vec![json!({"role":"system","content":instructions(profile)})];
         for (u, a) in history.iter().skip(history.len().saturating_sub(4)) {
             valid(u)?;
             valid(a)?;
@@ -252,7 +312,7 @@ impl Conversation for Endpoint {
         }
         messages.push(json!({"role":"user","content":prompt}));
         let body = serde_json::to_vec(
-            &json!({"model":env::var("PSAVATAR_MODEL").context("Set PSAVATAR_MODEL")?,"messages":messages,"max_tokens":56}),
+            &json!({"model":env::var("PSAVATAR_MODEL").context("Set PSAVATAR_MODEL")?,"messages":messages,"max_tokens":budget}),
         )?;
         let mut cmd = Command::new("/usr/bin/curl");
         cmd.args([
@@ -348,7 +408,8 @@ impl Synthesizer for Local {
 }
 /// Offline takes can cast a local voice without configuring a live persona.
 pub fn synthesize(job: &Job, text: &str, reading: &str, voice: &str) -> Result<Clip> {
-    let modulate = job.actor.entry().live.as_ref().is_some_and(|p| p.modulate);
+    let live = job.actor.entry().live.as_ref();
+    let modulate = live.is_some_and(|p| p.modulate);
     valid(text)?;
     ensure!(
         package::valid_voice(voice),
@@ -360,7 +421,7 @@ pub fn synthesize(job: &Job, text: &str, reading: &str, voice: &str) -> Result<C
         "dry" => 0.92,
         "deadpan" => 0.84,
         _ => 1.0,
-    };
+    } * live.and_then(|p| p.pitch).unwrap_or(1.);
     let timing = job.run(
         Command::new("target/flite/bin/flite")
             .args(["-voice", voice, "-psdur", "-f", "/dev/stdin", "-o"])

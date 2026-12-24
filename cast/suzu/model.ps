@@ -1,0 +1,160 @@
+Avatar begin
+% Suzu Comet, conductor of the overnight sleeper between stars. Her bob, cap badge
+% and coat toggles all repeat the outline of a hand bell.
+actors /suzu <<
+ /faceFrame {yaw 5 mul 0 translate}
+ /prop [0 -128] /compatible << /celshade true >> /preferred /celshade
+ /bg 16#141A4A /halo 16#4A3A92 /trim 16#FFD27A /sep 28.5 /eyeY 1 /mouthY -54
+ /irisDeep {16#16365E rgb} /irisMid {16#1F9AA0 rgb} /irisGlow {16#8DF3CF rgb}
+ /browInk {16#7A1F30 rgb} /lidShade {16#D98268 rgb}
+ /skin {16#FFD9BE rgb} /shade {16#EDA48E rgb}
+ /hair {16#F0694F rgb} /dusk {16#B93A48 rgb} /shine {16#FFC49A rgb}
+ /ivory {16#FFF4DC rgb} /fold {16#CDBFD8 rgb} /navy {16#26357C rgb} /deep {16#18204F rgb}
+ /at {yaw mul add}
+ /chime { % x y size: the hand-bell motif
+  gsave 3 1 roll translate dup scale
+   gold 0 -8.4 2.4 disk
+   -9 -7 M -5 -4 -6 6 -3 8 C -1 10 1 10 3 8 C 6 6 5 -4 9 -7 C paint
+   16#E88A2E rgb 2 8 M 5 5 4 -4 8 -6.4 C 3 -6.4 L 3 0 2 5 2 8 C F
+   16#FFF3C4 rgb -2 6 M -3.4 3 -3 -2 -4.4 -4.6 C -2.6 -4.6 L -1.6 -1 -2 3 -2 6 C F
+   gold 0 11 2.4 0 360 newpath arc 1.8 S
+  grestore
+ }
+ /curtain { % drawn for the right side, mirrored by both
+  16#7A2350 rgb 168 165 M 176 80 206 -20 186 -60 C 204 -92 208 -140 206 -185 C 262 -185 L 262 165 L F
+  16#54163F rgb
+  186 165 M 190 70 220 0 196 -58 C 206 10 184 80 178 165 C F
+  214 165 M 216 60 236 0 208 -60 C 226 0 204 90 204 165 C F
+  240 165 M 246 60 250 0 220 -62 C 236 10 228 90 230 165 C F
+  222 -70 M 236 -110 238 -150 236 -185 C 246 -185 L 246 -140 238 -100 222 -70 C F
+  16#A8396A rgb 200 165 M 202 70 226 0 201 -58 C 218 0 198 90 195 165 C F
+  gold 184 -52 M 196 -60 224 -60 262 -46 C 262 -58 L 226 -70 198 -70 184 -64 C F
+ }
+ /stage {
+  << /ShadingType 2 /ColorSpace /DeviceRGB /Coords [0 -118 0 160] /Extend [true true]
+   /Function << /FunctionType 3 /Domain [0 1] /Bounds [.3 .62] /Encode [0 1 0 1 0 1] /Functions [
+     << /FunctionType 2 /Domain [0 1] /C0 [.98 .62 .55] /C1 [.52 .30 .66] /N 1 >>
+     << /FunctionType 2 /Domain [0 1] /C0 [.52 .30 .66] /C1 [.16 .17 .48] /N 1 >>
+     << /FunctionType 2 /Domain [0 1] /C0 [.16 .17 .48] /C1 [.05 .07 .26] /N 1 >>
+   ] >> >> shfill
+  16#FFF6DC rgb
+  0 1 74 {/n exch def
+   n .61803 mul dup floor sub 430 mul 215 sub n .75488 mul n .11 mul 360 mul sin .07 mul add dup floor sub 205 mul 52 sub
+   n 5 mod .28 mul .5 add disk
+  } for
+  -70 132 6 gem 60 141 4 gem -146 62 7 gem 148 34 6 gem 118 -22 4 gem -126 -20 4 gem
+  % Ringed planet
+  gsave 118 98 translate 18 rotate
+   16#F7A9A0 rgb 0 0 42 9 oval 16#1B1E57 rgb 0 0 35 5.4 oval
+   16#57C7C4 rgb 0 0 24 disk
+   gsave newpath 0 0 24 0 360 arc clip newpath
+    16#A7F0DC rgb -4 12 24 7 oval 16#2F7FA6 rgb 0 -22 32 17 oval grestore
+   16#F7A9A0 rgb -42 0 M -34 -13 34 -13 42 0 C 32 -7 -32 -7 -42 0 C F
+  grestore
+  % Her namesake, always arriving on time
+  gsave -118 112 translate -28 rotate 1.1 dup scale
+   16#8FB8F0 rgb 0 -7 M -30 -4 -50 4 -90 20 C -50 14 -20 12 0 7 C F
+   16#FFF6DC rgb 0 -4 M -24 -2 -40 4 -62 11 C -36 9 -14 7 0 4 C F 0 0 7 disk 0 0 15 gem
+  grestore
+  % The line ahead, ties and signal lamps across the dark
+  gsave 16#FFE3A6 rgb
+   -215 -70 M -110 -20 70 -86 215 20 C [2.5 7] 0 setdash 0 setlinecap 11 S
+   [] 0 setdash 16#FFF6DC rgb -215 -67 M -110 -17 70 -83 215 23 C 1.4 S
+   -215 -73 M -110 -23 70 -89 215 17 C 1.4 S
+  grestore
+  % Compartment: sill, drapes, wall lamps
+  {16#4A1B3C rgb 205 -185 200 350 rectfill 16#64284B rgb 262 -92 40 215 rectfill
+   curtain
+   16#FFB45E rgb gsave .14 setalpha 274 50 58 disk .18 setalpha 274 50 36 disk grestore
+   gold 270 22 8 20 rectfill 16#FFF0C0 rgb 258 38 M 262 66 L 286 66 L 290 38 L F} both
+  16#5C2140 rgb -400 -185 800 72 rectfill gold -400 -116 800 4 rectfill
+  16#7E3350 rgb -400 -122 800 4 rectfill
+  16#54163F rgb -400 146 800 40 rectfill
+  -12 1 12 {/n exch def 16#7A2350 rgb n 34 mul 148 17 13 oval} for
+  gold -400 157 800 2 rectfill -11.5 1 12 {34 mul 145 2.6 disk} for
+ }
+ /torso {
+  % Inside of the collar, then neck
+  deep -33 -84 M -20 -74 20 -74 33 -84 C 30 -122 L -30 -122 L F
+  shade -19 -50 M -19 -116 L 19 -116 L 19 -50 L F
+  skin -19 -99 M -8 -103 8 -103 19 -90 C 19 -124 L -19 -124 L F
+  navy /cape {-152 -204 M -150 -128 -108 -110 -30 -94 C 0 -112 L 30 -94 L 108 -110 150 -128 152 -204 C closepath} def
+  cape paint
+  gsave newpath cape clip newpath
+   deep -92 -204 M -90 -160 -98 -140 -112 -122 C -160 -124 L -160 -204 L F
+   24 -88 M 60 -104 78 -118 90 -138 C 84 -160 88 -180 90 -204 C 108 -204 L 104 -166 108 -146 122 -128 C 90 -88 L F
+   % Epaulettes
+   {16#E05A52 rgb 82 -96 M 134 -104 158 -136 158 -164 C 134 -146 110 -134 80 -126 C F
+    gold 80 -127 M 110 -135 134 -149 158 -167 C 3 S 84 -115 M 108 -121 128 -133 148 -152 C 1.6 S} both
+  grestore
+  % Ivory plastron, buttoned both ways
+  ivory -34 -113 M 34 -113 L 58 -126 L 36 -204 L -36 -204 L -58 -126 L paint
+  fold 34 -113 M 58 -126 L 36 -204 L 24 -204 L 42 -130 L 24 -113 L F
+  {gold 41 -128 3.8 disk 34 -153 3.8 disk ink 41 -128 3.8 0 360 newpath arc 1.4 S 34 -153 3.8 0 360 newpath arc 1.4 S} both
+  % Upright collar
+  navy -35 -83 M -40 -97 -36 -112 -26 -119 C -12 -127 12 -127 26 -119 C 36 -112 40 -97 35 -83 C
+   26 -97 14 -106 0 -108 C -14 -106 -26 -97 -35 -83 C paint
+  gold -35 -89 M -25 -102 -13 -111 0 -113 C 13 -111 25 -102 35 -89 C 2 S
+  gsave 0 -116 translate gx 4 mul rotate 0 -15 1.45 chime grestore
+ }
+ /face {
+  -61 26 M -63 -8 -59 -32 -45 5 at -54 C -31 11 at -70 -13 16 at -85 -3 18 at -85.5 C
+  8 18 at -85.5 L 20 17 at -84.5 32 13 at -70 45 8 at -54 C 58 4 at -34 64 -6 62 26 C 60 108 -60 108 -61 26 C closepath
+ }
+ /fringe {
+  -76 -6 M -84 60 -56 100 0 100 C 56 100 84 60 76 -8 C 72 6 68 18 62 30 C
+  60 40 56 46 50 52 C 52 36 48 26 40 17 C 38 34 28 46 14 54 C 16 36 10 22 0 13 C
+  -2 32 -12 46 -26 53 C -23 40 -27 28 -36 19 C -40 36 -48 44 -58 50 C -62 36 -70 14 -76 -6 C closepath
+ }
+ /lock { % the flared lower edge of the bell
+  52 58 M 84 48 80 4 82 -22 C 84 -50 98 -62 122 -66 C 114 -80 98 -88 82 -86 C
+  62 -82 53 -62 55 -40 C 59 -12 68 18 52 58 C
+ }
+ /head {
+  % Hair behind
+  dusk 0 108 M -100 108 -92 32 -91 -12 C -90 -44 -104 -58 -124 -68 C -104 -92 -66 -92 -46 -74 C
+   -30 -64 30 -64 46 -74 C 66 -92 104 -92 124 -68 C 104 -58 90 -44 91 -12 C 92 32 100 108 0 108 C paint
+  hair 0 104 M -92 104 -88 40 -86 10 C -60 40 L 60 40 L 86 10 L 88 40 92 104 0 104 C F
+  gsave faceFrame
+   skin face paint
+   gsave face clip newpath
+    shade gsave 3 -8 translate fringe fill grestore
+    -70 30 M -55 0 -58 -36 -46 9 at -62 C -56 -72 L -80 -40 L F
+   grestore
+   {gsave 40 yaw side mul 7 mul add yaw side mul -4 mul add -29 translate
+     16#FFBFA6 rgb 0 0 10 3.4 oval
+     grestore} both
+   lidShade 0 20 at -29 M 3 23 at -36 L -3 20 at -36 L F
+   ink 1 21 at -30 3 23 at -35 -1 20 at -36.5 .8 sliver
+  grestore
+  gsave yaw 6 mul 0 translate
+   hair fringe paint
+   gsave fringe clip newpath
+    shine -90 20 M -74 48 L -66 48 L -54 62 L -46 60 L -34 69 L -20 66 L -8 72 L 6 67 L 22 71 L 32 63 L 44 64 L 54 54 L 64 54 L 76 38 L 90 20 L 84 14 L
+     74 44 L 66 34 L 56 53 L 46 42 L 34 60 L 22 48 L 10 63 L -2 48 L -14 62 L -28 46 L -38 58 L -48 42 L -58 50 L -64 34 L -74 42 L -84 14 L F
+    dusk -36 19 -32 40 -40 74 1.4 sliver 0 13 4 40 -4 78 1.6 sliver 40 17 44 40 36 76 1.4 sliver
+   grestore
+   {gsave /s2 1 side yaw mul side 0 gt {.16}{.13} ifelse mul sub def 116 0 translate s2 1 scale -116 0 translate
+    hair lock paint
+    dusk 78 -81 M 64 -74 64 -58 66 -40 C 70 -60 84 -68 106 -70 C 98 -78 88 -83 78 -81 C F
+    66 26 74 -4 70 -38 1.5 sliver
+    shine 73 12 M 77 0 74 -18 76 -32 C 81 -20 82 -4 79 16 C F grestore} both
+  grestore
+  pair
+  gsave faceFrame lips grestore
+  % Cap, tipped back, with a punched ticket in the band
+  gsave yaw 5 mul -16 add 91 translate 11 rotate .86 dup scale
+   navy -50 2 M -54 22 -52 36 -40 42 C -14 50 20 50 44 42 C 54 36 54 20 50 2 C paint
+   deep -50 2 M -54 22 -52 36 -40 42 C -34 44 L -40 32 -38 14 -34 2 C F
+   16#5268C4 rgb 30 40 M 42 36 44 24 42 14 C 38 26 28 34 14 40 C F
+   ivory -53 14 M -30 4 30 4 53 14 C 53 2 L 30 -9 -30 -9 -53 2 C paint
+   gold -53 15 M -30 5 30 5 53 15 C 1.8 S
+   deep -52 1 M -30 -10 30 -10 52 1 C 58 -10 30 -20 0 -20 C -30 -20 -58 -10 -52 1 C paint
+   16#5268C4 rgb -40 -8 M -16 -15 16 -15 40 -8 C 1.8 S
+   gsave 32 16 translate -16 rotate
+    16#FF9C8A rgb -7 -10 M -7 20 L 7 20 L 7 -10 L paint deep 0 11 4.6 gem ivory -4 3 M 4 3 L 1.4 S -4 -1 M 4 -1 L 1.4 S grestore
+   0 20 1.35 chime
+  grestore
+ }
+>> put
+end

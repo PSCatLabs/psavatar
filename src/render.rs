@@ -119,8 +119,8 @@ impl Clip {
         Ok(())
     }
 }
-pub fn benchmark() -> Result<()> {
-    for actor in CAST {
+pub fn benchmark(actors: &[Actor]) -> Result<()> {
+    for &actor in actors {
         let mut stage = Stage::new(actor, 1280)?;
         let c = silent(actor)?;
         let mut times = vec![];

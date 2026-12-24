@@ -1,0 +1,92 @@
+Avatar begin
+% Hand-inked celluloid. A fine dark line, one hard shadow tone and jewel irises.
+% A model wearing it supplies /irisDeep /irisMid /irisGlow /browInk as colour procedures,
+% each optional, plus the usual palette. Lashes follow the lids, so a blink dips
+% and a wide smile lifts into an arc.
+styles /celshade <<
+ /elastic .012 /eyeRatio 1.1 /hatch false
+ /ink {16#2B1836 rgb}
+ /paint {closepath gsave fill grestore gsave ink 2 S grestore newpath}
+ /unit {dup 0 lt {pop 0} if dup 1 gt {pop 1} if} bind
+ /mix {3 1 roll 1 index sub 3 -1 roll mul add} bind            % a b t -> a + (b-a)t
+ /hue {1 index where {pop pop load exec}{exch pop exec} ifelse} bind   % /name {fallback}
+ /sliver { % x0 y0 cx cy x1 y1 width: a line that swells and tapers
+  12 dict begin
+  /w exch def /yb exch def /xb exch def /yc exch def /xc exch def /ya exch def /xa exch def
+  /dx xb xa sub def /dy yb ya sub def /d dx dup mul dy dup mul add sqrt .01 add def
+  /nx dy d div w mul neg def /ny dx d div w mul def
+  newpath xa ya M xc nx add yc ny add 2 copy xb yb C
+  xc nx sub yc ny sub 2 copy xa ya C closepath fill end
+ }
+ % Lid geometry shared by the clip, the lash and the crease.
+ /lidline {-18 inY M -14 capY cross 1.6 mul sub 8 capY 18.5 outY C}
+ /almond {lidline 17 footY -11 footY -18 inY C closepath}
+ /eye {
+  gsave side 1 yaw side 1 eq {.15}{0} ifelse mul add mul 1 scale
+   /joy smile .88 sub 14 mul unit def % above a cheerful speaking smile, so eyes stay open in talk
+   /wide openEye dup 1.45 gt {pop 1.45} if def
+   /cross brow 0 lt {brow -7 mul}{0} ifelse def
+   /inY -3 cross .7 mul sub -7 joy mix def /outY wide unit 6 mul 3 sub -6 joy mix def
+   /top wide 23.5 mul 8.4 sub 10 joy mix def
+   /low wide 2 mul unit -9.6 mul 8.4 sub smile 0 gt {smile 3 mul add} if 6 joy mix def
+   /capY top 1.33 mul inY outY add .165 mul sub def
+   /footY low 1.33 mul inY outY add .165 mul sub def
+   top low sub 5 gt joy .7 lt and {
+    gsave almond clip newpath
+     16#C9BCE6 rgb -20 -32 44 70 rectfill
+     gsave 0 -5.5 translate 16#FFFDF8 rgb almond fill grestore
+     side 1 scale
+     gsave
+      gx 5 mul yaw .8 mul sub gy 4.5 mul 1 sub translate
+      wide 1.2 gt {.88 dup scale} if
+      /irisDeep {16#2A2470 rgb} hue 0 0 13.6 17.4 oval
+      gsave 12 15.8 scale newpath 0 0 1 0 360 arc clip newpath
+       1 12 div 1 15.8 div scale
+       /irisMid {16#4F6FD8 rgb} hue -14 -20 28 23 rectfill
+       /irisGlow {16#8FE6F0 rgb} hue 0 -12.6 10 8.4 oval
+       16#F6FFF4 rgb 0 -15.4 6.2 4.6 oval
+       /irisDeep {16#2A2470 rgb} hue 0 7.4 14 7.6 oval
+      grestore
+      ink 0 1 5.2 7.2 oval
+      /irisMid {16#4F6FD8 rgb} hue 0 -3 2.6 2 oval
+     grestore
+     % Lamplight stays with the room, not the pupil.
+     1 setgray -4.8 5.8 4.5 5.2 oval 5.8 -8 2.4 2.9 oval 6.4 4.6 1.2 disk
+    grestore
+    ink 17.6 outY 4 sub M 16 low 3 add 6 low .4 sub -2 low .6 sub C 1.3 S
+    /lidShade {16#C9705F rgb} hue
+    -13 top 7 add cross sub 2 top 11 add 17 outY 13 add .7 sliver
+   } if
+   ink lidline 25 outY 1.5 sub L 20.5 outY 3 add L 26 outY 5.5 add L
+   14 capY 8 add -10 capY cross 1.6 mul sub 5.5 add -18 inY C F
+   0 26 raise 9 mul add joy 3 mul add translate raise raise 0 lt {-21}{-14} ifelse mul smile 0 lt brow 0 gt and {smile 11 mul add} if rotate
+   /browInk {ink} hue -15 -2 0 6 19 -1.5 2.6 sliver
+  grestore
+ }
+ /lips {
+  gsave yaw 17 mul mouthY translate
+   1 roundness .4 mul sub yaw .1 mul sub 1 scale
+   /half smile 0 gt {smile 4 mul 11 add}{11} ifelse jaw 2.5 mul add def
+   /bend smile 4.5 mul def
+   /lc bend asym 2.4 mul sub def /rc bend asym 2.4 mul add def
+   jaw .035 gt {
+    /drop jaw 23 mul 2 add bend 0 lt {bend .4 mul sub} if def
+    ink
+    /arch roundness jaw mul 9 mul .5 sub def
+    half neg lc M half -.55 mul arch half .55 mul arch half rc C
+    half .94 mul drop -1.18 mul half -.94 mul drop -1.18 mul half neg lc C closepath
+    gsave 16#7E2440 rgb fill grestore
+    gsave clip newpath
+     16#F2788A rgb 1 drop -.95 mul half .72 mul drop .42 mul oval
+     jaw .16 gt roundness .6 lt and {1 setgray -20 -1.6 jaw 2.4 mul sub 40 14 rectfill} if
+    grestore 1.8 S
+   }{
+    ink half neg lc 0 bend -1.5 mul half rc 1.3 sliver
+   } ifelse
+   /lidShade {16#C9705F rgb} hue
+   % Shadow under the lip, lost once the jaw carries it to the chin
+   jaw .6 lt {-5 jaw -25 mul 7 sub 0 jaw -25 mul 8.8 sub 5 jaw -25 mul 7 sub 1 sliver} if
+  grestore
+ }
+>> put
+end

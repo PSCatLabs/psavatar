@@ -1,0 +1,30 @@
+Avatar begin
+% One pen for everything: closed shapes, an even black contour, flat local colour, no hatching.
+styles /clearline <<
+ /elastic 0 /eyeRatio .7 /hatch false
+ /ink {16#17161C rgb}
+ /paint {closepath gsave fill grestore gsave ink 2.3 S grestore newpath}
+ /contour {gsave ink 2.3 S grestore newpath}
+ % The same pen seen from far away
+ /afar {closepath gsave fill grestore gsave ink 1.2 S grestore newpath}
+ % A plain album mouth: one line shut, one flat shape open
+ /lips {
+   gsave
+    yaw 24 mul mouthY translate
+    /pinch 1 roundness .5 mul sub yaw .1 mul sub def /mx {pinch mul} def
+    /cl smile 8 mul asym 4 mul sub def /cr smile 8 mul asym 4 mul add def
+    /dp jaw 24 mul def
+    jaw .035 gt {
+      16#5C1620 rgb -17 mx cl M -9 mx 1 9 mx 1 17 mx cr C
+      13 mx -3 dp 1.12 mul sub -13 mx -3 dp 1.12 mul sub -17 mx cl C closepath
+      gsave fill grestore gsave
+       gsave clip newpath 16#E5696B rgb 0 dp -.95 mul 1 add 11 mx dp .42 mul oval
+        16#FFFFFF rgb -20 cl cr add .22 mul 1 sub 40 9 rectfill grestore
+      grestore contour
+    }{
+      -17 mx cl M -8 mx -3 8 mx -3 17 mx cr C contour
+    } ifelse
+   grestore
+ }
+>> put
+end

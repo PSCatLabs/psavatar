@@ -1,0 +1,210 @@
+Avatar begin
+% Octave Plume, airmail balloonist and amateur botanist: silver moustache, garden in the hatband, scarf cut like an envelope
+actors /plume <<
+ /faceFrame {yaw 10 mul 0 translate 1 yaw .05 mul sub 1 scale}
+ /prop [58 -140] /compatible << /clearline true /print true >>
+ /preferred /clearline /bg 16#A8DCEC /halo 16#F7EFD2 /trim 16#17161C
+ /sep 25 /eyeY 7 /mouthY -58
+ /skin {16#B9784E rgb} /blush {16#A65F3F rgb} /silver {16#F3F1EA rgb}
+ /felt {16#7FA37A rgb} /canvas {16#E9AE3E rgb} /wicker {16#D9A864 rgb} /leather {16#8A4F2B rgb}
+ /post {16#D8392F rgb} /air {16#2C5FA8 rgb}
+ % Stand-ins for styles that bring their own pen
+ /contour {gsave ink 2 S grestore newpath}
+ /afar {closepath gsave fill grestore gsave ink 1.1 S grestore newpath}
+ /house { % x y size
+   gsave 3 1 roll translate dup scale
+    silver 0 0 M 0 8 L 5 13 L 10 8 L 10 0 L afar
+    16#EADFC4 rgb 10 0 M 10 8 L 22 8 L 22 0 L afar
+    post 5 13 M 17 13 L 22 8 L 10 8 L afar
+    ink 3.6 0 3 5 rectfill 13 3 2.4 3 rectfill 17.4 3 2.4 3 rectfill
+   grestore}
+ /tree {gsave 3 1 roll translate dup scale ink 0 -3 M 0 -8 L 1.6 S 16#4F8F4F rgb newpath 0 0 5 0 360 arc afar grestore}
+ /balloon {
+   ink -11 -26 M -5 -44 L 1 S 11 -26 M 5 -44 L 1 S 0 -30 M 0 -44 L 1 S
+   16#F7EFD2 rgb 0 30 M -34 30 -36 -4 -12 -28 C 12 -28 L 36 -4 34 30 0 30 C afar
+   post 0 30 M -15 26 -16 -6 -5 -28 C 5 -28 L 16 -6 15 26 0 30 C afar
+   -20 23 M -34 12 -32 -6 -18 -21 C -24 -6 -26 10 -20 23 C F 20 23 M 34 12 32 -6 18 -21 C 24 -6 26 10 20 23 C F
+   leather -6 -44 M 6 -44 L 5 -53 L -5 -53 L afar}
+ /cloud {gsave 3 1 roll translate dup scale
+   silver -44 0 M -56 2 -54 18 -40 17 C -38 32 -16 34 -10 24 C -2 38 26 32 24 18 C 42 22 50 2 36 0 C closepath
+   gsave fill grestore ink 1.6 S grestore}
+ /stage {
+  16#9FD8EC rgb -400 -200 800 400 rectfill
+  16#C6E9F0 rgb -400 0 800 44 rectfill
+  -226 92 1.05 cloud 176 118 .8 cloud 262 40 .62 cloud -150 34 .5 cloud
+  ink -128 122 M -122 128 -118 126 -116 121 C -113 126 -108 128 -103 122 C 1.4 S
+   -146 108 M -141 113 -138 111 -136 107 C -134 111 -130 113 -126 108 C 1.4 S
+  gsave 206 62 translate .82 dup scale balloon grestore
+  % hills, then fields to the horizon
+  16#7FB7B4 rgb -400 0 M -400 22 L -340 40 -300 18 -262 16 C -226 14 -200 32 -160 24 C -80 4 60 34 140 20 C 200 8 260 34 400 18 C 400 0 L afar
+  /hedges [8 -8 -28 -54 -92 -204] def
+  /patch [16#8FBF5F 16#E6C958 16#5F9E57 16#B9D272 16#D9A54A 16#74AE62 16#A8C95E] def
+  0 1 4 {/row exch def
+   /top hedges row get def /low hedges row 1 add get def
+   /px {row .43 mul add 9 row sub 1.9 mul 6 add mul exch 70 exch sub 62 div mul} def
+   -14 1 13 {/col exch def
+    patch col 14 add 3 mul row 5 mul add col col mul add 7 mod get rgb
+    /xa top col px def /xb top col 1 add px def /xc low col 1 add px def /xd low col px def
+    % skip what the frame, his face or the basket always hides
+    /seen xa 402 lt xd 402 lt or xb -402 gt xc -402 gt or and
+     xa -22 gt xd -22 gt and xb 48 lt xc 48 lt and and not and row 4 eq xa -190 gt xb 190 lt and xd -240 gt and xc 240 lt and and not and def
+    seen {xa top M xb top L xc low L xd low L F} if
+   } for
+  } for
+  newpath 0 1 4 {/row exch def /top hedges row get def /low hedges row 1 add get def
+   -400 top M 400 top L
+   -14 1 14 {/col exch def /xa top col px def /xd low col px def
+    xa abs 402 lt xd abs 402 lt or row 4 eq xa abs 180 lt and not and {xa top M xd low L} if} for} for ink 1.2 S
+  % a river that takes its time
+  16#5FB4D6 rgb 214 8 M 200 -6 262 -14 236 -30 C 204 -48 150 -44 168 -66 C 186 -92 290 -100 300 -204 C 218 -204 L
+   222 -120 128 -96 130 -66 C 132 -34 214 -44 216 -27 C 218 -14 186 -8 204 8 C afar
+  silver 246 -92 M 246 -76 L 257 -90 L afar leather 240 -94 M 260 -94 L 256 -100 L 244 -100 L afar
+  silver 176 -52 M 176 -42 L 183 -51 L afar
+  % the village waiting for its letters
+  -262 -34 1 house -236 -30 .9 house -206 -34 1 house -178 -28 .85 house
+  silver -224 -46 M -224 -14 L -218 -14 L -218 -46 L afar
+  16#4F6D8C rgb -227 -14 M -221 8 L -215 -14 L afar
+  silver -218 -46 M -218 -28 L -194 -28 L -194 -46 L afar 16#4F6D8C rgb -218 -28 M -214 -20 L -198 -20 L -194 -28 L afar
+  -282 -62 1.35 house -244 -68 1.45 house
+  [[-250 -40 1] [-186 -40 1.1] [-158 -34 1] [-148 -42 1.2] [-258 -92 1.7] [-160 -80 1.5] [-150 -90 1.8] [-274 -88 1.4]
+   [122 -20 .9] [134 -24 1.1] [146 -20 .9] [262 -54 1.4] [276 -60 1.6] [250 -22 1] [202 -92 1.5] [106 -40 1.3]]
+   {aload pop tree} forall
+  % rigging
+  /ropes { % half width: long thin quads in one path
+   /hw exch def newpath
+   [[-206 -66] [-184 -52] [206 66] [184 52] [-120 -36] [120 36]] {
+    aload pop /xt exch def /xb exch def
+    xb hw sub -88 M xt hw sub 190 L xt hw add 190 L xb hw add -88 L closepath} forall fill
+  } def
+  ink 2.7 ropes 16#E8D2A0 rgb 1.15 ropes
+  leather -86 166 M 86 166 L 82 178 L -82 178 L paint
+  % basket: far wall, two sides
+  16#B98746 rgb -214 -98 M -262 -204 L -206 -204 L -196 -98 L paint 214 -98 M 262 -204 L 206 -204 L 196 -98 L paint
+  wicker -204 -98 M -214 -204 L 214 -204 L 204 -98 L paint
+  gsave newpath -204 -204 408 104 rectclip newpath
+   0 1 7 {/r exch def -210 r 2 mod 11 mul add 22 210 {dup abs 86 lt {pop}{r 13 mul 200 sub M 5 5 11 5 16 0 rcurveto} ifelse} for} for
+   16#8F5F2C rgb 1.8 S
+  grestore
+  leather -222 -86 M -222 -102 L 222 -102 L 222 -86 L paint
+  16#B0703F rgb -216 -91 M 216 -91 L 2.4 S
+  % specimens riding on the rim
+  gsave -150 -86 translate
+   16#4F8F4F rgb -4 16 M -30 22 -34 40 -30 46 C -16 44 -4 32 0 16 C paint 2 16 M 28 20 32 38 30 44 C 14 42 4 32 0 16 C paint
+   16#6FB063 rgb -3 16 M -12 34 -6 50 0 58 C 8 48 12 34 4 16 C paint
+   16#C96A3E rgb -13 18 M -9 0 L 9 0 L 13 18 L paint -15 18 M 15 18 L 15 23 L -15 23 L paint grestore
+  gsave 160 -86 translate
+   silver -22 0 M -22 24 L 24 24 L 24 0 L paint -22 24 M 1 9 L 24 24 L contour
+   post 11 6 8 7 rectfill grestore
+ }
+ /band { % diagonal airmail stripes over the current clip, x range
+   3 dict begin /x1 exch def /x0 exch def /n 0 def
+   x0 13 x1 {/x exch def
+    n 4 mod 0 eq {post x -130 M x 40 add -40 L x 49 add -40 L x 9 add -130 L F} if
+    n 4 mod 2 eq {air x -130 M x 40 add -40 L x 49 add -40 L x 9 add -130 L F} if
+    /n n 1 add def} for end}
+ /tailcut {52 -92 M 78 -78 94 -112 122 -92 C 136 -82 148 -84 158 -90 C 154 -108 L 160 -122 L 142 -128 132 -118 122 -120 C 98 -128 84 -112 56 -116 C closepath}
+ /wrap {-46 -72 M -30 -88 30 -88 46 -72 C 60 -84 62 -100 52 -110 C 26 -126 -26 -126 -52 -110 C -62 -100 -60 -84 -46 -72 C closepath}
+ /torso {
+  % scarf end, out in the wind
+  gsave 0 breath 3 mul gx 2 mul add translate
+  silver tailcut paint
+  gsave tailcut clip newpath 0 10 translate gsave 1 1.1 scale 20 170 band grestore grestore newpath
+  tailcut contour grestore
+  canvas -134 -186 M -132 -130 -108 -112 -44 -96 C 44 -96 L 108 -112 132 -130 134 -186 C paint
+  ink -92 -186 M -92 -166 -94 -156 -98 -146 C contour 94 -186 M 94 -168 96 -158 98 -148 C contour
+  % shirt, lapels
+  silver -26 -100 M 0 -186 L 26 -100 L paint
+  16#D1932A rgb -44 -98 M -66 -122 L -50 -130 L -58 -140 L -4 -186 L 6 -186 L -24 -108 L paint
+  44 -98 M 66 -122 L 50 -130 L 58 -140 L 10 -186 L 0 -186 L 24 -108 L paint
+  % satchel strap
+  leather -104 -114 M -92 -110 L -38 -186 L -54 -186 L paint
+  % a pocket for letters and one for leaves
+  gsave 74 -152 translate 6 rotate
+   16#4F8F4F rgb 14 2 M 10 20 18 30 26 34 C 30 22 28 10 20 0 C paint
+   silver -16 -20 M -16 22 L 10 22 L 10 -20 L paint -16 22 M -3 10 L 10 22 L contour
+   canvas -20 -40 M -20 4 L 24 4 L 24 -40 L paint 16#D1932A rgb -22 6 M 26 6 L 26 -5 L 2 -11 L -22 -5 L paint
+   leather 2 -5 2.6 disk grestore
+  % neck and scarf
+  skin -26 -46 M -28 -96 L 28 -96 L 26 -46 L paint
+  blush -25 -60 M -10 -86 20 -86 27 -58 C 27 -84 L -27 -84 L F
+  silver wrap paint gsave wrap clip newpath -110 70 band grestore newpath wrap contour
+  -40 -96 M -22 -106 12 -108 32 -102 C contour
+ }
+ /eye {
+  /eh openEye 8.8 mul dup 12.5 gt {pop 12.5} if def
+  openEye 1.14 gt {
+   silver newpath 0 1 openEye 1.14 sub 9 mul 11 add dup 15 gt {pop 15} if 0 360 arc paint} if
+  gsave gx 4 mul yaw 1.5 mul sub gy 3.4 mul 1 add translate
+   openEye .2 gt {
+    ink 0 0 6 eh .4 gt {eh dup 9.2 gt {pop 9.2} if}{.4} ifelse oval
+    1 setgray -1.6 eh .38 mul dup 3 gt {pop 3} if 1.7 disk
+   } if
+  grestore
+  openEye .2 le {-10 1 M -5 -6 5 -6 10 1 C contour} if
+  openEye .2 gt openEye .72 lt and {gsave ink -10 eh 2.4 add M -4 eh 5 add 4 eh 5 add 10 eh 2.4 add C 2.3 S grestore newpath} if
+  smile .3 gt openEye .2 gt and {side 14 mul 0 M side 19 mul 3 L contour side 14 mul -4 M side 20 mul -5 L contour} if
+  % silver brows do most of the talking
+  0 raise 9 mul 25 add translate side 1 scale raise dup 0 lt {-22}{-16} ifelse mul rotate
+  silver -14 -4 M -12 6 4 9 19 0 C 21 -4 19 -7 16 -6 C 6 -1 -4 -2 -9 -8 C -13 -9 -15 -7 -14 -4 C paint
+ }
+ /skull {-62 18 M -62 86 62 86 63 24 C yaw 1 mul 64 add 4 yaw 2 mul 64 add -16 yaw 4 mul 58 add -36 C
+   yaw 8 mul 50 add -62 yaw 18 mul 28 add -86 jaw 9 mul sub yaw 20 mul -88 jaw 9 mul sub C yaw 16 mul 30 sub -87 jaw 9 mul sub -52 -62 -59 -36 C -64 -18 -63 0 -62 18 C closepath}
+ /whisker { % s: +1 or -1, drawn from the nose out to a curled tip
+   /up smile 7 mul asym s mul 4 mul add jaw 4 mul sub def
+   0 -4 M s 14 mul 4 s 26 mul 0 s 40 mul -8 C
+   s 56 mul -16 s 68 mul up 8 sub s 64 mul up 4 add C
+   s 62 mul up 12 add s 51 mul up 10 add s 53 mul up 1 add C
+   s 44 mul up 10 add s 58 mul up 24 add s 71 mul up 13 add C
+   s 86 mul up 1 sub s 72 mul -30 s 46 mul -28 C
+   s 26 mul -28 s 10 mul -20 0 -14 C closepath}
+ /head {
+  % ears and side hair
+  {gsave yaw -8 mul 0 translate
+   silver 54 34 M 72 36 76 16 72 -2 C 68 -14 58 -16 54 -18 C paint
+   skin 60 14 M 70 26 84 16 80 0 C 78 -12 66 -20 58 -14 C paint 66 8 M 74 8 74 -4 68 -8 C contour grestore} both
+  gsave faceFrame
+  skin skull paint
+  {gsave 40 yaw side mul 12 mul add -20 translate blush 0 0 11 8 oval grestore} both
+  yaw .1 gt {/ex yaw 14 mul 62 sub def
+   silver -66 42 M ex 42 L ex 6 add 22 ex 3 sub 6 -62 -1 C -62 20 L -66 25 L F ex 42 M ex 6 add 22 ex 3 sub 6 -62 -1 C contour} if
+  pair
+  lips
+  % moustache first, nose on top
+  gsave yaw 24 mul -30 translate 1 yaw .06 mul sub 1 scale
+   silver /s -1 def whisker paint
+   gsave s 1 add pop yaw 0 gt {1 yaw .2 mul sub 1 scale} if /s 1 def whisker paint grestore
+   ink -12 -8 M -22 -8 -32 -14 -42 -19 C contour 12 -8 M 22 -8 32 -14 42 -19 C contour
+  grestore
+  gsave yaw 23 mul 0 translate
+   skin -7 -6 M -18 -10 -20 -28 -8 -27 C -4 -33 6 -33 9 -27 C 21 -28 19 -10 8 -7 C closepath gsave fill grestore
+   newpath -7 -6 M -18 -10 -20 -28 -8 -27 C -4 -33 6 -33 9 -27 C 21 -28 19 -10 8 -7 C contour
+  grestore
+  grestore
+  % hat with goggles and this morning's cuttings
+  gsave yaw 6 mul 7 translate -3 rotate
+   16#4F8F4F rgb -50 56 M -76 70 -100 96 -104 126 C -88 118 -60 98 -44 66 C paint
+   ink -52 62 M -70 78 -88 98 -98 118 C contour -66 76 M -82 80 L contour -78 90 M -93 97 L contour -68 78 M -66 92 L contour -80 92 M -80 106 L contour
+   felt -62 44 M -66 84 -52 118 -22 118 C -8 118 -4 110 6 112 C 34 120 58 110 62 44 C paint
+   -14 116 M -8 104 8 102 18 113 C contour
+   16#5B7E5A rgb -64 48 M -64 62 L -30 72 30 72 63 62 C 63 48 L paint
+   felt -114 40 M -112 56 -80 58 -62 54 C -30 44 30 44 62 54 C 82 58 112 56 114 40 C
+    106 28 80 34 62 38 C 30 30 -30 30 -62 38 C -80 34 -106 28 -114 40 C paint
+   % goggles
+   gsave yaw 14 mul 74 translate
+    leather -60 -8 M -60 4 L 58 4 L 58 -8 L gsave 0 0 M grestore newpath
+    {gsave 21 0 translate 1 yaw side 1 eq {.22}{0} ifelse mul sub 1 scale
+     leather newpath 0 0 19 0 360 arc paint 16#F2C14E rgb newpath 0 0 15.5 0 360 arc paint
+     16#BFE6F0 rgb newpath 0 0 11.5 0 360 arc paint 1 setgray -7 2 M -2 8 L 0 8 L -5 1 L F grestore} both
+    leather newpath -4 -4 8 8 rectfill
+   grestore
+   % poppy and daisies
+   gsave -58 62 translate
+    post [[-8 6 9] [8 7 9] [7 -7 9] [-7 -8 9]] {aload pop 0 360 newpath arc paint} forall 0 0 8 disk
+    ink 0 0 4.4 disk 16#F2C14E rgb 0 60 300 {dup cos 6.4 mul exch sin 6.4 mul 1 disk} for
+    silver 0 60 300 {gsave -24 -9 translate rotate newpath 6 0 3.6 0 360 arc closepath gsave fill grestore ink 1.4 S grestore} for
+    16#F2C14E rgb -24 -9 4 disk
+   grestore
+  grestore
+ }
+>> put
+end

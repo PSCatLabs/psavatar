@@ -1,0 +1,176 @@
+Avatar begin
+% Barnaby Thistlewick, badger, impresario, and the last man to leave when a show closes.
+actors /thistlewick <<
+ styles /cel get {} forall
+ /faceFrame {yaw 11 mul 0 translate}
+ /prop [0 -118] /compatible << /cel true /print true >>
+ /preferred /cel /bg 16#3A2C5E /halo 16#E98B72 /trim 16#FFE2A0
+ /sep 31 /eyeY 14 /mouthY -52
+ /lidTone 16#6B4F78 /lidEdge 16#D9BFD8
+ /stage {
+  duskwash
+  % long evening cloud
+  gsave .35 setalpha 16#FFC8A0 rgb
+   -160 62 M -90 78 -30 60 40 74 C 100 84 170 70 230 80 C 160 58 90 66 40 58 C -30 46 -90 60 -160 62 C F
+   -60 22 M 20 34 90 16 210 30 C 140 8 30 14 -60 22 C F grestore
+  % far rooftops
+  16#8E4A70 rgb -400 -200 M -400 -10 L -150 -10 L -150 -36 L -104 -36 L -104 2 L -92 14 L -80 2 L -80 -40 L
+   -40 -40 L -20 -22 L 0 -40 L 60 -40 L 60 -14 L 84 -14 L 84 -48 L 400 -48 L 400 -200 L F
+  16#FFD98A rgb -96 -14 7 9 rectfill -128 -60 7 9 rectfill -112 -60 7 9 rectfill 66 -32 6 9 rectfill
+  16#6D3863 rgb -400 -200 M -400 -84 L -118 -84 L -118 -62 L -98 -62 L -98 -96 L 88 -96 L 88 -70 L 112 -54 L 136 -70 L 136 -96 L 400 -96 L 400 -200 L F
+  16#FFC765 rgb 108 -84 8 11 rectfill 144 -118 8 11 rectfill -128 -108 8 11 rectfill
+  % left: brick side wall with the stage door
+  16#4B2A52 rgb -400 -200 M -400 200 L -138 200 L -138 -200 L F
+  16#6B3A5C rgb -138 200 M -128 200 L -128 -200 L -138 -200 L F
+  gsave -400 -200 258 400 rectclip 16#5E3560 rgb newpath
+   0 1 47 {/k exch def /bx k 6 mod 46 mul -398 add k 6 idiv 2 mod 22 mul add def /by k 6 idiv 46 mul -170 add k 3 mod 11 mul add def
+    bx by M bx 18 add by L bx 18 add by 8 add L bx by 8 add L closepath} for
+   fill grestore
+  16#2C1838 rgb -330 -200 M -330 20 L -330 66 -230 66 -230 20 C -230 -200 L F
+  16#8C3B3F rgb -320 -200 M -320 16 L -320 54 -240 54 -240 16 C -240 -200 L F
+  16#A9524A rgb -310 -60 28 66 rectfill -278 -60 28 66 rectfill 16#FFC765 rgb -250 -84 4 disk
+  % playbill
+  16#2C1838 rgb -208 -66 52 78 rectfill 16#F5DDB0 rgb -204 -62 44 70 rectfill
+  16#C4573F rgb -182 -22 13 disk -200 -56 36 5 rectfill -196 -46 28 3 rectfill 16#F5DDB0 rgb -182 -22 6 gem
+  % door lamp, and its twin at the corner
+  [-280 -132] {/lx exch def
+   16#FFCF73 rgb lx 86 76 glow 16#2C1838 rgb lx 5 sub 122 M lx 5 add 122 L lx 5 add 104 L lx 17 add 98 L lx 17 sub 98 L lx 5 sub 104 L F
+   16#FFF2BE rgb lx 88 13 disk} forall
+  % right: box office under a striped awning
+  16#6A2F58 rgb 168 -200 M 168 60 L 400 60 L 400 -200 L F
+  16#2C1838 rgb 196 -92 M 196 30 L 372 30 L 372 -92 L F
+  16#FFC765 rgb 202 -86 M 202 26 L 366 26 L 366 -86 L F
+  16#FFE6A0 rgb 284 -34 74 glow
+  % ticket window drapes and a brass grille
+  16#C4573F rgb 202 26 M 202 -86 L 214 -86 L 208 -50 232 -30 252 26 C F 366 26 M 366 -86 L 354 -86 L 360 -50 336 -30 316 26 C F
+  16#A8641F rgb [232 258 284 310 336] {-86 M 0 44 rlineto 2.2 S} forall 222 -42 M 346 -42 L 2.6 S
+  16#8C3B3F rgb 180 -108 208 18 rectfill 16#E98B72 rgb 180 -94 208 4 rectfill
+  /k_ 0 def [16#C23F48 16#F5E2B8] {rgb newpath
+   /k k_ def 0 1 4 {/ax exch 2 mul k add 28 mul 132 add def
+    ax 106 M ax 28 add 106 L ax 28 add 52 L ax 28 add 38 ax 38 ax 52 C closepath} for fill /k_ 1 def} forall
+  gsave .28 setalpha 16#3A1840 rgb 132 98 280 8 rectfill grestore
+  16#FFC765 rgb 128 104 280 7 rectfill
+  % a string of bulbs over the alley
+  16#2C1838 rgb -140 176 M -20 118 120 128 400 186 C 1.6 S
+  /bulbs [[-112 164][-74 152][-34 143][8 138][52 137][98 140][146 145][196 152][248 160][302 170][356 180]] def
+  gsave .3 setalpha 16#FFCF73 rgb newpath bulbs {aload pop 5 sub 2 copy exch 11 add exch M 11 0 360 arc closepath} forall fill grestore
+  16#FFF2BE rgb newpath bulbs {aload pop 5 sub 2 copy exch 5 add exch M 5 0 360 arc closepath} forall fill
+ }
+ /torso {
+  % velvet coat
+  {-140 -190 M -138 -132 -110 -104 -58 -88 C 58 -88 L 110 -104 138 -132 140 -190 C closepath} 16#22688F 16#143F63 16#8FD0E6 cel
+  16#1A5378 rgb -96 -190 M -92 -160 -98 -146 -104 -138 C -88 -150 -84 -166 -86 -190 C F
+   96 -190 M 92 -160 98 -146 104 -138 C 88 -150 84 -166 86 -190 C F
+  % brocade waistcoat
+  {-46 -92 M -44 -140 -30 -170 -18 -196 C 18 -196 L 30 -170 44 -140 46 -92 C closepath} 16#E2A33A 16#B56E2C 16#FFE08E cel
+  16#B56E2C rgb -20 -152 4 gem 20 -152 4 gem -14 -172 3.4 gem 15 -172 3.4 gem
+  ink 0 -196 M 0 -140 L 1.6 S 16#FFE9A8 rgb 0 -158 3.6 disk 0 -174 3.6 disk
+  % curled lambswool collar
+  {/s exch def gsave s 1 scale
+   {20 -74 M 48 -58 80 -66 88 -82 C 102 -84 106 -98 98 -106 C 106 -116 98 -128 88 -128 C 88 -142 74 -148 66 -144 C
+    62 -158 48 -160 42 -154 C 34 -166 24 -166 20 -190 C 24 -160 34 -130 20 -74 C closepath} 16#5A4468 16#3A2848 16#A98BB8 cel
+   16#3A2848 rgb [[44 -80 0][68 -86 40][84 -104 80][72 -122 120][52 -106 200][54 -136 160][36 -142 100]] {aload pop /a exch def
+     /cy exch def /cx exch def newpath cx cy 6 a a 230 add arc 2.2 S} forall
+   16#A98BB8 rgb [[44 -80 0][68 -86 40][84 -104 80][72 -122 120]] {aload pop pop /cy exch def /cx exch def newpath cx 1 sub cy 1.5 add 9 95 170 arc 1.6 S} forall
+  grestore} dup -1 exch exec 1 exch exec
+  % shirt collar and a silk cravat, amply filled
+  {-34 -70 M -44 -92 L -22 -112 L 0 -96 L 22 -112 L 44 -92 L 34 -70 L closepath} 16#FFF6E4 16#D6BFD0 16#FFFFFF cel
+  {-8 -92 M -22 -98 -40 -118 -36 -140 C -24 -140 -10 -148 0 -160 C 10 -148 24 -140 36 -140 C 40 -118 22 -98 8 -92 C closepath} 16#D9583F 16#9C3140 16#FFA487 cel
+  16#9C3140 rgb -7 -98 M -16 -110 -22 -124 -21 -138 C -17 -124 -12 -110 -4 -98 C F 7 -98 M 16 -110 22 -124 21 -138 C 17 -124 12 -110 4 -98 C F
+  16#FFE2A0 rgb newpath [[-25 -118][-30 -132][-13 -136][25 -118][30 -132][13 -136][0 -144]] {aload pop 2 copy exch 1.7 add exch M 1.7 0 360 arc closepath} forall fill
+  16#D9583F rgb -13 -82 M -15 -92 -12 -98 -8 -101 C 8 -101 L 12 -98 15 -92 13 -82 C paint
+  16#A8641F rgb 0 -118 9 disk 16#FFC765 rgb -.6 -117.2 7.4 disk 16#9A4FC0 rgb 0 -118 4.6 disk 1 setgray -1.6 -116 1.6 disk
+  % thistle buttonhole
+  gsave 92 -128 translate -10 rotate
+   16#3F8A52 rgb 0 -6 M 3 -20 2 -34 -4 -46 C 4.4 S
+   16#3F8A52 rgb 0 -26 M 14 -18 20 -24 26 -34 C 16 -32 8 -34 0 -26 C F
+   {-17 26 M -11 20 L -10 32 L -5 22 L 0 35 L 5 22 L 10 32 L 11 20 L 17 26 L 14 10 10 4 0 4 C -10 4 -14 10 -17 26 C closepath}
+     16#B45FD6 16#7E3AA6 16#EDB4FF cel
+   {-9 8 M -15 -4 -8 -14 0 -14 C 8 -14 15 -4 9 8 C 4 5 -4 5 -9 8 C closepath} 16#5FAE62 16#35774E 16#B7E08C cel
+   16#285A40 rgb -6 0 M 0 -5 L 6 0 L 1.6 S -5 -6 M 0 -10 L 5 -6 L 1.6 S
+  grestore
+ }
+ /eye {
+  celEye
+  % bushy brow
+  gsave 0 35 raise 7 mul add translate side 1 scale raise -25 mul rotate
+   16#FFF3DC rgb -17 -6 M -14 5 4 12 24 2 C 19 1 L 25 -5 L 17 -4 L 19 -10 L 4 -1 -8 -5 -17 -6 C paint
+  grestore
+  % the monocle leaps off when he is truly startled
+  side 0 lt {
+   openEye 1.4 lt {
+    gsave .08 setalpha 16#BFE8FF rgb 0 0 23 disk grestore
+    16#8A4A1C rgb newpath 0 0 24 0 360 arc 5 S 16#FFC765 rgb newpath 0 0 24 0 360 arc 2.8 S
+    1 setgray newpath 0 0 24 110 150 arc 2.4 S
+   }{
+    16#FFC765 rgb -18 -26 M -40 -50 -46 -62 -40 -72 C 1.8 S
+    gsave -38 -90 translate 16 rotate
+     gsave .35 setalpha 16#BFE8FF rgb 0 0 15 20 oval grestore
+     16#8A4A1C rgb 0 0 15 20 ellipse 5 S 16#FFC765 rgb 0 0 15 20 ellipse 2.8 S grestore
+   } ifelse
+  } if
+ }
+ /tash {
+  gsave yaw 27 mul mouthY 15 add jaw 3 mul add translate
+   /perk smile 13 mul 2 add def
+   /lp perk asym 5 mul sub def /rp perk asym 5 mul add def
+   /rs {1 yaw .28 mul sub mul} def /ls {-1 yaw .06 mul add mul} def
+   {0 9 M 14 rs 15 38 rs 4 50 rs -7 rp .4 mul add C 62 rs -14 rp add 74 rs -4 rp add 68 rs 8 rp add C
+     66 rs 14 rp add 58 rs 12 rp add 60 rs 5 rp add C 76 rs 24 rp add 92 rs 2 rp add 74 rs -14 rp add C
+     56 rs -30 rp add 18 rs -23 0 -7 C
+     18 ls -23 56 ls -30 lp add 74 ls -14 lp add C 92 ls 2 lp add 76 ls 24 lp add 60 ls 5 lp add C
+     58 ls 12 lp add 66 ls 14 lp add 68 ls 8 lp add C 74 ls -4 lp add 62 ls -14 lp add 50 ls -7 lp .4 mul add C
+     38 ls 4 14 ls 15 0 9 C closepath} 16#8D7FA0 16#5C4C72 16#D9CDE6 cel
+   16#5C4C72 rgb 12 rs 0 M 28 rs 1 40 rs -8 50 rs -14 rp .5 mul add C 12 ls 0 M 28 ls 1 40 ls -8 50 ls -14 lp .5 mul add C 1.8 S
+   ink 0 -1 M 0 -7 L 2.4 S
+  grestore
+ }
+ /head {
+  /chin jaw -21 mul def
+  gsave yaw -8 mul 0 translate
+   % small, tidy ears with pale tips
+   [-1 1] {/s exch def gsave s 1 scale
+    16#46304E rgb 52 52 M 54 84 78 98 92 84 C 104 72 96 44 72 32 C paint
+    16#FFF3DC rgb 70 87 M 82 94 96 84 96 68 C 90 78 82 84 70 87 C F
+    16#B9798C rgb 64 54 M 66 72 76 78 84 72 C 88 62 82 52 74 46 C F
+   grestore} forall
+   % grizzled jowls
+   {0 88 M 46 88 76 64 78 26 C 84 14 L 78 8 L 90 -10 L 82 -14 L 92 -36 L 82 -37 L 84 -56 L 70 -54 L 60 -72 L 48 -68 L 0 -80 L
+    -48 -68 L -60 -72 L -70 -54 L -84 -56 L -82 -37 L -92 -36 L -82 -14 L -90 -10 L -78 8 L -84 14 L -78 26 L -76 64 -46 88 0 88 C closepath}
+    16#8D7FA0 16#5C4C72 16#D9CDE6 cel
+  grestore
+  gsave faceFrame
+   {0 90 M 40 90 64 60 66 24 C 68 0 78 -14 74 -32 C 68 -56 42 -62 32 -66 C 26 -80 chin add 14 -86 chin add 0 -86 chin add C
+    -14 -86 chin add -26 -80 chin add -32 -66 C -42 -62 -68 -56 -74 -32 C -78 -14 -68 0 -66 24 C -64 60 -40 90 0 90 C closepath}
+    16#FFF0D6 16#DDC0CC 16#FFFFFF cel
+   % the two bands
+   [-1 1] {/side exch def gsave
+    /sq yaw side 1 eq {.26}{.04} ifelse mul 1 exch sub def
+    side eyeX side sep mul sq mul sub 0 translate sq 1 scale side 1 scale
+    16#46304E rgb 22 88 M 12 52 7 14 13 -14 C 24 -22 54 -14 63 8 C 68 34 62 66 52 80 C paint
+     16#2A1A34 rgb 62 10 M 67 34 61 62 52 77 C 56 54 57 28 50 14 C 42 2 26 -4 14 -4 C 14 -8 14 -10 15 -12 C 24 -20 54 -12 62 10 C F
+   grestore} forall
+   pair
+   % jowl blush
+   gsave .4 setalpha 16#E98B72 rgb {55 yaw side mul 9 mul sub -20 11 7 oval} both grestore
+   % muzzle, mouth, moustache, nose
+   celMouth
+   tash
+   gsave yaw 35 mul -13 translate
+    {-19 4 M -18 14 18 14 19 4 C 20 -6 8 -15 0 -15 C -8 -15 -20 -6 -19 4 C closepath} 16#46304E 16#1C1226 16#A98BB8 cel
+    1 setgray gsave -6 5 translate 12 rotate 0 0 5 2.6 oval grestore
+   grestore
+  grestore
+  % a silk hat that has seen better seasons
+  gsave yaw 5 mul 72 translate -6 rotate
+   {-43 6 M -42 34 -50 52 -50 66 C -30 76 30 76 50 66 C 50 52 42 34 43 6 C closepath} 16#22688F 16#143F63 16#8FD0E6 cel
+   16#143F63 rgb 0 67 47 6 oval
+   {-44 4 M -44 24 L -20 17 20 17 44 24 C 44 4 L 20 -4 -20 -4 -44 4 C closepath} 16#E2A33A 16#B56E2C 16#FFE08E cel
+   % one honest patch
+   gsave 22 44 translate 12 rotate 16#C4573F rgb -9 -9 M 9 -9 L 9 9 L -9 9 L paint
+    16#FFE9A8 rgb [[-12 -5][-12 4][12 -5][12 4]] {aload pop /q exch def /p exch def p 3 sub q M p 3 add q L 1.8 S} forall grestore
+   {-72 7 M -78 -6 -40 -14 0 -14 C 40 -14 78 -6 72 7 C 60 -1 40 -3 0 -3 C -40 -3 -60 -1 -72 7 C closepath} 16#22688F 16#143F63 16#8FD0E6 cel
+  grestore
+ }
+>> put
+end

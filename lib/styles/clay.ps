@@ -1,0 +1,120 @@
+Avatar begin
+% Stop-motion clay. No outlines: every painted shape becomes a rounded volume under a warm
+% key light from the upper left, with soft occlusion at its rim. Wearers supply /skin and
+% the integers /lidTone and /browTone.
+styles /clay <<
+ /clayRamp { % r g b -> shading function, sunlit to plum shadow, keeping the pigment rich
+  4 dict begin /cb exch def /cg exch def /cr exch def
+  << /FunctionType 2 /Domain [0 1] /N 1
+     /C0 [[cr cg cb] {1.14 mul .06 add dup 1 gt {pop 1} if} forall]
+     /C1 [cr .66 mul cg .55 mul cb .70 mul] >> end
+ }
+ /clayLit { % path already clipped: x0 y0 x1 y1
+  6 dict begin /y1 exch def /x1 exch def /y0 exch def /x0 exch def
+  /w x1 x0 sub def /h y1 y0 sub def
+  << /ShadingType 3 /ColorSpace /DeviceRGB /Extend [true true] /BBox [x0 y0 x1 y1]
+     /Coords [x0 w .33 mul add y0 h .74 mul add 0
+              x0 w .43 mul add y0 h .60 mul add w dup mul h dup mul add sqrt .60 mul]
+     /Function currentrgbcolor clayRamp >> shfill end
+ }
+ /ell { % x y rx ry -> appends an ellipse
+  matrix currentmatrix 5 1 roll 4 2 roll translate scale 1 0 moveto 0 0 1 0 360 arc setmatrix
+ }
+ /elastic .075 /eyeRatio .95 /hatch false
+ /paint {
+  closepath gsave
+   gsave pathbbox 4 copy 3 -1 roll sub 3 1 roll exch sub 2 copy gt {exch} if pop /thick exch def
+    clip clayLit
+    .2 .06 .24 setrgbcolor
+    % Occlusion deepens towards the rim. Small beads need only one pass.
+    thick 50 lt {.2 setalpha [3.6]}{.085 setalpha thick 120 lt {[8 3]}{[14 7.5 2.8]} ifelse} ifelse
+    {setlinewidth gsave stroke grestore} forall
+   grestore
+  grestore newpath
+ }
+ % x y rx ry: soft contact shadow
+ /dusk {
+  gsave 4 2 roll translate scale .2 .05 .22 setrgbcolor
+   .13 setalpha [1 .76 .48] {newpath 0 exch 0 exch 0 360 arc fill} forall
+  grestore newpath
+ }
+ % x y size angle: the animator was here
+ /thumb {
+  gsave 4 2 roll translate rotate dup scale
+   .2 .05 .22 setrgbcolor .07 setalpha newpath 0 0 1 1.35 ell fill
+   [.26 .53 .80] {
+    /ring exch def
+    .2 .05 .22 setrgbcolor .17 setalpha newpath 0 -.12 ring -25 205 arc .085 S
+    1 .95 .85 setrgbcolor .24 setalpha newpath 0 -.20 ring -25 205 arc .065 S
+   } forall
+  grestore newpath
+ }
+ % x0 y0 x1 y1 width: a groove from a modelling tool, lit on its lower lip
+ /groove {
+  gsave /gw exch def /ey exch def /ex exch def /sy exch def /sx exch def
+   .2 .05 .22 setrgbcolor .32 setalpha newpath sx sy M ex ey L gw S
+   1 .95 .85 setrgbcolor .4 setalpha
+   newpath sx gw .4 mul add sy gw .62 mul sub M ex gw .4 mul add ey gw .62 mul sub L gw .45 mul S
+  grestore newpath
+ }
+ % x y rx ry: wet-looking highlight
+ /glint {gsave 1 .97 .9 setrgbcolor .5 setalpha oval grestore newpath}
+ /eye {
+  gsave
+   /open openEye dup 1.45 gt {pop 1.45} if def
+   % Pressed socket, then a glass bead rolling inside it
+   0 -1 23 24 dusk
+   gsave newpath 0 0 20 18 open .75 gt {open .75 sub 6 mul add} if ell clip newpath
+    16#FFF3DC rgb -26 -26 52 52 rectfill
+    gx 6 mul yaw 2.5 mul sub gy 5 mul translate
+    16#2A1526 rgb 0 0 14.2 disk
+    gsave newpath 0 0 14.2 0 360 arc clip newpath
+     16#7A3B22 rgb 0 -6 11 8 oval 16#C9772F rgb 0 -9 7.5 4.6 oval
+     16#1B0D1A rgb 0 1 7.6 disk
+    grestore
+    1 .98 .93 setrgbcolor -4.6 6 4.4 disk .75 setalpha 5.4 -5.4 1.9 disk
+   grestore
+   % Lids are separate rolls of clay. The upper one comes down over the bead.
+   /drop open 1.04 div dup 1 gt {pop 1} if def
+   /rim -15 drop 33 mul add def
+   /cant raise 0 lt drop .3 gt and {raise -9 mul side mul}{0} ifelse def % a frown leans on the lid
+   lidTone rgb
+   -23 0 M -24 32 24 32 23 0 C 22 rim 6 sub cant add 13 rim cant add 9 rim cant .7 mul add C
+   -4 rim 1 add -21 rim 3 sub cant sub -23 0 C paint
+   gsave .2 .05 .22 setrgbcolor .55 setalpha
+    -21.5 -1 M -18 rim 3 sub cant sub -5 rim 9 rim cant .7 mul add C 14 rim cant add 20 rim 6 sub cant add 21.5 0 C 1.8 S grestore
+   lidTone rgb -23 1 M -20 -10 -9 -17 1 -17 C 11 -17 20 -10 23 1 C 25 -13 13 -24 0 -24 C -13 -24 -25 -13 -23 1 C paint
+   % Hand-rolled brow
+   0 31 raise 10 mul add translate side 1 scale raise -25 mul 6 sub rotate
+   browTone rgb -19 -1 M -19 7 -10 9 -2 9 C 8 10 20 6 21 -1 C 21 -6 13 -4 6 -2 C -3 0 -8 -4 -14 -5 C -18 -5 -19 -4 -19 -1 C paint
+   -6 1 -4 7 1 groove 4 1 6 7 1 groove
+  grestore
+ }
+ % Replacement mouths: the opening is chosen from nine sculpted shapes.
+ /lips {
+  gsave
+   yaw 27 mul mouthY translate
+   1 roundness .5 mul sub yaw .13 mul sub 1 scale
+   /gape jaw 8 mul ceiling 8 div jaw add 2 div def
+   /corn smile 11 mul def /drop gape 27 mul roundness 4 mul gape mul add def
+   /lc corn asym 4 mul sub def /rc corn asym 4 mul add def
+   /upper {-25 lc M -13 -4 smile 2 mul sub 13 -4 smile 2 mul sub 25 rc C} def
+   % lower lip roll
+   lidTone rgb
+   -27 lc 1 add M -15 -5 15 -5 27 rc 1 add C
+   21 -11 drop 1.22 mul sub -21 -11 drop 1.22 mul sub -27 lc 1 add C paint
+   gape .03 gt {
+    16#4A1230 rgb upper 17 -4 drop 1.18 mul sub -17 -4 drop 1.18 mul sub -25 lc C closepath
+    gsave fill grestore gsave clip newpath
+     16#FFF3DC rgb -14 1 28 lc rc add 2 div 0 lt {3}{6} ifelse neg rectfill
+     16#EE6F7C rgb 0 -5 drop .98 mul sub 15 drop .42 mul oval
+     1 .9 .85 setrgbcolor .4 setalpha -4 -3 drop .72 mul sub 6 drop .09 mul oval
+    grestore newpath
+   } if
+   gsave .29 .07 .19 setrgbcolor upper 3 S grestore
+   % thumbed corners
+   16#4A1230 rgb -25 lc 2.3 disk 25 rc 2.3 disk
+  grestore
+ }
+>> put
+end

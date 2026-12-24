@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "slate",
+  "name": "Ines Slate",
+  "asset": 1,
+  "core": 1,
+  "tags": ["1940s", "detective", "noir", "comic book", "black and white", "cat"],
+  "collection": "Comic books",
+  "era": "1940s",
+  "preview": "preview.png",
+  "provenance": "PSAvatar original",
+  "dependencies": ["core", "expressions", "features/face", "styles/noir"],
+  "preferred": "noir",
+  "styles": ["noir"],
+  "views": [0, 1],
+  "bounds": [-160, -160, 160, 160],
+  "anchors": {
+    "leftEye": [-28.0, 6.0],
+    "rightEye": [28.0, 6.0],
+    "neck": [0.0, -72.0],
+    "prop": [-98.0, -104.0],
+    "gaze": [0.0, 6.0]
+  },
+  "controls": {
+    "smile": [-1, 1],
+    "brow": [-1, 1],
+    "asym": [-1, 1],
+    "lid": [-1, 1],
+    "gx": [-1, 1],
+    "gy": [-1, 1],
+    "tilt": [-1, 1],
+    "turn": [-1, 1],
+    "breath": [-1, 1],
+    "lift": [-1, 1],
+    "leftBrow": [-1, 1],
+    "rightBrow": [-1, 1],
+    "jaw": [0, 1],
+    "roundness": [0, 1],
+    "blink": [0, 1],
+    "view": [0, 1]
+  },
+  "role": "Finder of lost pets",
+  "description": "The city never sleeps, but the cat on her shoulders manages.",
+  "motion": {
+    "amplitude": 0.55,
+    "speed": 0.7,
+    "smile": 0.04,
+    "period": 4.8,
+    "lid": -0.2
+  },
+  "profile": "profile.json"
+}

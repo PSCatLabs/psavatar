@@ -9,4 +9,6 @@ After `(cast/pebble/load.ps) run`, inside Avatar begin, try `0 0 400 400 /pebble
 
 Check the silhouette at thumbnail size, the far eye width, the mouth's offset, and neck attachment at both tilt extremes. Check two adjacent panels for leaked graphics state.
 
+Run `python3 scripts/review.py ID` for a pose sheet, both views, the stage and the frame time. Inspect target/review/ID-*.png, then use `--accept`. Take a technique or period as inspiration and keep the species, silhouette, costume, name and personality original.
+
 Use docs/catalog.md for approval and profile fields. Run `bash scripts/check-packages.sh` from the root to compare isolated previews. Keep each loader in the same order as its descriptor.

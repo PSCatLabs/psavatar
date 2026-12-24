@@ -1,0 +1,54 @@
+Avatar begin
+% Psychedelic poster ink: flat vibrating colour, a swelling whiplash contour and nested bands.
+% A model may supply lidBands, three colours for the ringed eyelids, and irisTone.
+styles /poster <<
+ /elastic .03 /eyeRatio .8 /hatch false
+ /paint {closepath gsave fill grestore gsave ink 3.4 S grestore newpath}
+ /ringTone {/lidBands where {pop lidBands}{[16#2FC4B2 16#FFC21A 16#F0457D]} ifelse exch get rgb}
+ /brightEye {
+  gsave side 1 scale
+   /lidY openEye 13.4 mul def
+   % Rings follow the lid, so a blink opens the fan
+   2 -1 0 {/ring exch def
+    ring ringTone
+    -20 ring 1.6 mul sub -1 M -11 lidY .62 mul 8 add ring 4.4 mul add 6 lidY .62 mul 10 add ring 4.6 mul add 23 ring 2 mul add 5 ring add C
+    10 -3 L -10 -4 L F
+   } for
+   /petal {-19 -2 M -9 lidY 1.12 mul 7 lidY 1.3 mul 21 4 C 10 lidY -.78 mul -8 lidY -.86 mul -19 -2 C closepath} def
+   lidY 1.5 gt {
+    gsave 16#FFF6DC rgb petal gsave fill grestore clip newpath
+     side gx 6.4 mul yaw 1.5 mul add mul gy 4 mul translate
+     /irisTone where {pop irisTone}{16#1A9BA0 rgb} ifelse 0 1 10.6 disk
+     16#FFC21A rgb 0 1 7.4 disk ink 0 1 5.6 disk
+     1 setgray side -3 mul 5 2.4 disk
+    grestore
+   } if
+   ink -21 -3 M -9 lidY 1.36 mul 2 add 7 lidY 1.6 mul 2.4 add 27 7 C
+   18 2 L 7 lidY 1.18 mul 1.8 sub -9 lidY 1.02 mul 2 sub -21 -3 C F
+  grestore
+ }
+ /lips {
+  gsave
+   yaw 29 mul mouthY translate
+   1 roundness .48 mul sub yaw .13 mul sub 1 scale
+   /corn smile 8 mul def /drop jaw 18 mul def /dip smile -2.5 mul def
+   /left corn asym 4 mul sub def /right corn asym 4 mul add def
+   /lipTone where {pop lipTone}{16#E3264F rgb} ifelse
+   /outer {-22 left M -14 dip 5 add -7 dip 9 add 0 dip 4.6 add C 7 dip 9 add 14 dip 5 add 22 right C
+    14 dip 9 sub drop sub 7 dip 11.5 sub drop sub 0 dip 11.5 sub drop sub C
+    -7 dip 11.5 sub drop sub -14 dip 9 sub drop sub -22 left C closepath} def
+   outer fill
+   jaw .04 gt {
+    /inner {-17 left .85 mul M -8 dip 1 add 8 dip 1 add 17 right .85 mul C
+     11 dip 4 sub drop sub 6 dip 5 sub drop sub 0 dip 5 sub drop sub C
+     -6 dip 5 sub drop sub -11 dip 4 sub drop sub -17 left .85 mul C closepath} def
+    16#3A0F3D rgb inner gsave fill grestore gsave clip newpath
+     16#FF8A5C rgb 0 dip 6 sub drop sub 12 drop .4 mul oval
+     16#FFF6DC rgb 0 dip 3 add 14 5 oval
+    grestore newpath
+   }{ink -22 left M -9 dip 1 sub -4 dip 1 add 0 dip .5 sub C 4 dip 1 add 9 dip 1 sub 22 right C 2.6 S} ifelse
+   ink 0 dip 15.5 sub drop sub 6 1.2 oval
+  grestore
+ }
+>> put
+end

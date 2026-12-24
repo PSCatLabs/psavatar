@@ -1,0 +1,112 @@
+Avatar begin
+% Pockets Malarkey, a vaudeville possum whose coat is mostly luggage.
+% The shared rubber-hose helpers are copied in, so the etched print can use them too.
+actors /pockets <<
+ styles /rubberhose get {} forall
+ /faceFrame {yaw 9 mul 0 translate}
+ /prop [0 -98] /compatible << /rubberhose true /print true >>
+ /preferred /rubberhose /bg 16#3B3631 /halo 16#D9D2C3 /trim 16#F8F3E7
+ /sep 27 /eyeY 18 /mouthY -53
+ /hide {16#F1EBDD rgb} /lidTone {16#A8A092 rgb}
+ /pelt {16#6E675D rgb} /soot {16#332F2B rgb} /ash {16#A8A092 rgb} /pearl {16#D6CEBF rgb}
+ /stage {
+  drapes
+  gsave .86 setalpha 16#DFD8C9 rgb 0 -8 143 disk grestore
+  footlights swags filmwear iris
+ }
+ /torso {
+  % the tail minds the cane
+  16#171412 rgb -146 -186 M -113 34 L 11 S pearl -146 -186 M -113 34 L 4.5 S
+  -113 32 M -109 58 -138 64 -140 42 C /pearl 5 hose
+  -96 -190 M -168 -176 -166 -112 -128 -100 C -98 -92 -100 -124 -124 -122 C /ash 9 hose
+  gsave ink -148 -150 M -157 -146 L -145 -135 M -153 -127 L -132 -119 M -138 -109 L 1.6 S grestore
+  soot -40 -110 M -40 -44 L 40 -44 L 40 -110 L paint
+  % coat
+  ash -118 -190 M -112 -124 -92 -98 -40 -88 C 40 -88 L 92 -98 112 -124 118 -190 C paint
+  % waistcoat in window check
+  gsave milk -40 -90 M -34 -140 -24 -170 -20 -190 C 20 -190 L 24 -170 34 -140 40 -90 C closepath
+   gsave fill grestore clip newpath
+   pearl -48 12 48 {-190 M 0 110 rlineto 1.8 S} for -190 12 -90 {-48 exch M 96 0 rlineto 1.8 S} for
+   ink 0 -190 M 0 -110 L 2.2 S 0 -138 3.4 disk 0 -160 3.4 disk
+  grestore
+  % lapels
+  {soot 34 -88 M 62 -94 L 72 -118 L 56 -122 L 58 -134 L 24 -186 L 34 -150 38 -120 34 -88 C paint} both
+  % stage-left pocket: spoon and a calling card
+  gsave -82 -137 translate 4 rotate
+   milk gsave -9 6 translate 14 rotate -9 -10 M -9 25 L 9 25 L 9 -10 L paint soot 0 13 6 gem grestore
+   ash 10 0 M 13 18 L 8 S ink 10 -4 M 14 22 L 6.5 S pearl 10 -4 M 14 22 L 2.4 S
+   pearl gsave 15 29 translate -10 rotate newpath 7.5 0 M 0 0 7.5 0 360 arc paint grestore
+   16#877F73 rgb -19 6 M 21 6 L 19 -36 L 1 -42 L -17 -36 L paint
+   ink -18 -1 M 20 -1 L [4 4] 0 setdash 1.8 S [] 0 setdash
+  grestore
+  % stage-right pocket: a watch that is always early
+  gsave 83 -137 translate -4 rotate
+   ink 12 20 M 2 40 -20 30 -40 22 C 3.6 S milk 12 20 M 2 40 -20 30 -40 22 C [2 3.4] 0 setdash 1.8 S [] 0 setdash
+   milk newpath 23 12 M 6 12 17 0 360 arc paint ink 6 12 M 6 23 L 6 12 M 14 15 L 2.4 S 6 12 2 disk
+   16#877F73 rgb -21 6 M 19 6 L 17 -36 L -1 -42 L -19 -36 L paint
+   ink -20 -1 M 18 -1 L [4 4] 0 setdash 1.8 S [] 0 setdash
+  grestore
+  % wing collar and a large opinion of a bow tie
+  milk -36 -72 M -40 -94 L -10 -98 L 0 -88 L 10 -98 L 40 -94 L 36 -72 L paint
+  {soot 5 -98 M 24 -74 50 -76 54 -84 C 60 -98 58 -112 52 -120 C 38 -124 20 -112 5 -98 C paint
+   milk 24 -96 3.6 disk 40 -88 3.6 disk 39 -107 3.6 disk 51 -99 2.6 disk} both
+  soot 0 -98 9 11 oval ink newpath 0 -98 10 0 360 arc 3 S milk -3 -94 2.4 disk
+ }
+ /eye {hoseEye}
+ /ear {
+  gsave 1 yaw side mul .1 mul sub 1 scale
+  ash 42 60 M 40 92 62 124 86 122 C 95 121 99 115 95 108 C 101 107 107 102 107 93 C 107 66 88 44 64 36 C paint
+  soot 54 62 M 54 84 68 105 82 105 C 85 103 84 98 79 95 C 84 93 92 93 92 85 C 90 68 80 56 66 48 C F
+  grestore
+ }
+ /head {
+  gsave yaw -7 mul 0 translate {ear} both
+   grestore
+  % skull and cheek ruffs
+  pelt -74 34 M -72 80 -40 94 0 94 C 40 94 72 80 74 34 C
+   84 14 L 77 12 L 85 -10 L 76 -11 L 80 -32 L 68 -34 L 62 -60 40 -72 0 -72 C
+   -40 -72 -62 -60 -68 -34 C -80 -32 L -76 -11 L -85 -10 L -77 12 L -84 14 L paint
+  gsave ink -58 62 M -54 70 L -49 66 M -45 74 L 57 62 M 53 70 L 48 66 M 44 74 L 2.2 S grestore
+  gsave faceFrame
+   /chin jaw -17 mul def
+   % pale face with a shaggy parting that runs down to the snout
+   hide 0 30 M 7 50 L 9 46 L 14 58 L 18 53 L 27 66 L 31 61 L 42 67 L 45 60 L 57 58 L 56 49 L
+    66 42 L 61 32 L 64 22 62 6 62 -10 C
+    80 -22 72 -50 50 -56 C 44 -78 24 -86 chin add 0 -86 chin add C
+    -24 -86 chin add -44 -78 -50 -56 C -72 -50 -80 -22 -62 -10 C -62 6 -64 22 -61 32 C -66 42 L
+    -56 49 L -57 58 L -45 60 L -42 67 L -31 61 L -27 66 L -18 53 L -14 58 L -9 46 L -7 50 L paint
+   % squashy cheeks
+   % the far cheek turns out of sight
+   /far {yaw .6 gt side 1 eq and} def
+   {far not {gsave .55 setalpha 16#C9C0B0 rgb 55 yaw side 1 eq {-12}{-4} ifelse mul add -33 smile 4 mul add 12 8.5 oval grestore} if} both
+   {gsave .8 setalpha 16#BDB4A5 rgb 30 yaw side mul 8 mul add yaw 9 mul add 14 translate -14 rotate 0 0 24 yaw side mul 6 mul sub 33 oval grestore} both
+   pair
+   % long snout, swinging out to the side
+   hide 9 6 mx 26 M 12 14 mx 10 4 mx 21 32 mx -10 13 mx 17 60 mx -24 14 mx C
+    19 62 mx -36 5 mx -19 62 mx -36 -3 mx -17 62 mx -24 -4 mx C
+    -21 56 mx -10 -24 mx -12 52 mx 8 -38 mx -9 47 mx 26 -56 mx C gsave closepath fill grestore
+   gsave ink newpath 9 6 mx 26 M 12 14 mx 10 4 mx 21 32 mx -10 13 mx 17 60 mx -24 14 mx C 3.6 S
+    yaw .6 lt {-9 47 mx 26 -56 mx M -12 52 mx 8 -38 mx -21 56 mx -10 -24 mx -17 62 mx -24 -4 mx C 3.6 S} if grestore newpath
+   hoseMouth
+   gsave 0 69 mx -23 9 mx translate
+    ink 0 0 14 10.5 oval milk -4 3.5 4 2.2 oval grestore
+   gsave ink yaw 24 mul 0 translate
+    {far not {28 yaw side mul 5 mul sub -33 1.5 disk 35 yaw side mul 5 mul sub -38 1.5 disk} if} both grestore
+  grestore
+  % whiskers
+  gsave ink yaw 12 mul 0 translate
+   {66 -26 M 88 -22 98 -20 108 -12 C 68 -36 M 90 -36 100 -38 112 -34 C 66 -45 M 84 -50 94 -54 104 -54 C 1.7 S} both
+  grestore
+  % straw boater, worn at the angle of a man with a second encore ready
+  gsave 6 yaw 6 mul add 82 translate -9 rotate
+   pearl -68 0 M -68 -14 68 -14 68 0 C 68 11 -68 11 -68 0 C paint
+   milk -43 3 M -43 38 L -40 47 40 47 43 38 C 43 3 L 30 -5 -30 -5 -43 3 C paint
+   soot -43 4 M -43 21 L -30 13 30 13 43 21 C 43 4 L 30 -4 -30 -4 -43 4 C F
+   ash -36 34 M -20 29 20 29 36 34 C 1.6 S -36 40 M -20 36 20 36 36 40 C 1.6 S
+   ink -60 -2 M -40 -9 L -52 2 M -46 -7 L 50 -8 M 60 -1 L 1.6 S
+   % ticket stub in the band
+   gsave 27 13 translate -12 rotate milk -8 -7 M -8 21 L 8 21 L 8 -7 L paint soot 0 9 4.6 gem grestore
+  grestore
+ }
+>> put
+end

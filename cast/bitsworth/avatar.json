@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "bitsworth",
+  "name": "Sir Bitsworth",
+  "asset": 1,
+  "core": 1,
+  "tags": ["knight", "pixel-art", "16-bit", "1990s", "castle", "moustache"],
+  "collection": "Craft and pixels",
+  "era": "1990s",
+  "preview": "preview.png",
+  "provenance": "PSAvatar original",
+  "dependencies": ["core", "expressions", "features/face", "styles/pixel"],
+  "preferred": "pixel",
+  "styles": ["pixel"],
+  "views": [0, 1],
+  "bounds": [-160, -160, 160, 160],
+  "anchors": {
+    "leftEye": [-28.0, 12.0],
+    "rightEye": [28.0, 12.0],
+    "neck": [0.0, -72.0],
+    "prop": [0.0, -136.0],
+    "gaze": [0.0, 12.0]
+  },
+  "controls": {
+    "smile": [-1, 1],
+    "brow": [-1, 1],
+    "asym": [-1, 1],
+    "lid": [-1, 1],
+    "gx": [-1, 1],
+    "gy": [-1, 1],
+    "tilt": [-1, 1],
+    "turn": [-1, 1],
+    "breath": [-1, 1],
+    "lift": [-1, 1],
+    "leftBrow": [-1, 1],
+    "rightBrow": [-1, 1],
+    "jaw": [0, 1],
+    "roundness": [0, 1],
+    "blink": [0, 1],
+    "view": [0, 1]
+  },
+  "role": "Knight of the save point",
+  "description": "Has kept one glowing crystal lit for thirty years, and your progress is quite safe.",
+  "motion": {
+    "amplitude": 0.7,
+    "speed": 0.75,
+    "smile": 0.12,
+    "period": 4.6,
+    "lid": 0.0
+  },
+  "profile": "profile.json"
+}

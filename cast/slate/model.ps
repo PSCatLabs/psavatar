@@ -1,0 +1,164 @@
+Avatar begin
+% Ines Slate, finder of lost pets: a question-mark roll of hair, trench collar up, last week's case asleep on her shoulders
+actors /slate <<
+ /faceFrame {yaw 9 mul 0 translate 1 yaw .06 mul sub 1 scale}
+ /prop [-98 -104] /compatible << /noir true >>
+ /preferred /noir /bg 16#0B0B0F /halo 16#F7F4EA /trim 16#2FD3B0
+ /sep 28 /eyeY 6 /mouthY -46
+ /spot {16#2FD3B0 rgb}
+ /stage {
+  ink -400 -200 800 400 rectfill
+  % afternoon through the blind
+  paper -400 -186 400 178 14 34 5 21 slats
+  % her own shadow, taller than she is
+  ink 58 34 104 116 oval 66 -20 96 90 oval
+  -60 -200 M -10 -110 L 30 -84 L 130 -84 L 172 -96 198 -130 204 -200 C F
+  % shadow of a hat stand. The hat stays there.
+  gsave 27 0 translate
+  -238 -200 M -235 92 L -225 92 L -222 -200 L F -230 97 9 disk
+  -230 60 M -262 56 -276 70 -278 94 C 8 S -230 60 M -198 56 -184 70 -182 94 C 8 S
+  gsave -280 104 translate 12 rotate
+   -44 -2 M -26 -12 26 -12 44 -2 C 48 4 L 30 0 27 4 25 6 C 23 34 L 12 44 6 34 0 34 C -8 36 -14 44 -23 34 C -25 6 L -30 2 -36 2 -47 4 C F grestore
+  -182 90 M -174 50 -212 20 -200 -16 C -190 -34 -174 -10 -194 -4 C 6 S
+  grestore gsave -17 0 translate
+  % and of a birdcage with its door open
+  254 200 M 254 146 L 5 S 254 140 7 0 360 newpath arc 4.5 S
+  216 12 M 216 84 L 216 144 292 144 292 84 C 292 12 L 7 S
+  232 12 M 232 122 L 4 S 247 12 M 247 126 L 4 S 262 12 M 262 126 L 4 S 277 12 M 277 122 L 4 S
+  206 -2 96 16 rectfill 216 74 76 6 rectfill 254 -22 M 263 -10 L 245 -10 L F
+  216 60 M 190 66 L 188 24 L 216 18 L 5 S
+  % its tenant, at large
+  gsave 207 67 translate -1.15 1.15 scale -286 -128 translate
+  spot 286 137 M 283 152 294 160 302 153 C 311 151 L 303 146 L 304 134 294 126 282 128 C 262 114 L 264 124 L F
+  ink 297 151 1.9 disk grestore grestore
+ }
+ /torso {
+  % coat, lit half and lost half
+  paper -142 -186 M -140 -126 -112 -104 -46 -88 C 46 -88 L 112 -104 140 -126 142 -186 C paint
+  ink 8 -186 M 6 -88 L 46 -88 L 112 -104 140 -126 142 -186 C F
+  paper 78 -186 M 84 -160 82 -148 72 -132 C 90 -148 90 -166 82 -186 C F
+  ink -52 -186 M -46 -160 -46 -146 -38 -126 C 2.4 S
+  -30 -170 5.5 disk
+  % neck: shadow with one plank of light
+  -38 -40 M -38 -108 L 34 -104 L 30 -40 L F
+  paper -27 -50 M -28 -106 L -12 -106 L -12 -70 L F
+  % shirt and loosened tie
+  paper -30 -96 M 0 -128 L 34 -92 L 20 -150 L 2 -178 L -18 -150 L paint
+  ink 0 -128 M 34 -92 L 22 -148 L 2 -186 L F
+  -8 -122 M 7 -122 L 10 -134 L 4 -138 L 12 -186 L -16 -186 L -6 -138 L -11 -133 L mass
+  paper -8 -146 M 5 -152 L 6 -157 L -9 -151 L F -11 -162 M 8 -170 L 9 -176 L -13 -168 L F
+  % the cat's tail, over the far shoulder
+  gsave newpath 58 -84 M 96 -78 124 -96 124 -128 C 124 -154 102 -158 94 -142 C
+   gsave paper 23 S grestore ink 17 S grestore
+  % collar up against the weather
+  paper -34 -52 M -62 -60 -78 -76 -84 -98 C -56 -138 L -30 -152 L -18 -128 L -34 -104 -38 -80 -34 -52 C paint
+  ink -76 -98 M -58 -118 L -36 -136 L 2 S
+  36 -52 M 64 -60 80 -76 86 -98 C 58 -138 L 32 -152 L 20 -128 L 36 -104 40 -80 36 -52 C mass
+  paper 74 -98 M 58 -118 L 38 -136 L 1.8 S
+  % evidence: one feather
+  gsave 62 -118 translate -24 rotate
+   paper 0 -24 M 0 -14 L 2.4 S
+   spot 0 -18 M -12 -4 -10 18 3 34 C 12 18 11 -4 0 -18 C F
+   ink 0 -18 M 0 6 1 16 3 28 C 1.6 S 0 0 M 8 6 L 1.6 S 0 8 M -7 14 L 1.6 S
+  grestore
+  cat
+ }
+ /cat {
+  % body behind the collar, then a face with opinions
+  -84 -70 M -112 -62 -134 -80 -134 -106 C -136 -132 -118 -138 -98 -136 C -78 -136 -64 -122 -66 -100 C -66 -86 -72 -74 -84 -70 C mass
+  gsave -100 -98 translate
+   /flick jaw 5 mul def
+   -29 4 M -34 20 -33 flick add 34 -30 42 C -20 38 -13 32 -9 27 C 9 27 L 13 32 20 38 30 flick .5 mul sub 42 C
+   33 34 34 20 29 4 C 34 -20 14 -30 0 -30 C -14 -30 -34 -20 -29 4 C mass
+   paper -26 32 M -24 24 -20 20 -16 24 C F 26 32 M 24 24 20 20 16 24 C F
+   { /catlid 9 smile 2 mul sub jaw 2 mul add blink 0 mul sub def
+     spot 13 2 9 catlid oval ink 3 14 M 8 9 18 8 26 14 C 26 16 L 4 17 L F } both
+   ink gx 3 mul -13 add 1 2.6 7 oval gx 3 mul 13 add 1 2.6 7 oval
+   paper -3.4 -9 M 3.4 -9 L 0 -13 L F
+   0 -13 M 0 -17 -5 -19 -8 -17 C 1.5 S 0 -13 M 0 -17 5 -19 8 -17 C 1.5 S
+   {15 -13 M 38 -9 L 1.3 S 15 -16 M 37 -18 L 1.3 S} both
+  grestore
+  % paws, crossed over the lapel
+  -92 -146 M -108 -146 -108 -130 -94 -128 C -72 -128 L -58 -130 -60 -146 -74 -146 C mass
+  paper -98 -145 M -98 -139 L 1.6 S -91 -146 M -91 -139 L 1.6 S
+ }
+ /eye {
+  /night side 1 eq def /tone {night {paper}{ink} ifelse} def
+  gsave side 1 scale
+   /eh openEye 9.4 mul dup 14 gt {pop 14} if def
+   eh 1.5 gt {
+    /almond {-16 -1 M -10 eh 1.05 mul 6 eh 1.3 mul 17 3 C 10 eh -.95 mul -8 eh -.9 mul -16 -1 C closepath} def
+    paper almond fill
+    gsave almond clip newpath
+     side gx 5.4 mul yaw 2 mul sub mul gy 3.6 mul 1 add translate
+     ink 0 0 8.8 disk spot 0 0 6.6 disk ink 0 .4 3.4 disk paper -3 side mul 3.4 2 disk
+    grestore newpath
+    night {
+     % light catches the lid and the lower rim
+     ink almond 2.4 S
+     tone -17 0 M -9 eh 1.3 mul 5 add 8 eh 1.5 mul 5 add 23 7 C 9 eh 1.35 mul 2.4 add -8 eh 1.15 mul 2.4 add -17 0 C F
+     -9 eh -.8 mul 3.6 sub M 0 eh -1.05 mul 4 sub 9 eh -.75 mul 3.6 sub 15 eh -.3 mul 3 sub C 1.7 S
+    }{
+     ink -19 -3 M -9 eh 1.5 mul 1 add 7 eh 1.7 mul 1 add 25 8 C 18 0 L 7 eh .95 mul -8 eh .8 mul -19 -3 C F
+     -15 eh -.55 mul 1 sub M -5 eh -1.05 mul 1 sub 8 eh -.95 mul 1 sub 16 -1 C 1.8 S
+     -10 eh -.9 mul 6 sub M -2 eh -1.1 mul 7 sub 6 eh -.9 mul 6 sub 11 eh -.5 mul 5 sub C 1.4 S
+     -14 eh .8 mul 6 add M -4 eh 1.3 mul 6.6 add 8 eh 1.35 mul 6 add 17 eh .5 mul 8 add C 1.6 S
+    } ifelse
+   }{
+    tone -19 0 M -8 -9 9 -9 23 3 C 11 -5 -8 -5 -19 0 C F -19 0 M -8 -7 9 -7 22 3 C 2.6 S
+    -10 -13 M -2 -16 6 -15 12 -11 C 1.4 S
+   } ifelse
+   0 raise 10 mul 23 add translate raise dup 0 lt {-17}{-8} ifelse mul rotate
+   tone -18 -5 M -8 5 8 8 27 -2 C 10 3 -4 1 -17 -10 C F
+  grestore
+ }
+ /skull {-60 26 M -62 96 62 96 62 34 C 62 22 yaw -5 mul 60 add 14 yaw -4 mul 60 add 6 C
+   yaw 63 add -8 yaw 2 mul 62 add -20 yaw 3 mul 55 add -38 C
+   yaw 7 mul 46 add -58 yaw 20 mul 28 add -76 yaw 21 mul 14 add -85 C
+   yaw 22 mul 7 add -91 yaw 22 mul 8 sub -91 yaw 20 mul 16 sub -84 C
+   yaw 14 mul 38 sub -68 -58 -40 -60 26 C closepath}
+ /penumbra {
+   /nx yaw 21 mul def
+   nx 14 add 104 M nx 4 add 60 nx 10 add 40 nx 5 add 24 C nx 1 sub 14 nx 1 add 4 nx 5 add -8 C
+   nx 7 add -14 nx 9 add -18 nx 8 add -23 C nx 4 add -25 nx 2 sub -25 nx 6 sub -28 C
+   nx 3 add -32 nx 12 add -33 nx 14 add -42 C nx 15 add -52 nx 10 add -56 nx 12 add -65 C
+   nx 10 add -76 nx 4 sub -82 nx 14 sub -94 C 100 -100 L 100 104 L closepath}
+ /head {
+  % back of the hair
+  gsave yaw -5 mul 0 translate
+   -24 -30 M -40 -66 -90 -64 -92 -38 C -93 -24 -84 -14 -76 -12 C -96 8 -106 40 -100 70 C -98 114 -58 138 -16 128 C
+   2 124 12 114 18 100 C 36 112 66 104 79 78 C 94 52 92 16 80 -10 C 92 -18 94 -40 86 -52 C 74 -68 50 -62 30 -30 C mass
+  grestore
+  gsave faceFrame
+  paper skull paint
+  gsave skull clip newpath ink penumbra fill
+   % one triangle of lamplight reaches the far cheek
+   paper gsave 1 eyeX 0 translate 1 yaw .3 mul sub 1 scale
+    -13 -14 M -4 -18 6 -17 15 -11 C 12 -24 4 -34 -5 -38 C -4 -28 -7 -20 -13 -14 C F grestore
+   ink -62 -14 M -52 -20 -42 -36 -34 -50 C -42 -32 -46 -20 -60 -6 C F
+  grestore
+  ink skull 2.6 S
+  % far contour rescued from the background
+  gsave paper yaw 62 add -14 M yaw 2 mul 62 add -26 yaw 3 mul 55 add -40 yaw 4 mul 52 add -46 C
+   yaw 14 mul 38 add -66 yaw 21 mul 24 add -78 yaw 21 mul 12 add -86 C 2 S grestore
+  pair
+  % nose: a lit ridge and a wing in ink
+  gsave yaw 21 mul 0 translate
+   ink -9 -20 M -13 -24 -9 -28 -4 -27 C 0 -31 5 -30 10 -26 C 4 -24 0 -25 -5 -23 C -7 -23 -8 -22 -9 -20 C F
+   paper 9 -15 M 14 -19 14 -26 9 -28 C 1.6 S
+  grestore
+  lips
+  grestore
+  % front hair: the question mark
+  gsave yaw 4 mul 0 translate
+   ink -66 14 M -80 50 -70 92 -28 100 C 4 106 20 96 30 82 C 52 84 72 60 70 10 C
+    66 32 56 46 40 52 C 20 58 6 54 -4 46 C -20 52 -48 48 -56 6 C F
+   paper -30 72 M -40 84 -58 80 -64 66 C -70 44 -50 36 -42 50 C -46 44 -58 48 -56 62 C -52 74 -40 74 -30 72 C F
+   -84 40 M -92 76 -66 112 -28 110 C 2 108 12 90 0 76 C -8 68 -20 72 -22 78 C -14 74 -4 80 -8 90 C -14 104 -46 104 -62 90 C -76 78 -82 60 -84 40 C F
+   22 94 M 52 108 78 80 82 38 C 72 70 52 88 22 94 C F
+   18 72 M 42 78 62 54 66 28 C 54 50 38 62 18 72 C F
+   ink 2 50 M 14 40 14 26 4 18 C 20 24 20 42 8 52 C F
+  grestore
+ }
+>> put
+end

@@ -9,18 +9,10 @@ fn main() -> Result<()> {
             let entries: Vec<_> = catalog()
                 .iter()
                 .filter(|e| {
-                    args[1..].iter().all(|q| {
-                        let d = &e.descriptor;
-                        match q.as_str() {
-                            "--live" => e.live.is_some(),
-                            "--gallery" => CAST.iter().any(|a| a.id() == d.id),
-                            _ => [&d.id, &d.name, &d.role]
-                                .into_iter()
-                                .chain(&d.tags)
-                                .chain(&d.styles)
-                                .chain(d.controls.keys())
-                                .any(|s| s.to_lowercase().contains(&q.to_lowercase())),
-                        }
+                    args[1..].iter().all(|q| match q.as_str() {
+                        "--live" => e.live.is_some(),
+                        "--gallery" => CAST.iter().any(|a| a.id() == e.descriptor.id),
+                        _ => e.matches(&[q]),
                     })
                 })
                 .collect();
@@ -28,7 +20,27 @@ fn main() -> Result<()> {
             Ok(())
         }
         Some("movie") => movie::export(&args[1..]),
-        Some("bench") => render::benchmark(),
+        Some("cast") => {
+            for e in catalog().iter().filter(|e| e.matches(&args[1..])) {
+                let d = &e.descriptor;
+                println!(
+                    "{:<12} {:<22} {:<19} {:<11} {}",
+                    d.id,
+                    d.name,
+                    d.collection.as_deref().unwrap_or("Studio originals"),
+                    d.era.as_deref().unwrap_or(""),
+                    d.role
+                );
+            }
+            Ok(())
+        }
+        Some("bench") if args.len() == 1 => render::benchmark(&CAST),
+        Some("bench") => render::benchmark(
+            &args[1..]
+                .iter()
+                .map(|id| Actor::parse(id))
+                .collect::<Result<Vec<_>>>()?,
+        ),
         Some("replay") if args.len() == 3 => {
             let dir = Path::new(&args[1]);
             Clip::read(dir)?.movie(dir, Path::new(&args[2]))
@@ -83,7 +95,7 @@ fn main() -> Result<()> {
             Ok(())
         }
         _ => bail!(
-            "use catalog [--live] [--gallery] [QUERY...] | bench | movie --help | talk | smoke INPUT.wav | silent | replay DIR OUT.mp4"
+            "use catalog [--live] [--gallery] [QUERY...] | cast [QUERY...] | bench [ID...] | movie --help | talk | smoke INPUT.wav | silent | replay DIR OUT.mp4"
         ),
     }
 }

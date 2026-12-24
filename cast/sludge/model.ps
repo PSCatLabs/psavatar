@@ -1,0 +1,118 @@
+Avatar begin
+% Fergus Sludge, swamp newt, telephone customer support, eleven years without a proper lunch
+actors /sludge <<
+ /faceFrame {yaw 13 mul 0 translate}
+ /prop [46 -138] /compatible << /wobble true >>
+ /preferred /wobble /bg 16#A8536B /halo 16#D98A86 /trim 16#4C234A
+ /sep 29 /eyeY 32 /mouthY -36
+ /bulge [27 21] /lidTone 16#A3AE2C /bagTone 16#B0708A /browTone 16#EBA39A /irisTone 16#E8902E
+ /skin {16#BFCB3A rgb} /shade {16#94A02B rgb} /plum {16#5E2B57 rgb} /blush {16#DD8790 rgb} /shirt {16#EADDB8 rgb}
+ /blotch { % x y rx ry
+  gsave 4 2 roll translate scale -1 0 M -.9 .8 -.1 1.1 .5 .8 C 1.2 .5 1 -.5 .5 -.8 C -.1 -1.1 -.9 -.8 -1 0 C fill grestore}
+ /stage {
+  2 dict begin /wstep 17 def % broad set pieces need fewer tremors
+  bg rgb -400 -62 800 262 rectfill
+  16#BF6B78 rgb -400 -40 800 240 130 drybrush
+  16#8E4263 rgb gsave -7 rotate -400 -60 800 230 60 drybrush grestore
+  % Window on the swamp, always half past dusk
+  gsave gx -1.5 mul 36 add 0 translate
+   16#33585A rgb -276 -36 M -282 118 L -150 126 L -146 -34 L paint
+   gsave -270 -30 M -275 111 L -156 119 L -152 -28 L closepath clip newpath
+    16#4F7F74 rgb -290 -40 150 110 60 drybrush
+    16#E9DE8C rgb -196 78 19 disk 16#C7C465 rgb -190 74 5 disk -203 84 3 disk
+    16#1F3A40 rgb -290 -40 M -290 0 L -262 10 -238 -6 -214 4 C -190 12 -170 0 -146 6 C -146 -40 L F
+    [[-262 58] [-246 34] [-234 70] [-174 44] [-162 62]] {aload pop /ry exch def /rx exch def
+     rx -30 M rx 2 add ry 2 div rx 1 sub ry 2 div rx ry C 1.6 S rx ry 3 8 oval} forall
+   grestore
+   plum -214 122 M -210 40 -212 20 -212 -30 C 3 S
+   16#E0A493 rgb -288 -36 M -286 -46 L -140 -44 L -139 -34 L paint
+  grestore
+  % Pinboard of other people's problems
+  gsave 180 62 translate gx -1.5 mul 0 translate 3 rotate
+   16#B98A4E rgb -58 -44 M -60 46 L 62 44 L 60 -46 L paint
+      [[-42 8 16#E6DC6A 5] [-8 14 16#F1C9B8 -6] [24 6 16#E6DC6A 3] [-34 -30 16#B9D0A8 -4] [6 -32 16#E6DC6A 7]] {
+    aload pop gsave 4 2 roll translate exch rgb rotate
+     0 0 M -1 24 L 25 25 L 26 1 L closepath gsave fill grestore gsave ink 2.6 S grestore newpath
+     ink 5 18 M 20 19 L 1.2 S 5 12 M 17 13 L 1.2 S 5 7 M 12 7 L 1.2 S
+     16#D2445A rgb 13 24 2.6 disk grestore
+   } forall
+  grestore
+  % Cubicle wall
+  plum -410 -210 M -410 -58 L -300 -52 -200 -62 -100 -56 C 60 -50 200 -62 410 -54 C 410 -210 L F
+  16#6F3865 rgb -400 -140 800 74 70 drybrush
+  16#D98A86 rgb -410 -60 M -300 -52 -200 -62 -100 -56 C 60 -50 200 -62 410 -54 C 410 -46 L
+   200 -54 60 -42 -100 -48 C -200 -54 -300 -44 -410 -50 C paint
+  % Today's fourth coffee, gone cold on the partition
+  ink 201 -46 M 220 -46 220 -20 200 -22 C 5 S
+  16#3FA08F rgb 172 -52 M 170 -12 L 202 -11 L 201 -52 L closepath gsave fill grestore gsave ink 3 S grestore newpath
+  ink 186.5 -13 14 3 oval 16#E6DC6A rgb 179 -28 3 disk 192 -28 3 disk 178 -38 M 183 -33 190 -33 195 -38 C 2 S
+  end
+ }
+ /torso {
+  % Neck, a little too long for the collar
+  shade -34 -50 M -28 -90 -36 -110 -40 -128 C 40 -128 L 36 -110 30 -90 34 -50 C paint
+  blush -16 -60 M -12 -90 -14 -110 -16 -124 C 16 -124 L 14 -110 12 -90 16 -60 C F
+  shirt -118 -190 M -122 -150 -108 -124 -78 -116 C -52 -110 -36 -106 -28 -100 C 0 -116 L 28 -100 L
+   40 -108 56 -112 80 -118 C 110 -128 122 -152 118 -190 C paint
+  gsave -112 -184 M -112 -150 -102 -130 -76 -121 C -50 -115 -34 -111 -28 -106 C 0 -120 L 28 -106 L
+   40 -113 56 -118 78 -124 C 104 -133 112 -154 110 -184 C closepath clip newpath
+   16#D5A73A rgb [-98 -84 -70 -56 -42 42 56 70 84 98] {/rx exch def rx -190 M rx 2 add -150 L rx .92 mul -100 L 1.4 S} forall
+  grestore
+  % Collar and a tie that has given up
+  shirt -34 -96 M -44 -112 -46 -120 -44 -132 C -28 -130 -14 -124 -2 -114 C -10 -104 -22 -98 -34 -96 C paint
+  shirt 34 -96 M 44 -112 46 -120 46 -130 C 28 -128 14 -122 2 -114 C 10 -104 22 -98 34 -96 C paint
+  16#2F7C78 rgb -8 -130 M -18 -150 -22 -170 -26 -192 C 14 -192 L 14 -170 8 -148 6 -130 C paint
+  16#E6DC6A rgb -9 -146 3 disk 1 -154 3 disk -13 -164 3 disk 3 -170 3 disk
+  16#2F7C78 rgb -11 -113 M -14 -122 -12 -130 -8 -134 C 7 -134 L 12 -128 12 -120 10 -113 C paint
+  % Badge: a smile, supplied by the company
+  gsave 46 -138 translate -8 rotate
+   16#E6DC6A rgb -18 -11 M -19 11 L 19 12 L 18 -11 L paint
+   ink -5 3 1.8 disk 5 3 1.8 disk -7 -2 M -4 -7 4 -7 7 -2 C 1.7 S
+  grestore
+ }
+ /gill { % three limp fronds, drawn on the +x side
+  blush 78 -34 M 96 -28 112 -20 122 -4 C 116 -28 108 -36 100 -42 C 112 -42 122 -40 132 -32 C
+   124 -52 112 -56 100 -54 C 110 -58 116 -62 122 -66 C 104 -74 88 -66 74 -54 C paint
+  16#B25471 rgb 80 -42 M 96 -36 106 -28 114 -18 C 1.4 S 80 -48 M 96 -48 110 -46 120 -42 C 1.4 S 80 -53 M 94 -58 104 -62 112 -65 C 1.4 S
+ }
+ /skull {-88 -18 M -92 16 -70 46 -34 56 C -12 62 14 62 36 54 C 72 44 92 14 88 -20 C
+   86 -52 54 -80 2 -82 C -52 -82 -84 -54 -88 -18 C closepath}
+ /head {
+  gsave yaw -8 mul 0 translate
+   {gill} both
+   % Crest: a comb-over with a dorsal fin's ambitions
+   plum -30 52 M -52 70 -54 92 -40 108 C -36 98 -30 94 -24 92 C -26 108 -18 122 -2 130 C -2 118 2 110 8 104 C
+    14 116 26 122 42 120 C 34 110 34 104 36 96 C 46 102 58 100 66 92 C 52 86 48 70 36 52 C paint
+   16#8A4A7C rgb -26 60 M -36 74 -40 84 -40 94 C 1.8 S -8 62 M -14 84 -14 98 -8 114 C 1.8 S
+    12 62 M 14 84 20 98 30 110 C 1.8 S 28 60 M 36 76 44 84 54 90 C 1.8 S
+  grestore
+  % Headset band goes over the crest and behind the eyes
+  ink -84 -2 M -96 104 90 112 86 -2 C 9 S
+  16#3FA08F rgb -84 -2 M -96 104 90 112 86 -2 C 4.6 S
+  skin skull paint
+  % throat
+  gsave skull clip newpath -90 -14 M -60 -62 60 -60 90 -16 C 90 -90 L -90 -90 L closepath clip newpath
+   blush -90 -90 180 90 rectfill 16#C56C80 rgb -90 -84 180 50 40 drybrush grestore
+  gsave skull clip newpath ink skull 2.6 S grestore
+  shade -70 26 9 7 blotch -80 8 5 6 blotch 66 24 8 9 blotch 76 6 5 4 blotch
+  plum -66 28 5 3.6 blotch 69 27 4.4 5 blotch
+  % ear cups
+  gsave yaw -7 mul 0 translate
+   ink -99 -16 M -104 14 -84 18 -78 6 C -74 -4 -74 -20 -80 -28 C -90 -36 -98 -30 -99 -16 C paint
+   16#3FA08F rgb -90 -8 8 14 blotch
+   ink 98 -16 M 102 14 84 18 78 6 C 74 -4 74 -20 80 -28 C 90 -36 98 -30 98 -16 C paint
+   16#3FA08F rgb 90 -8 7 13 blotch
+  grestore
+  gsave faceFrame
+   shade yaw 17 mul 6 M yaw 17 mul 4 sub 8 yaw 17 mul 8 sub 4 yaw 17 mul 8 sub 0 C 2 S
+   pair
+   ink yaw 22 mul 7 sub -6 1.9 2.7 oval yaw 24 mul 7 add -6 1.9 2.7 oval
+   lips
+   shade -50 -22 2.6 disk -58 -14 2 disk 52 -18 2.4 disk
+  grestore
+  % microphone, hovering anxiously
+  ink gsave yaw -7 mul 0 translate -90 -26 M -88 -50 -76 -62 yaw 24 mul 50 sub -62 C 3.4 S grestore
+  ink yaw 17 mul 46 sub -61 8 6 blotch 16#3FA08F rgb yaw 17 mul 48 sub -59 3 2 blotch
+ }
+>> put
+end

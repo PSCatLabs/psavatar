@@ -1,0 +1,106 @@
+Avatar begin
+% Pen line over airbrush. Long lashes, starred pupils, painted lips and layered
+% sprays of light for nebulae and skin. Optional model colours /irisDeep /irisMid
+% /irisGlow /browInk /lidPaint /lipDark /lipPaint /lipGlow.
+styles /spaceopera <<
+ /elastic .01 /eyeRatio .8 /hatch false
+ /ink {16#1B0D2B rgb}
+ /paint {closepath gsave fill grestore gsave ink 2.3 S grestore newpath}
+ /unit {dup 0 lt {pop 0} if dup 1 gt {pop 1} if} bind
+ /mix {3 1 roll 1 index sub 3 -1 roll mul add} bind
+ /hue {1 index where {pop pop load exec}{exch pop exec} ifelse} bind
+ /sliver { % x0 y0 cx cy x1 y1 width
+  12 dict begin
+  /w exch def /yb exch def /xb exch def /yc exch def /xc exch def /ya exch def /xa exch def
+  /dx xb xa sub def /dy yb ya sub def /d dx dup mul dy dup mul add sqrt .01 add def
+  /nx dy d div w mul neg def /ny dx d div w mul def
+  newpath xa ya M xc nx add yc ny add 2 copy xb yb C
+  xc nx sub yc ny sub 2 copy xa ya C closepath fill end
+ }
+ /spray { % x y rx ry strength: airbrush in the current colour
+  gsave 5 1 roll 4 2 roll translate scale 6 div setalpha
+  [1 .86 .72 .58 .43 .27] {0 0 3 -1 roll 0 360 newpath arc fill} forall grestore
+ }
+ /lensStar { % x y size: a hot star with a four-way flare and lens ghosts
+  gsave 3 1 roll translate dup scale
+   16#FFB67A rgb 0 0 .62 .62 .5 spray 16#FFF3D0 rgb 0 0 .24 .24 1 spray
+   1 setgray 0 1.25 M .035 .06 L 1.7 0 L .035 -.06 L 0 -1.25 L -.035 -.06 L -1.7 0 L -.035 .06 L F
+   gsave 45 rotate .4 dup scale 0 1 M .06 .06 L 1 0 L .06 -.06 L 0 -1 L -.06 -.06 L -1 0 L -.06 .06 L F grestore
+   0 0 .11 disk
+   .5 setalpha 16#FFD9A0 rgb newpath 0 0 .5 0 360 arc .012 S
+  grestore
+ }
+ /almond {-19 inY M -13 capY cross sub 3 capY 3 add 20 outY C 14 footY -8 footY -19 inY C closepath}
+ /eye {
+  gsave side 1 yaw side 1 eq {.13}{0} ifelse mul add mul 1 scale
+   /joy smile 0 gt {smile}{0} ifelse def
+   /cross brow 0 lt {brow -6 mul}{0} ifelse def
+   /wide openEye dup 1.5 gt {pop 1.5} if def
+   /inY -4 cross .5 mul sub def /outY wide unit 6 mul 2 sub def
+   /top wide 17 mul 6 sub joy 1.5 mul sub def
+   /low wide 2 mul unit -5.5 mul 5 sub joy 3.4 mul add def
+   /capY top 1.33 mul inY outY add .165 mul sub def
+   /footY low 1.33 mul inY outY add .165 mul sub def
+   % Painted lid
+   /lidPaint {16#7B4FA0 rgb} hue
+   -19 inY M -14 capY 9 add 4 capY 13 add 25 outY 8 add C 20 outY L 4 capY -13 capY -19 inY C F
+   top low sub 4.5 gt {
+    gsave newpath almond clip newpath
+     16#A99BC9 rgb -24 -26 50 54 rectfill
+     gsave 0 -3.4 translate 16#FFF8EC rgb almond fill grestore
+     side 1 scale
+     gsave
+      gx 6 mul yaw 1 mul sub gy 3.4 mul 1.5 add translate
+      ink 0 0 11.4 12.2 oval
+      /irisDeep {16#6A2A12 rgb} hue 0 0 10 10.8 oval
+      /irisMid {16#D97F22 rgb} hue 0 -1.6 8.8 8.8 oval
+      /irisGlow {16#FFD66B rgb} hue 0 -5.2 6.2 4.8 oval
+      /irisDeep {16#6A2A12 rgb} hue 0 5.6 9 4.4 oval
+      ink 0 0 4.5 5 oval
+      % A tiny star in the pupil
+      /irisGlow {16#FFD66B rgb} hue 0 -.4 2.3 gem
+     grestore
+     1 setgray -3.8 4.4 2.9 3.4 oval 4.6 -4 1.4 disk -3.8 4.4 5.6 gem
+    grestore
+    % Lower lashes
+    ink 20 outY M 14 footY 1.5 add -2 footY 1 add -8 low .8 add C 1.2 S
+    17 outY 5.4 sub 21 low 2 add 23.5 low 4 sub 1 sliver
+    12 low 2.4 add 14 low 1 sub 16 low 5 sub .9 sliver
+    6 low 1 add 7 low 2 sub 8 low 5 sub .8 sliver
+    -13 top 6 add 3 top 10.5 add 23 outY 9.5 add .8 sliver
+   } if
+   % Upper lash sweeps past the socket
+   ink -19 inY M -13 capY cross sub 3 capY 3 add 20 outY C 34 outY 3 add L 25 outY 4 add L
+   33 outY 9.5 add L 21.5 outY 7 add L 27 outY 13 add L 17 outY 9 add L 9 capY 9 add -11 capY cross sub 5 add -19 inY C F
+   0 23 raise 8 mul add translate raise raise 0 lt {-17}{-13} ifelse mul smile 0 lt brow 0 gt and {smile 10 mul add} if rotate
+   /browInk {ink} hue -20 1 M -10 6.4 0 9.4 9 9.2 C 18 8.4 27 3 34 -4 C 25 1.4 17 4.2 9 4.4 C 0 4.4 -10 1.6 -20 -4 C F
+  grestore
+ }
+ /lips {
+  gsave yaw 22 mul mouthY translate
+   1 roundness .42 mul sub yaw .13 mul sub 1 scale
+   /half 17 smile 0 gt {smile 3 mul add} if def
+   /bend smile 4.2 mul def /drop jaw 23 mul def
+   /lc bend asym 2.6 mul sub def /rc bend asym 2.6 mul add def
+   /mid bend -.8 mul roundness jaw mul 4 mul add def
+   /lipPaint {16#B8394C rgb} hue
+   half neg lc M -9 mid 1 add 9 mid 1 add half rc C
+   half .55 mul mid drop 1.33 mul sub 9.6 sub half -.55 mul mid drop 1.33 mul sub 9.6 sub half neg lc C F
+   /lipGlow {16#F08478 rgb} hue 2 mid drop sub 4.9 sub jaw 1.4 mul sub 5.4 1.3 oval
+   jaw .035 gt {
+    16#3B0F22 rgb half .94 mul neg lc M half -.5 mul mid 1 add half .5 mul mid 1 add half .94 mul rc C
+    half .5 mul mid drop 1.33 mul sub 1 sub half -.5 mul mid drop 1.33 mul sub 1 sub half .94 mul neg lc C closepath
+    gsave fill grestore gsave clip newpath
+     16#C4495C rgb 0 mid drop sub half .6 mul drop .3 mul oval
+     jaw .14 gt roundness .7 lt and {16#FFF8EC rgb -24 mid jaw 5 mul sub 48 20 rectfill} if
+    grestore newpath
+   } if
+   /lipDark {16#8E2440 rgb} hue
+   half neg 1 sub lc M -9 mid 7.4 add -5 mid 7.6 add 0 mid 5.4 add C 5 mid 7.6 add 9 mid 7.4 add half 1 add rc C
+   half .5 mul mid 1 add half -.5 mul mid 1 add half neg 1 sub lc C F
+   ink half neg 3 sub lc 1 add half -.5 mul mid .8 add half .5 mul mid .8 add half 3 add rc 1 add
+   8 -2 roll M C 1.5 S
+  grestore
+ }
+>> put
+end
