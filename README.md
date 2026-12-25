@@ -6,7 +6,7 @@ A PostScript cast for illustration, animation and conversation on Apple Silicon.
 
 [Twenty-seven original characters](docs/cast.md), each in its own drawing tradition, from 1920s cut paper and rubber hose to clear-line comics, space opera, gouache pastoral, clay and 16-bit pixels. Twenty-five talk, with personalities modeled on [GamingDen](https://github.com/ArtColony/GamingDen)'s personas.
 
-**[Visit the illustrated guide](https://pscatlabs.github.io/psavatar/)** · [Watch the cast](https://pscatlabs.github.io/psavatar/#gallery) · [Direct a pose](https://pscatlabs.github.io/psavatar/#characters) · [Draw a storyboard](https://pscatlabs.github.io/psavatar/#storyboards) · [Configure models](https://pscatlabs.github.io/psavatar/#setup)
+**[Visit the illustrated guide](https://pscatlabs.github.io/psavatar/)** · [Compare the new cast before and after](https://pscatlabs.github.io/psavatar/review/) · [Watch the cast](https://pscatlabs.github.io/psavatar/#gallery) · [Direct a pose](https://pscatlabs.github.io/psavatar/#characters) · [Draw a storyboard](https://pscatlabs.github.io/psavatar/#storyboards) · [Configure models](https://pscatlabs.github.io/psavatar/#setup)
 
 ![Krampus spots a familiar name](gallery/holiday.png)
 
