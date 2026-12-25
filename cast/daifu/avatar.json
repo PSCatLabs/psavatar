@@ -4,7 +4,7 @@
   "name": "Daifu",
   "asset": 1,
   "core": 1,
-  "tags": ["anime", "2000s", "mascot", "pastel", "weather", "cute"],
+  "tags": ["anime", "2000s", "mascot", "stationery", "pastel", "weather", "cute"],
   "collection": "Anime",
   "era": "2000s",
   "preview": "preview.png",
@@ -15,11 +15,11 @@
   "views": [0, 1],
   "bounds": [-160, -160, 160, 160],
   "anchors": {
-    "leftEye": [-42.0, -14.0],
-    "rightEye": [42.0, -14.0],
-    "neck": [0.0, -72.0],
-    "prop": [0.0, -112.0],
-    "gaze": [0.0, -14.0]
+    "leftEye": [-28.400002, -59.02002],
+    "rightEye": [41.260002, -59.02002],
+    "neck": [4.0, -73.600037],
+    "prop": [89.050003, -84.940063],
+    "gaze": [6.43, -59.02002]
   },
   "controls": {
     "smile": [-1, 1],
@@ -46,7 +46,7 @@
     "speed": 0.7,
     "smile": 0.16,
     "period": 2.8,
-    "lid": -0.4
+    "lid": -0.25
   },
   "profile": "profile.json"
 }

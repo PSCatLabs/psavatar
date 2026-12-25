@@ -1,112 +1,290 @@
 Avatar begin
-% Pockets Malarkey, a vaudeville possum whose coat is mostly luggage.
+% Pockets Malarkey, a vaudeville possum whose coat is mostly luggage, caught mid time step.
+% He is drawn whole in the coordinates of the square: boards at -138, neck at (-34,8). The line of
+% action is a C, from the toe that holds him up, back through the hips, to the cane that ought to.
 % The shared rubber-hose helpers are copied in, so the etched print can use them too.
+styles /rubberhose get begin 40 dict begin % the second takes the scratch names
 actors /pockets <<
  styles /rubberhose get {} forall
- /faceFrame {yaw 9 mul 0 translate}
- /prop [0 -98] /compatible << /rubberhose true /print true >>
- /preferred /rubberhose /bg 16#3B3631 /halo 16#D9D2C3 /trim 16#F8F3E7
- /sep 27 /eyeY 18 /mouthY -53
- /hide {16#F1EBDD rgb} /lidTone {16#A8A092 rgb}
- /pelt {16#6E675D rgb} /soot {16#332F2B rgb} /ash {16#A8A092 rgb} /pearl {16#D6CEBF rgb}
- /stage {
-  drapes
-  gsave .86 setalpha 16#DFD8C9 rgb 0 -8 143 disk grestore
-  footlights swags filmwear iris
+ /compatible << /rubberhose true /print true >>
+ /preferred /rubberhose /bg 16#3A3A3A /halo 16#D8D8D8 /trim 16#F7F7F6
+ /prop [134 38] /sep 19 /eyeY 18 /mouthY -42 /toothy true
+ /hide {16#F4F4F3 rgb} /lidTone {16#9A9A9A rgb}
+
+ % The act never faces front: rest is already part way to the turned view.
+ /bodyFrame {
+  /yaw yaw .55 mul .45 add def
+  /bob breath 2.4 mul lift 6 mul add jaw 2.4 mul sub def /sway tilt dup 0 gt {2}{-5} ifelse mul def
+  -34 sway add 80 bob add translate
+ }
+ /headFrame {
+  0 -72 translate tilt dup 0 gt {6}{10} ifelse mul 9 add rotate
+  /stretch jaw elastic mul def 1 stretch sub .7 mul 1 stretch add .7 mul scale 0 72 translate
+ }
+ /faceFrame {yaw 5 mul 0 translate}
+
+ % ---- the set: a washed-out painted street, a house curtain hauled to one side, bare boards ----
+ /moon [186 118 200 124 216 116 221 100 214 85 199 79 186 84 198 90 203 101 199 112] blob
+ /planks [ [-400 -118 .4 -200 -117.4 .9 40 -118.2 .6 400 -117.6 .4]
+   [-58 -118 .2 -92 -140 .7 -128 -166 1] [58 -118 .2 86 -140 .8 124 -166 1.1] [140 -118 .2 206 -138 .7 292 -166 1] [-142 -118 .2 -214 -140 .8 -300 -166 1]
+   [226 -118 .2 316 -138 .7 420 -158 .8] [-230 -118 .2 -330 -140 .7 -420 -158 .8] [2 -118 .2 0 -140 .6 -4 -166 .9] ] inked
+ /pane { % [x y w h lean]: a window cut by eye
+  aload pop /pl_ exch def /ph_ exch def /pw_ exch def /py_ exch def /px_ exch def
+  px_ pw_ .5 mul sub pl_ .1 mul add py_ ph_ .5 mul sub moveto pl_ .3 mul ph_ rlineto pw_ .5 mul pl_ .5 mul abs 2 add pw_ .8 mul 1 pw_ pl_ .2 mul rcurveto
+  pl_ -.4 mul ph_ neg rlineto closepath
+ }
+ /scenery {
+  % sky
+  [-400 60 -240 130 -120 160 60 176 -400 176] .34 .045 8 26 3 bleed
+  [150 176 210 70 290 30 400 -10 400 176] .34 .045 8 26 11 bleed
+  [-150 20 -110 120 10 156 130 116 150 20 70 -70 -80 -80] 1 .07 9 24 17 bleed
+  [-100 10 -66 100 14 124 94 90 104 10 50 -50 -60 -56] 1 .08 7 20 23 bleed
+  [126 62 160 80 204 70 250 84 330 74 330 54 210 48] 1 .06 7 8 29 bleed [-190 96 -150 108 -110 100 -80 108 -76 92 -130 84] 1 .06 7 7 27 bleed
+  gsave .95 setalpha .97 setgray newpath moon fill grestore
+  % a street that leans in to listen, thinned until it stays behind him
+  [-206 -118 -202 -6 -208 -8 -178 26 -152 -14 -158 -12 -156 -118] .70 1 slab
+  [-158 -118 -156 -34 -160 -34 -136 -8 -110 -38 -115 -38 -114 -118] .62 1 slab
+  [-116 -118 -114 -60 -102 -58 -101 -46 -94 -46 -93 -58 -76 -56 -75 -118] .72 1 slab
+  [74 -118 76 -70 70 -71 92 -44 116 -72 110 -71 112 -118] .72 1 slab
+  [112 -118 114 -20 107 -21 137 24 166 -26 160 -24 158 -118] .63 1 slab
+  [158 -118 160 -44 176 -43 177 -30 187 -30 188 -42 200 -41 199 -118] .73 1 slab
+  [198 -118 201 8 196 8 209 46 224 6 219 6 222 -118] .66 1 slab
+  [222 -118 220 -30 215 -30 243 4 272 -34 266 -33 268 -118] .74 1 slab
+  [120 -22 137 4 154 -24 158 -118 114 -118] .56 .5 slab [203 6 209 24 218 5 222 -118 198 -118] .58 .5 slab
+  gsave .97 setgray newpath
+   [ [131 -46 8 14 3] [146 -72 7 12 -2] [127 -94 7 13 2] [179 -72 7 12 -3] [210 -26 6 12 2] [243 -44 8 14 -4] [232 -84 7 12 3] [254 -86 7 13 -2] [92 -86 8 13 4] [-180 -28 9 14 -3] [-190 -70 7 12 2] [-168 -74 7 12 -2] [-136 -56 8 13 3] [-146 -90 7 12 -3] [-126 -92 7 12 2] [210 -92 6 11 -2] ] {pane} forall fill
+   .62 setgray newpath [ [131 -46.7 0.96 14 3] [146 -72.6 0.84 12 -2] [127 -94.65 0.84 13 2] [179 -72.6 0.84 12 -3] [210 -26.6 0.72 12 2] [243 -44.7 0.96 14 -4] [232 -84.6 0.84 12 3] [254 -86.65 0.84 13 -2] [92 -86.65 0.96 13 4] [-180 -28.7 1.08 14 -3] [-190 -70.6 0.84 12 2] [-168 -74.6 0.84 12 -2] [-136 -56.65 0.96 13 3] [-146 -90.6 0.84 12 -3] [-126 -92.6 0.84 12 2] [210 -92.55 0.72 11 -2] ] {pane} forall fill
+   .3 setgray newpath [209 44 .6 209.4 54 .8 209 62 .3] 0 ribbon_ [204 55 .3 209 56 .8 215 55 .3] 0 ribbon_ fill grestore
+  [66 -118 90 -92 150 -104 200 -90 290 -98 290 -118] .92 .05 7 9 45 bleed [-210 -118 -170 -92 -120 -104 -70 -92 -68 -118] .92 .05 7 9 46 bleed
+  [60 -118 66 -30 130 40 230 60 290 20 290 -118] .92 .03 6 14 48 bleed [-210 -118 -210 20 -150 30 -80 -30 -70 -118] .92 .03 6 14 49 bleed
+  % boards, with the lamp spilled across them
+  gsave newpath -400 -170 800 52 rectclip
+   gsave 1 .2 scale 0 -690 translate [10 0 60 6 0 330] 1 .46 pool grestore
+   gsave .5 setalpha .16 setgray newpath planks fill grestore
+   [-300 -166 -290 -146 -210 -136 -190 -166] .2 .05 7 12 47 bleed [220 -166 226 -140 300 -128 400 -124 400 -166] .16 .05 8 12 53 bleed
+   [-66 -140 -40 -134 10 -132 62 -135 92 -140 60 -146 -10 -148 -52 -146] .12 .1 7 2.4 59 bleed
+   [-160 -141 -146 -138 -120 -139 -112 -142 -132 -144.6 -152 -144] .14 .09 6 1.6 61 bleed
+  grestore
+  % far leg of the curtain, slumped
+  [246 170 250 90 240 10 250 -60 244 -122 400 -126 400 170] .28 1 glaze
+  [256 170 262 90 252 10 262 -60 258 -122 276 -122 276 -40 268 20 280 100 276 170] .46 .7 glaze
+  % near side, hauled up and tied off
+  [-400 170 -150 170 -156 120 -172 74 -196 34 -222 10 -240 0 -226 -40 -212 -84 -206 -124 -400 -130] .27 1 glaze
+  [ [-168 170 -170 126 -186 80 -210 42 -240 8 -226 30 -200 76 -184 122 -182 170]
+    [-198 170 -200 126 -214 80 -234 40 -250 8 -246 36 -228 82 -216 130 -216 170]
+    [-232 170 -234 120 -244 70 -258 12 -262 60 -254 124 -254 170]
+    [-268 170 -270 110 -274 50 -280 16 -290 60 -288 120 -290 170]
+    [-236 -8 -222 -50 -216 -90 -214 -124 -226 -124 -230 -80 -240 -40]
+    [-250 -8 -244 -60 -244 -126 -260 -126 -258 -70 -256 -30]
+    [-268 -8 -272 -60 -274 -126 -292 -126 -286 -60 -278 -20] ] {.50 .75 glaze} forall
+  [-400 170 -150 170 -158 126 -200 60 -240 6 -230 -60 -260 -130 -400 -130] .06 .035 8 18 67 bleed
+  [-290 12 -262 2 -232 6 -232 -6 -262 -12 -290 0] .74 1 glaze
+  [-246 -8 -240 -10 -236 -30 -240 -44 -248 -44 -252 -28] .66 1 glaze
+  % a tired pelmet, no two swags alike
+  [-400 170 -400 140 -330 126 -262 142 -226 122 -178 118 -132 143 -96 128 -44 124 2 145 40 130 88 127 128 146 170 126 226 122 262 143 310 128 400 140 400 170] .22 1 glaze
+  gsave .9 setalpha .74 setgray newpath
+   [-262 146 1 -226 127 2.6 -178 123 2.8 -134 147 1.2] 0 ribbon_ [-130 147 1 -96 132.6 2.4 -44 129 2.8 0 149 1.2] 0 ribbon_
+   [4 149 1 40 135 2.6 88 132 2.6 126 150 1] 0 ribbon_ [130 150 1 170 131 2.8 226 127 2.6 260 147 1] 0 ribbon_ fill grestore
+  [ [-250 170 -232 146 -196 140 -160 150 -148 170 -170 158 -200 152 -230 158] [-118 170 -100 148 -64 144 -28 154 -14 170 -40 160 -70 154 -100 160]
+    [16 170 36 150 68 146 100 154 114 170 90 160 64 156 40 160] [142 170 164 148 200 142 236 152 250 170 226 160 198 153 168 159] ] {.44 .8 glaze} forall
+  % footlights, backs to us
+  [ [-268 -170 -268 -152 -258 -146 -246 -147 -238 -154 -238 -170] [-204 -170 -203 -153 -192 -148 -180 -149 -173 -156 -173 -170]
+    [172 -170 172 -156 181 -149 193 -148 202 -154 203 -170] [236 -170 237 -154 247 -147 259 -146 268 -153 268 -170] ] {.07 1 glaze} forall
+  [-280 -130 -262 -118 -240 -122 -220 -128 -190 -120 -166 -134 -180 -148 -264 -148] 1 .05 6 9 71 bleed
+  [160 -134 188 -120 214 -128 244 -118 274 -130 270 -148 176 -148] 1 .05 6 9 73 bleed
+  % the paper shows its tooth, and the lens falls off toward the corners
+  1500 5 .1 .16 [-400 -165 800 330] 1.1 grain 1300 77 1 .2 [-400 -165 800 330] 1.1 grain
+  2 2 24 {/k_ exch def gsave .028 setalpha 0 setgray newpath -400 -170 800 340 rectpath_
+   gsave 0 -4 translate 1.5 1 scale 230 k_ 2.6 mul sub 0 M 0 0 230 k_ 2.6 mul sub 0 360 arc closepath grestore eofill grestore} for
+ }
+
+ % ---- fixed forms ----
+ % side-on shoe: ankle at the origin, toe along +x, sole at -13
+ /shoe [3 [8 13 17 8 31 15 46 14 57 3 54 -11] 3.4 [54 -11 40 -14 20 -12 2 -14 -14 -13] 2.8 [-14 -13 -20 -4 -17 6 -11 13] 2.2 [-11 13 -2 11 8 13]] form
+ /toecap [2.2 [31 15 46 14 57 3 54 -11] 2.6 [54 -11 40 -14 29 -13] 1.8 [29 -13 24 0 31 15]] form
+ /heelcap [2 [-11 12 -7 0 -8 -13] 2.4 [-8 -13 -14 -13] 2.4 [-14 -13 -20 -4 -17 6 -11 12]] form
+ /shoeTicks [ [3 9 .8 9 4 1.5 17 3 .8] [2 4 .8 8 -1 1.5 16 -2 .8] ] inked
+ /taps [ [-15 -14.6 .8 -10 -15 1.3 -4 -15 .8] [32 -14.8 .8 41 -15.6 1.4 50 -13.4 .8] ] inked
+ /shine [40 9 .6 48 6 2.2 51 0 .8] inked
+ /coat [2.8 [-16 0 -36 0 -50 -12] 3 [-50 -12 -51 -30 -42 -48 -46 -66 -62 -82] 3.4 [-62 -82 -42 -88 -18 -76] 3 [-18 -76 4 -78 22 -72]
+   3.2 [22 -72 42 -78 62 -66] 2.8 [62 -66 46 -54 30 -46 20 -26 8 -6 -16 0]] form
+ /vest [2 [-34 -6 -20 -8 -6 -8] 2 [-6 -8 6 -28 12 -50 8 -70] 2.4 [8 -70 -4 -79 -14 -74] 2.4 [-14 -74 -24 -78 -32 -70] 2 [-32 -70 -36 -44 -36 -20 -34 -6]] form
+ /check [ -44 9 14 {/k_ exch def [k_ -4 .6 k_ 5 add -40 .8 k_ 1 sub -82 .6]} for -74 9 -10 {/k_ exch def [-40 k_ .6 -14 k_ 3 sub .8 14 k_ .6]} for ] inked
+ /vestSeam [ [-18 -14 .6 -11 -42 1.3 -14 -73 1] ] inked
+ /lapelL [2 [-32 -4 -42 -12 -47 -26] 2 [-47 -26 -38 -30] 1.8 [-38 -30 -42 -36] 2.2 [-42 -36 -38 -52 -31 -62] 1.8 [-31 -62 -34 -34 -32 -4]] form
+ /lapelR [2 [-6 -6 4 -10 14 -18] 2 [14 -18 9 -26] 1.8 [9 -26 16 -28] 2.2 [16 -28 16 -44 9 -60] 1.8 [9 -60 6 -34 -6 -6]] form
+ /pocket [2.4 [-11 9 0 10 12 9] 2.4 [12 9 12 -4 10 -11] 2.6 [10 -11 0 -14 -10 -11] 2.2 [-10 -11 -12 0 -11 9]] form
+ /stitches [ -8 4 8 {/k_ exch def [k_ 5.4 .8 k_ 2 add 5.4 .8]} for ] inked
+ /spoon [2 [-3 0 -4 5 -2 9 2 9 4 5 3 0 0 -3 -3 0]] form
+ /stub [2 [-6 -8 -6 12] 2 [-6 12 7 12] 2.4 [7 12 7 -8] 1.6 [7 -8 -6 -8]] form
+ /bowL [2.4 [3 6 -8 14 -21 18 -27 13] 2.6 [-27 13 -31 1 -27 -12] 3 [-27 -12 -18 -15 -6 -9 3 -5] 1 [3 -5 1 0 3 6]] form
+ /bowR [2.4 [-2 6 8 13 19 15 25 10] 3 [25 10 28 0 24 -12] 3 [24 -12 15 -14 5 -9 -2 -5] 1 [-2 -5 0 0 -2 6]] form
+ /knot [2.6 [-6 5 0 8 6 5 7 -2 3 -8 -4 -7 -7 -1]] form
+ /face0 [2.8 [-15 21 15 21] 2.8 [15 21 15 -21] 3.2 [15 -21 -15 -21] 2.6 [-15 -21 -15 21]] form
+ /pip [2 12 8 5 13 -1 10 -7 4 -6 5 -12 -1 -12 0 -6 -7 -7 -10 -1 -5 5] blob
+ /pips [ [-10.6 16 1.5 -10.5 13 1.5] [10.6 -13 1.5 10.5 -16 1.5] ] inked
+ /brim [2.4 [-64 -4 -56 6 -20 9 22 9 58 5 65 -4] 3.2 [65 -4 50 -13 14 -17 -22 -17 -54 -13 -64 -4]] form
+ /crown [2.4 [-40 -2 -42 18 -39 35] 2.4 [-39 35 -18 42 14 42 37 34] 2.8 [37 34 41 16 39 -2] 1.6 [39 -2 16 -8 -18 -8 -40 -2]] form
+ /band [-41 2 -18 -5 16 -5 40 2 41 17 16 10 -18 10 -42 17] blob
+ /straw [ [-33 32 .4 -16 37 1 8 37.4 .5] [-36 26 .4 -20 31 1 -4 32 .4] [12 32 .4 24 30 1 34 26 .4] [-52 -7 .4 -34 -11 1 -20 -12 .4] [24 -12 .4 40 -10 1 54 -6 .4] ] inked
+ % ears like torn petals, set low on the back of the skull: one laid back, one bent double by the hat
+ /earNear [2.6 [-40 62 -54 88 -78 108 -106 116 -126 112] 1.8 [-126 112 -121 106 -124 100] 2.6 [-124 100 -134 98 -138 90] 2.8 [-138 90 -132 70 -118 54] 1.8 [-118 54 -112 57 -108 50]
+   2.8 [-108 50 -94 34 -72 28] 1 [-72 28 -54 42 -40 62]] form
+ /earNearTip [-150 122 -104 122 -108 106 -118 98 -116 86 -126 78 -128 64 -150 70] blob
+ /earFold [ [-60 52 .5 -84 72 2.2 -108 88 .5] [-72 42 .4 -90 54 1.4 -104 64 .4] ] inked
+ /earFar [2.4 [36 76 56 84 76 80 94 64] 2.6 [94 64 104 50 102 32] 1.8 [102 32 96 38 92 34] 2.6 [92 34 80 38 70 52 44 50] 1 [44 50 38 62 36 76]] form
+ /earFarTip [112 58 98 54 92 46 86 48 82 30 112 22] blob
+ /earFarFold [ [60 66 .5 78 62 1.8 90 46 .5] ] inked
+ % grizzled ruff: long guard hairs, no two locks the same
+ /pelt [3 [-50 -58 -66 -70 -88 -78] 2.6 [-88 -78 -82 -68 -84 -58] 3 [-84 -58 -102 -62 -122 -56] 2.6 [-122 -56 -106 -46 -100 -36] 3 [-100 -36 -118 -34 -136 -22]
+   2.6 [-136 -22 -116 -18 -104 -8] 2.6 [-104 -8 -114 0 -120 14] 2.4 [-120 14 -100 10 -84 16] 2.4 [-84 16 -78 46 -56 74 -20 86 20 86 50 74 66 50 68 24] 0 [68 24 40 -30 -50 -58]] form
+ /peltTicks [ [-104 -50 .5 -92 -48 1.8 -82 -40 .6] [-118 -26 .5 -102 -26 1.8 -90 -18 .6] [-104 4 .5 -92 2 1.7 -82 8 .6] [-70 48 .5 -62 60 1.8 -50 68 .6] [-74 30 .5 -68 42 1.6 -58 52 .5] ] inked
+ /grizzle [ [-112 -56 .4 -100 -53 1.6 -90 -56 .4] [-126 -24 .4 -114 -28 1.6 -102 -30 .4] [-112 8 .4 -104 0 1.6 -94 -4 .4] [-82 -72 .4 -74 -64 1.5 -68 -62 .4] [-80 22 .4 -78 38 1.4 -70 52 .4] ] inked
+ /streak [-10 78 6 52 0 30 3 10 9 6 15 12 15 30 20 54 34 78] blob
+
+ % a gloved hand is a palm, a rolled cuff and fused fat fingers
+ /darts {ink newpath exec fill}
+ /fist [ [-3 -5 9 4 -4 9.4] [6 4 5.6 11 2 5.8 12 0 5] [8 -4 5.6 13 -6 5.8 13 -8 5] [6 -11 5.2 11 -13 5.2 11 -14 4.6] [-4 5 5 2 10 5 9 9 4.4] ] tube
+ /fistTicks [ [6 -1 .5 12 -2 1.6 18 -2 .5] [5 -8 .5 12 -10 1.6 17 -10 .5] [-6 -4 .5 -2 -3 1.5 1 -3 .5] ] inked
+ % palm along +y, card pinched between finger and thumb
+ /flourish [ [0 4 8.6 1 13 9.6] [-5 16 5 -11 28 5.6 -9 37 5] [3 18 5.2 4 30 5.8 11 36 5] [-6 8 5 -18 13 5.4 -26 21 4.8] ] tube
+ /pinkie [ [6 14 4.8 17 21 5.2 28 20 4.4] ] tube
+ /flourishTicks [ [-2 20 .5 -3 28 1.7 -1 34 .5] [-9 13 .5 -11 17 1.6 -10 22 .5] [-3 5 .5 -2 10 1.5 -1 14 .5] [3 5 .5 4 10 1.5 4 14 .5] ] inked
+ /cuffR [ [-8 0 5 0 -1.6 5.4 8 0 5] ] tube
+ /sock [ [0 9 6.6 -5 25 7.4] ] tube
+
+ /tail {
+  /wag breath 5 mul lift 5 mul add def
+  [-4 -58 8.4 -36 -80 7.8 -70 -100 wag .2 mul sub 6.8 -100 -94 wag .6 mul add 5.8 -104 -72 wag add 4.6 -90 -62 wag add 4 -80 -70 wag add 3.2 -86 -78 wag add 2.4] tube 16#BEBEBE hose
+  16#3A3A3A rgb newpath [-6 -59 7.6 -30 -76 7.4 -50 -89 5 -66 -97 .8] 0 ribbon_ fill % furred at the root, bare after that
+  [ [-82 -94 .6 -83 -100 1.5 -80 -105 .6]
+    [-109 -84 wag add .6 -103 -84 wag add 1.4 -98 -86 wag add .6] ] ticks
+  % the watch, always early, swings a beat behind
+  gsave -80 -74 wag add translate breath -9 mul tilt 9 mul add 4 add rotate
+   ink newpath [0 0 1.5 1 -12 1.7 0 -25 1.5] 0 ribbon_ fill
+   ink newpath .8 -45 17.6 0 360 arc fill 16#C9C9C9 rgb newpath 0 -44 15.4 0 360 arc fill milk newpath 0 -44 11.8 0 360 arc fill
+   ink newpath 0 -26 4.6 0 360 arc fill milk newpath 0 -26 1.9 0 360 arc fill
+   newpath [0 -44 1.5 -5 -37 1] 0 ribbon_ [0 -44 1.4 7.6 -40 .9] 0 ribbon_ ink fill
+   newpath [0 -34.5 .9 0 -35.4 .9] 0 ribbon_ [0 -52.6 .9 0 -53.5 .9] 0 ribbon_ [-8.6 -44 .9 -9.5 -44 .9] 0 ribbon_ [8.6 -44 .9 9.4 -44 .9] 0 ribbon_ fill
+  grestore
+ }
+ /shoeDraw {
+  shoe 16#F4F4F3 cel toecap 16#262626 cel heelcap 16#262626 cel ink newpath shoeTicks fill milk newpath shine fill 16#C4C4C4 rgb newpath taps fill
+ }
+ /trouser {dup tube 16#D4D4D4 hose 16#D4D4D4 16#4A4A4A striped}
+ /legs { % hips ride the bounce, shoes do not
+  gsave
+   % standing leg, up on the ball of the foot, toe turned out to stage right
+   [2 sway add -50 bob add 8.6 24 sway .5 mul add -62 bob .7 mul add 7.4 30 -75 bob .3 mul add 6.8 17 -92 6.2] trouser
+   gsave 14 -117 translate -1 1 scale -9 rotate sock 16#3A3A3A hose shoeDraw grestore
+   % kicking leg
+   /kick lift 5 mul breath 2 mul add def
+   [8 sway add -50 bob add 8.6 44 -66 bob .5 mul add 7.6 82 -56 kick .5 mul add 6.8 104 -25 kick add 6.2] trouser
+   gsave 128 -22 kick add translate 96 kick add rotate sock 16#3A3A3A hose shoeDraw grestore
+  grestore
+ }
+ /caneArm {
+  /hx_ -114 def /hy_ -20 bob .5 mul add def
+  % the cane takes the weight and bows
+  /bend 12 bob .9 mul sub def
+  gsave ink newpath [-112 hy_ 6 add 4.6 -140 bend sub hy_ -76 add 4.8 -138 -136 4.6] 0 ribbon_ fill
+   milk newpath [-112 hy_ 6 add 2.4 -140 bend sub hy_ -76 add 2.6 -138 -128 2.4] 0 ribbon_ fill
+   ink newpath [hx_ hy_ 4 add 4.6 hx_ 2 add hy_ 20 add 4.8 -124 hy_ 32 add 4.8 -138 hy_ 26 add 4.8 -139 hy_ 13 add 4.6] 0 ribbon_ fill
+   milk newpath [hx_ hy_ 4 add 2.4 hx_ 2 add hy_ 20 add 2.6 -124 hy_ 32 add 2.6 -138 hy_ 26 add 2.6 -139 hy_ 14 add 2.2] 0 ribbon_ fill
+  grestore
+  [-48 sway add -8 bob add 7.6 -62 sway .6 mul add -32 bob add 6.6 -80 -46 bob .7 mul add 6 -98 hy_ 13 sub 5.8] tube 16#4A4A4A hose
+  gsave hx_ hy_ translate
+   gsave 13 -9 translate 124 rotate cuffR 16#F4F4F3 hose grestore
+   -1 1 scale fist 16#F7F7F6 hose ink newpath fistTicks fill
+  grestore
+ }
+ /swish [ [146 48 .3 154 28 1.5 155 6 .3] [152 58 .3 160 40 1.2 163 22 .3] ] inked
+ /cardArm {
+  /up lift 5 mul breath 3 mul add def /out tilt 3 mul def
+  gsave 92 out add 58 up add translate -10 tilt 8 mul sub rotate pinkie 16#F7F7F6 hose
+   gsave 6 60 translate -14 breath 4 mul sub rotate 1.15 dup scale face0 16#F7F7F6 cel ink newpath pip fill newpath pips fill grestore
+  grestore
+  [-6 sway add -4 bob add 7.6 24 sway .5 mul add -22 bob .8 mul add 6.8 58 -20 up .3 mul add 6.2 82 out .4 mul add 4 up .7 mul add 6 81 out .8 mul add 32 up add 5.8 90 out add 52 up add 5.8] tube 16#4A4A4A hose
+  16#A4A4A4 rgb newpath [6 sway add -21 bob add .3 28 sway .5 mul add -30.5 bob .8 mul add 1.1 52 -28 up .3 mul add .3] 0 ribbon_ fill
+  gsave 92 out add 58 up add translate -10 tilt 8 mul sub rotate
+   gsave 0 -4 translate cuffR 16#F4F4F3 hose grestore
+   flourish 16#F7F7F6 hose ink newpath flourishTicks fill
+  grestore
  }
  /torso {
-  % the tail minds the cane
-  16#171412 rgb -146 -186 M -113 34 L 11 S pearl -146 -186 M -113 34 L 4.5 S
-  -113 32 M -109 58 -138 64 -140 42 C /pearl 5 hose
-  -96 -190 M -168 -176 -166 -112 -128 -100 C -98 -92 -100 -124 -124 -122 C /ash 9 hose
-  gsave ink -148 -150 M -157 -146 L -145 -135 M -153 -127 L -132 -119 M -138 -109 L 1.6 S grestore
-  soot -40 -110 M -40 -44 L 40 -44 L 40 -110 L paint
-  % coat
-  ash -118 -190 M -112 -124 -92 -98 -40 -88 C 40 -88 L 92 -98 112 -124 118 -190 C paint
-  % waistcoat in window check
-  gsave milk -40 -90 M -34 -140 -24 -170 -20 -190 C 20 -190 L 24 -170 34 -140 40 -90 C closepath
-   gsave fill grestore clip newpath
-   pearl -48 12 48 {-190 M 0 110 rlineto 1.8 S} for -190 12 -90 {-48 exch M 96 0 rlineto 1.8 S} for
-   ink 0 -190 M 0 -110 L 2.2 S 0 -138 3.4 disk 0 -160 3.4 disk
+  gsave 34 -80 translate sway neg bob neg translate
+  tail legs ink newpath swish fill
+  gsave sway bob translate
+   0 5 translate 6 rotate
+   coat 16#4A4A4A cel
+   vest 16#F4F4F3 {16#B8B8B8 rgb newpath check fill} celWith
+   ink newpath vestSeam fill ink -12 -30 2.6 disk -11 -45 2.6 disk -12 -60 2.6 disk
+   lapelL 16#1C1C1C cel lapelR 16#1C1C1C cel
+   % luggage
+   gsave 40 -60 translate 20 rotate
+    gsave 0 13 translate -8 rotate stub 16#F4F4F3 cel 16#262626 rgb 0 5 4 gem grestore
+    pocket 16#9A9A9A cel ink newpath stitches fill grestore
+   gsave -48 -68 translate -14 rotate .9 dup scale
+    gsave -2 14 translate 16 rotate ink newpath [0 -6 2.4 0 4 2.4] 0 ribbon_ fill 0 3 translate 1.2 dup scale spoon 16#D4D4D4 cel grestore
+    pocket 16#9A9A9A cel ink newpath stitches fill grestore
   grestore
-  % lapels
-  {soot 34 -88 M 62 -94 L 72 -118 L 56 -122 L 58 -134 L 24 -186 L 34 -150 38 -120 34 -88 C paint} both
-  % stage-left pocket: spoon and a calling card
-  gsave -82 -137 translate 4 rotate
-   milk gsave -9 6 translate 14 rotate -9 -10 M -9 25 L 9 25 L 9 -10 L paint soot 0 13 6 gem grestore
-   ash 10 0 M 13 18 L 8 S ink 10 -4 M 14 22 L 6.5 S pearl 10 -4 M 14 22 L 2.4 S
-   pearl gsave 15 29 translate -10 rotate newpath 7.5 0 M 0 0 7.5 0 360 arc paint grestore
-   16#877F73 rgb -19 6 M 21 6 L 19 -36 L 1 -42 L -17 -36 L paint
-   ink -18 -1 M 20 -1 L [4 4] 0 setdash 1.8 S [] 0 setdash
+  caneArm cardArm
+  gsave sway bob translate -30 -8 translate 1.12 dup scale -8 breath 4 mul add tilt 6 mul add rotate
+   ink 0 20 13 disk
+   bowL 16#262626 cel bowR 16#262626 cel
+   milk -10 7 2.7 disk -20 10 2.4 disk -21 -4 2.8 disk -10 -3 2.3 disk 10 6 2.5 disk 19 8 2.3 disk 20 -4 2.7 disk 10 -4 2.2 disk
+   knot 16#4A4A4A cel milk -2 3 1.6 disk
   grestore
-  % stage-right pocket: a watch that is always early
-  gsave 83 -137 translate -4 rotate
-   ink 12 20 M 2 40 -20 30 -40 22 C 3.6 S milk 12 20 M 2 40 -20 30 -40 22 C [2 3.4] 0 setdash 1.8 S [] 0 setdash
-   milk newpath 23 12 M 6 12 17 0 360 arc paint ink 6 12 M 6 23 L 6 12 M 14 15 L 2.4 S 6 12 2 disk
-   16#877F73 rgb -21 6 M 19 6 L 17 -36 L -1 -42 L -19 -36 L paint
-   ink -20 -1 M 18 -1 L [4 4] 0 setdash 1.8 S [] 0 setdash
   grestore
-  % wing collar and a large opinion of a bow tie
-  milk -36 -72 M -40 -94 L -10 -98 L 0 -88 L 10 -98 L 40 -94 L 36 -72 L paint
-  {soot 5 -98 M 24 -74 50 -76 54 -84 C 60 -98 58 -112 52 -120 C 38 -124 20 -112 5 -98 C paint
-   milk 24 -96 3.6 disk 40 -88 3.6 disk 39 -107 3.6 disk 51 -99 2.6 disk} both
-  soot 0 -98 9 11 oval ink newpath 0 -98 10 0 360 arc 3 S milk -3 -94 2.4 disk
  }
+
+ % ---- head ----
  /eye {hoseEye}
- /ear {
-  gsave 1 yaw side mul .1 mul sub 1 scale
-  ash 42 60 M 40 92 62 124 86 122 C 95 121 99 115 95 108 C 101 107 107 102 107 93 C 107 66 88 44 64 36 C paint
-  soot 54 62 M 54 84 68 105 82 105 C 85 103 84 98 79 95 C 84 93 92 93 92 85 C 90 68 80 56 66 48 C F
-  grestore
+ /tip {82 42 mx} % how far the long nose has swung out
+ /mask { % a pale wedge: cheek fur flung back at one end, tapering to the nose at the other
+  [2.4 [8 10 mx 46 24 8 mx 62 45 5 mx 58 60 -1 mx 44 62 -3 mx 24]
+   2.8 [62 -3 mx 24 65 4 mx 12 tip 16 sub 6 tip 2 sub 3 tip 7 add -6 tip 4 add -16 tip 12 sub -22 62 18 mx -34 chin .1 mul add 52 10 mx -50 chin .7 mul add
+     22 8 mx -68 chin add -16 6 mx -70 chin .9 mul add -52 4 mx -56 chin .3 mul add]
+   3 [-52 4 mx -56 chin .3 mul add -68 4 mx -60 -90 4 mx -58] 2.4 [-90 4 mx -58 -78 4 mx -46 -74 4 mx -36] 3 [-74 4 mx -36 -92 4 mx -36 -110 4 mx -28]
+   2.4 [-110 4 mx -28 -92 4 mx -20 -80 4 mx -10] 2.6 [-80 4 mx -10 -88 4 mx -4 -96 4 mx 6] 2.2 [-96 4 mx 6 -78 4 mx 4 -62 4 mx 8]
+   2.4 [-62 4 mx 8 -62 4 mx 32 -46 6 mx 56 -20 8 mx 60 8 10 mx 46]] form
  }
  /head {
-  gsave yaw -7 mul 0 translate {ear} both
-   grestore
-  % skull and cheek ruffs
-  pelt -74 34 M -72 80 -40 94 0 94 C 40 94 72 80 74 34 C
-   84 14 L 77 12 L 85 -10 L 76 -11 L 80 -32 L 68 -34 L 62 -60 40 -72 0 -72 C
-   -40 -72 -62 -60 -68 -34 C -80 -32 L -76 -11 L -85 -10 L -77 12 L -84 14 L paint
-  gsave ink -58 62 M -54 70 L -49 66 M -45 74 L 57 62 M 53 70 L 48 66 M 44 74 L 2.2 S grestore
+  /chin jaw -20 mul smile 0 lt {smile -4 mul}{0} ifelse add def
+  gsave yaw -9 mul 4 add 0 translate
+   gsave -60 36 translate lift 6 mul breath 3 mul add neg rotate 60 -36 translate
+    earNear 16#2A2A2A {16#D4D4D4 rgb newpath earNearTip fill 16#7A7A7A rgb newpath earFold fill} celWith grestore
+   pelt 16#6A6A6A cel ink newpath peltTicks fill 16#D4D4D4 rgb newpath grizzle fill
+  grestore
   gsave faceFrame
-   /chin jaw -17 mul def
-   % pale face with a shaggy parting that runs down to the snout
-   hide 0 30 M 7 50 L 9 46 L 14 58 L 18 53 L 27 66 L 31 61 L 42 67 L 45 60 L 57 58 L 56 49 L
-    66 42 L 61 32 L 64 22 62 6 62 -10 C
-    80 -22 72 -50 50 -56 C 44 -78 24 -86 chin add 0 -86 chin add C
-    -24 -86 chin add -44 -78 -50 -56 C -72 -50 -80 -22 -62 -10 C -62 6 -64 22 -61 32 C -66 42 L
-    -56 49 L -57 58 L -45 60 L -42 67 L -31 61 L -27 66 L -18 53 L -14 58 L -9 46 L -7 50 L paint
-   % squashy cheeks
-   % the far cheek turns out of sight
-   /far {yaw .6 gt side 1 eq and} def
-   {far not {gsave .55 setalpha 16#C9C0B0 rgb 55 yaw side 1 eq {-12}{-4} ifelse mul add -33 smile 4 mul add 12 8.5 oval grestore} if} both
-   {gsave .8 setalpha 16#BDB4A5 rgb 30 yaw side mul 8 mul add yaw 9 mul add 14 translate -14 rotate 0 0 24 yaw side mul 6 mul sub 33 oval grestore} both
+   mask 16#F4F4F3 {
+    % dark about the eyes and down the parting, as possums are, each smudge drawn out toward the nose
+    16#6A6A6A rgb gsave yaw 14 mul 3 sub 0 translate newpath streak fill grestore
+    16#A6A6A6 rgb gsave -1 eyeX 5 sub 15 translate 20 rotate 0 0 24 36 ring fill grestore gsave 1 eyeX 5 add 14 translate 40 rotate 0 0 20 yaw 4 mul sub 33 ring fill grestore
+   } celWith
    pair
-   % long snout, swinging out to the side
-   hide 9 6 mx 26 M 12 14 mx 10 4 mx 21 32 mx -10 13 mx 17 60 mx -24 14 mx C
-    19 62 mx -36 5 mx -19 62 mx -36 -3 mx -17 62 mx -24 -4 mx C
-    -21 56 mx -10 -24 mx -12 52 mx 8 -38 mx -9 47 mx 26 -56 mx C gsave closepath fill grestore
-   gsave ink newpath 9 6 mx 26 M 12 14 mx 10 4 mx 21 32 mx -10 13 mx 17 60 mx -24 14 mx C 3.6 S
-    yaw .6 lt {-9 47 mx 26 -56 mx M -12 52 mx 8 -38 mx -21 56 mx -10 -24 mx -17 62 mx -24 -4 mx C 3.6 S} if grestore newpath
    hoseMouth
-   gsave 0 69 mx -23 9 mx translate
-    ink 0 0 14 10.5 oval milk -4 3.5 4 2.2 oval grestore
-   gsave ink yaw 24 mul 0 translate
-    {far not {28 yaw side mul 5 mul sub -33 1.5 disk 35 yaw side mul 5 mul sub -38 1.5 disk} if} both grestore
+   % bare nose at the very end of him, whiskers in proportion
+   ink newpath
+    [tip 16 sub -9 1.5 tip 6 add 14 1.2 tip 34 add 26 .5] 0 ribbon_ [tip 14 sub -13 1.5 tip 14 add -18 1.2 tip 38 add -14 .5] 0 ribbon_ [tip 18 sub -16 1.5 tip 6 add -34 1.2 tip 26 add -44 .5] 0 ribbon_
+    [tip 30 sub -12 1.4 tip 52 sub -11 1.2 tip 80 sub -20 .5] 0 ribbon_ [tip 32 sub -17 1.4 tip 48 sub -19 1.2 tip 66 sub -28 .5] 0 ribbon_
+    [tip 24 sub -8 1.2 tip 24 sub -8.6 1.2] 0 ribbon_ [tip 26 sub -14 1.2 tip 26 sub -14.6 1.2] 0 ribbon_ fill
+   gsave tip 2 add -5 translate -10 rotate
+    ink 0 0 12 10.5 oval 16#9A9A9A rgb -.6 .8 9.2 7.8 oval milk newpath [-6 3.4 .7 -2 6 1.7 3 5.6 .7] 0 ribbon_ fill ink newpath [5 -2.6 .5 7 -1 1.6 7.4 1 .5] 0 ribbon_ fill grestore
   grestore
-  % whiskers
-  gsave ink yaw 12 mul 0 translate
-   {66 -26 M 88 -22 98 -20 108 -12 C 68 -36 M 90 -36 100 -38 112 -34 C 66 -45 M 84 -50 94 -54 104 -54 C 1.7 S} both
+  % straw boater, two sizes of confidence too small. It leaves his head when he is surprised.
+  /hop_ jaw brow mul dup 0 lt {pop 0} if 15 mul lift 0 gt {lift 5 mul add} if def
+  gsave yaw -5 mul 0 translate 50 62 translate lift 6 mul breath 3 mul add rotate 1 yaw .25 mul sub 1 scale -50 -62 translate
+   earFar 16#2A2A2A {16#D4D4D4 rgb newpath earFarTip fill 16#7A7A7A rgb newpath earFarFold fill} celWith grestore
+  gsave 4 yaw 6 mul add 77 hop_ add translate -9 rotate
+   brim 16#D4D4D4 cel
+   crown 16#F4F4F3 {16#262626 rgb newpath band fill} celWith
+   ink newpath straw fill
+   gsave 24 10 translate -10 rotate stub 16#F4F4F3 cel 16#262626 rgb 0 3 4.4 gem grestore
   grestore
-  % straw boater, worn at the angle of a man with a second encore ready
-  gsave 6 yaw 6 mul add 82 translate -9 rotate
-   pearl -68 0 M -68 -14 68 -14 68 0 C 68 11 -68 11 -68 0 C paint
-   milk -43 3 M -43 38 L -40 47 40 47 43 38 C 43 3 L 30 -5 -30 -5 -43 3 C paint
-   soot -43 4 M -43 21 L -30 13 30 13 43 21 C 43 4 L 30 -4 -30 -4 -43 4 C F
-   ash -36 34 M -20 29 20 29 36 34 C 1.6 S -36 40 M -20 36 20 36 36 40 C 1.6 S
-   ink -60 -2 M -40 -9 L -52 2 M -46 -7 L 50 -8 M 60 -1 L 1.6 S
-   % ticket stub in the band
-   gsave 27 13 translate -12 rotate milk -8 -7 M -8 21 L 8 21 L 8 -7 L paint soot 0 9 4.6 gem grestore
-  grestore
+  onFilm
  }
 >> put
+end end
+styles /rubberhose get begin /pockets prepare end
 end

@@ -1,160 +1,554 @@
 Avatar begin
-% Suzu Comet, conductor of the overnight sleeper between stars. Her bob, cap badge
-% and coat toggles all repeat the outline of a hand bell.
+% Suzu Comet, conductor of the overnight sleeper between stars, a grown woman eleven years
+% on this line. She hangs out of the carriage door by its brass rail and holds up her lantern
+% while the train swings round behind her. The hand bell of her trade recurs in the cap badge,
+% the collar, the earring and the shape of the lamp.
 actors /suzu <<
- /faceFrame {yaw 5 mul 0 translate}
- /prop [0 -128] /compatible << /celshade true >> /preferred /celshade
- /bg 16#141A4A /halo 16#4A3A92 /trim 16#FFD27A /sep 28.5 /eyeY 1 /mouthY -54
- /irisDeep {16#16365E rgb} /irisMid {16#1F9AA0 rgb} /irisGlow {16#8DF3CF rgb}
- /browInk {16#7A1F30 rgb} /lidShade {16#D98268 rgb}
- /skin {16#FFD9BE rgb} /shade {16#EDA48E rgb}
- /hair {16#F0694F rgb} /dusk {16#B93A48 rgb} /shine {16#FFC49A rgb}
- /ivory {16#FFF4DC rgb} /fold {16#CDBFD8 rgb} /navy {16#26357C rgb} /deep {16#18204F rgb}
+ % The neck pivot stays at (0,-72). The torso is drawn in stage units, already leaning.
+ /bob {breath 1.4 mul lift 4 mul add}
+ /bodyFrame {28 bob 56 add translate}
+ /headFrame {
+  0 -72 translate tilt 8 mul 7 sub rotate .86 dup jaw elastic mul 1 add mul scale -7 87 translate
+ }
+ /faceFrame {}
+ % View 0 is three-quarters to her right, into the wind. View 1 brings her round to us.
+ /eyeX {0 lt {yaw 9 mul -28 add}{yaw 8 mul 9.5 add} ifelse}
+ /mouthX {yaw dup 0 lt {-3}{10} ifelse mul -13.4 add}
+ /prop [106 -84] /compatible << /celshade true >> /preferred /celshade
+ /bg 16#101A52 /halo 16#4A3A92 /trim 16#FFD27A /sep 18.5 /eyeY 0 /mouthY -43.4
+ /irisDeep {16#123A5A rgb} /irisMid {16#1C8F98 rgb} /irisGlow {16#86EBC4 rgb}
+ /browInk {16#7A1C30 rgb} /lidShade {16#C9705F rgb} /lipTint {16#D9705F rgb}
+ /skin {16#FFDDBF rgb} /shaded {16#E59A86 rgb}
+ /hair {16#EE5F42 rgb} /dusk {16#A92C44 rgb} /shine {16#FFC08C rgb}
+ /ivory {16#FFF3DA rgb} /fold {16#B7A9D0 rgb}
+ /navy {16#2C3F92 rgb} /deep {16#161D56 rgb} /blue {16#5C78D0 rgb}
+ /red {16#DE4A45 rgb} /wine {16#8E2044 rgb}
+ /brass {16#F7B53C rgb} /bronze {16#A9592A rgb} /glint {16#FFF3B8 rgb}
+ /amber {16#FFB560 rgb}
  /at {yaw mul add}
  /chime { % x y size: the hand-bell motif
   gsave 3 1 roll translate dup scale
-   gold 0 -8.4 2.4 disk
-   -9 -7 M -5 -4 -6 6 -3 8 C -1 10 1 10 3 8 C 6 6 5 -4 9 -7 C paint
-   16#E88A2E rgb 2 8 M 5 5 4 -4 8 -6.4 C 3 -6.4 L 3 0 2 5 2 8 C F
-   16#FFF3C4 rgb -2 6 M -3.4 3 -3 -2 -4.4 -4.6 C -2.6 -4.6 L -1.6 -1 -2 3 -2 6 C F
-   gold 0 11 2.4 0 360 newpath arc 1.8 S
+   ink 0 11 3.4 disk brass 0 11 2.2 disk
+   {-9 -7 M -5 -4 -6 6 -3 8 C -1 10 1 10 3 8 C 6 6 5 -4 9 -7 C} {brass} {
+    bronze 1 11 M 9 9 L 12 -8 L 3.6 -8 L 3 0 3 6 1 11 C F
+    glint -2.4 6.6 M -4 3 -3.4 -2 -5 -5.4 C -3 -5.4 L -1.8 -1 -1.8 3 -2.4 6.6 C F} cel
+   bronze 0 -8.6 2.2 disk
   grestore
  }
- /curtain { % drawn for the right side, mirrored by both
-  16#7A2350 rgb 168 165 M 176 80 206 -20 186 -60 C 204 -92 208 -140 206 -185 C 262 -185 L 262 165 L F
-  16#54163F rgb
-  186 165 M 190 70 220 0 196 -58 C 206 10 184 80 178 165 C F
-  214 165 M 216 60 236 0 208 -60 C 226 0 204 90 204 165 C F
-  240 165 M 246 60 250 0 220 -62 C 236 10 228 90 230 165 C F
-  222 -70 M 236 -110 238 -150 236 -185 C 246 -185 L 246 -140 238 -100 222 -70 C F
-  16#A8396A rgb 200 165 M 202 70 226 0 201 -58 C 218 0 198 90 195 165 C F
-  gold 184 -52 M 196 -60 224 -60 262 -46 C 262 -58 L 226 -70 198 -70 184 -64 C F
+ % ---- Figure
+ /sway {breath 2.4 mul lift 4 mul sub tilt 7 mul add}
+ /fly {sway mul add} % y k -> a tip that trails the movement
+ /strand {{hair}{dusk}{shine} lock}
+ /under {{dusk}{16#7C1C3C rgb}{} lock}
+ /nape { % hair behind the neck: pressed flat to windward, streaming to leeward
+  /s1 sway def /s2 sway 1.6 mul def
+  {-40 36 M -50 10 -46 -30 -40 -52 C -30 -60 -16 -60 -4 -52 C 16 -50 L 40 -46 70 -78 108 s2 sub -68 s2 sub C
+   100 s2 sub -56 s2 sub 88 -40 74 -30 C 96 -36 116 -40 137 s2 sub -31 s2 sub C 122 -20 s1 sub 108 -8 90 0 C
+   110 2 128 2 149 s2 sub 9 s2 sub C 130 20 s1 sub 112 28 94 28 C 108 36 124 42 141 s1 sub 47 s1 sub C 112 58 84 66 40 74 C}{dusk}{
+   16#7C1C3C rgb 24 -44 M 52 -46 80 -70 112 -70 s2 sub C 80 -72 L 40 -70 L F
+   46 -22 M 76 -22 108 -38 140 -34 s2 sub C 118 -42 L 80 -44 L 60 -34 L F
+   52 8 M 84 6 120 0 152 8 s2 sub C 128 -6 L 92 -4 L 60 -4 L F
+   54 36 M 84 34 116 44 144 47 s1 sub C 116 30 L 80 22 L 60 26 L F
+  } cel
  }
- /stage {
-  << /ShadingType 2 /ColorSpace /DeviceRGB /Coords [0 -118 0 160] /Extend [true true]
-   /Function << /FunctionType 3 /Domain [0 1] /Bounds [.3 .62] /Encode [0 1 0 1 0 1] /Functions [
-     << /FunctionType 2 /Domain [0 1] /C0 [.98 .62 .55] /C1 [.52 .30 .66] /N 1 >>
-     << /FunctionType 2 /Domain [0 1] /C0 [.52 .30 .66] /C1 [.16 .17 .48] /N 1 >>
-     << /FunctionType 2 /Domain [0 1] /C0 [.16 .17 .48] /C1 [.05 .07 .26] /N 1 >>
-   ] >> >> shfill
-  16#FFF6DC rgb
-  0 1 74 {/n exch def
-   n .61803 mul dup floor sub 430 mul 215 sub n .75488 mul n .11 mul 360 mul sin .07 mul add dup floor sub 205 mul 52 sub
-   n 5 mod .28 mul .5 add disk
-  } for
-  -70 132 6 gem 60 141 4 gem -146 62 7 gem 148 34 6 gem 118 -22 4 gem -126 -20 4 gem
-  % Ringed planet
-  gsave 118 98 translate 18 rotate
-   16#F7A9A0 rgb 0 0 42 9 oval 16#1B1E57 rgb 0 0 35 5.4 oval
-   16#57C7C4 rgb 0 0 24 disk
-   gsave newpath 0 0 24 0 360 arc clip newpath
-    16#A7F0DC rgb -4 12 24 7 oval 16#2F7FA6 rgb 0 -22 32 17 oval grestore
-   16#F7A9A0 rgb -42 0 M -34 -13 34 -13 42 0 C 32 -7 -32 -7 -42 0 C F
+ /neck {
+  {-10 -38 M -6 -56 -7 -74 -15 -94 C 32 -98 L 25 -80 23 -56 28 -28 C}{skin}{
+   shaded -20 -30 M -20 -63 L -8 -70 L 3 -67 L 11 -76 L 13 -100 L 44 -100 L 44 -20 L F
+   16#C4685F rgb -20 -30 M -20 -56 L -9 -64 L 6 -61 L 19 -70 L 24 -84 L 25 -100 L 44 -100 L 44 -20 L F
+   ink 9 -70 7 -78 4 -84 0 -90 1 pen
+  } cel
+ }
+ % The far arm is stretched to the rail by her weight. The hand stays put while she breathes.
+ /railArm {
+  /hx -126 def /hy 64 bob sub def /heft .34 def
+  {-36 -8 M -44 10 -60 26 hx 26 add hy 6 sub C hx 14 add hy 18 sub L
+   -92 8 -72 -20 -50 -46 C}{navy}{
+   deep -30 -22 M -56 -4 -80 22 hx 18 add hy 10 sub C hx 12 add hy 20 sub L -92 8 -72 -22 -46 -50 C F
+   blue -44 2 -56 18 -70 28 hx 32 add hy 9 sub 2.4 pen
+   16#FFC36A rgb -56 -40 -68 -22 -88 4 hx 16 add hy 17 sub 2.6 pen
+   ink -46 -20 -52 -14 -56 -6 -56 4 2.6 pen -52 -28 -60 -20 -66 -12 -68 -4 1.8 pen -88 20 -90 26 -91 32 -90 38 1.6 pen
+  } cel
+  ink -50 -46 -61 -33 -71.5 -19.5 -82 -4.5 3.8 pen -82 -4.5 -92 10.5 -102 27 hx 14 add hy 18 sub 1.8 pen -36 -8 -40 1 -46 9.5 -56 20 2.4 pen
+  gsave hx hy translate
+   % Cuff, then the open palm behind the pole
+   {31 -6 M 27 -14 22 -20 15 -24 C 10 -21 6 -16 5 -12 C 10 -4 16 2 23 5 C 27 2 30 -2 31 -6 C}{ivory}{
+    fold 33 -9 M 25 -12 18 -16 12 -14 C 4 -14 L 14 -28 L F brass 29 -5 24 -13 20 -17 14 -21 2 pen} cel
+   ink 31.4 -5 28 -14 22 -21 14 -24.6 1.6 pen
+   {24 -2 M 21 6 19 12 14 17 C 8 19 2 18 -2 14 C -3 4 -3 -6 -1 -13 C 2 -16 6 -17.6 11 -17 C 17 -14 22 -9 24 -2 C}{fold}{
+    ivory 26 -4 M 14 -7 11 0 12.6 8 C 10 14 L 10 22 L 28 22 L F} cel
+   ink 24.4 -1 21 -10 16 -15 6 -18 2.4 pen
+  grestore /heft 1 def
+ }
+ /rail { % carried by the figure, so her grip holds on any page
+  gsave 0 bob neg translate
+   ink -131.8 -190 11.8 306 rectfill brass -131 -190 10 306 rectfill
+   bronze -124.8 -190 3.8 306 rectfill glint -129.4 -190 1.5 306 rectfill
+   {-135 125 M -117 123 L -117 112 L -135 113.4 L}{brass}{bronze -124 126 M -112 126 L -112 108 L -123 108 L F} cel
+   % Her hand shuts the light off the brass
+   16#6E3A2C rgb -131 90 M -121 86 L -121 80 L -131 80 L F -131 58 M -121 60 L -121 43 L -131 50 L F
   grestore
-  % Her namesake, always arriving on time
-  gsave -118 112 translate -28 rotate 1.1 dup scale
-   16#8FB8F0 rgb 0 -7 M -30 -4 -50 4 -90 20 C -50 14 -20 12 0 7 C F
-   16#FFF6DC rgb 0 -4 M -24 -2 -40 4 -62 11 C -36 9 -14 7 0 4 C F 0 0 7 disk 0 0 15 gem
-  grestore
-  % The line ahead, ties and signal lamps across the dark
-  gsave 16#FFE3A6 rgb
-   -215 -70 M -110 -20 70 -86 215 20 C [2.5 7] 0 setdash 0 setlinecap 11 S
-   [] 0 setdash 16#FFF6DC rgb -215 -67 M -110 -17 70 -83 215 23 C 1.4 S
-   -215 -73 M -110 -23 70 -89 215 17 C 1.4 S
-  grestore
-  % Compartment: sill, drapes, wall lamps
-  {16#4A1B3C rgb 205 -185 200 350 rectfill 16#64284B rgb 262 -92 40 215 rectfill
-   curtain
-   16#FFB45E rgb gsave .14 setalpha 274 50 58 disk .18 setalpha 274 50 36 disk grestore
-   gold 270 22 8 20 rectfill 16#FFF0C0 rgb 258 38 M 262 66 L 286 66 L 290 38 L F} both
-  16#5C2140 rgb -400 -185 800 72 rectfill gold -400 -116 800 4 rectfill
-  16#7E3350 rgb -400 -122 800 4 rectfill
-  16#54163F rgb -400 146 800 40 rectfill
-  -12 1 12 {/n exch def 16#7A2350 rgb n 34 mul 148 17 13 oval} for
-  gold -400 157 800 2 rectfill -11.5 1 12 {34 mul 145 2.6 disk} for
+ }
+ % She steadies herself with one finger laid along the brass. The rest close on the palm:
+ % each turns a corner at its middle joint, and the short last one tucks in behind its neighbour.
+ /finger1 {13 10 M 11.6 18 7.4 23 4.6 27.6 C 2.4 31.4 .6 36.8 -3.6 37 C -7.4 36.6 -7.6 32.4 -6.4 28.4 C -5.2 24.6 -3 20 -2.4 12 C closepath}
+ /finger2 {-9 20.5 M -13 21.6 -17.6 18.4 -17.2 13.8 C -16.6 10.6 -12 10.4 -8.8 9.4 C -5 8 -2.4 4 1.8 .6 C 5.6 -2 10.6 .4 9.8 4.4 C 8.8 8.4 4.6 11.4 2 14 C -.6 16.8 -5 19 -9 20.5 C closepath}
+ /finger3 {-14.4 11 M -18.6 11.4 -22.8 7.6 -21.8 3.2 C -20.8 .2 -16.8 .6 -13.4 0 C -9.4 -1 -6.8 -4.6 -3.4 -7.4 C -.4 -9.6 3.6 -7.8 3.2 -4.4 C 2.6 -.8 -1.8 2.4 -4 5 C -6.2 7.8 -10 9.8 -14.4 11 C closepath}
+ /finger4 {-13 1 M -16.6 0 -18.8 -4.2 -17.2 -7.8 C -15.4 -10.8 -12 -10.4 -9.4 -9 C -6.8 -7.6 -4.4 -6.4 -2 -4 C 0 0 -6 1 -13 1 C closepath}
+ /grip {
+  4 dict begin /heft .42 def
+  gsave -126 64 bob sub translate
+   {finger4}{ivory}{fold -20 -7.4 M -15 -7.6 -12 -6.4 -10.6 -4 C -9.4 -1.6 -8.6 0 -8 3 C 4 3 L 4 -14 L -20 -14 L F} cel
+   ink -14.6 -10.4 -11.6 -11.4 -8.6 -9.4 -5 -7 1.8 pen
+   {finger3}{ivory}{
+    % The end of the finger turns under, away from the light
+    fold -7.8 9 M -7 6 -8.4 3 -11.4 1.6 C -15 .8 -19 1.8 -23 2 C -23 -12 L 8 -12 L 8 4 L F
+    ivory -5.4 5 M -2.6 2.6 .4 -.6 1.4 -4 C 3 -4.4 L 3.6 -2 0 2 -4.6 6.4 C F
+    ink -6 7.8 -6.8 5.8 -7.6 4 -9.6 2.6 1.3 pen} cel
+   ink -20 .6 -14 .2 -10 -.6 -4 -7 2.4 pen
+   {finger2}{ivory}{
+    fold -2.6 18.6 M -2 15.4 -3.4 12.4 -6.6 11 C -10.4 10.2 -14 11.4 -18 12 C -18 -4 L 14 -4 L 14 12 L F
+    ivory .4 14 M 3.4 11.4 7 7.8 8 4 C 10.4 4 L 9.6 8 5 12 1.6 15.4 C F
+    ink -.6 16.4 -1.6 14.6 -2.6 13 -4.6 11.8 1.3 pen} cel
+   ink -15.6 10.8 -10 10.2 -5.6 8.4 1 1 2.4 pen
+   {finger1}{ivory}{fold 6 28 M 1 28 -1 22 1 10 C 16 10 L F -4 38 M -2 35 -1.4 32 0 29 C 8 26 L 4 38 L F ink 3.8 27.6 1.6 28.6 -.6 28 -2 26.4 .9 pen} cel
+   ink 5.6 26.6 8.6 22.6 11.4 18 13 11 1.8 pen
+   % The thumb locks the middle finger down
+   {21 1 M 22.4 8 20.4 14.8 15.4 18 C 10.8 20.6 5.4 19.4 1.6 16.6 C -1.8 14 -1.2 10 2.2 9.8 C 5.2 9.8 8 11.2 10.4 10.2 C 11.6 8 11.4 4.4 11 1 C}{ivory}{
+    fold -4 13 M 2 12.4 7 14.6 11 12.8 C 14 10.6 14.6 6 14.4 -2 C 6 -2 L -4 8 L F
+    ink 14.8 18.4 13.2 17 12.8 15.4 13.4 13.6 1 pen 4.6 18.6 3.8 17.6 3.8 16.6 4.4 15.4 .7 pen} cel
+   fold 11.4 2.6 M 15 2.6 L 14.6 -1.4 L 10.4 -1.4 L F ivory 14.5 2.6 M 20.9 2.6 L 20.9 -1.6 L 13.4 -1.6 L F
+   ink 1 9.8 5 8.8 8 10.8 11 9 2.4 pen 11.2 9 12 6 11.6 3 11.2 0 1.8 pen
+  grestore end
+ }
+ /jacket {
+  -40 -14 M -14 -10 0 -10 12 -16 C 44 -30 L 66 -40 84 -50 92 -66 C 90 -84 80 -92 70 -98 C
+  68 -112 50 -128 34 -142 C 46 -156 74 -168 96 -190 C -90 -190 L
+  -78 -160 -72 -130 -62 -108 C -54 -86 -50 -64 -56 -44 C -56 -30 -48 -20 -40 -14 C
  }
  /torso {
-  % Inside of the collar, then neck
-  deep -33 -84 M -20 -74 20 -74 33 -84 C 30 -122 L -30 -122 L F
-  shade -19 -50 M -19 -116 L 19 -116 L 19 -50 L F
-  skin -19 -99 M -8 -103 8 -103 19 -90 C 19 -124 L -19 -124 L F
-  navy /cape {-152 -204 M -150 -128 -108 -110 -30 -94 C 0 -112 L 30 -94 L 108 -110 150 -128 152 -204 C closepath} def
-  cape paint
-  gsave newpath cape clip newpath
-   deep -92 -204 M -90 -160 -98 -140 -112 -122 C -160 -124 L -160 -204 L F
-   24 -88 M 60 -104 78 -118 90 -138 C 84 -160 88 -180 90 -204 C 108 -204 L 104 -166 108 -146 122 -128 C 90 -88 L F
-   % Epaulettes
-   {16#E05A52 rgb 82 -96 M 134 -104 158 -136 158 -164 C 134 -146 110 -134 80 -126 C F
-    gold 80 -127 M 110 -135 134 -149 158 -167 C 3 S 84 -115 M 108 -121 128 -133 148 -152 C 1.6 S} both
+  /deck matrix currentmatrix def
+  gsave headFrame nape grestore
+  gsave -28 -56 translate
+  % The skirt of the coat opens in the slipstream and turns out its red lining
+  {20 -138 M 54 -140 78 -114 sway add 106 -112 sway add C 126 -110 sway add 136 -126 sway add 160 -118 sway add C 148 -134 160 -148 148 -162 C 140 -174 148 -186 140 -200 C 10 -200 L}{navy}{
+   blue 34 -140 58 -136 80 -118 sway add 106 -115 sway add 2.2 pen
+   deep 20 -142 M 44 -148 60 -146 76 -136 C 70 -160 L 60 -200 L 10 -200 L F
+   red 62 -200 M 70 -166 96 -140 122 -132 sway add C 138 -128 sway add 150 -130 sway add 166 -122 sway add C 170 -200 L F
+   wine 78 -200 M 90 -172 112 -152 136 -148 C 150 -146 156 -150 166 -150 C 166 -200 L F
+   brass 58 -200 M 66 -166 92 -136 121 -128 sway add C 138 -124 sway add 150 -127 sway add 166 -118 sway add C 166 -123 sway add L
+    150 -132 sway add 138 -129 sway add 122 -133 sway add C 96 -141 71 -168 63 -200 C F
+   ink 100 -196 108 -176 118 -164 134 -156 1.3 pen
+  } cel
+  railArm
+  rail
+  grip
+  % Standing collar, the far side of it
+  {-2 0 M 10 12 48 10 58 -14 C 50 -40 L 4 -36 L}{deep}{16#39458C rgb 0 -4 M 14 8 44 6 56 -16 C 52 -20 L 40 0 16 2 2 -10 C F} cel
+  gsave 28 56 translate headFrame neck grestore
+  /heft .6 def
+  {jacket}{navy}{
+   % One shadow down the side away from the door
+   deep 100 -40 M 70 -56 60 -74 62 -92 C 44 -112 16 -126 -2 -152 C -16 -168 -20 -180 -22 -200 C 110 -200 L F
+   -70 -40 M -44 -30 -36 -44 -44 -70 C -42 -92 -56 -120 -64 -150 C -70 -120 L F
+   blue -36 -18 -20 -14 -8 -14 6 -18 2 pen
+   16#FFC36A rgb -55 -44 -49 -64 -54 -86 -61 -108 2.6 pen -61 -108 -72 -130 -76 -150 -76 -176 2.4 pen
+   16#D9764E rgb 72 -96 70 -114 52 -130 34 -143 7 pen amber 71 -98 67 -112 51 -128 36 -141 2.4 pen
+   ink -50 -64 -38 -70 -32 -72 -22 -72 1.4 pen -54 -84 -42 -86 -36 -84 -26 -78 1.2 pen
+   ink 34 -142 10 -148 -10 -160 -20 -180 1.4 pen
+  } cel
+  ink -55 -42 -49 -64 -54 -88 -63 -110 3 pen -62 -106 -74 -130 -78 -156 -79 -184 2 pen 71 -97 70 -112 52 -128 33 -143 3.4 pen /heft 1 def
+  % Belt
+  {-68 -126 M -40 -146 -8 -156 32 -148 C 24 -160 L -10 -168 -44 -158 -73 -138 C}{red}{wine 40 -146 M -10 -160 L -20 -172 L 40 -172 L F} cel
+  {-42 -140 M -24 -148 L -29 -164 L -47 -156 L}{brass}{bronze -26 -144 M -30 -160 L -50 -158 L -50 -170 L -20 -170 L -20 -144 L F} cel
+  % Ivory plastron, buttoned both ways, turned with the chest
+  {-14 -22 M 4 -36 28 -44 54 -40 C 58 -56 54 -74 40 -94 C 24 -116 4 -134 -10 -152 C -24 -152 -38 -146 -52 -138 C
+   -44 -112 -38 -88 -36 -66 C -34 -46 -26 -32 -14 -22 C}{ivory}{
+   fold 58 -36 M 36 -48 24 -62 22 -80 C 8 -104 -14 -126 -22 -156 C 60 -156 L 70 -60 L F
+   -14 -20 M 4 -40 28 -50 58 -46 C 56 -34 L -14 -18 L F
+   ink 14 -46 6 -72 -10 -106 -30 -146 1.2 pen
+  } cel
+  0 2 10 {/n exch def /spots [-16 -46 40 -58 -22 -76 28 -86 -30 -106 10 -114] def
+   spots n get spots n 1 add get gsave translate ink .5 -.7 4.6 disk brass 0 0 3.8 disk bronze .9 -.9 2.4 disk brass -.2 .2 2.4 disk glint -1.2 1.3 1 disk grestore} for
+  % Epaulettes
+  /heft .5 def
+  {-52 -12 M -40 -2 -22 -4 -8 -12 C -12 -20 -18 -24 -26 -26 C -38 -22 -48 -20 -58 -24 C}{red}{
+   wine -60 -20 M -40 -16 -24 -16 -8 -16 C -20 -32 L -60 -32 L F brass -53 -17 -44 -9 -28 -8 -16 -14 2.2 pen} cel
+  {50 -32 M 66 -32 86 -42 100 -62 C 100 -76 96 -86 92 -92 C 82 -80 64 -66 48 -58 C}{red}{
+   wine 48 -46 M 66 -50 82 -62 94 -78 C 100 -96 L 60 -90 L 40 -56 L F
+   brass 52 -37 68 -40 84 -50 96 -66 2.6 pen brass 48 -57 66 -64 80 -76 92 -91 2.6 pen} cel
+  % Collar front, turned open under the bell. The pen bears down where it folds and tucks under
+  /heft .4 def
+  {-3 -2 M 0 -14 8 -26 20 -34 C 12 -44 2 -46 -8 -42 C -16 -32 -16 -14 -12 -4 C}{navy}{
+   deep -4 -4 M -2 -18 6 -28 22 -36 C 6 -50 L -2 -36 -8 -20 -4 -4 C F brass -11 -8 -14 -20 -12 -32 -6 -39 2 pen} cel
+  {59 -12 M 48 -24 32 -30 20 -34 C 22 -46 32 -54 44 -54 C 56 -46 64 -32 66 -20 C}{navy}{
+   deep 62 -10 M 46 -26 34 -34 20 -36 C 28 -60 L 48 -44 L 56 -34 60 -24 62 -10 C F brass 63 -21 60 -32 54 -44 44 -51 2 pen} cel
+  ink -7 -43 -16 -34 -17 -14 -12 -3 2.8 pen 21 -35 12 -45 2 -47 -9 -42 3.4 pen -3 -2 0 -14 8 -26 20 -34 2.2 pen
+  19 -35 22 -47 32 -56 45 -54.4 3.4 pen 43 -55 57 -47 65 -33 66 -19 2.8 pen 60 -12 48 -24 32 -30 20 -34 2 pen
+  % and under the epaulettes
+  -9 -17 -22 -25 -40 -21 -59 -25 2.8 pen 47 -59 66 -68 84 -82 93 -94 3 pen 60 -31 78 -35 94 -48 101 -64 1.8 pen
+  /heft 1 def
+  20 -41 1.15 chime
   grestore
-  % Ivory plastron, buttoned both ways
-  ivory -34 -113 M 34 -113 L 58 -126 L 36 -204 L -36 -204 L -58 -126 L paint
-  fold 34 -113 M 58 -126 L 36 -204 L 24 -204 L 42 -130 L 24 -113 L F
-  {gold 41 -128 3.8 disk 34 -153 3.8 disk ink 41 -128 3.8 0 360 newpath arc 1.4 S 34 -153 3.8 0 360 newpath arc 1.4 S} both
-  % Upright collar
-  navy -35 -83 M -40 -97 -36 -112 -26 -119 C -12 -127 12 -127 26 -119 C 36 -112 40 -97 35 -83 C
-   26 -97 14 -106 0 -108 C -14 -106 -26 -97 -35 -83 C paint
-  gold -35 -89 M -25 -102 -13 -111 0 -113 C 13 -111 25 -102 35 -89 C 2 S
-  gsave 0 -116 translate gx 4 mul rotate 0 -15 1.45 chime grestore
  }
- /face {
-  -61 26 M -63 -8 -59 -32 -45 5 at -54 C -31 11 at -70 -13 16 at -85 -3 18 at -85.5 C
-  8 18 at -85.5 L 20 17 at -84.5 32 13 at -70 45 8 at -54 C 58 4 at -34 64 -6 62 26 C 60 108 -60 108 -61 26 C closepath
+ /lamp { % origin at the grip
+  ink 1.8 setlinewidth -19 1 M -27 -8 -27 -20 -22 -31 C stroke 19 1 M 27 -8 27 -20 22 -31 C stroke
+  brass 1 setlinewidth -19 1 M -27 -8 -27 -20 -22 -31 C stroke 19 1 M 27 -8 27 -20 22 -31 C stroke
+  % Bell-shaped hood
+  {-29 -45 M -20 -42 -20 -30 -10 -25 C -6 -22 6 -22 10 -25 C 20 -30 20 -42 29 -45 C 16 -51 -16 -51 -29 -45 C}{brass}{
+   bronze 5 -20 M 9 -30 10 -40 14 -50 C 34 -50 L 34 -40 L 20 -26 L F
+   glint -8 -26 M -15 -32 -14 -40 -20 -45 C -13 -46 L -9 -38 -9 -32 -4 -25 C F} cel
+  {-23 -47 M -28 -60 -27 -76 -21 -88 C -10 -92 10 -92 21 -88 C 27 -76 28 -60 23 -47 C 10 -51 -10 -51 -23 -47 C}{16#F58A2C rgb}{
+   16#FFC34A rgb -17 -44 M -23 -60 -22 -76 -14 -92 C 14 -92 L 23 -78 21 -60 15 -44 C F
+   16#FFE88E rgb -9 -48 M -17 -60 -15 -80 -7 -92 C 8 -92 L 15 -78 15 -62 9 -48 C F
+   16#FFFFFF rgb 0 -52 M 3 -64 6 -66 12 -69 C 6 -72 3 -76 0 -88 C -3 -76 -6 -72 -12 -69 C -6 -66 -3 -64 0 -52 C F
+   16#FFF9D8 rgb -19 -52 M -23 -60 -23 -72 -20 -80 C -18 -72 -19 -60 -16 -51 C F
+  } cel
+  ink -14 -49 -17 -62 -17 -76 -13 -89 1.3 pen 14 -49 17 -62 17 -76 13 -89 1.3 pen
+  {-26 -86 M -14 -91 14 -91 26 -86 C 28 -92 28 -96 25 -100 C 10 -106 -10 -106 -25 -100 C -28 -96 -28 -92 -26 -86 C}{brass}{
+   bronze 8 -86 M 12 -92 12 -98 8 -108 C 34 -108 L 34 -84 L F glint -22 -90 -14 -94 -8 -94 -2 -94 1.6 pen} cel
+ }
+ /lampArm { % nearest to us, so it is painted over everything
+  gsave /heft .34 def
+   % Upper arm drops, forearm comes up at the lens
+   {90 -62 M 104 -76 118 -92 130 -110 C 140 -96 146 -70 148 -44 C 136 -34 118 -34 106 -40 C 106 -52 104 -64 102 -72 C
+     100 -110 L 84 -104 72 -92 66 -84 C}{navy}{
+    deep 100 -70 M 112 -84 124 -96 132 -120 C 70 -120 L 60 -80 L F 128 -30 M 134 -60 130 -90 124 -112 C 156 -112 L 156 -30 L F
+    blue 108 -46 108 -58 107 -66 105 -72 2 pen
+    % Lamplight on the cloth, one flat tone and a bright edge
+    16#8A4C7C rgb 112 -44 M 104 -58 104 -70 98 -80 C 104 -92 114 -96 122 -108 C 134 -90 140 -60 138 -36 C F
+    16#D9764E rgb 116 -48 M 110 -62 108 -74 104 -84 C 112 -88 118 -96 124 -104 C 132 -84 136 -60 134 -38 C F
+   } cel
+   ink 104 -74 92 -90 78 -92 65 -83 3.4 pen 118 -112 98 -110 82 -104 67 -86 3.8 pen 128 -113 142 -98 147 -82 148 -60 3.4 pen 101 -71 106 -64 107 -54 106 -40 2.6 pen
+   gsave 127 -26 bob .5 mul add translate tilt 2 mul 3 sub rotate
+    {-22 -10 M -24 -20 -22 -26 -18 -30 C -6 -36 14 -36 22 -28 C 25 -22 24 -14 22 -8 C}{ivory}{
+     fold 6 -4 M 8 -16 8 -26 4 -38 C 30 -38 L 30 -4 L F brass -21 -21 -8 -27 10 -27 23 -20 2.4 pen} cel
+    % Glove: the heel of the hand, four fingers over the grip, the thumb across
+    {-19 0 M -21 -6 -20 -11 -16 -14 C -4 -18 12 -18 18 -13 C 21 -8 21 -4 20 0 C}{ivory}{fold -8 2 M 0 -6 -2 -14 -8 -20 C 28 -20 L 28 4 L F} cel
+    -20.6 -10 -16 -17 10 -20 19 -13 2.6 pen /heft 1 def
+    gsave 0 5 translate sway -.8 mul rotate
+     lamp grestore
+    /heft .36 def
+    {-20.4 -5 M -23.6 1 -23.4 9 -18.4 12.4 C -14 15 -10.8 13 -9.8 10 C -9 15.6 -2.6 18.2 .8 11.6 C
+     2.6 16 9 14.6 10.6 9.2 C 14 11.6 19 9 19.6 4 C 20 0 20 -4.6 17.6 -7.6 C 15.6 -9.8 12.4 -9.6 10.6 -8.6 C
+     9.4 -12.2 3.4 -13 1.2 -9.6 C -1 -13 -6.6 -12.8 -9 -9.6 C -13 -11 -18 -9.6 -20.4 -5 C}{ivory}{
+     fold -10 14 M -11.6 6 -12.4 0 -13 -6 C -8.8 -6 L -9.2 0 -9.4 6 -9.4 11 C F
+      .6 15 M -1.4 7 -2 0 -3 -8 C 1.4 -12 L 1 0 1.2 6 1.4 12 C F 10.8 14 M 8.6 6 8 0 7 -8 C 10.8 -12 L 10.4 0 10.8 6 11 12 C F
+      20 12 M 17 6 16.4 0 15 -12 C 24 -12 L 24 10 L F
+      -24 -4 M -10 -5 6 -4 22 -5 C 22 -16 L -24 -16 L F
+     ink -9.8 10.4 -9 6 -11 -1 -9.2 -8 1.6 pen .8 12 2 6 -.2 -2 1 -9 1.6 pen 10.6 9.6 11.8 5 9.6 -1 10.6 -8.4 1.5 pen
+     -19 6.4 -17 8.4 -14.6 8.2 -12.6 6.6 .8 pen -7 8.4 -5 10.2 -2.8 10 -1.2 8 .8 pen 3 7 4.8 8.6 7 8 8.4 6.4 .8 pen 12.8 3.6 14.4 5 16 4.6 17.4 3 .7 pen
+    } cel
+    ink -18.8 12.8 -23.8 9 -24 1 -20.6 -5.4 2.2 pen 19.8 4.4 21 0 20.8 -5 17.6 -8.6 2.6 pen
+    18 -8.4 15.6 -10.6 12.4 -10.4 10.4 -8.6 1.8 pen 10.6 -8.8 9 -13.4 3.4 -14 1 -9.8 3 pen 1 -9.8 -1 -13.6 -6 -13.4 -9 -9.8 2.6 pen
+    {-21 1 M -22.6 -5 -18.4 -9.4 -12.6 -9.8 C -7.4 -10.2 -3.6 -11.4 .6 -10.2 C 4.8 -9 5.4 -4.6 1.6 -3.2 C -2.6 -1.8 -6 -2.8 -9.6 -.6 C -12 1 -13 3 -15.4 4.4 C}{ivory}{
+     fold -22 -4 M -16 -7.4 -11 -7.6 -6 -7.6 C -2 -7.6 2 -8.6 6 -7 C 6 -14 L -22 -14 L F ink -6 -3 -5 -4.6 -5 -6 -6 -7.6 .8 pen} cel
+    ink -21.4 1.4 -23 -5.4 -18.4 -10.4 -12 -10.6 2 pen -13 -10.4 -7 -11 -3 -12.2 1 -11 1.6 pen
+   grestore
+  grestore /heft 1 def
+ }
+ % ---- Head
+ /face { % every point slides a different way as she turns
+  /cd jaw 7 mul def
+  -39 1 at 36 M
+  -43.6 0 at 20 -42.8 0 at 4 -41 0 at -12 C
+  -38.6 0 at -34 cd .3 mul sub -27 3 at -54 cd .8 mul sub -13 7 at -65.6 cd sub C
+  -9.4 7 at -68.8 cd sub -5 7 at -69 cd sub -1.4 7 at -66.4 cd sub C
+  15 6 at -54.6 cd .8 mul sub 35.6 2 at -36 cd .2 mul sub 40.6 -9 C
+  41.6 -3 41.9 2 41.8 8 C
+  44 40 30 62 0 64 C -26 62 -37 50 -39 1 at 36 C
  }
  /fringe {
-  -76 -6 M -84 60 -56 100 0 100 C 56 100 84 60 76 -8 C 72 6 68 18 62 30 C
-  60 40 56 46 50 52 C 52 36 48 26 40 17 C 38 34 28 46 14 54 C 16 36 10 22 0 13 C
-  -2 32 -12 46 -26 53 C -23 40 -27 28 -36 19 C -40 36 -48 44 -58 50 C -62 36 -70 14 -76 -6 C closepath
+  -45 48 M -47 34 -44 20 -36 9 C -36 18 -34 26 -29 31 C
+  -28 22 -24 14 -14 9 C -17 18 -17 26 -13 33 C
+  -11 20 -7 8 6 -3 C 1 9 1 22 6 34 C
+  9 26 14 19 25 14 C 21 21 21 28 24 34 C
+  28 24 33 14 44 6 C 41 16 42 28 47 40 C 48 60 L -44 60 L
  }
- /lock { % the flared lower edge of the bell
-  52 58 M 84 48 80 4 82 -22 C 84 -50 98 -62 122 -66 C 114 -80 98 -88 82 -86 C
-  62 -82 53 -62 55 -40 C 59 -12 68 18 52 58 C
+ /cap {
+  gsave yaw 5 mul 2 sub 0 translate -5 rotate
+   % Soft crown, blown a little to leeward
+   {-46 58 M -58 68 -62 82 -52 92 C -30 108 26 112 58 98 C 72 90 68 70 51 54 C 20 42 -28 44 -48 54 C}{navy}{
+    deep 66 104 M 40 98 20 86 14 60 C 60 50 L 80 80 L F
+    -48 56 M -52 66 -54 72 -60 80 C -44 78 -14 78 20 58 C F
+    blue -50 88 M -36 98 -16 102 6 102 C -12 98 -30 92 -40 84 C F
+    ink -46 64 -30 74 -10 76 6 74 1.3 pen 20 66 34 74 48 76 60 76 1.3 pen
+   } cel
+   {-48 60 M -30 50 20 48 52 58 C 52 45 L 20 35 -28 36 -49 46 C}{ivory}{
+    fold 14 62 M 12 50 14 44 12 34 C 60 34 L 60 64 L F
+    brass -49 57 -26 48 20 46 53 55 2.6 pen brass -50 49 -28 40 20 38 53 47 2 pen} cel
+   % Lacquered peak
+   {-49 48 M -56 40 -54 32 -48 28 C -28 24 2 27 20 36 C 27 40 30 43 31 45 C 6 37 -26 38 -49 48 C}{16#1C1B48 rgb}{
+    16#6E86DA rgb -48 38 M -36 31 -14 30 4 35 C -14 34 -32 36 -45 42 C F
+    16#C6D8FF rgb -40 36 -34 33 -28 32.4 -20 32.4 1.8 pen
+    brass -51 31 -30 24 0 27 24 39 1.8 pen} cel
+   % A punched ticket rides in the band
+   gsave 34 60 translate -16 sway add rotate
+    {-7 -10 M -7 20 L 7 20 L 7 -10 L}{16#FFA08A rgb}{16#D8606C rgb 1 22 M 9 22 L 9 -12 L 3 -12 L F} cel
+    deep -1 12 4.4 gem ink -5 3 -2 3.6 2 3 5 3.4 1.2 pen -5 -1 -2 -.4 2 -1 5 -.6 1.2 pen grestore
+   -12 68 1.25 chime
+  grestore
  }
  /head {
-  % Hair behind
-  dusk 0 108 M -100 108 -92 32 -91 -12 C -90 -44 -104 -58 -124 -68 C -104 -92 -66 -92 -46 -74 C
-   -30 -64 30 -64 46 -74 C 66 -92 104 -92 124 -68 C 104 -58 90 -44 91 -12 C 92 32 100 108 0 108 C paint
-  hair 0 104 M -92 104 -88 40 -86 10 C -60 40 L 60 40 L 86 10 L 88 40 92 104 0 104 C F
-  gsave faceFrame
-   skin face paint
-   gsave face clip newpath
-    shade gsave 3 -8 translate fringe fill grestore
-    -70 30 M -55 0 -58 -36 -46 9 at -62 C -56 -72 L -80 -40 L F
-   grestore
-   {gsave 40 yaw side mul 7 mul add yaw side mul -4 mul add -29 translate
-     16#FFBFA6 rgb 0 0 10 3.4 oval
-     grestore} both
-   lidShade 0 20 at -29 M 3 23 at -36 L -3 20 at -36 L F
-   ink 1 21 at -30 3 23 at -35 -1 20 at -36.5 .8 sliver
-  grestore
-  gsave yaw 6 mul 0 translate
-   hair fringe paint
-   gsave fringe clip newpath
-    shine -90 20 M -74 48 L -66 48 L -54 62 L -46 60 L -34 69 L -20 66 L -8 72 L 6 67 L 22 71 L 32 63 L 44 64 L 54 54 L 64 54 L 76 38 L 90 20 L 84 14 L
-     74 44 L 66 34 L 56 53 L 46 42 L 34 60 L 22 48 L 10 63 L -2 48 L -14 62 L -28 46 L -38 58 L -48 42 L -58 50 L -64 34 L -74 42 L -84 14 L F
-    dusk -36 19 -32 40 -40 74 1.4 sliver 0 13 4 40 -4 78 1.6 sliver 40 17 44 40 36 76 1.4 sliver
-   grestore
-   {gsave /s2 1 side yaw mul side 0 gt {.16}{.13} ifelse mul sub def 116 0 translate s2 1 scale -116 0 translate
-    hair lock paint
-    dusk 78 -81 M 64 -74 64 -58 66 -40 C 70 -60 84 -68 106 -70 C 98 -78 88 -83 78 -81 C F
-    66 26 74 -4 70 -38 1.5 sliver
-    shine 73 12 M 77 0 74 -18 76 -32 C 81 -20 82 -4 79 16 C F grestore} both
+  % Hair over the far side of the skull
+  {34 58 M 58 52 62 30 56 6 C 50 -10 44 -24 34 -34 C 30 0 L}{dusk}{} cel
+  /heft .62 def /cd jaw 7 mul def {face}{skin}{
+   % Shadow of peak and fringe, then the side turned from the door
+   shaded -52 64 M -52 12 L -40 1 L -34.6 21 L -26 14 L -17 -1 L -13.4 22 L -5 12 L 5 -13 L 8.4 19 L 15 10 L 24 2 L
+    25 3 at 0 26 3 at -5 28 3 at -11 C 27 3 at -20 23 3 at -27 19 3 at -32 C 17 3 at -38 14 3 at -45 4 4 at -52 C 0 5 at -56 -4 6 at -62 -6 6 at -70 jaw 7 mul sub C 60 -74 L 60 64 L F
+  } cel
+  ink 40.8 -9.6 35.8 2 at -36.6 cd .2 mul sub 15.2 6 at -55.2 cd .8 mul sub -1.2 7 at -67 cd sub 2 pen
+  % Ear and its small bell
+  gsave yaw 3 mul 0 translate {35 6 M 40 14 49 12 48 2 C 47 -8 42 -16 36 -17 C}{skin}{shaded 38 8 M 44 6 44 -4 38 -14 C 52 -14 L 52 10 L F ink 39 6 45 7 45 -2 40 -8 1 pen} cel grestore
+  gsave 40 3 at -18 translate sway 2 mul 14 add rotate 0 -9 .52 chime grestore
+  /heft 1 def
+  gsave yaw 11 mul -16.5 add -26.6 translate
+   shaded -1.4 5 M 1.8 -1 L 3.2 -3.4 L -1 -3 L F
+   ink -2.6 -1.2 -3.4 -2.2 -2.6 -3.4 -.8 -3.6 1 pen
   grestore
   pair
-  gsave faceFrame lips grestore
-  % Cap, tipped back, with a punched ticket in the band
-  gsave yaw 5 mul -16 add 91 translate 11 rotate .86 dup scale
-   navy -50 2 M -54 22 -52 36 -40 42 C -14 50 20 50 44 42 C 54 36 54 20 50 2 C paint
-   deep -50 2 M -54 22 -52 36 -40 42 C -34 44 L -40 32 -38 14 -34 2 C F
-   16#5268C4 rgb 30 40 M 42 36 44 24 42 14 C 38 26 28 34 14 40 C F
-   ivory -53 14 M -30 4 30 4 53 14 C 53 2 L 30 -9 -30 -9 -53 2 C paint
-   gold -53 15 M -30 5 30 5 53 15 C 1.8 S
-   deep -52 1 M -30 -10 30 -10 52 1 C 58 -10 30 -20 0 -20 C -30 -20 -58 -10 -52 1 C paint
-   16#5268C4 rgb -40 -8 M -16 -15 16 -15 40 -8 C 1.8 S
-   gsave 32 16 translate -16 rotate
-    16#FF9C8A rgb -7 -10 M -7 20 L 7 20 L 7 -10 L paint deep 0 11 4.6 gem ivory -4 3 M 4 3 L 1.4 S -4 -1 M 4 -1 L 1.4 S grestore
-   0 20 1.35 chime
-  grestore
+  lips
+  % Side hair: the windward lock is pressed across the cheek, the rest streams away
+  30 34 66 30 84 2 -1 fly 122 16 -2 fly 11 .8 strand
+  36 22 60 12 70 -26 -1 fly 104 -22 -2 fly 9.6 .7 strand
+  34 44 74 58 98 22 -1 fly 138 36 -2 fly 11 .9 strand
+  38 52 74 74 96 52 -1 fly 122 66 -2 fly 8 .9 strand
+  33 40 29 7 at 18 31 7 at -10 45 6 at -34 -.6 fly 5.6 .9 strand
+  -41 44 -52 18 -47 -18 -24 -47 .4 fly 7.6 .8 strand
+  -43 30 -54 4 -52 -20 -42 -40 .4 fly 4 .8 strand
+  % The doorway burns along the windward edge of her hair, the lamp under the leeward
+  16#FFD98E rgb -45 40 -53 18 -50.5 -14 -31 -42 1.8 pen
+  36 22 50 7 64 -14 84 -21 1.6 pen
+  {fringe}{hair}{
+   dusk -46 50 M -20 40 20 38 50 46 C 50 60 L -46 60 L F
+   -29 31 M -28 22 -24 14 -14 9 C -22 18 -24 28 -22 42 C F -13 33 M -11 20 -7 8 6 -3 C -4 12 -6 26 -4 44 C F 24 34 M 28 24 33 14 44 6 C 34 18 32 28 33 46 C F
+   shine -42 33 M -38 27 L -37 33 L -31 36 L -26 29 L -23 34 L -12 37 L -7 26 L -4 34 L 5 37 L 10 28 L 12 34 L 22 37 L 28 29 L 32 35 L 44 38 L
+    44 34 L 34 30 L 29 23 L 24 32 L 13 29 L 10 22 L 5 32 L -3 28 L -7 19 L -11 32 L -22 29 L -26 23 L -30 31 L -36 27 L -39 21 L F
+  } cel
+  eyebrows
+  cap
+  deck setmatrix -28 -56 translate lampArm
+  transparent not {gsave 0 bob neg translate film grestore} if
  }
+ /eachEye { % {drawing}
+  /drawEye exch def
+  [-1 1] {/side exch def gsave
+   side eyeX eyeY translate
+   side 0 lt {.9 yaw .13 mul add}{1.06 yaw .03 mul sub} ifelse 1.06 scale
+   /overrideKey side 0 lt {/leftBrow}{/rightBrow} ifelse def
+   /raise controls overrideKey known {controls overrideKey get}{brow asym side mul add} ifelse def
+   /openEye 1 lid .55 mul add raise .14 mul add 1 blink sub mul dup 0 lt {pop 0} if def
+   drawEye grestore} forall
+ }
+ /pair {{eye} eachEye} /eyebrows {{eyebrow} eachEye}
+ % ---- Set, painted once. Lines of the near carriage run to one vanishing point.
+ /pv {6 add 236 2 index sub 520 div mul 6 sub} % x y-at-the-left-edge -> x y
+ /daubed { % x0 x1 low high -> the same run with the brush's own uneven edge
+  /sh exch def /sl exch def /sb exch def /sa exch def /sd sb sa sub 16 div def
+  sa sl pv M 0 1 16 {sd mul sa add sl 0 .7 about add pv L} for 16 -1 0 {sd mul sa add sh 0 .7 about add pv L} for closepath
+ }
+ /strip { % x0 x1 low high -> a run of the carriage side, as a path
+  /sh exch def /sl exch def /sb exch def /sa exch def
+  sa sl pv M sb sl pv L sb sh pv L sa sh pv L closepath
+ }
+ /wayX {/t_ exch def /u_ 1 t_ sub def 44 u_ mul u_ mul u_ mul 912 u_ mul u_ mul t_ mul add 1000 u_ mul t_ mul t_ mul add 92 t_ mul t_ mul t_ mul add}
+ /wayY {/t_ exch def /u_ 1 t_ sub def -62 u_ mul u_ mul u_ mul -300 u_ mul u_ mul t_ mul add 318 u_ mul t_ mul t_ mul add 140 t_ mul t_ mul t_ mul add}
+ /wayH {1 exch sub 2.1 exp 118 mul 2.4 add}
+ /spot { % along up -> x y on the side of the car being painted
+  /up_ exch def /al_ exch def ax bx al_ mix ay ah up_ mul add by bh up_ mul add al_ mix
+ }
+ /panelOf { % a0 a1 u0 u1 -> path
+  /p3 exch def /p2 exch def /p1 exch def /p0 exch def
+  p0 p2 spot M p1 p2 spot L p1 p3 spot L p0 p3 spot L closepath
+ }
+ /shine_ { % near far x0 x1 -> a slow turn of colour along the coachwork
+  4 2 roll 2 {[exch dup 65536 idiv 255 div exch dup 256 idiv 256 mod 255 div exch 256 mod 255 div] exch} repeat
+  /c0_ exch def /c1_ exch def /x1_ exch def /x0_ exch def
+  << /ShadingType 2 /ColorSpace /DeviceRGB /Coords [x0_ 40 x1_ -30] /Extend [true true] /Function << /FunctionType 2 /Domain [0 1] /N 1 /C0 c0_ /C1 c1_ >> >>
+ }
+ /mist { % colour t -> set it as it looks that far down the line
+  /haze exch .11 sub .8 mul dup 0 lt {pop 0} if def /paint_ exch def
+  [16 8 0] {/sh exch def paint_ sh neg bitshift 255 and 16#363A86 sh neg bitshift 255 and haze mix 255 div} forall setrgbcolor
+ }
+ /car { % t0 t1
+  /tb exch def /ta exch def
+  /ax ta wayX def /ay ta wayY def /ah ta wayH def /bx tb wayX def /by tb wayY def /bh tb wayH def
+  /far ta tb add .55 mul def
+  newpath 16#0C1238 far mist .02 .98 -.1 .1 panelOf fill
+  newpath 16#1D5F6C far mist 0 1 .04 .92 panelOf fill
+  newpath 16#154A5E far mist 0 1 .04 .3 panelOf fill
+  newpath 16#C9A884 far mist 0 1 .3 .33 panelOf fill
+  newpath 16#E9D2AC far mist 0 1 .8 .9 panelOf fill
+  16#232A66 far mist 0 .9 spot M .02 1.06 spot .06 1.12 spot .1 1.13 spot C .9 1.13 spot L .94 1.12 spot .98 1.06 spot 1 .9 spot C F
+  16#4457A2 far mist .06 1.05 spot M .94 1.05 spot L .9 1.1 spot L .1 1.1 spot L F
+  0 1 4 {/n exch def n .19 mul .055 add dup .13 add /w1 exch def /w0 exch def
+   16#F2A658 far 1.1 mul mist newpath w0 w1 .42 .74 panelOf fill
+   far .3 lt {16#F9CE84 far mist newpath w0 .025 add w1 .035 sub .48 .72 panelOf fill} if} for
+ }
+ /glint4 { % x y size: a star caught by the brush, one arm longer
+  gsave 3 1 roll translate dup scale 9 rotate 0 1.3 M .09 .12 L .9 .04 L .1 -.1 L .03 -1 L -.1 -.09 L -1 -.05 L -.09 .1 L F grestore
+ }
+ /still { 60 dict begin
+  % Broad soft masses, laid wet: night, the river of stars, and banks of lit dust
+  gsave -300 -170 translate 600 340 scale /DeviceRGB setcolorspace
+   << /ImageType 1 /Width skyW /Height skyH /BitsPerComponent 8 /Decode [0 1 0 1 0 1] /ImageMatrix [skyW 0 0 skyH 0 0] /Interpolate true /DataSource heavens >> image grestore
+  % Stars thrown off a stiff brush, thickest along the river
+  77 reseed
+  0 1 210 {/n exch def /u rnd def
+   n 3 mod 0 eq {rnd 580 mul 290 sub rnd 330 mul 165 sub}{300 u 410 mul sub 0 46 about add -130 u 300 mul add 0 46 about add} ifelse
+   % None in front of the dust
+   dup -72 lt {pop pop -300 200} if
+   rnd dup dup mul mul dup mul 1.5 mul .32 add
+   [16#FFF6DC 16#CFE4FF 16#FFFFFF 16#FFD9B8] n 4 mod get rgb disk} for
+  16#FFF9E6 rgb 176 128 7 glint4 262 104 5 glint4 -20 140 4 glint4 214 44 4.4 glint4 144 98 3.6 glint4 270 -36 4 glint4 -92 150 3 glint4
+  % Permanent way: ballast of dust, sleepers, two rails
+  0 1 62 {/n exch def /t0 n 64 div def /h t0 wayH def /x t0 wayX def /y t0 wayY def
+   /tx t0 .01 add wayX x sub def /ty t0 .01 add wayY y sub def /d tx dup mul ty dup mul add sqrt def /tx tx d div def /ty ty d div def
+   1 t0 1.25 mul sub dup .04 lt {pop .04} if setalpha 16#A87E8A t0 1.3 mul .12 add dup 1 gt {pop 1} if mist x h .1 mul sub y h .16 mul sub M x h .44 mul add y h .3 mul sub L x h .44 mul add tx h .06 mul mul add y h .3 mul sub ty h .06 mul mul add L x h .1 mul sub tx h .06 mul mul add y h .16 mul sub ty h .06 mul mul add L F} for
+  [0 .3] {/k exch def 0 1 23 {24 div /t0 exch def /t1 t0 .0416 add def 1 t0 .95 mul sub setalpha 16#E8C69A t0 1.2 mul .05 add dup 1 gt {pop 1} if mist
+   newpath t0 wayX t0 wayH k mul add t0 wayY t0 wayH k .4 mul .15 add mul sub M t1 wayX t1 wayH k mul add t1 wayY t1 wayH k .4 mul .15 add mul sub L
+    t1 wayX t1 wayH k mul add t1 wayY t1 wayH k .4 mul .185 add mul sub L t0 wayX t0 wayH k mul add t0 wayY t0 wayH k .4 mul .185 add mul sub L F} for} forall
+  1 setalpha 16#3A3A86 rgb 262 6 54 .8 bloom 16#3A3A86 rgb 214 -34 40 .45 bloom
+  [.93 .895 .855 .81 .755 .69 .61 .515 .4 .26 .09] /stops exch def
+  0 1 9 {/i exch def stops i 1 add get stops i get .006 sub car} for
+  % Near carriage
+  % Running gear in the dark, and the step under the door
+  newpath 16#0A0E30 rgb -300 60 -300 -186 strip fill
+  newpath 16#2B3A7E rgb -300 60 -214 -206 strip fill
+  newpath 16#14205A rgb -300 60 -262 -240 strip fill
+  gsave newpath -300 60 -190 214 strip clip
+   16#2E8083 16#1D5D69 -270 -20 shine_ shfill washes lay
+   gsave newpath -300 60 -190 -62 strip clip 16#1D5866 16#103449 -280 -60 shine_ shfill grestore
+   seams lay
+   newpath 16#F4DDB0 rgb -300 60 150 176 daubed fill
+   newpath 16#CBA27C rgb -300 60 150 156 daubed fill
+   newpath 16#0E2E46 rgb -300 60 -190 -168 daubed fill newpath 16#E3B25C rgb -300 60 -168 -162 daubed fill newpath -300 60 -62 -56 daubed fill newpath -300 60 -72 -69 daubed fill newpath -300 60 -10 -6 daubed fill
+   newpath 16#1B2356 rgb -300 60 176 214 daubed fill
+   newpath 16#33458F rgb -300 60 182 196 daubed fill
+   eaves lay
+   % Compartment window
+   newpath 16#7A4526 rgb -300 -160 4 142 daubed fill
+   gsave newpath -300 -166 12 134 daubed clip 16#FFB24A rgb -300 -170 160 340 rectfill
+    16#FFE093 rgb -290 -40 M -290 100 L -236 86 L -206 -10 L F
+    16#F08A36 rgb -300 14 M -230 30 L -190 40 L -160 40 L -160 -20 L -300 -20 L F
+    pane lay
+    16#8C2F33 rgb -286 -10 M -286 42 -276 52 -262 50 C -244 48 -240 36 -240 -10 C F
+    16#C24A3E rgb -286 30 M -284 46 -276 52 -262 50 C -254 49 -248 46 -245 40 C -256 42 -272 40 -286 30 C F
+    16#B23A3C rgb -160 120 M -198 120 L -196 80 -186 40 -174 22 C -180 8 -182 0 -182 -20 C -160 -20 L F
+    16#7E1F36 rgb -160 120 M -176 120 L -176 80 -174 50 -168 24 C -172 8 -172 0 -172 -20 C -160 -20 L F
+    % The pane catches the lamp
+   .12 setalpha 16#FFF4D0 rgb -262 170 M -244 170 L -272 -20 L -296 -20 L F -236 170 M -230 170 L -256 -20 L -264 -20 L F 1 setalpha
+   16#E3B25C rgb -182 24 M -174 20 -168 20 -160 22 C -160 16 L -170 14 -176 15 -183 19 C F
+   grestore
+   % The open door
+   newpath 16#5B2E25 rgb -116 -16 -340 158 strip fill
+   gsave newpath -110 -24 -340 148 strip clip
+    16#F9B04C rgb -120 -170 110 300 rectfill
+    16#FFD67E rgb -112 -30 M -112 120 L -58 120 L -48 60 L -56 -30 L F
+    lamplit lay
+    16#D27A36 rgb -112 92 M -20 60 L -20 80 L -112 120 L F
+    newpath 16#B65A2A rgb -120 -10 -340 -16 strip fill
+    newpath 16#7E3626 rgb -120 -10 -24 -16 strip fill
+    newpath 16#D9853A rgb -108 -86 -170 -36 strip fill newpath -79 -62 -170 -36 strip fill newpath -56 -42 -170 -36 strip fill
+    newpath 16#F2AC55 rgb -105 -88 -164 -44 daubed fill newpath -77 -64 -164 -44 daubed fill panelled lay
+    jambs lay
+    16#8E4426 rgb -40 -170 M -40 100 L -20 100 L -20 -170 L F
+    16#C9702F rgb -33 -170 M -33 100 L -20 100 L -20 -170 L F
+    16#8A4326 rgb -81 74 M -81 100 L -78 100 L -78 74 L F 16#5B2E25 rgb -86 73 13 3 rectfill
+    16#FFFFF2 rgb -79.5 63 10 11 oval 16#FFE9A6 rgb -77 57 6 4 oval
+   grestore
+   gsave newpath -119 -13 -340 160 daubed clip framing lay grestore 16#FFB04C rgb -84 34 78 .5 bloom
+  grestore
+  % Pigment settles unevenly in broad pools, and the board has a tooth
+  gsave /Multiply setblendmode -300 -170 translate 600 340 scale /DeviceGray setcolorspace
+   << /ImageType 1 /Width poolW /Height poolH /BitsPerComponent 8 /Decode [0 1] /ImageMatrix [poolW 0 0 poolH 0 0] /Interpolate true /DataSource pools >> image grestore
+  16#FFFFF2 rgb -79.5 63 9.6 10.6 oval
+  16#FFEDB4 rgb -79.5 63 40 .7 bloom
+  ink .16 setalpha newpath 2600 733 dust uappend fill 1 setgray .1 setalpha newpath 2200 739 dust uappend fill 1 setalpha
+  end
+ }
+ /n0 true
 >> put
+% Brushwork is thrown here, while the package loads.
+actors /suzu get begin styles /celshade get begin 40 dict begin
+ /skyW 200 def /skyH 113 def
+ actors /suzu get /skyW skyW put actors /suzu get /skyH skyH put
+ % Smooth value noise over a small thrown lattice
+ 5 reseed /lattice [1024 {rnd} repeat] def
+ /knot {32 mod 32 mul exch 32 mod add lattice exch get} def
+ /ease {dup dup mul exch 2 mul 3 exch sub mul} def
+ /cloudy { % x y (both positive) -> 0..1
+  /cy exch def /cx exch def /ix cx cvi def /iy cy cvi def /fx cx ix sub ease def /fy cy iy sub ease def
+  ix iy knot dup ix 1 add iy knot exch sub fx mul add
+  ix iy 1 add knot dup ix 1 add iy 1 add knot exch sub fx mul add
+  1 index sub fy mul add
+ } def
+ % Two octaves, combed along the river
+ /combed {/qy exch def /qx exch def
+  /ru qx -.8 mul qy .6 mul add 900 add def /rv qx .6 mul qy .8 mul add 900 add def
+  ru 74 div rv 30 div cloudy .84 mul ru 36 div rv 15 div cloudy .16 mul add} def
+ /pour { % tone [colours] -> r g b bytes; each colour holds its ground, with a soft join
+  /pots_ exch def /tone_ exch dup 0 lt {pop 0} if dup .999 gt {pop .999} if pots_ length 1 sub mul def
+  /ti tone_ cvi def /tf tone_ ti sub .5 sub 1.3 mul .5 add dup 0 lt {pop 0} if dup 1 gt {pop 1} if ease def
+  /ca pots_ ti get def /cb pots_ ti 1 add get def
+  [16 8 0] {/sh exch def ca sh neg bitshift 255 and dup cb sh neg bitshift 255 and exch sub tf mul add cvi} forall
+ } def
+ /over { % r g b R G B depth -> the second colour laid over the first, its edge feathered
+  2 add 4 div dup 1 gt {pop 1} if /cover_ exch def 3 array astore /top_ exch def 3 array astore /low_ exch def
+  0 1 2 {/k exch def low_ k get dup top_ k get exch sub cover_ mul add cvi} for
+ } def
+ /night [16#101748 16#17205E 16#222B76 16#353487 16#4E3F93 16#6A4E9A] def
+ /bank [16#2A2668 16#40327E 16#634492 16#94589A 16#D08894 16#FFC79A] def
+ actors /suzu get /heavens skyW skyH mul 3 mul string dup /sky_ exch def put
+ /at_ 0 def
+ 0 1 skyH 1 sub {/row exch def /y_ row .5 add skyH div 340 mul 170 sub def
+  0 1 skyW 1 sub {/x_ exch .5 add skyW div 600 mul 300 sub def
+   /n_ x_ y_ combed def
+   % Height above the nearer and farther dust banks
+   /far_ -84 x_ 200 sub 52 div dup mul 7 mul neg dup -30 lt {pop -30} if add x_ 400 add 34 div 7.3 cloudy 34 mul add x_ 400 add 13 div 3.1 cloudy 11 mul add y_ sub def
+   /near_ -132 x_ 400 add 46 div 15.2 cloudy 36 mul add x_ 400 add 15 div 9.4 cloudy 12 mul add y_ sub def
+   /off_ x_ 300 sub .6 mul y_ 130 add .8 mul add abs def
+   1 off_ 120 div sub dup 0 lt {pop 0} if dup mul .6 mul n_ .45 sub .6 mul add .14 add y_ -900 div add night pour
+   far_ -2 gt near_ 2 lt and {far_ 40 div 1 exch sub .96 mul n_ .5 sub .6 mul add bank pour far_ over} if
+   near_ -2 gt {near_ 34 div 1 exch sub .74 mul n_ .5 sub .5 mul add bank pour near_ over} if
+   3 -1 1 {/k exch def sky_ exch at_ k add 1 sub exch put} for
+   /at_ at_ 3 add def
+  } for
+ } for
+ /poolW 60 def /poolH 34 def actors /suzu get /poolW poolW put actors /suzu get /poolH poolH put
+ actors /suzu get /pools poolW poolH mul string dup 0 1 poolW poolH mul 1 sub {
+  dup dup poolW mod 7 div 40 add exch poolW idiv 5 div 50 add cloudy 38 mul 217 add cvi 2 index 3 1 roll put} for pop put
+ % Loose washes over the coachwork, close in tone, following its perspective
+ /along {/y0 exch def /x0 exch def x0 dup y0 pv exch pop y0 6 add -520 div 1 atan dup 180 gt {360 sub} if /slant exch def} def
+ actors /suzu get /washes [16#3A9090 16#256E76 16#184F5E 16#2F7C88 16#1F6470] .3 137 56 {
+  -290 rnd 200 mul add rnd 330 mul 170 sub along 84 36 about 13 6 about slant 0 5 about add
+  y0 330 div .5 add 1 exch sub 0 .35 about add} coat put
+ actors /suzu get /eaves [
+  [16#FFF0CC 16#D9BC96 16#CFAF8C] .6 151 20 { -284 rnd 280 mul add 163 11 about along 70 30 about 5 2 about slant rnd} coat
+  [16#3C52A0 16#2A3A80 16#1B2356] .65 171 24 { -284 rnd 280 mul add 194 16 about along 90 40 about 7 3 about slant rnd} coat
+ ] [exch {aload pop} forall] put
+ actors /suzu get /lamplit [16#FFE29A 16#F29A3E 16#FFC766 16#E88C3A] .3 61 26 {
+  -112 rnd 86 mul add 14 rnd 110 mul add 56 20 about 13 5 about 84 12 about rnd} coat put
+ actors /suzu get /panelled [16#F6B45E 16#C9702F 16#E89A48 16#A8542C] .32 67 24 {
+  -112 rnd 86 mul add -150 rnd 130 mul add 50 20 about 9 4 about 86 6 about rnd} coat put
+ actors /suzu get /pane [16#FFF0BC 16#FFC766 16#F39A3E 16#E8862E] .2 211 18 {
+  -284 rnd 120 mul add rnd 130 mul 12 sub 60 20 about 17 7 about 62 14 about rnd} coat put
+ % Opaque patches worked back and forth over the joins, so no two masses meet on a ruled line
+ /seam { % [above below] alpha seed count height reach
+  /reach exch def /tall exch def {
+   /up_ rnd .5 gt def -290 rnd 230 mul add tall rnd reach mul up_ {sub}{add} ifelse along
+   66 34 about reach .8 mul 2 about slant 0 2.5 about add up_ {.2}{.8} ifelse} coat
+ } def
+ actors /suzu get /seams [
+  [16#1F6470 16#1B5564] .9 307 34 -58 15 seam
+  [16#2A7A80 16#246C74] .75 311 30 40 24 seam
+  [16#174458 16#133C52] .8 313 26 -122 16 seam
+ ] [exch {aload pop} forall] put
+ actors /suzu get /jambs [16#F9B95C 16#DC8638 16#C8702F] .8 347 34 {
+  /low_ rnd .62 gt def -110 rnd 74 mul add low_ {-150 rnd 124 mul add}{8 rnd 88 mul add} ifelse
+  46 20 about 8 4 about 87 4 about low_ {.45 rnd .5 mul add}{rnd .5 mul} ifelse} coat put
+ actors /suzu get /framing [16#5B2E25 16#74392A 16#96502E] .85 353 30 {
+  /left_ rnd .5 gt def left_ {-113 0 3 about add}{-18 0 3 about add} ifelse -160 rnd 270 mul add
+  40 18 about 5 2 about 89 3 about rnd} coat put
+end end end
+styles /celshade get /prepare get /suzu exch exec
 end

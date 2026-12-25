@@ -1,169 +1,392 @@
 Avatar begin
-% Lady Barometer, weather hero of four city blocks: thunderhead bouffant, anemometer pin,
-% stationary-front trim and a brass dial whose needle follows her mood
+% Lady Barometer, weather hero of four city blocks, a grown woman with a day job at city hall. She
+% dives in from the upper right and stops a storm front with the flat of one enormous glove. A sailor's
+% weather vane with wind cups pins her curls, the stationary-front symbol trims her collar, and the
+% needle of the brass dial on her chest follows her mood.
 actors /barometer <<
- /faceFrame {yaw 10 mul 0 translate 1 yaw .06 mul sub 1 scale}
- /prop [0 -133] /compatible << /benday true /print true >>
- /preferred /benday /bg 16#58B9D6 /halo 16#FFD23C /trim 16#1B1430
- /sep 29 /eyeY 8 /mouthY -47
- /ink {16#15111F rgb} /paper {16#FFF4DA rgb}
- /skin {16#DE9A68 rgb} /flush {16#BE5236 rgb}
- /suit {16#16807C rgb} /deep {16#0B4A52 rgb} /slicker {16#F47C2C rgb} /brass {16#E9B23A rgb} /sheen {16#4C7FD0 rgb}
- % Engraved stand-ins for styles without a dot screen
- /screen {
-   7 dict begin pop /p exch def /h exch def /w exch def /y0 exch def /x0 exch def newpath
-   x0 h sub p 1.1 mul x0 w add {dup y0 M h add y0 h add L} for 1.2 S end}
- /fadeScreen {pop screen}
- /feather {8 {pop} repeat}
- /ticks {/n exch def /len exch def /r1 exch def 0 1 n 1 sub {
-    gsave 270 n 1 sub div mul 135 sub rotate 0 r1 M 0 r1 len sub L 1.6 S grestore} for}
- /stage {
-  16#6CC5DB rgb -400 -200 800 400 rectfill
-  16#2E8FC0 rgb -400 -60 285 260 18 7.6 1.8 fadeScreen 110 -60 290 260 18 7.6 1.8 fadeScreen
-  % burst panel
-  gsave 0 10 translate
-   ink newpath 0 1 43 {/k exch def /r k 2 mod 0 eq {k 4 mod 0 eq {222}{190} ifelse}{146} ifelse def
-     k 360 mul 44 div dup cos r mul 1.12 mul exch sin r mul k 0 eq {M}{L} ifelse} for closepath gsave 6 S grestore
-   16#FFD23C rgb fill
-   16#FFF0A8 rgb newpath 0 0 118 0 360 arc fill
-   16#FFF0A8 rgb newpath 0 6 359 {dup cos 125 mul 5.6 add 1 index sin 125 mul M dup cos 125 mul exch sin 125 mul 5.6 0 360 arc closepath} for
-   3 6 359 {dup cos 135 mul 4 add 1 index sin 135 mul M dup cos 135 mul exch sin 135 mul 4 0 360 arc closepath} for
-   0 6 359 {dup cos 144 mul 2.2 add 1 index sin 144 mul M dup cos 144 mul exch sin 144 mul 2.2 0 360 arc closepath} for fill
-  grestore
-  % one personal storm cloud on the left, sunshine on the right
-  ink [[-304 122 46] [-254 134 48] [-210 116 34] [-350 126 50] [-280 92 34] [-236 90 30] [-190 98 22]] {aload pop disk} forall
-  16#7488B4 rgb [[-306 129 38] [-256 142 40] [-212 122 27] [-352 134 42]] {aload pop disk} forall
-  ink -352 100 -196 100 13 8 26 6 feather
-  paper [[-306 46] [-284 58] [-262 40] [-240 52] [-218 38] [-292 12] [-268 0] [-246 14] [-314 -14]]
-   {aload pop M -8 -20 rlineto} forall 3.4 S
-  % four city blocks
-  16#C8326B rgb -400 -190 M -400 -72 L -350 -72 L -350 -36 L -300 -36 L -300 -88 L -262 -88 L -262 -22 L -244 -8 L -226 -22 L
-   -226 -96 L -180 -96 L -180 -60 L -138 -60 L -138 -190 L F
-  138 -190 M 138 -84 L 176 -84 L 176 -44 L 214 -44 L 214 -92 L 246 -92 L 246 -20 L 290 -20 L 290 -70 L 336 -70 L 336 -40 L 400 -40 L 400 -190 L F
-  ink -400 -190 M -400 -112 L -372 -112 L -372 -92 L -330 -92 L -330 -120 L -284 -120 L -284 -68 L -250 -68 L -250 -128 L -206 -128 L
-   -206 -104 L -166 -104 L -166 -132 L -130 -132 L 130 -132 L 130 -110 L 168 -110 L 168 -128 L 204 -128 L 204 -76 L 240 -76 L 240 -116 L
-   296 -116 L 296 -96 L 340 -96 L 340 -124 L 400 -124 L 400 -190 L F
-  16#FFD23C rgb [[-364 -108] [-350 -108] [-350 -124] [-278 -84] [-264 -84] [-278 -102] [-264 -138] [-196 -120] [-182 -136] [-320 -140] [-392 -132]
-   [210 -92] [224 -92] [224 -110] [210 -144] [308 -112] [322 -112] [322 -128] [156 -126] [254 -132] [268 -132] [356 -140] [378 -140]]
-   {aload pop 6 9 rectfill} forall
-  % drifting fair weather on the sunny side
-  ink [[222 106 18] [246 122 26] [274 114 23] [296 104 16]] {aload pop disk} forall 222 88 74 20 rectfill
-  paper [[222 106 14.6] [246 122 22.6] [274 114 19.6] [296 104 12.6]] {aload pop disk} forall 222 91.4 74 18 rectfill
+ % The neck pivot stays at (0,-72). The body is drawn in stage units, already in flight.
+ /bob {breath 1.6 mul lift 4 mul add}
+ /nx 20 /ny -12
+ /bodyFrame {nx bob .5 mul sub bob ny add 72 add translate}
+ /headFrame {
+  0 -72 translate tilt 9 mul 7 add rotate .72 dup jaw elastic mul 1 add mul scale 0 72 translate
+  % She looks along her own arm, so the turn runs to the left of the page. View 1 goes further round.
+  /yaw yaw .5 mul .4 add neg def
+ }
+ /faceFrame {}
+ /eyeX {0 lt {yaw 11 mul -23.5 add}{yaw 13 mul 25 add} ifelse}
+ /mouthX {yaw 21 mul}
+ /pair {
+  [-1 1] {/side exch def gsave
+   side eyeX eyeY translate
+   side 0 lt {1 yaw .34 mul add}{1} ifelse 1 scale
+   /overrideKey side 0 lt {/leftBrow}{/rightBrow} ifelse def
+   /raise controls overrideKey known {controls overrideKey get}{brow asym side mul add} ifelse def
+   /openEye 1 lid .55 mul add raise .14 mul add 1 blink sub mul dup 0 lt {pop 0} if def
+   eye grestore} forall
+ }
+ /prop [46 -118] /compatible << /benday true >> /preferred /benday
+ /bg 16#A9D3CB /halo 16#F2BE2E /trim 16#17131F /sep 25 /eyeY 8 /mouthY -46
+ /ink {16#17131F rgb} /paper {16#F3E7C8 rgb} /lipTone {16#C9352F rgb}
+ /skin {16#DC9C6C rgb} /suit {16#23938B rgb} /deep {16#0F4F5A rgb}
+ /slicker {16#F3C130 rgb} /glove {16#EE6B2B rgb} /brass {16#E9B23A rgb} /sheen {16#5F8FCB rgb}
+ /flushDots {.72 .25 .16 4 -1 roll /red screen} /coolDots {.06 .30 .36 4 -1 roll /cool screen} /redDots {.80 .22 .13 4 -1 roll /red screen}
+ /paleDots {.42 .70 .74 4 -1 roll /sky screen} /skyDots {.22 .53 .66 4 -1 roll /sky screen}
+ /at {yaw mul add}
+ % ---- Setting
+ % Three banks of the front, far to near, travelled from the top down with the lobes toward her
+ /bankFar {[-18 178 -32 150 -62 112 -76 94 -112 64 -134 28 -140 8 -154 -44 -136 -88 -120 -100 -74 -118 -56 -126 -14 -140 4 -178] .62 billow -120 -178 L -214 -60 L -204 40 L -130 178 L closepath}
+ /bankFarInk {1.4 -1.2 translate [-18 178 -32 150 -62 112 -76 94 -112 64 -134 28 -140 8 -154 -44 -136 -88 -120 -100 -74 -118 -56 -126 -14 -140 4 -178] 0.71 billow -120 -178 L -214 -60 L -204 40 L -130 178 L closepath -1.4 1.2 translate}
+ /bankFarCore {[-46 178 -66 138 -100 104 -138 76 -160 30 -172 -30 -158 -92 -116 -124 -60 -146 -30 -178] .4 11 ragged -120 -178 L -214 -60 L -204 40 L -130 178 L closepath}
+ /rimFar {[-18 178 -32 150 -62 112 -76 94 -112 64 -134 28 -140 8 -154 -44 -136 -88 -120 -100 -74 -118 -56 -126 -14 -140 4 -178] .62 billow 2 dict begin /joined true def [-46 178 -66 138 -100 104 -138 76 -160 30 -172 -30 -158 -92 -116 -124 -60 -146 -30 -178] backward -.4 -11 ragged closepath end}
+ /bankMid {[-104 178 -122 134 -134 118 -162 74 -184 42 -188 24 -200 -28 -178 -78 -164 -90 -130 -120 -108 -134 -92 -178] .62 billow -190 -178 L -262 -40 L -250 70 L -200 178 L closepath}
+ /bankMidInk {1.4 -1.2 translate [-104 178 -122 134 -134 118 -162 74 -184 42 -188 24 -200 -28 -178 -78 -164 -90 -130 -120 -108 -134 -92 -178] 0.71 billow -190 -178 L -262 -40 L -250 70 L -200 178 L closepath -1.4 1.2 translate}
+ /bankMidCore {[-132 178 -152 126 -188 78 -212 28 -220 -36 -194 -96 -152 -130 -124 -178] .36 11 ragged -190 -178 L -262 -40 L -250 70 L -200 178 L closepath}
+ /rimMid {[-104 178 -122 134 -134 118 -162 74 -184 42 -188 24 -200 -28 -178 -78 -164 -90 -130 -120 -108 -134 -92 -178] .62 billow 2 dict begin /joined true def [-132 178 -152 126 -188 78 -212 28 -220 -36 -194 -96 -152 -130 -124 -178] backward -.36 -11 ragged closepath end}
+ /bankNear {[-190 178 -212 122 -222 106 -240 56 -250 10 -248 -8 -238 -62 -210 -104 -198 -116 -164 -178] .6 billow -300 -178 L -300 178 L closepath}
+ /bankNearInk {1.4 -1.2 translate [-190 178 -212 122 -222 106 -240 56 -250 10 -248 -8 -238 -62 -210 -104 -198 -116 -164 -178] 0.69 billow -300 -178 L -300 178 L closepath -1.4 1.2 translate}
+ /rimNear {[-190 178 -212 122 -222 106 -240 56 -250 10 -248 -8 -238 -62 -210 -104 -198 -116 -164 -178] .6 billow 2 dict begin /joined true def [-218 178 -240 110 -262 50 -270 -20 -254 -80 -218 -126 -190 -178] backward -.34 -12 ragged closepath end}
+ % A billow turning over inside a bank: lobes on the lit side, brush hatching into the dark
+ /swirl {2 dict begin /turn exch def turn .62 billow /joined true def turn backward -.2 9 ragged closepath end}
+ /rollFar {[-84 70 -92 46 -112 28 -128 -2] swirl [-98 -96 -84 -112 -58 -120 -40 -136] swirl [-34 166 -50 140 -78 122] swirl}
+ /rollMid {[-150 146 -164 116 -192 96] swirl [-184 4 -188 -22 -204 -42 -200 -70] swirl [-148 -122 -136 -138 -110 -154] swirl}
+ /rollFarInk {2.2 -2 translate rollFar -2.2 2 translate} /rollMidInk {2.4 -2.2 translate rollMid -2.4 2.2 translate}
+ /rollNear {[-238 150 -250 122 -276 104] swirl [-262 14 -262 -14 -274 -32 -270 -58] swirl [-226 -76 -214 -96 -190 -114] swirl}
+ % Tone is all dots, and each dot is sized by where it falls
+ /within {gsave newpath load exec x y infill grestore} % /region -> bool, for the dot at x y
+ /skyPale {{.0144 mul exch -.0012 mul add 1.62 add dup 2.6 gt {pop 2.6} if} 15 screenful}
+ /skyDeep {{dup 64 lt {pop pop 0}{64 sub .013 mul .5 add exch pop dup 1.75 gt {pop 1.75} if} ifelse} 15 screenful}
+ /farDots {{pop pop /bankFar within /bankFarCore within not and /rollFar within not and
+   {y .004 mul x -.007 mul add .32 add dup 1.6 gt {pop 1.6} if dup .5 lt {pop .5} if}{0} ifelse} 75 screenful}
+ /midDots {{pop pop /bankMid within /bankMidCore within not and /rollMid within not and
+   {x -.013 mul .75 sub dup 1.9 gt {pop 1.9} if dup .55 lt {pop .55} if}{0} ifelse} 75 screenful}
+ /wallDots {{pop pop y -88 lt x 60 gt and x 116 lt and y -88 lt x 220 gt and or {x 150 gt {x 252 sub}{x 92 sub} ifelse .02 mul 1.1 add}{0} ifelse} 15 screenful}
+ /stains {46 {rnd 460 mul 150 sub rnd 190 mul 165 sub rnd dup mul 26 mul 5 add blot} repeat}
+ /fades {30 {rnd 460 mul 150 sub rnd 190 mul 165 sub rnd dup mul 11 mul 3 add blot} repeat}
+ /flecks {130 {rnd 570 mul 285 sub rnd 320 mul 160 sub rnd .55 mul .3 add blot} repeat}
+ /worn {110 {rnd 300 mul 290 sub rnd 320 mul 160 sub rnd dup mul 1.3 mul .35 add blot} repeat}
+ /fibres {44 {/fx rnd 440 mul 140 sub def /fy rnd 180 mul 165 sub def /fa rnd 360 mul def
+   fx fy fx fa cos 5 mul add fy fa sin 5 mul add fx fa 40 add cos 9 mul add fy fa 40 add sin 9 mul add
+   fx fa 60 add cos 13 mul add fy fa 60 add sin 13 mul add .5 penPath} repeat}
+ /gable { % x y w h ln: a gable seen from the pavement, worked out while loading
+  {x y M x ln add y h add L x w add ln add y h add L x w add y L}{paper}{
+   screened
+   ink x w .62 mul add y M x w .62 mul add ln add y h add L x w 20 add add y h add L x w 20 add add y L F
+   slicker x w .2 mul add ln .4 mul add y h .42 mul add w .2 mul h .3 mul rectfill
+  } 2 cut
+  {x ln add -7 add y h add -6 add M x w .5 mul add ln 1.5 mul add y h add w .5 mul add L x w add 7 add ln add y h add -6 add L
+   x w add ln add -3 add y h add -1 add L x 3 add ln add y h add -1 add L}{16#C5402F rgb}{
+   ink x w .5 mul add ln 1.5 mul add y h add w .5 mul add 4 add M x w .6 mul add ln add y h add L x w add 12 add ln add y h add L F
+  } 2.2 cut
+ }
+ /shaded {16#8FC4C6 rgb newpath -40 -161 260 20 rectfill} /dotted3 {16#3787A8 rgb newpath wallDots fill} /dotted5 {dotted3}
+ /stage {ruling printed} /hidden {-4 10 M 72 10 L 72 86 L -4 86 L closepath 34 -62 M 96 -62 L 96 -12 L 34 -12 L closepath}
+ /scenery {
+  % Cheap stock, blotted and flecked, then two blues over it, dots swelling with height
+  paper -170 -170 570 340 rectfill
+  16#EDDDB8 rgb newpath stains fill 16#F7EED6 rgb newpath fades fill 16#D3C096 rgb newpath fibres fill
+  16#79BFC8 rgb newpath skyPale fill 16#3A92B0 rgb newpath skyDeep fill
+  % Slipstream: she came from up there
+  16#3E93AE rgb
+  300 50 230 16 170 -18 100 -52 9 pen 300 0 230 -26 170 -52 110 -80 7 pen
+  ink 300 30 240 6 170 -28 100 -64 2 pen
+  % Four blocks of rooftops, leaning in from where we stand on the pavement
+  roof1 roof2 roof3 roof4 roof5
+  % chapel spire
+  {197 -164 M 199 -96 L 194 -96 L 207 -30 L 221 -96 L 217 -96 L 221 -164 L}{16#C5402F rgb}{
+   ink 208 -26 M 211 -96 L 210 -164 L 230 -164 L 224 -90 L F paper 201 -122 5 12 rectfill} 2 cut
+  ink 207 -30 M 206.4 -12 L 2 S 200 -18 M 214 -17 L 1.8 S
+  % The front
+  ink newpath bankFarInk fill 16#7F92B8 rgb newpath bankFar fill
+  ink newpath rollFarInk bankMidInk fill 16#DCE3D8 rgb newpath rimFar rollFar fill 16#3787A8 rgb newpath farDots fill
+  16#43568C rgb newpath bankMid fill
+  ink newpath rollMidInk bankNearInk fill 16#A9B7CC rgb newpath rimMid rollMid fill 16#334D8F rgb newpath midDots fill
+  16#6C80B0 rgb newpath rimNear rollNear fill
+  % the wrong side of Alder Street, already in the dark
+  ink -400 -180 110 360 rectfill -300 -180 M -300 -126 L -282 -108 L -262 -128 L -258 -128 L -258 -112 L -250 -112 L -250 -134 L -240 -134 L -218 -110 L -196 -134 L -190 -134 L
+   -190 -146 L -170 -124 L -148 -146 L -140 -180 L F
+  slicker -286 -140 8 10 rectfill -224 -140 9 12 rectfill -174 -152 8 9 rectfill
+  % where the ink ran thin and where dust got under the plate
+  16#4A4560 rgb newpath worn fill 16#8A7552 rgb newpath flecks fill
+  paper -270 -60 -274 -74 -280 -92 -284 -104 2.2 pen -246 -76 -250 -90 -256 -106 -260 -118 2 pen -214 -72 -218 -86 -224 -100 -226 -110 2.2 pen
+   -196 -96 -200 -108 -204 -120 -208 -130 2 pen -276 -20 -280 -32 -284 -44 -286 -54 2 pen
+  wake
+ }
+ % ---- Figure, in stage units
+ /cape {
+  0 20 M 20 70 50 130 96 172 C 150 164 200 176 262 150 C 256 140 L 270 132 282 122 290 104 C 262 104 246 92 236 76 C
+  250 64 262 50 266 28 C 240 34 214 26 196 6 C 176 -30 130 -70 84 -100 C
+ }
+ /torsoEdge {
+  -6 -8 M -4 -34 6 -58 22 -74 C 34 -88 48 -102 68 -105 C 90 -107 102 -92 102 -72 C 106 -60 118 -44 132 -34 C
+  142 -27 156 -26 168 -14 C 152 46 L 140 42 130 34 120 30 C 104 28 90 30 76 38 C 20 30 L
+ }
+ /legs {
+  % the lower one, knee forward and boot tucked behind
+  {202 -4 M 216 2 232 18 244 36 C 236 46 L 220 42 206 30 196 18 C}{suit}{3 coolDots 200 0 M 214 14 228 28 240 44 C 246 36 L 206 -4 L F
+   ink 204 -6 M 216 8 230 22 242 36 C 250 30 L 230 0 L F} 1.8 cut
+  {234 46 M 246 34 L 254 40 266 50 272 62 C 262 62 246 56 234 46 C}{glove}{ink 246 34 M 254 46 264 54 274 62 C 280 50 L F} 1.8 cut
+  {146 14 M 158 -24 L 180 -26 200 -18 210 -6 C 214 2 210 16 200 20 C 184 22 164 22 146 14 C}{suit}{
+   2 coolDots 146 -14 M 170 -6 192 -4 212 6 C 214 -27 L 146 -27 L F
+   ink 150 -20 M 176 -14 196 -12 208 2 C 220 -10 L 190 -36 L 150 -36 L F
+   186 -14 190 -4 196 2 202 4 2 pen} 2.2 cut
+  % the upper one runs straight out behind her
+  {142 44 M 164 60 188 70 206 78 C 222 84 234 94 244 100 C 252 90 L 240 80 232 70 220 60 C 206 44 188 18 166 2 C}{suit}{
+   1 coolDots 150 26 M 172 44 196 60 226 78 C 240 76 L 176 4 L F 4 coolDots 156 8 M 180 38 204 58 236 80 C 242 76 L 176 0 L F
+   ink 160 -4 M 184 26 204 48 222 66 C 232 74 242 82 252 92 C 260 80 L 200 -10 L F
+   176 24 194 42 210 58 224 70 8 -8 .5 1.3 feather
+   202 76 206 70 212 68 218 68 1.8 pen} 2.2 cut
+  {240 100 M 252 86 L 262 94 274 104 280 118 C 268 118 252 112 240 100 C}{glove}{ink 252 86 M 260 100 270 110 282 120 C 290 100 L F} 1.8 cut
+ }
+ /akimbo {
+  {72 -98 M 94 -112 120 -122 146 -118 C 158 -116 160 -104 154 -94 C 148 -82 144 -68 142 -54 C 122 -54 L 120 -68 122 -78 122 -86 C
+   112 -88 104 -84 96 -76 C}{suit}{
+   2 coolDots 84 -102 M 110 -98 132 -100 146 -92 C 158 -122 L 88 -122 L F
+   ink 90 -110 M 112 -108 132 -112 146 -106 C 148 -98 142 -80 138 -52 C 170 -50 L 170 -130 L 90 -130 L F
+   146 -104 144 -88 140 -72 138 -54 7 9 .3 1.5 feather
+   124 -86 130 -90 136 -90 140 -94 2.4 pen 122 -82 128 -82 132 -80 136 -82 1.8 pen
+  } 3 cut
+  {120 -60 M 146 -58 L 148 -46 L 116 -47 L}{brass}{ink 134 -62 M 136 -44 L 152 -44 L 150 -62 L F} 2 cut
+  {117 -47 M 113 -40 112 -33 116 -28 C 116 -22 122 -18 127 -20 C 130 -16 137 -16 140 -20 C 146 -20 151 -26 150 -32 C 152 -38 151 -44 149 -47 C}{glove}{
+   ink 143 -50 M 146 -40 144 -30 138 -18 C 156 -14 L 156 -50 L F
+   126 -20 124 -26 125 -31 128 -34 2 pen 134 -18 132 -24 132 -30 135 -33 2 pen 141 -21 139 -26 139 -30 141 -33 2 pen
+   114 -36 120 -33 128 -35 134 -40 2.4 pen 134 -40 134 -43 130 -45 126 -45 1.8 pen
+   paper 119 -26 120 -23 122 -22 123 -23 1.6 pen} 2.2 cut
+ }
+ % Cape and legs trail far enough off to hold still. They are printed with the page.
+ /wake {
+  {cape}{slicker}{
+   16#E0762B rgb 60 -120 M 120 -40 190 20 300 30 C 300 -120 L F
+   40 104 M 120 122 200 118 300 98 C 300 118 L 220 134 130 138 50 122 C F
+   160 176 M 200 162 240 152 300 152 C 300 180 L F
+   1 redDots 90 104 M 180 98 214 60 236 40 C 300 40 L 300 100 L 220 114 150 114 90 110 C F
+   4 redDots 176 104 M 206 92 220 72 246 50 C 300 50 L 300 98 L 260 104 220 108 176 104 C F
+   3 redDots 76 90 M 120 100 170 102 206 92 C 196 104 L 190 112 170 118 100 112 C F
+   2 redDots 100 142 M 160 140 220 140 280 128 C 262 146 L 200 152 150 150 100 154 C F
+   5 redDots 40 116 M 120 132 200 130 300 108 C 300 120 L 220 136 130 140 50 124 C F
+   1 redDots 120 -60 M 160 -20 210 14 280 22 C 280 40 L 200 20 150 -10 110 -50 C F
+   ink 40 70 M 110 96 180 98 240 74 C 200 88 140 82 100 60 C F
+   60 122 M 120 140 190 144 262 150 C 180 150 120 156 90 170 C F
+   120 60 M 180 66 220 56 268 24 C 220 44 170 40 130 20 C F
+   60 104 120 126 190 126 280 106 3 pen 180 108 210 108 240 104 270 98 2 pen
+   110 -70 M 140 -40 170 -6 200 10 C 180 20 L 150 10 110 -30 90 -60 C F
+   196 20 214 34 232 42 256 44 9 -9 .5 1.4 feather 150 91 176 92 204 87 230 77 9 -10 .8 1.2 feather
+   150 146 180 147 220 148 256 150 9 9 .9 1.1 feather
+   paper 100 152 140 154 180 158 220 154 3 pen 210 92 236 90 256 96 280 100 2.4 pen
+  } 3.4 cut
+  legs
  }
  /torso {
-  suit -140 -186 M -138 -128 -112 -106 -58 -94 C 58 -94 L 112 -106 138 -128 140 -186 C paint
-  gsave newpath -140 -186 M -138 -128 -112 -106 -58 -94 C 58 -94 L 112 -106 138 -128 140 -186 C closepath clip newpath
-   deep
-   gsave newpath -144 -186 M -144 -90 L -70 -94 L -84 -130 -70 -150 -62 -186 C closepath clip newpath -142 -186 80 92 10 3 screen grestore
-   gsave newpath 144 -186 M 144 -90 L 80 -100 L 92 -130 84 -150 74 -186 C closepath clip newpath 76 -186 68 92 10 3 screen grestore
-   ink -98 -182 M -96 -160 -100 -146 -108 -132 C -88 -146 -86 -164 -88 -182 C F
-   98 -182 M 98 -160 102 -146 110 -132 C 88 -146 86 -164 88 -182 C F
+  /deck matrix currentmatrix def
+  transparent {gsave bob .5 mul bob neg translate nx neg ny 72 add neg translate ruling grestore} if
+  /mood smile -70 mul jaw 14 mul add def
+  gsave nx neg ny 72 add neg translate
+  /air matrix currentmatrix def
+  transparent {wake} if
+  {torsoEdge}{suit}{
+   1 coolDots 34 -98 M 52 -70 72 -48 98 -26 C 104 -106 L F
+   4 coolDots 50 -106 M 64 -82 80 -64 104 -42 C 104 -106 L F 104 -42 M 124 -24 146 -8 166 2 C 166 -36 L 104 -58 L F
+   ink 62 -112 M 76 -92 86 -76 92 -62 C 108 -42 128 -24 164 -8 C 176 -30 L 110 -70 L 110 -112 L F
+   92 -62 106 -44 130 -24 160 -10 13 15 .25 2 feather
+   ink 78 40 M 70 20 66 4 68 -12 C 78 4 90 20 124 34 C F
+   70 -8 78 6 94 20 118 30 7 -9 .4 1.6 feather
+   100 4 110 0 122 0 132 8 2.4 pen 96 -8 110 -14 126 -14 140 -6 2 pen
+   ink 132 -36 M 140 -14 142 14 134 42 C 144 14 144 -10 140 -34 C F
+  } 3.2 cut
+  % belt
+  {124 32 M 134 12 138 -12 134 -34 C 146 -30 L 150 -10 146 16 136 38 C}{glove}{ink 134 -36 M 142 -24 144 -16 144 -8 C 152 -8 L 150 -36 L F} 2 cut
+  akimbo
+  % Shadow under the chin, then the slicker's collar standing round her neck
+  ink -14 0 M -16 -40 6 -66 32 -66 C 60 -66 76 -40 76 0 C 80 34 L 20 34 L F
+  {-16 6 M -26 -34 -8 -80 32 -84 C 68 -86 92 -52 84 -2 C 74 6 L 70 -4 72 -10 68 -18 C 60 -44 46 -54 30 -54 C 10 -54 -4 -36 -4 0 C}{slicker}{
+   1 redDots 26 -86 M 30 -66 56 -54 66 -30 C 72 -20 70 -10 70 0 C 86 0 L 86 -86 L F 4 redDots 48 -86 M 52 -66 66 -56 75 -30 C 77 -20 76 -10 76 0 C 86 0 L 86 -86 L F
+   ink -20 -50 M 0 -76 20 -78 34 -78 C 60 -78 80 -56 82 -20 C 94 -20 L 90 -96 L 0 -96 L F
+   40 -80 60 -76 76 -58 80 -34 10 -13 .3 1.8 feather
+   paper -14 -10 -16 -34 -6 -54 8 -64 3 pen
+  } 3.2 cut
+  [[-6 -44 126 0][11 -58 150 1][33 -62 180 0]] {
+   gsave aload pop /dome exch def 3 1 roll translate rotate
+    dome 1 eq {16#C5402F rgb newpath 0 0 7 0 180 arc closepath}{16#2F5FA0 rgb newpath -7.5 0 M 0 13 L 7.5 0 L closepath} ifelse
+    gsave fill grestore ink 1.7 S grestore} forall
+  % The dial
+  gsave 66 -58 translate -20 rotate .95 1 scale
+   ink 2.4 -2.4 22 disk 0 0 20.5 disk brass 0 0 18.4 disk ink 0 0 14.6 disk paper 0 0 13.2 disk
+   16#C5402F rgb newpath 0 0 11 150 205 arc 0 0 7.4 205 150 arcn fill
+   16#2F7FA6 rgb newpath 0 0 11 -25 30 arc 0 0 7.4 30 -25 arcn fill
+   ink [-120 -80 -40 0 40 80 120] {gsave rotate 0 12 M 0 9 L 1.4 S grestore} forall
+   gsave mood rotate -2.4 -4 M 0 11.4 L 2.4 -4 L F grestore brass 0 0 2.2 disk
+   paper -15 6 -13 13 -6 16 0 16 3 pen
   grestore
-  % neck
-  skin -27 -40 M -28 -100 L 28 -100 L 27 -40 L paint
-  gsave newpath -27 -102 54 62 rectclip newpath
-   ink -30 -40 M -30 -84 L -10 -96 14 -92 30 -72 C 30 -40 L F
-   -20 -88 26 -78 8 -6 -14 2.2 feather
+  % The reaching arm swells toward us
+  {8 6 M -16 0 -40 -12 -66 -32 C -52 -104 L -40 -106 -30 -102 -24 -94 C -10 -78 2 -60 12 -38 C}{suit}{
+   1 coolDots -52 -104 M -40 -62 -16 -36 16 -16 C 18 -60 L -20 -106 L F
+   4 coolDots -46 -106 M -32 -76 -6 -52 18 -30 C 18 -60 L -20 -106 L F
+   ink -50 -112 M -30 -86 -10 -60 14 -32 C 40 -50 L -20 -120 L F
+   -44 -104 -26 -80 -8 -56 14 -34 9 13 .3 2 feather
+   -8 -8 -16 -22 -14 -34 -4 -46 3 pen -24 -16 -34 -30 -34 -44 -28 -54 2.4 pen
+  } 3.3 cut
   grestore
-  % storm collar and yoke
-  slicker -34 -66 M -66 -76 -84 -92 -92 -106 C -62 -130 L -36 -146 -14 -153 0 -154 C
-   14 -153 36 -146 62 -130 C 92 -106 L 84 -92 66 -76 34 -66 C 30 -92 16 -104 0 -110 C -16 -104 -30 -92 -34 -66 C paint
-  gsave ink -34 -68 M -30 -94 -16 -106 0 -112 C 16 -106 30 -94 34 -68 C 5 S grestore
-  % stationary front: cold triangles and warm domes, stitched on the collar
-  {[[86 -110.8 38.6 0][68 -125.2 38.6 1][53 -134.5 26.5 0][36 -143 26.5 1]] {
-    gsave aload pop /dome exch def 3 1 roll translate rotate
-     dome 1 eq {16#C32B35 rgb newpath 0 2 8 0 180 arc}{16#1D5FA8 rgb -8.5 2 M 0 16 L 8.5 2 L} ifelse
-     closepath gsave fill grestore ink 1.8 S
-    grestore} forall} both
-  % the dial. Fair weather or foul depends on her.
-  gsave 0 -133 translate
-   ink 1.5 -2 27 disk 0 0 26 disk brass 0 0 23.6 disk ink 0 0 18.6 disk paper 0 0 17 disk
-   16#E94B35 rgb newpath 0 0 14 150 200 arc 0 0 10 200 150 arcn fill
-   16#2E8FC0 rgb newpath 0 0 14 -20 30 arc 0 0 10 30 -20 arcn fill
-   ink 16 4 9 ticks
-   gsave smile -78 mul jaw 14 mul add rotate -2.6 -5 M 0 14 L 2.6 -5 L F grestore
-   brass 0 0 3 disk ink 0 0 3 0 360 newpath arc 1 S
-   paper newpath 0 0 21.4 110 150 arc 2 S
+ }
+ % ---- The glove, palm out, nearest thing in the picture
+ % One finger, set out by its length /ln and width /wd. Each is worked out in full while the package loads.
+ /digit {
+  {wd -.46 mul ln -.1 mul M wd -.6 mul ln .14 mul wd -.54 mul ln .28 mul wd -.46 mul ln .34 mul C
+   wd -.6 mul ln .46 mul wd -.54 mul ln .6 mul wd -.46 mul ln .66 mul C wd -.62 mul ln .84 mul wd -.4 mul ln wd .02 mul ln C
+   wd .44 mul ln wd .6 mul ln .82 mul wd .46 mul ln .66 mul C wd .56 mul ln .58 mul wd .58 mul ln .46 mul wd .47 mul ln .34 mul C
+   wd .56 mul ln .26 mul wd .58 mul ln .1 mul wd .48 mul ln -.1 mul C}{glove}{
+   1 redDots wd -.1 mul ln -.1 mul M wd .14 mul ln .3 mul wd -.16 mul ln .6 mul wd .1 mul ln 1.1 mul C wd .6 mul ln 1.1 mul L wd .6 mul ln -.1 mul L F
+   4 redDots wd .12 mul ln -.1 mul M wd .34 mul ln .3 mul wd .1 mul ln .6 mul wd .34 mul ln 1.1 mul C wd .6 mul ln 1.1 mul L wd .6 mul ln -.1 mul L F
+   ink wd .5 mul ln -.1 mul M wd .3 mul ln .1 mul wd .3 mul ln .26 mul wd .5 mul ln .34 mul C wd .3 mul ln .44 mul wd .34 mul ln .58 mul wd .5 mul ln .66 mul C
+   wd .36 mul ln .8 mul wd .4 mul ln .92 mul wd .1 mul ln 1.02 mul C wd ln L wd ln -.1 mul L F
+   wd -.5 mul ln .33 mul wd -.2 mul ln .3 mul wd .1 mul ln .3 mul wd .5 mul ln .34 mul 2.6 pen
+   wd -.5 mul ln .66 mul wd -.2 mul ln .63 mul wd .1 mul ln .63 mul wd .5 mul ln .66 mul 2.4 pen
+   paper wd -.28 mul ln .74 mul wd -.34 mul ln .84 mul wd -.24 mul ln .92 mul wd -.1 mul ln .94 mul 3 pen
+  } 3.2 cut
+ }
+ /palm {
+  gsave air setmatrix
+  -98 -64 translate breath 1.5 mul lift 3 mul add 0 translate
+  1.1 breath .012 mul add lift .03 mul add dup scale 17 rotate
+  % gauntlet cuff behind the heel of the hand
+  {2 -62 M 34 -66 60 -46 70 -8 C 58 6 L 40 -8 10 -30 -14 -40 C}{brass}{
+   ink 6 -66 M 34 -58 54 -36 64 -2 C 80 -10 L 50 -80 L F} 2.9 cut
+  gsave -31 22 translate 34 rotate little grestore gsave -14 32 translate 12 rotate fourth grestore
+  gsave 8 34 translate -5 rotate middle grestore gsave 28 26 translate -24 rotate pointer grestore
+  {34 24 M 30 34 20 38 10 36 C 2 38 -4 40 -10 38 C -18 36 -26 34 -32 28 C -44 26 -46 14 -44 2 C -44 -18 -36 -38 -24 -48 C -8 -58 16 -58 30 -46 C
+   46 -34 50 -12 44 2 C 40 10 38 18 34 24 C}{glove}{
+   1 redDots 38 40 M 12 12 -8 -18 -6 -64 C 48 -56 L 48 40 L F
+   3 redDots 44 40 M 20 10 8 -20 10 -64 C 48 -56 L 48 40 L F
+   5 redDots 48 24 M 36 -4 26 -24 16 -56 C 48 -56 L F
+   1 redDots -46 14 M -34 -12 -26 -30 -6 -50 C -40 -56 L F
+   ink 50 4 M 46 -16 36 -36 12 -50 C 0 -54 -16 -52 -26 -46 C -20 -70 L 60 -70 L 60 4 L F
+   46 -12 38 -30 24 -44 4 -50 8 -12 .3 2 feather
+   36 10 14 8 -4 -14 -4 -46 5 pen
+   -40 12 -22 2 0 8 16 26 4.4 pen 32 12 12 4 -10 2 -30 -14 3.6 pen
+   -4 -4 -12 -14 -16 -24 -16 -34 2.4 pen
+   paper -32 20 -36 8 -34 -8 -28 -20 4 pen
+  } 3.8 cut
+  gsave 34 -18 translate -52 rotate thumb grestore
+  % the ball of the thumb laps over the palm
+  ink 14 -40 M 20 -22 20 -4 36 8 C 26 2 12 -18 14 -40 C F
   grestore
+ }
+ % ---- Head
+ /toss {breath 1.4 mul lift 4 mul sub tilt 3 mul sub}
+ /mane { % weather in its own right: curls thrown back along the line of flight
+  gsave 60 40 translate toss rotate -60 -40 translate ink newpath curls fill sheen newpath shines fill grestore
+ }
+ /curls {
+  -58 8 M -84 40 -80 92 -40 110 C 0 134 62 128 94 104 C 130 90 138 48 116 12 C 108 -20 86 -46 62 -50 C 40 -20 L closepath
+  -50 66 -50 118 14 150 1 24 curlPath
+  -24 92 8 130 17 120 1 28 curlPath
+  16 100 62 136 20 110 1 32 curlPath
+  60 96 116 126 21 100 1 34 curlPath
+  88 84 162 98 22 95 1 34 curlPath
+  98 58 178 52 19 -80 -1 30 curlPath
+  104 36 164 16 20 85 1 32 curlPath
+  100 6 150 -24 17 -90 -1 28 curlPath
+  84 -14 122 -56 18 60 1 28 curlPath
+  60 -28 86 -82 15 50 1 24 curlPath
+ }
+ /shines { % only where the top light lands, no two marks alike
+  -50 66 -50 118 14 150 1 24 .24 .2 .6 .15 litPath
+  -24 92 8 130 17 120 1 28 .3 .06 .5 .17 litPath -24 92 8 130 17 120 1 28 .3 .56 .76 .07 litPath
+  16 100 62 136 20 110 1 32 .27 .2 .68 .19 litPath 16 100 62 136 20 110 1 32 -.1 .12 .34 .06 litPath
+  60 96 116 126 21 100 1 34 .3 .02 .3 .08 litPath 60 96 116 126 21 100 1 34 .26 .36 .72 .17 litPath
+  88 84 162 98 22 95 1 34 .28 .16 .62 .15 litPath
+  98 58 178 52 19 -80 -1 30 .3 .1 .34 .06 litPath
+  104 36 164 16 20 85 1 32 .3 .34 .58 .08 litPath
+  84 -14 122 -56 18 60 1 28 .32 .36 .54 .06 litPath
+  66 100 88 110 112 104 126 88 4 lockPath
+ }
+ /skull {
+  -57 -9 at 46 M -58 -9 at 26 -53 -6 at 18 -52 -6 at 9 C -57 -5 at -2 -58 -4 at -14 -54 -2 at -26 C
+  -50 -46 -38 10 at -64 -24 16 at -78 C -14 18 at -90 8 20 at -92 16 18 at -82 C
+  30 10 at -70 44 -58 50 -38 C 62 -16 66 14 64 38 C 60 100 -54 -9 at 100 -57 -9 at 46 C
  }
  /domino {
-   -56 16 M -50 28 -26 30 -8 20 C -3 17 3 17 8 20 C 26 30 50 28 56 16 C 60 20 63 24 67 27 C
-   66 10 58 -10 36 -12 C 20 -13 10 -5 0 -4 C -10 -5 -20 -13 -36 -12 C -58 -10 -68 10 -69 28 C -64 25 -60 21 -56 16 C closepath}
+  -58 -8 at 24 M -48 10 at 32 -32 14 at 28 -4 22 at 18 C 12 14 at 30 44 32 63 24 C 70 30 L 70 8 L
+  58 -12 36 -14 18 14 at -8 C 8 18 at -6 2 22 at 2 -2 24 at 2 C -10 20 at -8 -34 8 at -14 -50 -8 at -6 C -57 -6 at 2 -60 -8 at 14 -58 -8 at 24 C
+ }
  /eye {
   gsave side 1 scale
-   /eh openEye 11.5 mul def
-   eh 1.6 gt {
-    paper -17 -2 M -9 eh 1.15 mul 6 eh 1.45 mul 18 4 C 10 eh -.95 mul -7 eh -.95 mul -17 -2 C
+   /eh openEye 9.6 mul def
+   eh 1.5 gt {
+    paper -16 -3 M -8 eh 1.1 mul 6 eh 1.35 mul 17 3 C 9 eh -1.0 mul -7 eh -.95 mul -16 -3 C
     closepath gsave fill grestore gsave clip newpath
-    side gx 5.5 mul yaw 2 mul sub mul gy 4 mul 1.5 add translate
-    ink 0 0 9.6 disk 16#8C4A20 rgb 0 -1 7 disk 16#C87A34 rgb 0 -3.6 5 3 oval ink 0 0 4.6 disk
-    1 setgray side -3 mul 4 3 disk 3 side mul -3.4 1.3 disk
+    side gx 5 mul yaw 3 mul add mul gy 3.6 mul 1 add translate
+    ink 0 0 8 disk 16#8C4A20 rgb 0 -1 5.8 disk ink 0 0 3.6 disk
+    1 setgray side -2.6 mul 3 2.4 disk
     grestore newpath
    } if
-   ink -19 -4 M -8 eh 1.65 mul 6 eh 1.75 mul 21 9 C 29 13 L 24 6 21 3 17 1 C
-   8 eh 1.05 mul 1 sub -7 eh .95 mul 1 sub -19 -4 C F
-   eh 1.6 le {-21 -1 M -9 -9 10 -10 24 0 C 4 S -8 -7 M -11 -12 L 2 S 14 -6 M 19 -11 L 2 S} if
-   eh 4 gt {-9 eh -.72 mul M -1 eh -.95 mul 7 eh -.8 mul 13 eh -.4 mul C 1.8 S} if
-   % brow: one loaded stroke
-   0 raise 10 mul 29 add translate raise dup 0 lt {-16}{-7} ifelse mul rotate
-   -21 -7 M -14 4 4 11 27 0 C 27 -2 L 8 3 -6 0 -18 -10 C F
+   ink -18 -5 M -8 eh 1.5 mul 6 eh 1.7 mul 20 8 C 29 11 L 24 5 21 2 16.6 0 C
+   8 eh .98 mul 1 sub -6 eh .82 mul 1 sub -18 -5 C F
+   eh 1.5 le {-20 -1 M -9 -9 10 -10 24 0 C 4 S} if
+   eh 3 gt {-8 eh -.7 mul M 0 eh -.95 mul 8 eh -.8 mul 14 eh -.3 mul C 1.7 S} if
+   0 raise 9 mul 25 add translate raise dup 0 lt {-24}{-8} ifelse mul rotate
+   -20 -5 M -12 5 6 12 28 1 C 29 -2 L 10 5 -6 1 -18 -10 C F
   grestore
  }
- /skull {-63 24 M -63 100 63 100 65 34 C 65 22 yaw -5 mul 63 add 14 yaw -4 mul 63 add 6 C
-   yaw 65 add -8 yaw 2 mul 64 add -22 yaw 3 mul 56 add -38 C
-   yaw 7 mul 46 add -58 yaw 20 mul 29 add -74 yaw 21 mul 17 add -81 C
-   yaw 22 mul 9 add -88 yaw 22 mul 9 sub -88 yaw 20 mul 18 sub -80 C
-   yaw 14 mul 40 sub -66 -61 -36 -63 24 C closepath}
- /head {
-  % anemometer pin, turning as she thinks
-  gsave yaw -6 mul 0 translate
-   gsave 34 112 translate -14 rotate
-    ink 0 -10 M 0 27 L 4.6 S brass 0 -10 M 0 26 L 1.8 S
-    0 27 translate
-    /spin breath 40 mul gx 35 mul add def
-    [0 120 240] {spin add dup cos 23 mul exch sin 8 mul
-     2 copy 0 0 M L gsave ink 3.6 S grestore
-     gsave translate ink 0 0 8 disk 16#E94B35 rgb 0 0 5.8 disk paper -1.6 1.8 1.8 disk grestore} forall
-    ink 0 0 5 disk brass 0 0 3 disk
+ /nose {
+  ink 0 27 at 4 M -7 31 at -8 -9 34 at -16 -10 35 at -22 C -10 34 at -28 -4 32 at -29 0 30 at -27 C 4 28 at -31 9 25 at -28 10 24 at -23 C
+  8 25 at -25 6 26 at -26 2 28 at -25 C -4 32 at -27 -6 34 at -24 -7 34 at -20 C -5 33 at -12 -2 29 at -4 0 27 at 4 C F
+  6 25 at -14 11 24 at -16 13 23 at -21 11 24 at -26 2.2 pen
+ }
+ /vane { % arrow and wind cups on one brass pin
+  gsave 0 82 translate -4 rotate 1.12 dup scale
+   brass 0 -5 M 0 25 L 2.6 S
+   gsave 0 6 translate gx -9 mul breath 5 mul add rotate
+    {-34 0 M -19 10 L -20 3 L 18 3 L 30 12 L 41 12 L 32 0 L 41 -12 L 30 -12 L 18 -3 L -20 -3 L -19 -10 L}{brass}{
+     2 redDots newpath -30 -12 74 10 rectfill} 2.6 cut
    grestore
-   % thunderhead bouffant
-   ink [[-70 -46 25] [-90 -14 25] [-92 24 27] [-78 62 30] [-46 92 32] [-4 106 32] [40 96 32] [74 66 30] [90 28 27] [88 -12 25] [70 -46 25]]
-    {aload pop disk} forall 0 30 88 74 oval -58 -24 26 disk 60 -24 20 disk
-   sheen [[-70 -46 19] [-90 -14 19] [-92 24 21] [-78 62 24] [-46 92 26] [-4 106 26] [40 96 26] [74 66 24] [90 28 21] [88 -12 19]]
-    {aload pop newpath 100 178 arc 3 S} forall
+   0 25 translate /spin breath 40 mul gx 30 mul add 20 add def
+   [0 120 240] {spin add dup cos 20 mul exch sin 9 mul 2 copy 0 0 M L gsave brass 1.8 S grestore
+    gsave translate spin 30 add rotate
+     brass newpath 0 0 7.6 0 180 arc -8.4 -2 L 8.4 -2 L closepath fill 16#E2492F rgb newpath 0 .6 5.6 0 180 arc closepath fill
+    grestore} forall
+   brass 0 0 3.4 disk ink 0 0 1.4 disk
   grestore
-  gsave faceFrame
-  skin skull paint
-  gsave skull clip newpath
-   % one crescent of dots down the shaded side, a blush on the cheeks
-   gsave newpath 70 40 M 36 20 yaw 24 mul 40 add -40 yaw 26 mul 6 add -90 C 80 -90 L closepath clip newpath
-    flush 14 -92 62 132 7 2.1 screen grestore
-   gsave newpath yaw 6 mul 40 sub -26 15 0 360 arc clip newpath flush yaw 6 mul 56 sub -42 32 32 6 1.5 screen grestore
-   ink -68 90 M 68 90 L 68 58 L 40 60 8 58 -14 62 C -34 58 -54 34 -58 -10 C -70 0 L F
-   -14 60 50 58 9 2 -12 2 feather
-   -56 34 -58 2 5 9 -5 2 feather
-  grestore ink skull 2.6 S
-  suit domino paint
-  gsave domino clip newpath 16#2FA79B rgb -80 14 160 20 6 1.7 screen grestore
-  ink domino 2.4 S
-  pair
-  % nose and cheek plane
-  gsave yaw 21 mul 0 translate
-   ink yaw 4 mul 2 add -8 M yaw 6 mul 8 add -16 yaw 6 mul 11 add -21 yaw 6 mul 9 add -25 C yaw 4 mul 4 add -29 -2 -28 -7 -25 C
-   -2 -26 2 -26 yaw 4 mul 4 add -24 C yaw 4 mul 6 add -21 yaw 3 mul 5 add -14 yaw 4 mul 2 add -8 C F
-  grestore
-  lips
-  grestore
-  % front hair: a cold front rolling in over the brow
-  gsave yaw 4 mul 0 translate
-  ink -72 -6 M -82 40 -70 84 -34 92 C 0 106 52 102 70 66 C 76 50 74 30 68 10 C
-    66 34 60 50 48 58 C 40 48 32 48 26 56 C 14 44 0 46 -6 56 C -18 46 -32 48 -36 56 C -52 44 -58 20 -60 0 C F
-  sheen -58 34 M -54 60 -42 74 -22 80 C -36 68 -46 54 -58 34 C F
-   -12 72 M -4 84 12 90 28 86 C 14 84 4 78 -2 68 C F
-   36 70 M 46 74 56 68 60 56 C 54 64 46 68 38 66 C F
-  grestore
-  % barometric-isobar earrings
-  {gsave 68 yaw side mul 5 mul add -36 translate ink 0 0 9 disk brass 0 0 6.6 disk ink 0 0 3.4 disk paper 0 0 1.6 disk grestore} both
+ }
+ /head {
+  mane
+  {skull}{skin}{
+   1 flushDots 36 60 M 26 22 32 0 14 -26 C 4 14 at -48 2 16 at -70 -10 18 at -96 C 40 -90 L 66 -50 L 66 60 L F
+   4 flushDots 50 60 M 42 22 44 -8 28 -32 C 18 14 at -50 16 16 at -72 4 18 at -96 C 40 -90 L 66 -50 L 66 60 L F
+   ink 72 40 M 60 6 62 -18 48 -44 C 40 -60 28 -72 12 18 at -84 C 30 -110 L 90 -80 L F
+   60 0 60 -10 57 -22 52 -34 8 -17 .55 1 feather 52 -34 46 -46 40 -54 34 -62 6 -8 .5 .9 feather
+   34 -62 28 -70 20 -76 12 18 at -84 5 -6 .4 .9 feather
+   % the hollow under the cheekbone
+   58 -10 44 -14 34 -24 27 -36 2.6 pen
+   1 29 at -29 M 5 28 at -32.4 10 25 at -32 14 23 at -27.5 C 10 25 at -29.6 5 28 at -30.4 1 29 at -29 C F
+   -46 14 at -30 -44 -40 -38 10 at -50 -32 -56 2 pen
+   ink -70 100 M 74 100 L 72 44 L 50 52 14 68 -8 64 C -28 60 -42 48 -51 -8 at 18 C -70 20 L F
+  } 3 cut
+  {domino}{suit}{
+   1 coolDots newpath 14 -14 52 44 rectfill 4 coolDots 40 30 M 30 14 34 0 26 -14 C 66 -14 L 66 30 L F -58 0 M -46 -4 -34 -4 -24 0 C -30 -14 L -54 -10 L F
+   ink 72 10 M 56 -8 36 -10 20 -10 C 80 -30 L F
+  } 2.6 cut
+  pair nose lips
+  % Forelocks: heavy curls that have come round the pin
+  ink -58 -8 at 12 M -82 50 -68 102 -20 108 C 30 114 76 92 76 40 C 76 14 70 -10 62 -26 C 60 6 60 34 48 48 C
+   40 58 26 66 10 64 C -4 74 -26 70 -34 58 C -44 58 -52 38 -58 -8 at 12 C F
+  30 76 20 52 8 80 1 9 curl -30 70 -44 48 7 50 1 8 curl 58 48 74 22 70 -16 52 -24 10 lock
+  sheen
+  -26 97 -56 92 -67 62 -61 32 5.4 lock -40 76 -52 66 -57 54 -56 44 2 pen
+  -6 95 -30 92 -45 78 -48 60 3.2 lock 6 94 30 98 54 86 63 62 4.8 lock 26 83 40 81 50 73 55 62 2 pen
+  vane
+  % isobar earring
+  gsave 60 -46 translate ink .8 -.8 9 disk brass 0 0 6.6 disk ink 0 0 3.6 disk paper 0 0 1.7 disk grestore
+  palm
  }
 >> put
+styles /benday get begin actors /barometer get begin
+[/rimFar /rimMid /rimNear /bankFar /bankFarCore /bankMid /bankMidCore /bankNear /rollFar /rollMid /rollNear /rollFarInk /rollMidInk /bankFarInk /bankMidInk /bankNearInk /skyPale /skyDeep /wallDots /farDots /midDots /stains /fades /fibres /flecks /worn /curls /shines] {dup load newpath exec frozen def} forall
+[[/roof1 -34 -164 40 14 8 /shaded cvx][/roof2 20 -164 46 6 5 /shaded cvx][/roof3 72 -164 42 32 5 /dotted3 cvx][/roof4 150 -164 62 14 0 /shaded cvx][/roof5 236 -164 48 58 -9 /dotted5 cvx]] {aload pop
+ [/screened /ln /h /w /y /x] {exch given 3 1 roll put} forall /gable load bake def} forall
+[[/little 50 21][/fourth 66 24][/middle 74 25][/pointer 66 25][/thumb 58 27]] {
+ aload pop given /wd 3 -1 roll put given /ln 3 -1 roll put /digit load bake def} forall
+[/screened /ln /h /w /y /x /wd] {given exch undef} forall
+[/scenery /cape /wake /legs /akimbo /torso /palm /mane /nose /vane /head] {dup load bake def} forall
+end end
+styles /benday get /prepare get /barometer exch exec
 end

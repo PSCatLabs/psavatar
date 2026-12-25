@@ -1,139 +1,397 @@
 Avatar begin
-% Painted pastoral. Opaque gouache shapes, a thin brown contour and one soft shadow
-% that always falls to the lower right, even inside a mirrored or tilted part.
-% A model may add /vista for its own landscape and /lipSpan for a wider mouth.
+% Painted pastoral. A deep gouache forest, thrown once at load from fixed seeds, behind flat cel
+% figures with a soft brown line. Each frame lays one finished copy of the painting.
+% A model may add /still, whatever belongs in the painting, /scene for what moves behind it, /mouthX and /lipSpan.
 styles /pastoral <<
- /elastic .018 /eyeRatio .8 /hatch false
- /ink {16#573628 rgb}
- /tone { % 16#RRGGBB -> [r g b]
-  dup 65536 idiv 255 div exch dup 256 idiv 256 mod 255 div exch 256 mod 255 div 3 array astore
+ /elastic .012 /eyeRatio .8 /hatch false
+ /ink {16#5A3A28 rgb}
+ /reseed {30269 mod 1 add /seedA exch def /seedB 7919 def} % integer
+ /rnd { % -> 0..1
+  /seedA seedA 171 mul 30269 mod def /seedB seedB 172 mul 30307 mod def
+  seedA 30269 div seedB 30307 div add dup 1 ge {1 sub} if
  }
- /mingle { % [r g b] [r g b] t -> selects the mixed colour
-  /mixT exch def /mixB exch def /mixA exch def
-  0 1 2 {/mixI exch def mixA mixI get 1 mixT sub mul mixB mixI get mixT mul add} for setrgbcolor
+ /about {2 mul rnd .5 sub mul add} % centre spread -> value
+ /brushCTM matrix
+ /mark { % x y long wide angle -> appends one brush mark, blunt where it lands and ragged where it lifts
+  /markA exch def /markW exch def /markL exch def brushCTM currentmatrix pop
+  translate markA rotate markL markW scale
+  rnd dup .36 lt {pop
+   -.5 .02 M -.5 .34 -.3 .5 -.05 .46 C .18 .42 .3 .4 .43 .3 C .34 .2 L .52 .1 L .37 -.02 L .56 -.16 L .35 -.24 L .42 -.34 L
+   .1 -.44 -.1 -.5 -.28 -.46 C -.42 -.42 -.5 -.24 -.5 .02 C
+  }{.72 lt {
+   -.5 -.06 M -.44 .36 -.18 .52 .1 .42 C .3 .36 .44 .2 .5 .04 C .36 -.16 .2 -.4 -.04 -.45 C -.26 -.5 -.46 -.36 -.5 -.06 C
+  }{
+   -.48 .12 M -.3 .5 .1 .44 .5 .3 C .4 .12 L .54 -.08 L .2 -.3 -.06 -.52 -.36 -.42 C -.52 -.3 -.52 -.1 -.48 .12 C
+  } ifelse} ifelse
+  closepath brushCTM setmatrix
  }
- /grade { % path; x0 y0 x1 y1 colour0 colour1 -> banded gradient fill, path consumed
-  gsave
-   tone /toneB exch def tone /toneA exch def
-   2 index sub /axisY exch def 2 index sub /axisX exch def /baseY exch def /baseX exch def
-   /reach axisX dup mul axisY dup mul add sqrt def
-   baseX baseY translate axisY axisX atan 90 sub rotate
-   pathbbox /farY exch def /farX exch def /nearY exch def /nearX exch def
-   clip newpath
-   /wide farX nearX sub def /band reach 22 div def
-   nearY 0 lt {toneA toneB 0 mingle nearX nearY wide .5 nearY sub rectfill} if
-   0 1 21 {/step exch def /low0 step band mul def
-    low0 farY lt low0 band add nearY gt and {
-     toneA toneB step .5 add 22 div mingle nearX low0 wide farY low0 sub dup band .5 add gt step 21 lt and {pop band .5 add} if rectfill
-    } if
+ /patch { % same operands as mark -> one opaque scrap of paint, cornered here and rounded there
+  /markA exch def /markW exch def /markL exch def brushCTM currentmatrix pop
+  translate markA rotate markL markW scale
+  /pa rnd 50 mul def /pn {/pr .5 .13 about def pa cos pr mul pa sin pr mul} def
+  pn M 7 {/pa pa 51.43 add def rnd .12 lt {pn L}{pa 30 sub cos .56 mul pa 30 sub sin .56 mul pa 12 sub cos .56 mul pa 12 sub sin .56 mul pn C} ifelse} repeat
+  closepath brushCTM setmatrix
+ }
+ /leafMark { % same operands -> one pointed leaf
+  /markA exch def /markW exch def /markL exch def brushCTM currentmatrix pop
+  translate markA rotate markL markW scale
+  -.5 0 M -.1 -.52 .3 -.3 .54 .06 C .1 .52 -.3 .5 -.5 0 C closepath brushCTM setmatrix
+ }
+ /bristle { % same operands -> a dry brush dragged once, four hairs of uneven length
+  /markA exch def /markW exch def /markL exch def brushCTM currentmatrix pop
+  translate markA rotate markL markW scale
+  -.36 .24 .36 {0 .08 about add /hy exch def /h0 -.5 rnd .4 mul add def /h1 .5 rnd .55 mul sub def /hw .11 1 .5 about mul def
+   h0 hy M h0 .2 add hy hw sub h1 .2 sub hy hw sub h1 hy C h1 .2 sub hy hw add h0 .2 add hy hw add h0 hy C closepath} for
+  brushCTM setmatrix
+ }
+ /drybrush {1 dict begin /mark /bristle load def coat end}
+ /patches {1 dict begin /mark /patch load def coat end}
+ /leaves {1 dict begin /mark /leafMark load def coat end}
+ /limb { % x y length angle bend width -> appends one tapering bough
+  /lw exch def /lb exch def /la exch def /ll exch def /ly0 exch def /lx0 exch def
+  /lx1 lx0 la cos ll mul .5 mul add def /ly1 ly0 la sin ll mul .5 mul add def
+  /lx2 lx1 la lb add cos ll mul .5 mul add def /ly2 ly1 la lb add sin ll mul .5 mul add def
+  /ux la sin neg lw mul def /uy la cos lw mul def
+  lx0 ux add ly0 uy add M lx1 ux .5 mul add ly1 uy .5 mul add lx1 ux .4 mul add ly1 uy .4 mul add lx2 ly2 C
+  lx1 ux .4 mul sub ly1 uy .4 mul sub lx1 ux .7 mul sub ly1 uy .7 mul sub lx0 ux sub ly0 uy sub C closepath
+ }
+ /clampTo { % n lo hi -> n
+  3 1 roll 2 copy lt {exch} if pop 2 copy lt {exch} if exch pop
+ }
+ /coat { % [colours] alpha seed count {-> x y long wide angle tone} -> [[colour alpha path] ...]
+  32 dict begin
+  /sampler exch def /count exch def reseed /strength exch def /pots exch def
+  /last pots length 1 sub def
+  /thrown [count {sampler last 1 add mul cvi 0 last clampTo} repeat] def
+  [0 1 last {
+   /pot exch def newpath
+   5 6 thrown length 1 sub {
+    dup thrown exch get pot eq {5 sub thrown exch 5 getinterval aload pop mark}{pop} ifelse
    } for
-  grestore newpath
+   [pots pot get strength false upath cvlit]
+  } for newpath] end
  }
- /firmament { % yTop yBottom colour0 colour1 -> the whole sky, seamless
-  tone /toneB exch def tone /toneA exch def /skyLow exch def /skyTop exch def
-  toneB aload pop setrgbcolor -400 skyLow 60 sub 800 62 rectfill
-  % Only as many bands as the colours need
-  /bands 0 0 1 2 {dup toneA exch get exch toneB exch get sub abs add} for 24 mul cvi 4 add def
-  /band skyTop skyLow sub bands div def
-  0 1 bands 1 sub {/step exch def toneA toneB step bands 1 sub div mingle
-   -400 skyTop band step 1 add mul sub 1.4 sub 800 band 1.4 add rectfill} for
+ /pigment { % colour alpha {path} -> one coat from a finished shape
+  newpath exec false upath cvlit 3 array astore 1 array astore newpath
  }
- /rolling { % path; depth colour0 colour1 -> a hill shaded in strokes that follow its brow
-  tone /toneB exch def tone /toneA exch def dup 15 div round cvi /strokes exch def strokes div /fall exch def
-  /hillside false upath def pathbbox /peak exch def pop /foot exch def pop newpath /fall fall peak foot sub div def
-  0 1 strokes {/step exch def
-   gsave 0 foot translate 1 1 step fall mul sub scale 0 foot neg translate
-    toneA toneB step strokes div mingle /hillside load uappend fill grestore
-  } for
+ /lay { % pigments
+  gsave {aload pop newpath uappend setalpha rgb fill} forall grestore
  }
- /glow { % x y radius colour strength -> soft light built from overlapping discs
-  gsave /force exch def rgb /reach exch def translate
-   force 5 div setalpha 1 -.2 .2 {reach mul 0 0 3 -1 roll disk} for
-  grestore
+ /blend {[exch {aload pop} forall]} % [arrays] -> one array
+ % Mossy edges. The path is walked in uneven steps, each leaving one soft tooth on its left.
+ /shaggy { % {path} step depth lean seed -> appends the walked, closed path
+  32 dict begin
+  reseed /lean exch def /deep exch def /pace exch def
+  newpath exec flattenpath
+  /pts [{}{}{}{} pathforall] def newpath
+  /pts [gsave pts {} forall grestore] def
+  /px pts 0 get def /py pts 1 get def px py M /k 2 def /due pace rnd .9 mul .55 add mul def /run 0 def /spell 0 def /mood 1 def
+  /sx px def /sy py def
+  {k pts length ge {exit} if
+   /qx pts k get def /qy pts k 1 add get def
+   /seg qx px sub dup mul qy py sub dup mul add sqrt def
+   run seg add due lt {/run run seg add def /px qx def /py qy def /k k 2 add def}{
+    /t due run sub seg .0001 add div def
+    /px px qx px sub t mul add def /py py qy py sub t mul add def
+    tooth /run 0 def /due pace rnd dup mul 2 mul .4 add mul mood .2 lt {.4 mul} if def
+   } ifelse
+  } loop tooth closepath end
  }
- /shadeStep { % dx dy, measured on the page -> the same step in local space
-  h 320 div dup 4 1 roll mul 3 1 roll mul exch pageCTM dtransform idtransform
+ /tooth {
+  spell 0 eq {/spell rnd 5 mul 2 add cvi def /mood [.06 .1 .5 .9 1.5] rnd 5 mul cvi get def mood .2 lt {/spell spell 2.6 mul cvi def} if} if /spell spell 1 sub def
+  /ax px sx sub def /ay py sy sub def /al ax dup mul ay dup mul add sqrt def
+  al .4 gt {
+   /nx ay neg al div def /ny ax al div def /dd deep mood mul rnd .14 lt {2.1 mul} if rnd .9 mul .35 add mul al pace .8 mul div dup 1.3 gt {pop 1.3} if mul def
+   /tx sx ax .62 lean add mul add nx dd mul add def /ty sy ay .62 lean add mul add ny dd mul add def
+   sx nx dd .75 mul mul add ax .05 mul add sy ny dd .75 mul mul add ay .05 mul add tx ax .3 mul sub nx dd .16 mul mul add ty ay .3 mul sub ny dd .16 mul mul add tx ty C
+   tx ax .14 mul add ty ay .14 mul add px nx dd .3 mul mul add py ny dd .3 mul mul add px py C
+   /sx px def /sy py def
+  } if
  }
- /paint {
-  closepath
-  /contour false upath def
-  gsave fill grestore
-  pathbbox 4 array astore /edge exch def
-  edge 2 get edge 0 get sub 32 gt {gsave clip
-   16#4C2A5C rgb .12 setalpha
-   edge 2 get edge 0 get sub 100 gt {[[-4 5] [-8 9]]}{[[-4 5]]} ifelse {
-    gsave edge 0 get 1 sub edge 1 get 1 sub edge 2 get edge 0 get sub 2 add
-     edge 3 get edge 1 get sub 2 add pathrect
-     aload pop shadeStep translate /contour load uappend eofill grestore
+ /frill { % cx cy rx ry from to lobe deep seed -> appends an uneven lace edge around an ellipse
+  32 dict begin
+  reseed /deep exch def /wide exch def /stop exch def /start exch def /ry exch def /rx exch def /cy exch def /cx exch def
+  /spot {/fr exch def /fa exch def fa cos rx fr add mul cx add fa sin ry fr add mul cy add} def
+  start 0 spot M /a start def
+  {a stop ge {exit} if
+   /b a wide rnd dup mul 2.4 mul .4 add mul add dup stop gt {pop stop} if def /d deep rnd dup mul 1.35 mul .25 add mul def
+   a b a sub .12 mul sub d .8 mul spot a b a sub .28 mul add d 1.1 mul spot a b a sub .5 mul add d spot C
+   b b a sub .2 mul sub d 1.15 mul spot b b a sub .12 mul add d .7 mul spot b deep -.12 mul spot C
+   /a b def
+  } loop end
+ }
+ /splotch { % x y r flat -> an uneven coin of light
+  /sq exch def /sr exch def /sy0 exch def /sx0 exch def /sa rnd 60 mul def /s0 sr def
+  sa cos sr mul sx0 add sa sin sr mul sq mul sy0 add M
+  6 {/sb sa 60 add def /s1 sr 1 .3 about mul def
+   sa 24 add cos s0 1.12 mul mul sx0 add sa 24 add sin s0 1.12 mul mul sq mul sy0 add
+   sb 24 sub cos s1 1.12 mul mul sx0 add sb 24 sub sin s1 1.12 mul mul sq mul sy0 add
+   sb cos s1 mul sx0 add sb sin s1 mul sq mul sy0 add C /sa sb def /s0 s1 def} repeat closepath
+ }
+ /frond { % x y length angle bend -> appends one fern frond arching by about bend degrees
+  32 dict begin
+  /bend exch def /ang exch def /len exch def /fy exch def /fx exch def
+  /n len 4.4 div 6 add cvi def /stepL len n div def /turnAt rnd .5 mul .3 add n mul def
+  /spine [fx fy ang 0 1 n 1 sub {/i exch def
+   /ang ang bend n div i turnAt gt {1.9}{.35} ifelse mul add 0 3.5 about add def
+   /st stepL 1 .55 about mul def /fx fx ang cos st mul add def /fy fy ang sin st mul add def fx fy ang} for] def
+  0 3 spine length 3 sub {/i exch def spine i get spine i 1 add get i 0 eq {M}{L} ifelse} for
+  spine length 3 sub -3 0 {/i exch def spine i get spine i 2 add get sin add spine i 1 add get spine i 2 add get cos sub L} for closepath
+  /full 1 .22 about def
+  1 1 n {/i exch def spine i 3 mul 3 getinterval aload pop /ba exch def /by exch def /bx exch def
+   /u i n div def /ll u .16 add dup 1 gt {pop 1} if .5 exp 1.08 u sub mul len .5 mul mul full mul def
+   [1 -1] {/sd exch def
+    /la ba 60 u 24 mul sub sd mul add 0 15 about add def /lv ll 1 .45 about mul def /lw stepL .7 1 .3 about mul mul def
+    rnd .13 gt {
+     /cx1 la cos def /sn1 la sin def
+     bx by M
+     bx cx1 lv .4 mul mul add sn1 lw mul sub by sn1 lv .4 mul mul add cx1 lw mul add
+     bx cx1 lv .8 mul mul add sn1 lw .5 mul mul sub by sn1 lv .8 mul mul add cx1 lw .5 mul mul add
+     bx cx1 lv mul add by sn1 lv mul add lv .16 mul sub C
+     bx cx1 lv .7 mul mul add sn1 lw .5 mul mul add by sn1 lv .7 mul mul add cx1 lw .5 mul mul sub
+     bx cx1 lv .3 mul mul add sn1 lw .7 mul mul add by sn1 lv .3 mul mul add cx1 lw .7 mul mul sub
+     bx by C closepath
+    } if
    } forall
-  grestore} if
-  ink 1.6 S
+  } for end
  }
- /cumulus { % [[x y r ...] ...] lit shaded -> billowing tiers, back to front
-  tone /dusk exch def tone /sun exch def
-  {
-   /tier exch def
-   [[0 0] [.2 .3] [.32 .62] [.45 1]] {
-    aload pop sun dusk 3 -1 roll mingle /k exch def
-    newpath 0 3 tier length 3 sub {
-     tier exch 3 getinterval aload pop /pr exch def
-     pr k 1.05 mul mul sub /py exch def pr k .55 mul mul add /px exch def
-     px pr 1 k sub mul add py M px py pr 1 k sub mul 0 360 arc closepath
-    } for fill
-   } forall
-  } forall
+ /fern { % x y size fronds seed [dark mid light] -> pigments, fronds of mixed age from the back forward
+  32 dict begin /pots exch def reseed /many exch def /size exch def /cy0 exch def /cx0 exch def
+  [1 1 many 1.7 mul cvi {/fi exch def
+   pots [0 1 0 2 1 0 1 2 1] fi 1 sub 9 mod get get 1 {
+    /side rnd .5 lt {1}{-1} ifelse def /old rnd def
+    cx0 0 size .12 mul about add cy0 size .55 old .6 mul add mul 90 side old 52 mul 4 add mul sub 0 8 about add side -20 rnd 85 mul sub mul frond} pigment} for] blend end
  }
- /blades { % x0 step x1 y height -> one grass path, leaning with the wind. Shoulders hide the middle.
-  /tall exch def /ground exch def
-  newpath {
-   /bx exch def bx abs 88 gt {/up bx 37 mul abs cvi 11 mod 11 div .55 add tall mul def
-   bx 3 sub ground M bx ground up .6 mul add bx up .16 mul add ground up .9 mul add
-   bx up .5 mul add ground up add C bx up .3 mul add ground up .6 mul add bx 5 add ground up .4 mul add
-   bx 4 add ground C closepath} if
-  } for fill
+ /leafage { % [x y r ...] [body plane lit] leaf seed -> joined masses of leaves, broken only along their edges
+  32 dict begin /start exch def /leaf exch def /pots exch def /heap exch def
+  /each {/act exch def 0 3 heap length 3 sub {heap exch 3 getinterval aload pop /hr exch def /hy exch def /hx exch def act} for} def
+  /edge { % radius share from to -> leaves thrown round part of a rim
+   /to1 exch def /from1 exch def /er exch def {/ea from1 rnd to1 from1 sub mul add def
+    ex ea cos er mul add 0 leaf .5 mul about add ey ea sin er .7 mul mul add 0 leaf .4 mul about add
+    leaf rnd dup mul 1.9 mul .45 add mul dup .46 .16 about mul ea 0 60 about add leafMark} repeat} def
+  [ pots 0 get 1 {start reseed {hx hy hr .72 splotch /ex hx def /ey hy def hr leaf div 7 mul cvi hr 0 360 edge} each} pigment
+    pots 1 get 1 {start 1 add reseed {rnd .8 lt {/ex hx hr .2 mul add def /ey hy hr .16 mul add def ex ey hr .62 mul .6 splotch hr leaf div 4 mul cvi hr .62 mul -60 200 edge} if} each} pigment
+    pots 2 get .9 {start 2 add reseed {rnd .62 lt {/ex hx hr .3 mul add def /ey hy hr .2 mul add def hr leaf div 2.2 mul cvi hr .6 mul -30 110 edge} if} each} pigment
+  ] blend end
  }
- /meadow {
-  200 -60 16#4C97CE 16#E8F1DD firmament
-  [[-220 70 46 -260 50 40 -180 48 34] [-250 20 60 -190 10 52 -300 0 50 190 0 40 240 10 52 290 0 44]] 16#FFFDF4 16#BCCFE6 cumulus
-  newpath -400 -200 M -400 0 L -240 50 -80 -30 60 0 C 200 30 280 40 400 6 C 400 -200 L
-   closepath 90 16#8FBF7C 16#4C8C5A rolling
-  newpath -400 -200 M -400 -60 L -200 -20 0 -80 160 -50 C 260 -30 340 -30 400 -50 C 400 -200 L
-   closepath 110 16#A9CB69 16#3F7F4C rolling
+ /bole { % x width lean foot top seed [bark dark to light] [moss dark light] -> pigments, one old trunk lit from the right
+  48 dict begin
+  /mossy exch def /pots exch def /start exch def /high exch def /foot exch def /lean exch def /girth exch def /tx exch def
+  /mid {/v exch def tx lean v mul add v 3.1 mul tx add 57 mul sin girth .1 mul mul add} def
+  /half {/v exch def girth 1 v -7 mul 2.718 exch exp 1.15 mul add v .12 mul sub mul v 9.7 mul tx add 57 mul sin girth .035 mul mul add} def
+  /up {high foot sub mul foot add} def
+  [
+   pots 1 get 1 {
+    start reseed /rough {w half 1 .13 about mul rnd .14 lt {girth .16 mul add} if} def
+    0 half 0 mid add 0 up M 1 1 34 {34 div /w exch def w mid rough add w up 0 2 about add L} for
+    34 -1 0 {34 div /w exch def w mid rough sub w up 0 2 about add L} for closepath} pigment
+   pots 1 start girth 5 mul 34 add cvi {
+    /gu rnd 2 mul 1 sub def /gv rnd 1.2 exp def
+    gv mid gu gv half mul .86 mul add gv up girth .55 mul 13 add 1 .7 about mul girth .17 mul 2.6 add 1 .6 about mul 90 lean .1 mul sub gu gv 4 mul neg 2.718 exch exp -24 mul mul add 0 9 about add
+    gu .34 mul .4 add 0 .27 about add 0 .78 clampTo} patches
+   % Sun catches the right edge in broken lengths
+   pots pots length 1 sub 1 getinterval 1 start 5 add girth .35 mul 11 add cvi {
+    /gv rnd def gv mid gv half .9 mul add gv up girth .6 mul 5 add 1 .7 about mul girth .16 mul 1.4 add 1 .5 about mul 90 lean .1 mul sub gv 4 mul neg 2.718 exch exp 14 mul add 0 8 about add 0} patches
+   mossy 1 start 7 add girth 1.5 mul 14 add cvi {
+    /gv rnd dup mul .62 mul def /gu -1 rnd 1.15 gv 1.4 mul sub mul add def
+    gv mid gu gv half mul add gv up girth .5 mul 5 add 1 .7 about mul girth .22 mul 2.6 add 1 .6 about mul -76 24 about gu .42 mul .56 add 0 .22 about add} patches
+  ] blend end
  }
- /spots { % [x y r ...] dx dy grow -> many discs, one fill in the current colour
-  /grow exch def /dy exch def /dx exch def /spotList exch def newpath
-  0 3 spotList length 3 sub {
-   spotList exch 3 getinterval aload pop grow add 3 1 roll dy add exch dx add exch
-   2 index 2 index add 1 index M 3 -1 roll 0 360 arc closepath
-  } for fill
+ /ridge { % {x -> y} depth [colours dark to light] alpha seed count grain {x u -> tone} -> a slope brushed along its fall
+  48 dict begin
+  /light exch def /grain exch def /count exch def /start exch def /strong exch def /pots exch def /deep exch def /brow exch def
+  pots pots length 2 idiv get 1 {
+   -400 dup brow M -390 10 400 {dup brow L} for 400 dup brow deep sub 3 sub L 380 -30 -400 {dup brow deep sub 3 sub L} for closepath} pigment
+  pots strong start count {
+   /mx rnd 800 mul 400 sub def /mu rnd def
+   mx dup brow deep mu mul sub mu .5 add grain mul dup 2.6 1 about mul exch .8 .3 about mul
+   mx 6 add brow mx 6 sub brow sub 12 atan 0 9 about add
+   mx mu light 0 .13 about add
+  } coat
+  2 array astore blend end
  }
- /pathrect { % x y w h -> path
-  newpath 4 2 roll M 1 index 0 rlineto 0 exch rlineto neg 0 rlineto closepath
+ /channels {[exch dup 65536 idiv 255 div exch dup 256 idiv 256 mod 255 div exch 256 mod 255 div]}
+ /halo5 { % x y radius [five colours from the light outward] -> radial wash
+  /tones exch def /reach exch def /ly exch def /lx exch def
+  << /ShadingType 3 /ColorSpace /DeviceRGB /Coords [lx ly 0 lx ly reach] /Extend [true true]
+   /Function << /FunctionType 3 /Domain [0 1] /Bounds [.16 .36 .62] /Encode [0 1 0 1 0 1 0 1]
+    /Functions [0 1 3 {/ti exch def << /FunctionType 2 /Domain [0 1] /N 1 /C0 tones ti get channels /C1 tones ti 1 add get channels >>} for] >> >>
  }
- /stage {model /vista known {vista}{meadow} ifelse}
+ % One pool of light, and cool shade glazed toward the corners
+ /glaze {
+  gsave /Multiply setblendmode -400 -170 translate 800 340 scale
+  640 272 [640 0 0 -272 0 272] {
+   1.25 mul 170 exch sub /gy1 exch def 1.25 mul 400 sub /gx1 exch def
+   /lum gx1 200 sub 230 div dup mul gy1 40 sub 170 div dup mul add neg 2.718 exch exp .95 mul .34 add gx1 .012 mul gy1 .016 mul 3 .5 2 fbm2 .16 mul add
+    gx1 112 add dup mul gy1 104 sub dup mul add -900 div 2.718 exch exp .3 mul add def
+   /lum lum 0 lt {0}{lum 1 gt {1}{lum} ifelse} ifelse def
+   lum .66 mul .34 add lum .56 mul .44 add lum .5 mul .5 add
+  } 3 kernelimage grestore
+ }
+ % Figures are flat cel paint. The colour sits a hair off its line, so the line swells away from the sun.
+ /outlined { % line weight, for the shape in contour -> lit local brown beneath, dark line swelling to the lower left
+  /lw0 exch def
+  gsave newpath contour uappend 16#9A6E42 rgb lw0 .9 mul S grestore
+  gsave ink lw0 -.3 mul lw0 -.32 mul translate newpath contour uappend lw0 S grestore
+ }
+ /paint { % finishes the current path in the current colour
+  closepath /contour false upath cvlit def 1.8 outlined newpath contour uappend fill
+ }
+ /paintShape { % user path -> a shape grown at load, whose one line thins almost to nothing in the sun
+  /contour exch def gsave ink -.75 -.8 translate newpath contour uappend 1.9 S grestore newpath contour uappend fill
+ }
+ /dab {closepath gsave ink 1.5 S grestore fill} % small parts, one plain line
+ /clipped {gsave newpath contour uappend clip newpath exec grestore newpath} % {marks} -> kept inside the last painted shape
+ /within {gsave newpath contour uappend clip newpath lay grestore newpath} % pigments, kept inside the last painted shape
+ /crease { % x0 y0 x1 y1 x2 y2 x3 y3 swell -> an inner line that tapers at both ends
+  /cw exch def /cy3 exch def /cx3 exch def /cy2 exch def /cx2 exch def /cy1 exch def /cx1 exch def /cy0 exch def /cx0 exch def
+  cx0 cy0 M cx1 cy1 cx2 cy2 cx3 cy3 C cx2 cw .3 mul add cy2 cw sub cx1 cw .3 mul add cy1 cw sub cx0 cy0 C closepath
+  gsave ink fill grestore newpath
+ }
  /lips {
   gsave
-   yaw 27 mul mouthY translate
+   model /mouthX known {mouthX}{yaw 27 mul} ifelse mouthY translate
    model /lipSpan known {lipSpan 1 scale} if
-   1 roundness .5 mul sub yaw .16 mul sub 1 scale
-   /corn smile 6 mul def /drop jaw 21 mul def
-   /left corn asym 3 mul sub def /right corn asym 3 mul add def
-   /dip smile -3.4 mul 1 sub roundness jaw mul 5 mul add def
-   ink -17 left M -8 dip 8 dip 17 right C
+   1 roundness .5 mul sub yaw .1 mul sub 1 scale
+   /corn smile 9 mul 1 add def /drop jaw 25 mul def
+   /left corn asym 3.4 mul sub def /right corn asym 3.4 mul add def
+   /dip smile -6 mul 1.8 sub roundness jaw mul 6 mul add def
    jaw .035 gt {
-    12 dip drop 1.3 mul sub -12 dip drop 1.3 mul sub -17 left C closepath
-    gsave 16#7C2F34 rgb fill grestore
+    -17 left M -8 dip 8 dip 17 right C
+    13 dip drop 1.3 mul sub -12 dip drop 1.3 mul sub -17 left C closepath
+    gsave 16#74302F rgb fill grestore
     gsave gsave clip newpath
-     16#E58474 rgb 0 dip drop .98 mul sub 11 drop .42 mul oval
-     16#FFF6E4 rgb -12 dip 4 sub 24 9 smile 3 mul add rectfill
-    grestore grestore
-    2 S
+     16#D8806C rgb 1 dip drop 1.02 mul sub 11 drop .46 mul oval
+
+    grestore grestore ink 1.9 S
    }{
-    2.3 S
-    gsave .4 setalpha 16#A9443C rgb -9 dip 2.4 sub M -4 dip 1.4 sub 4 dip 1.4 sub 9 dip 2.4 sub C
-     5 dip 7.6 sub -5 dip 7.6 sub -9 dip 2.4 sub C F grestore
+    ink -17 left M -8 dip 8 dip 17 right C 8 dip 2.6 sub -8 dip 2.6 sub -17 left C closepath gsave fill grestore .8 S
    } ifelse
+   % Corners tuck into the cheeks
+   -20 left 3 add -17.6 left 1.6 add -17 left 1.4 sub -18.4 left 4.4 sub 1.4 crease
+   20 right 3 add 17.6 right 1.6 add 17 right 1.4 sub 18.4 right 4.4 sub 1.4 crease
+   -5 dip drop sub 6.5 sub -2 dip drop sub 8 sub 3 dip drop sub 8 sub 6 dip drop sub 6.5 sub 1.5 crease
   grestore
  }
+ /kept [4 {[null null null null]} repeat] /oldest 0 % finished boards: model, page matrix, painting, frame
+ /tile { % matrix {paint} -> a page-sized cell
+  << /PatternType 1 /PaintType 1 /TilingType 1 /BBox [-400 -170 400 170] /XStep 800 /YStep 340 >> begin
+   [exch {pop styles /pastoral get begin 24 dict begin} /exec load 3 -1 roll /exec load {end end} /exec load] cvx /PaintProc exch def
+  currentdict end exch makepattern
+ }
+ /paintBoard { % matrix -> slot, with /model in scope
+  /at exch def /slot kept oldest get def
+  styles /pastoral get /oldest oldest 1 add 4 mod put
+  slot 0 model put slot 1 at put
+  slot 2 matrix {airlight shfill deepWood lay glaze nearWood lay model /still known {model begin still end} if foreWood lay} tile put
+  slot 3 matrix {foreWood lay} tile put
+  slot
+ }
+ % A player may roll memory back after every frame, so the full-page board is readied while loading.
+ /prepare { % /actor
+  gsave 8 dict begin /model actors 3 -1 roll get def styles /pastoral get begin 6 dict begin
+   /page currentpagedevice /PageSize get def
+   page 0 get 2 div page 1 get 2 div translate page 1 get 320 div dup scale
+   matrix currentmatrix paintBoard pop
+  end end end grestore
+ }
+ /seek { % -> found, this model's boards for this place on the page
+  /place matrix currentmatrix def /found null def
+  kept {/slot exch def
+   slot 0 get model eq {true 0 1 5 {dup place exch get exch slot 1 get exch get eq and} for {/found slot def} if} if
+  } forall
+  found null eq {/found place paintBoard def} if
+ }
+ /board {
+  seek
+  % A solid ground first, since thinned paint leaves the copy a shade short of opaque
+  gsave 16#2F6652 rgb -400 -165 800 330 rectfill found 2 get setpattern -400 -165 800 330 rectfill grestore
+ }
+ /foreground {gsave seek found 3 get setpattern rectfill grestore} % x y w h -> the shaded frame again, over a figure
+ /stage {board model /scene known {scene} if}
 >> put
+styles /pastoral get begin
+ /airlight 205 62 430 [16#FBF3C8 16#E3DFA0 16#A9B882 16#6B8A6E 16#3C5F56] halo5 def
+ /sunny {exch 192 sub 135 div dup mul exch 58 sub 100 div dup mul add 1 add 1 exch div} def % x y -> 0..1
+ /deepWood [
+  % The far wall of the wood, laid in overlapping opaque scraps
+  [16#31524C 16#41625A 16#557660 16#728C62 16#949F66 16#B9B670 16#D9CE86 16#EFE2AE] 1 5 700 {
+   /px rnd 800 mul 400 sub def /py rnd 260 mul 84 sub def
+   px py 34 14 about 25 9 about rnd 180 mul px py sunny .98 mul 0 .09 about add} patches
+  % Deep wood to the left: trunks in company, then leaves
+  [[-318 8 14][-246 12 -10][-222 6 8][-150 9 12][-72 7 -8][-54 11 6][8 7 10]] {
+   aload pop /ln exch def /gw exch def /gx exch def
+   gx gw ln -62 178 gx cvi 500 add [16#2F4C45 16#3C5B4E 16#4F6E58 16#5C785C 16#7C9160] [16#476B4E 16#5F7C50 16#7C9056] bole
+  } forall
+  [16#3C5B4E 1 {-240 52 90 128 -20 4 limb -150 70 70 48 22 3.4 limb -52 40 96 58 14 4 limb -56 84 60 132 -26 3 limb -316 70 70 40 20 3 limb} pigment aload pop]
+  [-300 96 44 -238 124 36 -196 84 24 -140 130 40 -88 100 24 -40 142 36 6 126 28 -330 40 26] [16#2C4F40 16#446A46 16#718A4E] 11 9 leafage
+  % The sunlit side, from the back forward. First ivory air, broken by the palest leaves
+  [16#E4D698 16#EFE3B2 16#F8EECB 16#FDF6DC] 1 71 150 {
+   /pa rnd 360 mul def /pr rnd sqrt def 186 pa cos pr mul 104 mul add 46 pa sin pr mul 78 mul add
+   30 14 about 21 8 about rnd 180 mul 1.1 pr sub 0 .25 about add} patches
+  [70 126 24 96 98 15 150 128 20 190 104 14 226 134 26 262 100 18 296 120 26 62 66 13 128 70 9 214 74 8 176 60 6 288 60 14] [16#CBC579 16#DAD28A 16#EBE0A4] 7 72 leafage
+  % Pale trunks, none of them straight, half lost behind leaves
+  [[82 6 16][176 9 -20][212 5 14][292 9 10]] {
+   aload pop /ln exch def /gw exch def /gx exch def
+   gx gw ln -60 178 gx cvi 540 add [16#8B8A5C 16#97935F 16#A39D66 16#ADA56C 16#CFC282] [16#98A05A 16#AAAC60 16#C2BC6A] bole
+  } forall
+  [16#97935F 1 {84 40 60 58 26 2.6 limb 165 62 74 124 -30 3.4 limb 167 88 54 40 26 2.6 limb 290 60 80 128 -20 3 limb} pigment aload pop]
+  % Olive masses hang across them
+  [54 150 28 88 132 17 118 150 20 40 96 15 70 82 9 160 146 15 196 132 11 240 150 24 304 134 26 268 118 12 150 96 8 92 48 7]
+   [16#7D8C4C 16#9BA253 16#C9C267] 9 10 leafage
+  [16#8E9A50 16#B3B25A 16#DACD74] 1 23 46 {/px 60 rnd 210 mul add def /py 150 rnd dup mul 120 mul sub def px py 8 5 about 4 2 about rnd 360 mul rnd} leaves
+  % Bushes stand along the far edge of the clearing, pale behind olive
+  [62 -26 17 96 -18 13 146 -30 15 178 -22 11 214 -28 17 250 -18 20 292 -24 24 122 -36 12] [16#B9B766 16#CDC777 16#E9DE9C] 8 73 leafage
+  [50 -42 18 84 -44 12 158 -46 10 232 -44 14 272 -40 18 306 -36 22 194 -48 8] [16#76884A 16#959E50 16#C4BE64] 9 74 leafage
+  % The bright clearing
+  {dup 1.7 mul sin 5 mul exch 4.1 mul 40 add sin 3 mul add 52 sub} 40
+   [16#577552 16#7C9254 16#A6AE5E 16#D3C972 16#F2E59E] 1 13 380 12 {
+    exch 186 sub 110 div dup mul neg 2.718 exch exp .98 mul .08 add exch .35 mul sub} 1 dict begin /mark /patch load def ridge end
+  % Three trees with bark you could put a hand on
+  [-262 22 12 -74 178 61 [16#2B3B35 16#3A4A3D 16#525C44 16#73744F 16#A79C63] [16#35573F 16#5E7A42 16#8D9A4E]] {} forall bole
+  [-30 14 -14 -70 178 62 [16#34443A 16#465343 16#61684A 16#8A8557 16#C4B36F] [16#41613F 16#6F8544 16#A2A752]] {} forall bole
+  [16#465343 1 {-36 66 104 138 -26 6 limb -26 92 84 40 24 5 limb -74 118 50 96 30 2.6 limb} pigment aload pop]
+  [128 14 12 -66 178 63 [16#4B4F3A 16#626046 16#857A52 16#AE9B62 16#F0DB95] [16#5E773E 16#8F9A48 16#CDC565]] {} forall bole
+  [16#626046 1 {128 74 92 52 24 5 limb 124 104 76 136 -30 4 limb} pigment aload pop]
+  [246 20 -14 -74 178 64 [16#434A38 16#575842 16#7A724D 16#A7955E 16#EBD68E] [16#506C3D 16#82903F 16#C2BC5C]] {} forall bole
+  [16#575842 1 {230 88 100 134 -22 5 limb 199 126 40 168 30 2.4 limb} pigment aload pop]
+  [106 148 18 176 126 12 200 150 16 66 162 18 160 98 7] [16#5D7540 16#7F9146 16#C2BC5C] 11 12 leafage
+  [104 -40 14 120 -52 12 142 -50 9] [16#5D7540 16#82923F 16#BDB859] 8 75 leafage
+  [16#C9B273 16#E6D292] 1 76 18 {rnd .5 lt {136}{254} ifelse 0 5 about add rnd 210 mul 50 sub 20 9 about 6 2 about 86 8 about rnd} drybrush
+  % Undergrowth in the middle distance
+  [-330 -52 24 -286 -60 18 -228 -54 20 -90 -56 18 -52 -62 14 -10 -60 16 30 -62 12] [16#2C4F40 16#4A6E45 16#7C9150] 9 17 leafage
+  [84 -64 13 108 -58 17 136 -64 11 216 -62 15 246 -58 20 284 -56 22] [16#5B773F 16#8B9A48 16#DACD68] 8 18 leafage
+  {dup 2.3 mul 50 add sin 8 mul exch -.02 mul add 76 sub} 100
+   [16#27463A 16#41623E 16#6C8143 16#9EA34E 16#DACF6E] 1 21 620 13 {
+    exch 176 sub 105 div dup mul neg 2.718 exch exp 1.05 mul .16 add exch 1.1 mul sub} 1 dict begin /mark /patch load def ridge end
+  16#4A5B40 1 {{140 -96 M 142 -76 152 -66 168 -64 C 186 -64 196 -76 198 -96 C} 7 2 .3 85 shaggy {206 -100 M 208 -72 222 -58 238 -58 C 256 -60 264 -78 266 -100 C} 7 2 .3 86 shaggy} pigment
+  [16#3A5139 16#5F7440 16#8E9848 16#CFC662 16#F3E693] 1 87 80 {
+   /bk rnd .45 lt {169 -88 26 22}{236 -88 27 27} ifelse 4 array astore def /ba rnd 180 mul def /br rnd sqrt def
+   bk 0 get ba cos br mul bk 2 get mul add bk 1 get ba sin br mul bk 3 get mul add 11 5 about 5 2.4 about ba 90 sub 0 20 about add
+   ba sin br mul .8 mul ba cos .12 mul add 0 .16 about add} patches
+  168 -88 40 7 81 [16#41623E 16#6F8443 16#B6B355] fern
+  262 -84 46 8 82 [16#35573B 16#5F7A41 16#A0A44C] fern
+  -20 -84 40 6 83 [16#35573B 16#55713F 16#8A9748] fern
+ ] blend def
+ /nearWood [
+  % Dark boughs overhead
+  [16#1B2B27 1 {-420 120 250 24 -18 12 limb -250 178 150 -36 20 6 limb -60 184 90 -140 -20 4 limb 400 126 170 150 14 9 limb} pigment aload pop]
+  [-390 150 60 -330 158 54 -276 140 44 -228 162 46 -184 150 30 -140 168 34 -96 160 22 -50 172 26 0 170 16 392 140 54 330 150 44 284 160 34 250 172 22]
+   [16#182C27 16#28443A 16#4B6A3F] 13 31 leafage
+  [286 34 10 -120 180 71 [16#1D2925 16#2A342B 16#3F4634 16#5E5C40 16#B8A062] [16#28452F 16#4C6838 16#93984A]] {} forall bole
+  {dup 1.9 mul 120 add sin 8 mul exch 3.7 mul sin 4 mul add 124 sub} 60
+   [16#182C27 16#263F32 16#3A5838 16#5F753D 16#A0A24C] 1 33 420 15 {
+    exch 200 sub 90 div dup mul neg 2.718 exch exp .5 mul .3 add exch .5 mul sub} 1 dict begin /mark /patch load def ridge end
+  222 -128 58 8 91 [16#1D352B 16#3A5838 16#75873F] fern
+ ] blend def
+ /foreWood [
+  [-400 160 70 -340 172 50 -296 168 34 -400 80 24] [16#13211F 16#1F352D 16#38533A] 14 35 leafage
+  [-292 40 12 -150 180 72 [16#141F1E 16#1E2A26 16#2D382E 16#454935 16#7C7448] [16#1F3A2C 16#3D5835 16#7D8843]] {} forall bole
+  {dup 2.2 mul 30 add sin 5 mul exch abs .05 mul add 160 sub} 40
+   [16#13211F 16#1B2E28 16#2A4433 16#42603A] 1 37 200 12 {exch pop .7 exch sub} 1 dict begin /mark /patch load def ridge end
+  -236 -150 70 9 92 [16#172A25 16#2A4633 16#54703C] fern
+  -176 -164 46 7 93 [16#172A25 16#2A4633 16#54703C] fern
+  262 -156 66 9 94 [16#172A25 16#2A4633 16#5E783F] fern
+ ] blend def
+end
 end

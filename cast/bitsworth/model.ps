@@ -1,372 +1,615 @@
 Avatar begin
-% Sir Bitsworth, knight of the save point. Every sprite below is a sheet of palette letters:
+% Sir Bitsworth, knight of the save point, holding his crystal up to the last of the light.
+% Every sprite below is a sheet of palette letters on the four unit grid:
 % K outline, a-e steel, f-h brass, p-s skin, t-v silver whiskers, w-z feather, i-o enamel, j-L crystal.
 styles /pixel get begin
 actors /bitsworth <<
- /prop [0 -136] /compatible << /pixel true >>
+ /prop [122 92] /compatible << /pixel true >>
  /preferred /pixel /bg 16#6C2C7E /halo 16#B8447C /trim 16#FFC07A
- /sep 28 /eyeY 12 /mouthY -48
+ % Both frames move in whole cells, so nothing ever leaves the grid
+ /bodyFrame {0 breath .55 mul lift 1.4 mul add snap 4 mul translate}
+ /headFrame {0 breath .7 mul lift .5 mul sub snap 4 mul translate}
+ /faceFrame {eyeY 4 div leanAt 4 mul 0 translate}
+ /turned {yaw .5 gt} /slide {yaw turned {1 sub} if 4 mul snap}
+ /eyeX {0 lt {turned {-3}{-7} ifelse}{turned {10}{8} ifelse} ifelse slide add 4 mul 2 add}
+ /eyeY 8 /mouthY -48
  /palette <<
   75 16#1A1230 97 16#2B3560 98 16#4C6090 99 16#7F9AC2 100 16#B8CFE0 101 16#F1F7EE
   102 16#7A4322 103 16#D4922E 104 16#FFDC6B 112 16#5A2C2C 113 16#8F4F38 114 16#C07C50 115 16#E6A971
   116 16#6F6B8C 117 16#ACADC6 118 16#E9E8F2 119 16#6A173F 120 16#BF2F4C 121 16#F4684F 122 16#FFB787
   111 16#3A4C96 105 16#232C5C 106 16#0E7C86 109 16#1FB7A6 110 16#5BE3B8 108 16#B5FFD2 76 16#FFFFFF
  >>
- /headFront -34 34 [
-  (.........................KKKKKK)
-  (....................KKKKKzzzzyzKKKK)
-  (.................KKKyzyyyzzzyzyzzzyKK)
-  (...............KKyyxyzzyyyzzzyyyzzzyyK)
-  (.............KKxxyxyxyyzyyyzzzyyyzyyxxK)
-  (............KxxxyyyxyxzzzyyyzzzyyyzyyxK)
-  (...........KxxxxxyyyxyxywyxyyzyyxyyyyyK)
-  (..........KwxxyxxxyywwywzywwwyzyyxyyyyxK)
-  (.........KwwwxxxwwxwxyxxxyyyxxwwyxxxxyxK)
-  (........KwxwwwxxwwxxyyyxxxyyyxyKKKKKKxK)
-  (........KwwxwwwwxxwxxyxxxxxyxxKhhhhhhKK)
-  (.......KwwxwxwwwxxxwxxyxxxKKKKKggggggKKKKK)
-  (.......KwwwxwwwwwxxxwxxyKKeeeeeKKhgKKededdKK)
-  (......KwwwwwwwwwwwxxxwxKeeeeeKKKKKKKKKeeededK)
-  (......KwwwwwwxwwwwwxwKKKKKKKKedeeeebddKKKKKKKKK)
-  (.....KwwwwwwwwxwwwwKKKKdeeedeeedeeebeddddcdccKKK)
-  (.....KwwwwwwwwwwKKKedddedddedddedeebddcdccccbcbbKKKK)
-  (.....KwwwwwwwwKKddedddedddeKedKdeeebdKdcKccccbcbbbbaKK)
-  (.....KwwwwwwwKdddddddKddKddddddddeebcdccccbKbbKbabaaaaK)
-  (....KwwwwwwwKdddddddddddddKKKKKddeebdKKKKKcbcbbbbaaaaaaK)
-  (....KwwwwwwKcdcdcdcdKKKKKKcdcdcdceebccccbbKKKKKKaaaaaaaaK)
-  (....KwwwwwKcdKdcdcdKdcdcdcdcdcggggggggcccbbbbabaKaaaaaKaaK)
-  (....KwwwwwKKKhKKcccccccccchhggKKKKKKKKggggbbabaaaaaaKKhKKK)
-  (....KwwwwwKhhhhgKcccdchhhhKKKKKKKKKKKKKKKKggffaaaaaKhhhhgK)
-  (.....KwwKKKhhhggKchhhhKKKKppppppppppppppppKKKKffffaKhhhggK)
-  (.....KwwKKhhhggffKKKKKppppppppppppppppppppppppKKKKKhhhggffK)
-  (......KK..KhggffKKhKpspspspspspspspspsprprprpqpqKfKKhggffK)
-  (..........KggfffKehKsssssssssssssssssrsrrrrrrqqpKfcKggfffK)
-  (...........KKfKKdehKrsssssssssssssrsrsrrrrrrqqqqKfbbKKfKK)
-  (.............KeeeehKsssssssssssssssssrsrrrrrrqqqKfcbbbK)
-  (.............KdedehKssssssssssssssrsrsrrrrqrqqqqKfbbbbK)
-  (.............KedeehKutsssssssssssssrsrsrrrrqrqtuKfcbbbK)
-  (.............KdedehKutssssssssssrsrsrrrrrrqrqqtuKfbbabK)
-  (.............KededhKuutssssssssssrsrsrsrrrrqrtuuKfbbbaK)
-  (.............KdddehKutssssssssrsrsrrrrrrrrqrqqtuKfbbaaK)
-  (.............KddedhKutsssssssssssssrsrrrrrrqrqtuKfbbbaK)
-  (.............KddddhKuutsssssrsrsrrrrrrrrqrqqqtuuKfbbaaK)
-  (.............KddddhKutsssssssrsrsrsrrrrrrqrqqqtuKfbabaK)
-  (.............KcdKdhKutrsrsrsrsrrrrrrrrqrqrqqqqtuKfaKbaK)
-  (.............KddddhKuutrsssrsrsrsrrrrrrqrqqqqtuuKfbaaaK)
-  (.............KcdcdhKutrsrsrsrrrrrrrrqrqrqqqqpqtuKfaaaaK)
-  (.............KdcKdhKutsrsrsrrrrrrrrrrqrqqqqqqptuKfbKbaK)
-  (.............KcdcdhKuutrrrrrrrrrrrqrqrqqqqpqptuuKfaaaaK)
-  (.............KccdchKutrrrrrrrrrrrrrqrqqqqqqqqqtuKfaaaaK)
-  (.............KbcKdgKutrrrrrrqsssssssrqqqqqqqqqtuKfaKbaK)
-  (.............KccccgKuutrrrsssssssssssssrqqqqqtuuKfaaaaK)
-  (.............KbcccgKutqqqsssssssssssssrrrqqqqqtuKfaaaaK)
-  (.............KcbccgKqqqqsssssssssssssssrrqqqqqppKfaaaaK)
-  (.............KbbbcgKqqqqssssssssssssrrrrqqqqqqppKfaaaaK)
-  (..............KbbbcgKKqqsssssssssssrrrrrrqqqqqKKfaaaaK)
-  (..............KbbbbcfKqqqsrsrsrsrrrrrrqqqqqqqqKfaaaaaK)
-  (..............KbbbcbcgKKKKKKKKKKKKKKKKKKKKKKKKgaaaaaaK)
-  (...............KbbbebbfffgfffgfffggfffgfffgfffaaeaaaK)
-  (................KbbbabcbbecbbbbbbbbbbabaaaeaaaaaaaaK)
-  (.................KabbbbbbbabbbbbbbababaaaaaaaaaaaaK)
-  (..................KabbbbbbbbbbbbbbbabaaaaaaaaaaaaK)
-  (...................KaaabababababaaaaaaaaaaaaaaaaK)
-  (....................KKKabababababaaaaaaaaaaaaKKK)
-  (.......................KKKKKaaaaaaaaaaaaKKKKK)
-  (............................KKKKKKKKKKKK)
+ /plume0 -45 39 [
+  (.......................KKKKK)
+  (...................KKKKzzzyyKKKKK)
+  (.................KKyzzzzzzzyyzzzzKK)
+  (...............KKyyyxxyyzzyyxxzzzzzKK)
+  (.............KKzzyyyxxxyyyyyyxyyzzzyyK)
+  (...........KKzzzyyyyyxxxxxyyyxxyyzzyyzK)
+  (.........KKzzyyyyxyxxxxwwxxxxxwwyyyyyzzK)
+  (........KyyxxxxxxxxxxxxxwwxxxxwwxyyyxzzK)
+  (......KKyyyxxxxxwwwwwwxxwwwwxxxwxxyyxzzzK)
+  (.....KyyyxxxxxwwwwwwwwwwwKKKKwwwxxxxxyzzK)
+  (....KyyyxxxwwwwwwwKKKKKKKyyyyKKKKxxxyyzzK)
+  (...KwxxxwwwwKKKKKKwwKKyyyyyxxxzzzKKxyzzzK)
+  (.KKwwwwwKKKKxwwwwwKKzzyyyyyyyyzzzzyKKzzyK)
+  (KwwwwKKKKxxxxxwwKKxxxxxxxxxxxxwyyyyyyKKyK)
+  (.KKKK..KxxxxxwwKyxxxxwwwwxxxxxwxxyyxyzyKK)
+  (......KyxxxwwwKyyyxxxxxwwwwwwxwwxxxxyzyKK)
+  (.....KyyxwwwKKyyyxxxxxwwwwwwwwwwwxxwxyzKK)
+  (....KwwwwwKKKzyyxxwwwwwwKKKKKKwwwwxwxyzK)
+  (....KwwwKK.KKzxxwwwwwKKK......KKKwwwwwwK)
+  (...KwwKK..KwKwwwwwwKK............KKwwKK)
+  (..KwKK....KKxxxwwKK................KK)
+  (...K.....KxxKxxwK)
+  (.........KxxKxxwK)
+  (........KxxwKyxwK)
+  (........KwwwKyxwK)
+  (........KwwK.KywK)
+  (.......KwwK..KywK)
+  (.......KwK....KwK)
+  (........K.....KwK)
+  (...............K)
  ] sheet
- /headTurned -34 34 [
-  (...........................KKKKKK)
-  (......................KKKKKzzyzzzKKKK)
-  (...................KKKyyyzzzyzyzzzyyyKK)
-  (.................KKxyzzyyyzzzyyyzzzyyyyK)
-  (...............KKyxyxyyzyyyzzzyyyzyyxxxyK)
-  (..............KxyyyxyxzzzyyyzzzyyyzyyxxxK)
-  (.............KxxxyyyxyxyyywyyzyyxyyyyyxxK)
-  (............KxyxxxyyyxwwzwyxwwwyyxyyyyxxxK)
-  (...........KwxxxwxxwxwxxxyyyxxyywwxxxyxxwK)
-  (..........KwwwxxxwwxyyyxxxyyyxyyyxKKKKKKK)
-  (..........KxwwwxxwwxxyxxxxxyxxKKKKhhhhhhK)
-  (.........KxwxwwwxxxwxxyxxxKKKKeeeKggggggKK)
-  (........KwwxwwwwwxxxwxxyKKeeeeeeeeKKhgKKddKK)
-  (.......KwwwwxwwwwwxxxwxKeeeeeeeeeeKKKKKKKKKdK)
-  (......KwwwwwwxwwwwwxwKKeeeeeKKKKKKdeeeeebedKKKKKK)
-  (.....KwwwwwwwwxwwwwwKeeKKKKKeeedeeedeeeebddddddcdKK)
-  (.....KwwwwwwwwwwwwKKKKKedddedddedddeddeebdddccccbcbKK)
-  (.....KwwwwwwwwwwKKedddedddedddedKdeKedeebdKcdKcccbcbbK)
-  (.....KwwwwwwwwwKddddddddddKddKddddddddeebdccccbcKcbbbbK)
-  (....KwwwwwwwwwKddddddddddddddddKKKKKddeebcKKKKKbcbbbbabK)
-  (....KwwwwwwwwwKdcdcdcdcdcKKKKKKdcdcdcdeebcccbcbKKKKbaaaK)
-  (....KwwwwwwwwKdKdcdcdcdcKcdcdcdcdcdggggggggccbcbbbbabaaaK)
-  (....KwwwwwwwwKKhKKcccccccccccchhhggKKKKKKKKgggbbbbaaaaKKK)
-  (....KwwwwwwwKhhhhgKcdcccdhhhhhKKKKKKKKKKKKKKKKgggabaaKhhhK)
-  (.....KwwKKwwKhhhggKchhhhhKKKKKppppppppppppppppKKKfffaKhhgK)
-  (.....KwwK.KKhhhggffKKKKKKppppppppppppppppppppppppKKKfKhggK)
-  (......KK...KKhggffKKeeehKspspspspspspspspspsprprprpKKKggfK)
-  (............KggfffKeeeehKssssssssssssssssssrsrrrrrrKfKgffK)
-  (.............KKfKKeeeeehKsssssssssssssssrsrsrrrrqrqKfbKKK)
-  (.............KeKeeeeeeehKrsssssssssssssssrsrsrrrrqrKfbK)
-  (.............KdededeeedhKsssssssssssssssrsrsrrrrrrqKfbK)
-  (.............KedeeeeeeehKutssssssssssssssssrsrrrrrtKfbK)
-  (.............KdededededhKutsssssssssssssrsrrrrrrqrtKfbK)
-  (.............KededeeedehKuutsssssssssssssrsrrrrrrqtKfaK)
-  (.............KdddedededhKutsssssssssssrsrsrrrrrrqrtKfaK)
-  (.............KddedededehKutssssssssssssrsrsrrrrrrqtKfaK)
-  (.............KdddddddddhKuutssssrsrsrsrsrrrrrrqrqqtKfaK)
-  (.............KddddedddehKutssssssssssrsrsrrrrrrqrqtKfaK)
-  (.............KcdKddddddhKutsrsrsrsrsrsrrrrrrrrqrqqtKfaK)
-  (.............KdddddddddhKuutsssrsssrsrsrrrrrrrrqrqtKfaK)
-  (.............KcdcddddddhKutsrsrsrrrrrrrrrrrrqqqqqqtKfaK)
-  (.............KdcKddddddhKutrsrsrsrsrrrrrrrrrrqrqqqtKfaK)
-  (.............KcdcdcdcdchKuutrrrrrrrrrrrrrrqrqqqqqqtKfaK)
-  (.............KccdcdcdddhKutrrrrrrrrrrrrrrrrqrqqqqptKfaK)
-  (.............KbcKdcdcdcgKutrqrrrrrrssssssssqqqqqqptKfaK)
-  (.............KccccdcdcdgKuutrqrrsssssssssssssrqqqptKfaK)
-  (.............KbccccccccgKutqqrqsssssssssssssrrrqqptKfaK)
-  (.............KcbcccccccgKqqqqqsssssssssssssrsrrqqppKfaK)
-  (.............KbbbccccccgKqqqqqssssssssssssrrrrqqqppKfaK)
-  (..............KbbbccccccgKKqqqsssssssssssrsrrqrqqKKfaK)
-  (..............KbbbbcbcbcbfKqqqqsrsrsrsrrrrrrqqqqqKfaaK)
-  (..............KbbbcbcccbccfKKKKKKKKKKKKKKKKKKKKKKfaaaK)
-  (...............KbbbebbbcbbbffgfffggfffgfffgfffgfeaaaK)
-  (................KbbbabcbbecbbbbbbbbbbabaaaeaaaaaaaaK)
-  (.................KabbbbbbbabbbbbbbababaaaaaaaaaaaaK)
-  (..................KabbbbbbbbbbbbbbbabaaaaaaaaaaaaK)
-  (...................KaaabababababaaaaaaaaaaaaaaaaK)
-  (....................KKKabababababaaaaaaaaaaaaKKK)
-  (.......................KKKKKaaaaaaaaaaaaKKKKK)
-  (............................KKKKKKKKKKKK)
+ /cape0 -42 -1 [
+  (.K)
+  (KyKK)
+  (KyyyK)
+  (.KyyyKKK...KKKKKKKKK)
+  (.KyyyyyyKKKyyyyyyyyyKKK)
+  (..KyyyyyyyyyyyyxxxxwyyyKK)
+  (...KyyyyyyyyyyyyyxxxwwwyyK)
+  (....KxxxyyyyyyyyyyyxxwwwwyK)
+  (....KxxxxxxyyyyyyyyyyxxwwwyK)
+  (..KKywwxxxxxxxyyyyyyyyxxwwwyK)
+  (.KyywwwwwwwxxxxxxyyyyyyyxxwwyK)
+  (KywwwwwwwwwwwwwxxxxxyyyyyxxwwyK)
+  (.KKwwwwwwwwwwwwwwwwxxxyyyyywwwyK)
+  (...KKKwwwwwwwwwwwwwwwwxxxyyywwwyK)
+  (......KKwwwwwwwwwwwwwwwwwxxyyywwK)
+  (........KxxxxxwwwwwwwwwwwwwwwyyK)
+  (........KxxxxxxxxxxxxxxwwwwwwwwK)
+  (.........KyyyyyyyyyyyyyyyxxxxwwK)
+  (..........KyyyyyyyyyyyyyyyyyyyK)
+  (...........KyyyyyyyyyyyxxxxxxxK)
+  (............KyyxxxxxxxwwwwwwwwK)
+  (.............KKxxwwwwwwwwwwxxwK)
+  (...............KKwwwwwwwxxyyyK)
+  (.................KKwwxxxyyyyyK)
+  (...................KKKyyyywwwK)
+  (......................KKxxwwK)
+  (........................KKKwK)
+  (...........................K)
  ] sheet
- /noseFront -6 6 [
-  (.....sr)
-  (....sssr)
-  (....ssrr)
-  (....sssr)
-  (...ssrrqr)
-  (..sssrrqrr)
-  (..sssqprrq)
-  (..sssrsrrq)
-  (..rrrrrrqq)
-  (..prrrrqqp)
-  (...pppppp)
+ /plume1 -46 38 [
+  (......................KKKKKKKKKKK)
+  (...................KKKzzzzzyyzzzzKKK)
+  (.................KKyzzzzzzzzyyzzzzzzKK)
+  (...............KKzzyxxxyyyyyyxxyyzzzyyK)
+  (..............KzzzyyyxxxyyyyyyxxyyzzyyzK)
+  (............KKzzzyyyyxxwwxxyyxxxyyyyyyzzK)
+  (...........KzzyyyyxyxxxxxwwxxxxxwxyyyxzzK)
+  (.........KKyxxxxxxxxxxxxxwwxxxxxwxyyyxzzzK)
+  (........KyyyyxxxxwwwwwwwKKKKKKKKwxxxxxyzzK)
+  (.......KyyyxxxxwwwwwwKKKzzyxxxzzKKxxxyyzzK)
+  (.....KKyyyxxwwwwwwwKKzzzyyyyyxxyzzKKxyzzzK)
+  (....KwwxxxwwwwKKKKKyyyyyxxxyxxxyyzzzKKzzyK)
+  (...KxwwwwwKKKKwwKKxxxxwwwxxxxxxwwyyyyyKzyK)
+  (.KKxxwwKKKxxxxxKyyyxxxxwwwwwwxxwwxyyxyzKzK)
+  (KyxKKKK.KxxxxxKyyyyxxxxwwwwwwwwwwxxxxyzzKK)
+  (.KK.....KxxxxKzyyxxwwwwwwwKKKKwwwwxxwxyzKK)
+  (.......KwwwwwKzxxwwwwwwKKK....KKwwwxwxyzK)
+  (......KwwwwwKKwwwwwwKKK.........KKwwwwwwK)
+  (.....KwwwwKKKxxxwwKK..............KKwwKK)
+  (....KwwwKKKxxKxxwK..................KK)
+  (...KxKKK.KyxwKxxwK)
+  (....K....KywwKyxwK)
+  (.........KwwKKyxwK)
+  (.........KwK..KywK)
+  (........KwK...KywK)
+  (.........K.....KwK)
+  (................K)
  ] sheet
- /noseTurned -6 6 [
-  (......sr)
-  (......sr)
-  (......srr)
-  (.....rsrr)
-  (.....rssssrq)
-  (.....ssssssq)
-  (.....sssssrr)
-  (.....ssssrrqq)
-  (....rprrrrqq)
-  (....rprrrqqp)
-  (......pppppp)
+ /cape1 -42 0 [
+  (.K)
+  (KyK)
+  (.KyK)
+  (.KyyKK........KKK)
+  (.KyyyyKK..KKKKyyyKKK)
+  (..KyyyyyKKyyyyxwwyyyKK)
+  (...KyyyyyyyyyxxxxwwwyyKK)
+  (....KyyyyyyyyyyxxxwwwwyyKK)
+  (....KyyyyyyyyyyyyxxxwwwwyyK)
+  (..KKyxyyyyyyyyyyyyyxxxwwwwyK)
+  (.KyyxxxxxxyyyyyyyyyyyxxwwwwyK)
+  (KywwwxxxxxxxxxyyyyyyyyyxxwwwyK)
+  (.KwwwwwwwwwxxxxxxyyyyyyyxxwwwyK)
+  (..KKwwwwwwwwwwwwxxxxyyyyyyxxwwyK)
+  (....KwwwwwwwwwwwwwwwxxxyyyyywwwyK)
+  (.....KKwwwwwwwwwwwwwwwwxxxyyywwwK)
+  (.......KwwwwwwwwwwwwwwwwwwwwyyyK)
+  (........KxxxxxxxwwwwwwwwwwwwwxxK)
+  (.........KxxxxxxxxxxxxxxxxxwwwwK)
+  (..........KyyyyyyyyyyyyyyyyyyyK)
+  (...........KyyyyyyyyyyyyyyyxxxK)
+  (............KyyyyyyxxxxxxwwwwwK)
+  (.............KKxxxxxwwwwwwwwxxK)
+  (...............KKwwwwwwwwxxyyK)
+  (.................KKwwwwxxyyyyK)
+  (...................KKKwyyyywwK)
+  (......................KKyxxwK)
+  (........................KKKwK)
+  (...........................K)
  ] sheet
- /tacheFrontDroop -16 4 [
-  (..........KKKKKKKKKKKK)
-  (........KKvvvvvvvvvvvvKK)
-  (......KKvvvvvvvvvvvvvvvuK)
-  (.....KvvvvvvvvuttvuvuuuvuKK)
-  (....KuvvvuvuuvvttuuuvuuuutuK)
-  (...KvvuvuuuvuuuttuuuuutuuttuK)
-  (.KKKvvuuvuuuutuKKuuttuututttKKK)
-  (KuuutuuuuutuuKK..KKutttttttttttK)
-  (KtuuttuttuuKK......KKttttttttttK)
-  (KttuttKKKKK..........KKKKKtttttK)
-  (.KttuK....................KtttK)
-  (..KKK......................KKK)
+ /plume2 -46 39 [
+  (....................KKKKKKKKKKKK)
+  (..................KKzzzzzzzzyyzzKKK)
+  (................KKyyyxzzzzzyyyzzzzzK)
+  (..............KKzzyyyxxxyyyyyxxyzzzzKK)
+  (............KKzzzzyyyyxxxxyyyyxyyzzzyyK)
+  (..........KKyyyyyyyyyxxxwwxxyxxxyyzyyyzK)
+  (.........KyxxxxxxxxxxxxxxwwxxxxxwyyyyyzzK)
+  (.......KKyyyxxxxxwwxwwxxwwwwxxxxwxyyyxzzK)
+  (......KyyyyxxxxwwwwwwwwwwwwwwxxxwxxyyxzzzK)
+  (....KKwyxxxwwwwwwwwwKKKKKKKKKKKKwxxxxxyzzK)
+  (...KwwwwwwwwwKKKKKKKxKKKzzyxxxzzKKxxxxyzzK)
+  (.KKwwwwwKKKKKKyyxxxKKzzzyyyyyxxyzzKKwyzzzK)
+  (KyxKKKKK...KyyyxxxKyyyyyxxxyxxxyyzzzKKzzyK)
+  (.KK.......KxxxwwKKxxxxwwwxxxxxxwwyyyyyKzyK)
+  (.........KxxxxxKyyyxxxxwwwwwwxxwwxyyxyzKzK)
+  (........KxxxxxKyyyyxxxxwwwwwwwwwwxxxxyzzKK)
+  (........KxxxxKzyyxxwwwwwwwKKKKwwwwxxwxyzKK)
+  (.......KwwwwwKzxxwwwwwwKKK....KKwwwxwxyzK)
+  (......KwwwwwKKwwwwwwKKKK........KKwwwwwwK)
+  (.....KwwwwKKKxxxwwKKKK............KKwwKK)
+  (....KwwwKK.KxKxxwKKK................KK)
+  (...KxKKK...KxKxxwK)
+  (....K.....KxxKyxwK)
+  (..........KxxKyxwK)
+  (.........KyxwwKywK)
+  (.........KywwKKywK)
+  (.........KwwK..KwK)
+  (........KywK....K)
+  (........KwK)
+  (.........K)
  ] sheet
- /tacheFrontRest -16 6 [
-  (..K..........................K)
-  (.KvK........................KvK)
-  (KvvvK.....KKKKKKKKKKKK.....KvuvK)
-  (KvvK....KKvvvvvvvvvvvvKK....KvuK)
-  (KvvvKKKKvvvvvvvvvvvvvvvuKKKKvvuK)
-  (KvvvvvvvvvvvvvuttvuvuuuvuuuuuuuK)
-  (.KvvvuvvvuvuuvvttuuuvuuuutuutuK)
-  (.KuvvvuvuuuvuuuttuuuuutuuttuttK)
-  (..KuvvuuvuuuutuKKuuttuututttuK)
-  (...KKuuuuutuuKK..KKutttttttKK)
-  (.....KKKKKKKK......KKKKKKKK)
+ /cape2 -42 -3 [
+  (.KKK)
+  (KyyyKKKK)
+  (.KxxyyyyKKKKKKKKKKKKKKKK)
+  (.KyyyyxxyyyyyyyyyyyyyyyyK)
+  (..KyyyyyyxxxxxwwwwwwwwxxyKK)
+  (...KyyyyyyyyxxxxwwwwwwwwwyyK)
+  (....KyyyyyyyyyxxxxwwwwwwwwyyK)
+  (....KyyyyyyyyyyyyxxxwwwwwwwyyK)
+  (..KKyyyyyyyyyyyyyyyxxxwwwwwwyyK)
+  (.KyyxxxxxyyyyyyyyyyyyyxxwwwwwyyK)
+  (KyxxxxxxxxxxxxyyyyyyyyyyxxwwwwyK)
+  (.KKKKKKwwxxxxxxxxxxyyyyyyywwwwwyK)
+  (.......KwwwwwwwwwxxxxxxyyyyywwwwK)
+  (........KwwwwwwwwwwwwwwxxxyyyyyK)
+  (.........KwwwwwwwwwwwwwwwwwxxyyK)
+  (.........KwwwwwwwwwwwwwwwwwwwwwK)
+  (..........KxxxxxxxxxxxxxxxxxxxK)
+  (...........KxxxxyyyyyyyyyyyyyyK)
+  (............KyyyyyyyyyyyyyxxxwK)
+  (.............KKyyyyyyxxxxwwwwwK)
+  (...............KKxxxxwwwwwwwwK)
+  (.................KKwwwwwwxxyyK)
+  (...................KKKwxxyyyyK)
+  (......................KKyyyyK)
+  (........................KKKyK)
+  (...........................K)
  ] sheet
- /tacheFrontCurl -16 8 [
-  (..KKK......................KKK)
-  (.KvvvK....................KvvvK)
-  (KvvvvK....................KvvvvK)
-  (KvvvK......................KvvvK)
-  (KvvvK.....KKKKKKKKKKKK.....KvuvK)
-  (KvvvvKKKKKvvvvvvvvvvvvKKKKKvvvuK)
-  (KvvvvvvvvvvvvvvvvvvvvvvuvvvuvvuK)
-  (KvvvvvvvvvvvvvuttvuvuuuvuuuuuuuK)
-  (KvvvvuvvvuvuuvvttuuuvuuuutuutuuK)
-  (.KKvvvuvuuuvuuuttuuuuutuuttutKK)
-  (...KvvuuvuuuutuKKuuttuututttK)
-  (....KuuuuutuuKK..KKutttttttK)
-  (.....KKKKKKKK......KKKKKKKK)
+ /headFront -27 26 [
+  (...............KKKKKKK)
+  (...............KhhggfK)
+  (............KKKKhhggfKKKK)
+  (..........KKeedKKKKKKKKKKKKKKKKKKK)
+  (.........KeeeeedddKKddddccccccbbbbKKKK)
+  (.......KKeeeeeeeKKdddddddcccccccbbbzzzKK)
+  (......KeeeeeeeKKdddddddddccccccccbbbbzzzKK)
+  (.....KeeeeeeKKddddddddKKKKKKKKKccbbbbbbzzzK)
+  (....KeeeeeeKddddddKKKKeeeedddddKKKKKKKbbazzKK)
+  (...KeeeeeeKdddddddeeeedccccccccdddddddbbaazzzK)
+  (...KeeeeeKdddddddddddcccccccccccbbbbbbbbafffzK)
+  (..KdeeeeKdddddddddhhhhhhhggggggggggggfffffKKK)
+  (..KddeeKdddddhhhhhhKKKKKKKKKKKKKKKKKKKKKKK)
+  (.KddddKcccchhhKKKKKppppppppppppppppKKhhaK)
+  (.KdddKccchhhKKpppppppppppppppppppppppKhhK)
+  (.KddKKKKKKKKppppppppppppppppppppppppppKhaK)
+  (.KdKhhhggfKqqqqqqqqqqqqqqqqqqqqqqqqqqqKhhK)
+  (KcdKhhhggfKqqqqqqqqqqqqqqqqqqqqqqqqqqqqKhK)
+  (KcKghhhhgffKsssssssssssssssssssrrrrrrqqKhaK)
+  (KcKggghgfffKssssssssssssssssssrrrrrrrqqKhbK)
+  (KcKggggffffKuvssssssssssssssssrrrrrrrqqKhbK)
+  (.KcKffffffKuvsssssssssssssssssrrrrrrrqqKhbK)
+  (.KcKffffffKuuvsssssssssssssssrrrrrrrqqqKhbK)
+  (.KccKKKKKKuuuuvssssssssssssssrrrrrrrqqqKhbK)
+  (.KccccchKtuuuuvsssssssssssssrrrrrrrrqqqKhbK)
+  (.KccccchKtuuuvsssssssssssssrrrrrrrrqqqqKhbK)
+  (..KcccKKhKtuvsssssssssssssrrrrrrrrrqqqqKhbK)
+  (..KcccddhKtuuvsszzssssssssrrrrrrrrqqqqqKhbK)
+  (...KcccchKtuuuvsszzzsssssrrrrrrrrrqqqqqKhbK)
+  (...KccKKhKtuuuvssssssssrrrrrrrrrrqqqqqqKhbK)
+  (...KccddhKtuuussssssssrrrrrrrrrrrqqqqqqKhbK)
+  (....KbcchKtuussssssssrrrrrrrrrrrqqqqqqqKhbK)
+  (....KKbbhKtuuusssssrrrrrrrrrrrrqqqqqqqqKhbK)
+  (....KKKbhKtuuuussrrrrrrrrrrrrrqqqqqqqqqKhbK)
+  (....KbbKhKtuuuurrrrrrrrrrrrrrqqqqqqqqqqKhbK)
+  (....KbbbKKtuuurrrrrrrrrrrrrrqqqqqqqqqqqKgbK)
+  (.....KbbhKtuurrrrrrrrrrrrrrqqqqqqqqqqqKggbK)
+  (.....KbbhKKtuurrrrrrrrrrrqqqqqqqqqqqqqKgbbK)
+  (.....KbbbhKtuuurrrrrrrrrqqqqqqqqqqqqqqKgbK)
+  (......KaahKtuuurrrrrrrqqqqqqqqqqqqqqqKggbK)
+  (......KaahhKturrrrrrqqqrqqzzzsqqqqqqqKgbbK)
+  (......KaaahhKqqqqqqqqqqqsssssssssrqqKggbK)
+  (.......KaaahhKqqqqqqqqqssssssssssrqKggbbK)
+  (........KaaahhKqqqqqqqqsssssssssssKggbbK)
+  (........KaaaahhKKrrrrrrrrrrrrrrKKKggbbK)
+  (.........KKaaahhKKKKKKrrrrKKKKKffggbbK)
+  (...........KaaaahhKKKKKKKKffffffbbbKK)
+  (............KKbbbbbbbfKKKfKKbbbbbKK)
+  (..............KKbbbbbbbbbbbbbbbKK)
+  (................KKKKbbbbbbbbKKK)
+  (....................KKKKKKKK)
  ] sheet
- /tacheTurnedDroop -16 4 [
+ /noseFront -1 7 [
+  (...rs)
+  (...rs)
+  (...rsq)
+  (...rsq)
+  (..rssq)
+  (..rssq)
+  (..rssq)
+  (.rrsssK)
+  (.rssssK)
+  (rrsszssK)
+  (rssszzssK)
+  (qrrsssrqK)
+  (.qqrrqqK)
+  (..KKKKK)
+ ] sheet
+ /headTurned -27 26 [
+  (...............KKKKKKK)
+  (...............KhhggfK)
+  (............KKKKhhggfKKKK)
+  (..........KKeedKKKKKKKKKKKKKKKKKKKKK)
+  (.........KeeeeedddKKKddddddccccccbbzKKKK)
+  (.......KKeeeeeeeKKedddddddddccccccczzzzzKK)
+  (......KeeeeeeeeKeeedddddddddcccccccbbbbzzzKK)
+  (.....KeeeeeeeeKeeeddddddKKKKKKKKKcccbbbbbzzzKK)
+  (....KeeeeeeeKKeeddddKKKKeeeeeedddKKKKKKKbbazzzK)
+  (...KeeeeeeeKddddddddeeeedccccccccdddddddbbaaazzK)
+  (...KeeeeeeKddddddddddddcccccccccccbbbbbbbbafffzK)
+  (..KdeeeeeKdddddddddddhhhhggggggggggggggfffffKKK)
+  (..KddeeeKdddddddhhhhhhKKKKKKKKKKKKKKKKKKKKKK)
+  (.KddddeKccccchhhhKKKKKKppppppppppppppKKhhaK)
+  (.KddddKhccchhhKKKppppppppppppppppppppppKhhK)
+  (.KddddKKKKKhKKKpppppppppppppppppppppppppKhaK)
+  (.KdddKhhhggKhKqqqqqqqqqqqqqqqqqqqqqqqqqqKhhK)
+  (KcddKhhhgggfKKqqqqqqqqqqqqqqqqqqqqqqqqqqqKhK)
+  (KcddKhhghhffKKsssssssssssssssssssssrrrrrrKhaK)
+  (KcccKggghgfffKssssssssssssssssssssrrrrrrrKhbK)
+  (KcccKgggffffKtuuuvssssssssssssssssrrrrrrrKhbK)
+  (.KccKfffffffKtuuvsssssssssssssssssrrrrrrrKhbK)
+  (.KcccKfffffKKtuuuvsssssssssssssssrrrrrrrqKhbK)
+  (.KccccKKKKKhKtuuuuvssssssssssssssrrrrrrrqKhbK)
+  (.KccccccccchKtuuuuvsssssssssssssrrrrrrrrqKhbK)
+  (.KccccccccchKtuuuvsssssssssssssrrrrrrrrqqKhbK)
+  (..KccccKKcchhKtuvsssssssssssssrrrrrrrrrqqKhbK)
+  (..KccccddccchKtuuvsszzssssssssrrrrrrrrqqqKhbK)
+  (...KccccccKKhKtuuuvsszzzsssssrrrrrrrrrqqqKhbK)
+  (...KcccKKcddhKtuuuvssssssssrrrrrrrrrrqqqqKhbK)
+  (...KcccddccchKtuuussssssssrrrrrrrrrrrqqqqKhbK)
+  (....KbcccbKKhKtuussssssssrrrrrrrrrrrqqqqqKhbK)
+  (....KKbbbbddhKtuuusssssrrrrrrrrrrrrqqqqqqKhbK)
+  (....KKKbbbbbhKtuuuussrrrrrrrrrrrrrqqqqqqqKhbK)
+  (....KbbKbbbbhKtuuuurrrrrrrrrrrrrrqqqqqqqqKhbK)
+  (....KbbbKKbbhKtuuurrrrrrrrrrrrrrqqqqqqqqqKgbK)
+  (.....KbbbKKbhKtuurrrrrrrrrrrrrrqqqqqqqqqKggbK)
+  (.....KbbbbbKhhKtuurrrrrrrrrrrqqqqqqqqqqqKgbbK)
+  (.....KbbbbbbKhKtuuurrrrrrrrrqqqqqqqqqqqqKgbK)
+  (......KaaaaaaKKtuuurrrrrrrqqqqqqqqqqqqqKggbK)
+  (......KaaaaaahKKturrrrrrqqrqqzzzsqqqqqqKgbbK)
+  (......KaaaaaaaKKKqqqqqqqqqqsssssssssrqKggbK)
+  (.......KaaaaaaaKhKqqqqqqqqssssssssssrKggbbK)
+  (........KaaaaaaaKKKqqqqqqqssssssssssKggbbK)
+  (........KaaaaaaaahKKKrrrrrrrrrrrrrKKggbbK)
+  (.........KKaaaaaaahhKKKKKrrrrKKKKKgggbbK)
+  (...........KaaaaaaabhhKKKKKKKffffggbbKK)
+  (............KKbbbbbbbbbbffKKKKbbbbbKK)
+  (..............KKbbbbbbbbbbbbbbbbbKK)
+  (................KKKbbbbbbbbbbKKKK)
+  (...................KKKKKKKKKK)
+ ] sheet
+ /noseTurned 1 7 [
+  (...rs)
+  (...rs)
+  (...rsq)
+  (...rssq)
+  (..rsssq)
+  (..rsssq)
+  (..rsssK)
+  (.rrssssK)
+  (.rssssssKK)
+  (rrsssszzssK)
+  (rrssssszzsqK)
+  (qrrsssssrqqK)
+  (.qqrrrrqqKK)
+  (..KKKKKKK)
+ ] sheet
+ /near_flat -5 4 [
+  (K.KKKKKKKK)
+  (KKvvvvvvvvK)
+  (.KuvvuvvuuK)
+  (..KKKKKKKK)
+ ] sheet
+ /near_down -5 6 [
+  (.KKKKK)
+  (KvvvvvKK)
+  (KuvvvvvvKK)
+  (.KKKuvvvvvK)
+  (....KKuuvuK)
+  (......KKKK)
+ ] sheet
+ /near_up -5 6 [
+  (......KKKK)
+  (....KKvvvvK)
+  (.KKKvvvvvvK)
+  (KvvvvvvuuK)
+  (KuvvuuKKK)
+  (.KKKKK)
+ ] sheet
+ /near_arch -5 5 [
+  (...KKKKK)
+  (.KKvvvvvKK)
+  (KvvvvvvvvvK)
+  (KuuuKKKuuuK)
+  (.KKK...KKK)
+ ] sheet
+ /far_flat -4 4 [
+  (.KKKKKK.K)
+  (KvvvvvuKK)
+  (KuvuuutK)
+  (.KKKKKK)
+ ] sheet
+ /far_down -4 5 [
+  (...KKKK)
+  (.KKvvvuK)
+  (KvvvvuuK)
+  (KuuuKKK)
+  (.KKK)
+ ] sheet
+ /far_up -4 5 [
+  (.KKK)
+  (KvvvKKK)
+  (KvvvvuuK)
+  (.KKuuutK)
+  (...KKKK)
+ ] sheet
+ /far_arch -4 5 [
+  (..KKKK)
+  (KKvvvvKK)
+  (KvvvvuuuK)
+  (KuuKKuutK)
+  (.KK..KKK)
+ ] sheet
+ /tacheDroop -16 4 [
   (..........KKKKKKKKKK)
   (........KKvvvvvvvvvvK)
-  (......KKvvvvvvvvvvvvvK)
-  (.....KvvvvvvvvuttvuvuuK)
-  (....KuvvvuvuuvvttuuuvuuK)
-  (...KvvuvuuuvuuuttuuuuutuK)
-  (.KKKvvuuvuuuutuKKuuttuutK)
-  (KuuutuuuuutuuKK..KtutttttK)
-  (KtuuttuttuuKK.....KttttttK)
-  (KttuttKKKKK........KKKtttK)
-  (.KttuK................KttK)
+  (......KKvvvvvvutvvvvvK)
+  (.....KvvvvvvvvutuvuvvvK)
+  (....KvvvvvvuuvutuuvvvvvK)
+  (...KvvuvvvvuuuutuuuvvuvK)
+  (.KKvvvuuvvuvttKKtuuvuuuuK)
+  (KvvvvvvuuuttKK..KttuuuuvK)
+  (KvuvvuttttKK.....KKtttuuvK)
+  (KuuuutKKKK.........KKKtuvK)
+  (.KtttK................KtuK)
   (..KKK..................KK)
  ] sheet
- /tacheTurnedRest -16 6 [
-  (..K.....................K)
-  (.KvK...................KvK)
-  (KvvvK.....KKKKKKKKKK...KvK)
-  (KvvK....KKvvvvvvvvvvK..KvK)
-  (KvvvKKKKvvvvvvvvvvvvvKKuvK)
-  (KvvvvvvvvvvvvvuttvuvuuuvuK)
-  (.KvvvuvvvuvuuvvttuuuvuuuuK)
-  (.KuvvvuvuuuvuuuttuuuuutuuK)
-  (..KuvvuuvuuuutuKKuuttuutK)
-  (...KKuuuuutuuKK..KtutttK)
-  (.....KKKKKKKK.....KKKKK)
+ /tacheRest -16 6 [
+  (..KK)
+  (.KvvK)
+  (KvvK....................K)
+  (KuvK......KKKKKKKKKK...KvK)
+  (KuvvKK.KKKvvvvvvvvvvKKKvvK)
+  (KvuvvvKvvvvvvvutuvuvvuuuuK)
+  (KtuvvvuvvvvuuvutuuvvvuuutK)
+  (.KtuuvuuvvvuuuutuuuvuuutK)
+  (..KttuvuuuuvttKKtuuuuttK)
+  (...KKtttttttKK..KttttKK)
+  (.....KKKKKKK.....KKKK)
  ] sheet
- /tacheTurnedCurl -16 7 [
-  (..K)
-  (.KvK....................K)
-  (.KvvK..................KvK)
-  (KvvvK.....KKKKKKKKKK...KvK)
-  (KvvvK..KKKvvvvvvvvvvK..KvK)
-  (KvvvvKKvvvvvvvvvvvvvvKKuvK)
-  (KvvvvvvvvvvvvvuttvuvuuuvuK)
-  (KvvvvuvvvuvuuvvttuuuvuuuuK)
-  (.KuvvvuvuuuvuuuttuuuuutuuK)
-  (..KKvvuuvuuuutuKKuuttuutK)
-  (....KuuuuutuuKK..KtutttK)
-  (.....KKKKKKKK.....KKKKK)
+ /tacheCurl -16 7 [
+  (.KKK....................KK)
+  (KvvvK..................KvvK)
+  (KvKvK..................KvKK)
+  (KvvK....................KvK)
+  (KuvK......KKKKKKKKKK....KvK)
+  (KuvvKK.KKKvvvvvvvvvvKKKKvuK)
+  (KvuvvvKvvvvvvvutuuuvvvuvvuK)
+  (KtuvvvuvvvvuuvutuuvvvuuuutK)
+  (.KtuuvuuvvvuuuutuuuvuuuutK)
+  (..KttuvuuuuvttKKttuuuuttK)
+  (...KKtttttttKK..KKttttKK)
+  (.....KKKKKKK......KKKK)
  ] sheet
- /bodySheet -40 -14 [
-  (...............................KKKKKeeeededdKKKKK)
-  (.............................KKeeeeeeeeeededdddcdKK)
-  (...........................KKeeeeeeeeeddddddcdccccbKK)
-  (..........................KeeeeeeeededdddddcdccccccbbK)
-  (.........................KeeeeeededdddddccccccbcbbbbabK)
-  (.........................KeeeeededdddcdccccccbcbbbbbbaK)
-  (........................KKhededdddcdcdccccbcbbbbbbaaafKK)
-  (.......................KeeKhhddddddcdccccbcbbbbabaaffKbaK)
-  (.........KKKKKKKKKKKK.KeeeeKKhhhccccccbcbbbbabaafffKKaaaaK.KKKKKKKKKKKK)
-  (.......KKeeeeeededdddKKheeeeeKKhhhhggggggggggggffKKabaaafKKeeeeeededdddKK)
-  (.....KKeeeeeeedededdcdcKhedededKKKKKggggggggKKKKKbaaaaafKeeeeeeeeeddddcdcKK)
-  (....KeeeeeeeeeeeeddddddcKhhheddddcdcKKKKKKKKbbbabaaafffKeeeeeeeeeeededdcdccK)
-  (...KdeeeeeeeeededdddcdccbKKhhhhhhcccbcbbbbbbaaaffffffKKeeeeeeeeededdddcdccbbK)
-  (..KeeeeeeeeeeeeKKddddcdccbbKKKKhhKKKKKKKKKKKKKKffKKKKeeeeeeeeeeKKdeddddccccbbK)
-  (.KdeeeeeeeeedeKhhKddcdccbcbaKyyKKKoKeeeeeKdcKooKKyxKdeeeeeeeeeKhhKddddccccbbbaK)
-  (.KeeeeeeeeeeeKhhhgKddccccbbaKyyyyKoKeeeeeKdcKooKyxxKeeeeeeeeeKhhhgKddddccccbbaK)
-  (.KdededededeKhhhgggKccccbbaaKyyyyKoKeeeeeKKKKooKxxxKdedededeKhhhgggKccccccbbaaK)
-  (.KedededededKhhggggKcccbbbbaKyyyyKooKKKKKKKKoooKyxxKddedededKhhggggKdccccbcbbaK)
-  (.KdddddddddddKggggKcccbbbbaaKyxyyKoooooooooooooKxxxKdddddddddKggggKcccccbbbbaaK)
-  (KKddddddddddddKggKcccbcbbaaaKyyyyKoKKKKKKKKKKKiKyxxKddddddddddKggKdccccbcbbaaaKK)
-  (dKhdcdddcdcdcccKKcbcbbbbaaafKyxyxKoKvvvvvvvvvKiKxxxKhdcdcdcdcdcKKcccbcbbbbaaafKa)
-  (dKhcdcdcdcdccccccbcbbbbaaaafKyyxyKoKvggggggvvKiKxxxKhcdcdcdcdcdccccccbbbbaaaafKa)
-  (deKhccccccccccbcbbbbbbaaaafKyyxyxKoKvvvvvvvvvKiKxxxxKhccccccccccbcbbbbabaaaafKaa)
-  (ddeKhhcccccccbcbbbbabaaaffKgyyyxyKoKvggggvvvvKiKxxxwgKhhcccccccbcbbbbbbaaaffKbba)
-  (hdddKhhbbbbbbbbbabaaaaaffKygyyxxxKKKKKKKKKKKKKKKxxwxgwKhhbbbbbbbbbabaaaaaffKaaaf)
-  (hcdddKKhhhbbbabaaaaafffKKKygyyyxyxyyyxxxxxyxxwxxxxxwgwKKKhhhbbbbbabaaafffKKbbaaf)
-  (KhcccdcKKhhgggggggggfKKKdKygyyxxxyxyxxxxxyxxwxwxxxwwgwKbKKKhhgggggggggfKKbaaaafK)
-  (KKhccccccKKKKKKKKKKKKfKddKygyyyxyyyxyxxxyxxxxwxxxxxwgwKbbKhKKKKKKKKKKKKbbabaafKK)
-  (KdKhbcbcbbbbbbabaaaafKddcKygyyxxxyxyxxxxxxxxwwwxxxwwgwKbaaKhbcbcbbbbbbabaaaafKaK)
-  (KhdKhhbbbbbbbabaaaffKddddKygyxyxxxyxxxxxxxxxxwxxxxxwgwKababKhhbbbbbbbabaaaffKafK)
-  (KhcdKhhhgbaaaaaggffKddcdcKxgyyxxxyxxxxwxxxxxwxwxxxwwgwKaaaaaKhhhgbaaaaaggffKaafK)
-  (.KhcdKKKggggggggKKKddddcdKKgKKKKKKKKKKKKKKKKKKKKKKKKgKKabaaaaKKKggggggggKKKaafK)
+ /armSheet 17 37 [
+  (............KK)
+  (...........KlmK)
+  (..........KlnnmK)
+  (.........KllnnmmK)
+  (........KlllnnmmmK)
+  (.......KlllnnnnmmmK)
+  (......KllllnnnnmmmmK)
+  (.....KlllllnnnnmmmmmK)
+  (....KnnLLlnnnnnnmmmjK)
+  (....KnnLnnnnnnnnjjjjK)
+  (....KnnnnnlLLllljjmjK)
+  (....KnnnnnlLlllljjmjK)
+  (....KnnnnnlLlllljjmjK)
+  (....KnnnnnlllllljjmjK)
+  (....KnnnnnlllllnjjjjK)
+  (....KnnnnnllllnnjjjjK)
+  (....KnnnnnlllllljjjjK)
+  (....KnnmmmnnnnnnjjKjK)
+  (.....KKKKmmnnnnjjKeKK)
+  (.....KdcbKmnnnKKneedK)
+  (.....KdcbKmnnKddmKedcK)
+  (....KddcbKmKKKeedKedcK)
+  (....KddcbnKedKeedcKdcK)
+  (....KdccbmeedcKddcKccbK)
+  (....KdccKmKndcKdccKccbK)
+  (....KccbbKKddcKcccKcbK)
+  (....KccbbbKdccbKcbKbbK)
+  (.....KbbbbbKccbKbbKbK)
+  (......KbbbbKcbKbbKbbK)
+  (......KbbbbKbbKbbKbK)
+  (.......KKKKbbKbbKKK)
+  (.........KdKKKKKzK)
+  (........KddccccbzzK)
+  (........KddccccbbzK)
+  (........KddccccbbzK)
+  (........KddccccbbzK)
+  (.......KdddccccbbzzK)
+  (.......KdddccccbbazK)
+  (.......KdddccccbbazK)
+  (.......KKKKKKKKKKKzK)
+  (......KhhhhgggggggggK)
+  (......KgggggggggggggK)
+  (.......KKKKKKKKKKKKK)
+  (.........KccccccbbzzK)
+  (.........KccccccbbazK)
+  (..........KccccccbbzK)
+  (..........KccccccbbzK)
+  (..........KccccccbbzzK)
+  (..........KccKKKKKKazK)
+  (..........KcKeeddccKzK)
+  (..........KKeeeddczzKK)
+  (........KKKdeedddcczzK)
+  (......KKddKddddhgcbbzK)
+  (...KKKddddKdddggggbbzK)
+  (.KKdddddddKcccggggbazK)
+  (KdddddddddKccccggbaazK)
+  (KdddddddccKbbbbbbaaazK)
+  (.KddddccccbKbbbaaaaaK)
+  (.KddccccbbbaKaaaaaaK)
+  (..KcccbbbaaaaKKKKKK)
+  (..KcbbbaaaaaaKK)
+  (...KbaaaaaaKK)
+  (...KaaaaaKK)
+  (....KaaKK)
+  (.....KK)
  ] sheet
- /crystal -7 10 [
-  (......KK)
-  (.....KlmK)
-  (....KllmmK)
-  (...KnllmmK)
-  (...KnllmmmK)
-  (..KnnnlmmmmK)
-  (.KnnnnlmmmmmK)
-  (.KllLlllmjjjK)
-  (.KlLllllmjjjK)
-  (.KlLlllmmjjjK)
-  (.KlllllmmjjjK)
-  (.KllllnmmjjjK)
-  (.KllllnmmjjjK)
-  (.KnnnnnjjjjjK)
-  (..KnnnnjjjjK)
-  (...KnnnjjjK)
-  (...KnnnjjK)
-  (....KnnjjK)
-  (.....KnjK)
-  (......KK)
+ /bodySheet -40 -13 [
+  (..............................KKKKKKKKKKKKKKKK)
+  (...........................KKKccccccccccbbbbbbKKK)
+  (.........................KKcccccccccccccbbbbbbbaaKK)
+  (.......................KKcccccccccccccccbbbbbbbaaaaKK..KKKKK)
+  (......................KcccccccccccccccccbbbbbbbaaaaaaKKcccccKKK)
+  (.............KKKKKKKKKKKKcccccccccccccccbbbbbbbaaaaaaaKdddccccbK)
+  (..........KKKddddddcccccbKKcccccccccccccbbbbbbbaaaaaaaKddddcccbbKK)
+  (........KKeeeeddddddccccbbbKccccccccccccbbbbbbbaaaaaaaKddddcccbbbaK)
+  (......KKeeeeeeddddddccccbbbbKcccccccccccbbbbbbbaaaaaaaKdddccccbbbaaK)
+  (.....KeeeeeeeedddddcccccbbbbaKccccccccccbbbbbbbaaaaaaaKddcccccbbbaaK)
+  (....KeeeeeeeeddddKKcccccbbbbaaKcccccccccbbbbbbbaaaaaffKccccccbbbbaaaK)
+  (...KdeeeeeeeddddKhhKcccbbbbbaaKcccccccccbbbbbbbaaafffKccccccbbbbbaaaK)
+  (..KddeeeeedddddKhhhgKcbbbbbaaaaKccccccccbbbbbbbafffKKccccccbbbbbaaaaK)
+  (..KdddddddddddKhhhhggKbbbbaaaaaKccccccccbbbbbffffKKccccccbbbbbbaaaaaK)
+  (.KdddddddddddKhhhhhgggKbbbaaaaaKhggggggggggggfKKKxKbbbbbbbbbbbaaaaabK)
+  (.KddddddddddcKggggffffKbbaaaaaKKKKKKKKKKKKKKKKxxxxKbbbbbbbbbaaaaaabbK)
+  (KccddddddcccccKgggfffKbaaaaaaaKyyxyyyxKKKKKKKKKKKxxKaabbaaaaaaaaabbK)
+  (KccccccccccccccKggffKbaaaaaaaKyyyxyyyxKoKeedKdKoiKxwKKaaaaaaaaaabbK)
+  (KcccccccccccccbbKgfKbaaaaaaaaKyyxyyyyxKoKeedKdKoiKxxwxKaaaaaaabbbK)
+  (.KhccccccccbbbbbbKKaaaaaaafbKyyyxyyyyxKooKKKKKooiKxxwxwKKKbbbbbKK)
+  (KKhhbbbbbbbbbbbbbaaaaaaaaffKyyyyxyyyyxKoKKKKKKKoiKxxwxwwwwKKKKK)
+  (KcKhhbbbbbbbbbbaaaaaaaafffKKyyyyxyyyyxKoKvvvvuKoiKxxwxwwwwwwK)
+  (KccKhhbbbbbbaaaaaaaaafffKKKyyyyyxyyyyxKoKvgguuKoiKxxwxwwwwwwK)
+  (KcccKhhhaaaaaaaaaagggfKKaaKyyyyyxyyyxyKoKvvvvuKoiKxxwxwwwwwwK)
+  (KhcccKKhhhhggggggggKKKaffKyyyyyyxyyyxyKoKvggguKoiKxxwxwwwwwwK)
+  (KhhbccbKKKKKKKKKKKKaaaffKyyyyyyyxyyyxyKoKvvvvuKoiKxxwxwwwwwwK)
+  (.KhhbbbbbbbbbaaaaaaaaffKyyyyyyyyxyyyxyKoKvvvvuKoiKxxwxwwwwwwK)
+  (..KhhbbbbbaaaaaaaaaggfKyyyyyyyyyxyyyxyKoKKKKKKKoiKxxwxwwwwwwK)
+  (...KhhhaaaaaaaaaggggKKyyyyyyyyyxyyyyxyKKKKKKKKKKKKxxxwwwwwwwwK)
+  (....KKhhhhhggggggKKKyyyyyyyyyyyxyyyyxyyyyyyyyyyyxxxxxwwwwwwwwK)
+  (......KKKKKKKKKKK.KyyyyyyyyyyyyxyyyyxyyyyyyyyyyyxxxxxwwwwwwwwK)
+  (.................KyyyyyyyyyyyyyxyyyyxyyyyyyyyyyyxxxxxwwwwwwwwK)
+  (.................KyyyyyyyyyyyyyxyyyyxyyyyyyyyyyyxxxxxwwwwwwwwK)
+  (..................KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK)
  ] sheet
+ /nearBrows << /flat /near_flat /down /near_down /up /near_up /arch /near_arch >>
+ /farBrows << /flat /far_flat /down /far_down /up /far_up /arch /far_arch >>
  /sky [16#1C1546 16#3D1F69 16#702D80 16#B8447C 16#EE7A68 16#FFC07A] 50 62 100 skies
  % A colour and its cells: [x y w h ...] in whole cells
  /slab {exch rgb gsave 4 4 scale rectfill grestore}
- /tower { % x top width: lit from the left, with a crown and one late-working window
+ /tower { % x top width: lit from the right by the sun, with a crown
   /tw exch def /tt exch def /tx exch def
-  16#4C2A74 [tx -40 tw tt 40 add  tx 1 sub tt 3 sub tw 2 add 3  tx 1 sub tt 1 1  tx 2 add tt 2 1  tx 5 add tt 2 1  tx tw add tt 1 1] slab
-  16#6E3F92 [tx -40 2 tt 37 add  tx 1 sub tt 3 sub 2 4] slab
-  16#371D5C [tx tw add 2 sub -40 2 tt 37 add  tx tt 4 sub tw 1  tx tw add 1 sub tt 3 sub 2 3] slab
+  16#4C2A74 [tx -40 tw tt 40 add  tx 1 sub tt 3 sub tw 2 add 3  tx 1 sub tt 2 2  tx 3 add tt 2 2  tx tw add 1 sub tt 2 2] slab
+  16#371D5C [tx -40 2 tt 37 add  tx 1 sub tt 3 sub 2 3  tx tt 4 sub tw 1] slab
+  16#8A4A94 [tx tw add 1 sub -40 1 tt 36 add  tx tw add tt 3 sub 1 5] slab
  }
  /stage {
   /leans false def /far gx neg snap def
   sky paintSky
-  % stars
-  16#FFE9C4 [-92 41 1 1 -71 46 1 1 -58 33 1 1 -47 43 1 1 -36 37 1 1 -21 44 1 1 19 42 1 1 33 36 1 1 48 44 1 1 57 31 1 1 66 40 1 1 85 45 1 1
-   -80 29 1 1 29 28 1 1 76 27 1 1] slab
-  16#FFFFFF [-65 38 1 3 -66 39 3 1 38 40 1 3 37 41 3 1] slab
+  16#FFE9C4 [-92 41 1 1 -71 26 1 1 -52 33 1 1 -47 38 1 1 -30 37 1 1 -40 31 1 1 12 37 1 1 18 30 1 1 43 36 1 1 57 31 1 1 66 38 1 1 85 45 1 1 -80 29 1 1 49 25 1 1] slab
+  16#FFFFFF [-36 34 1 3 -37 35 3 1 52 36 1 3 51 37 3 1] slab
   gsave far 4 mul 0 translate
-   % A low sun in stepped rows
-   16#FFD98A [22 2 24 14 24 0 20 18 27 -2 14 22 20 5 28 8] slab
-   16#FFF0C0 [26 5 16 9 28 3 12 13] slab
-   % cloud shelves
-   16#D9587A [-90 20 34 2 -84 22 20 2 -70 18 26 2 46 16 40 2 52 18 22 2 -30 25 18 1 60 26 30 2 66 28 14 1] slab
-   16#FF9C7E [-84 24 12 1 -90 22 6 1 52 20 14 1 66 29 8 1 -28 26 10 1] slab
+   16#FFA070 [16 -20 10 1 13 -19 16 1 10 -18 22 1 9 -17 24 1 7 -16 28 1 6 -15 30 1 5 -14 32 1 4 -13 34 1 3 -12 36 1 2 -11 38 1 1 -10 40 2 0 -8 42 1 -1 -6 44 2 -2 -4 46 3 -3 -1 48 10 -2 9 46 3 -1 12 44 3 0 15 42 1 1 16 40 1 2 18 38 1 3 19 36 1 5 21 32 1 6 22 30 1 7 23 28 1 9 24 24 1 10 25 22 1 13 26 16 1 16 27 10 1] slab
+   16#FFD98A [16 -17 10 1 13 -16 16 1 11 -15 20 1 9 -14 24 1 8 -13 26 1 7 -12 28 1 6 -11 30 1 5 -10 32 1 4 -9 34 1 3 -8 36 2 2 -6 38 2 1 -3 40 2 0 -1 42 10 1 9 40 3 2 12 38 2 3 14 36 2 4 16 34 1 5 17 32 1 6 18 30 1 7 19 28 1 8 20 26 1 9 21 24 1 11 22 20 1 13 23 16 1 16 24 10 1] slab
+   16#FFF0C0 [17 -11 8 1 14 -10 14 1 12 -9 18 1 11 -8 20 1 10 -7 22 1 9 -6 24 1 8 -5 26 1 7 -4 28 2 6 -2 30 3 5 1 32 8 6 9 30 3 7 12 28 2 8 14 26 1 9 15 24 1 10 16 22 1 11 17 20 1 12 18 18 1 14 19 14 1 17 20 8 1] slab
+   % cloud shelves, drawn out by the wind
+   16#D9587A [-90 20 34 2 -84 22 20 2 -70 18 26 2 46 14 40 2 52 16 22 2 -34 6 16 2 -30 8 9 1 60 24 30 2 66 26 14 1] slab
+   16#FF9C7E [-84 24 12 1 -90 22 6 1 52 18 14 1 66 27 8 1 -28 9 5 1] slab
    % far range
-   16#7E3682 [-100 -30 200 27 -96 -3 22 5 -92 2 13 4 -89 6 6 3 -60 -3 26 3 -54 0 14 4 -50 4 6 2 44 -3 34 4 50 1 20 5 55 6 9 4 58 10 3 2 86 -3 14 4] slab
-   16#A2458A [-92 2 3 4 -89 6 2 3 -96 -3 4 5 -54 0 3 4 -50 4 2 2 50 1 4 5 55 6 3 4 58 10 1 2 44 -3 5 4] slab
+   16#7E3682 [-100 -30 200 25 -96 -5 22 5 -60 -5 26 3 -54 -2 14 4 -50 2 6 2 40 -5 38 4 48 -1 20 5 53 4 9 4 56 8 3 2 86 -5 14 4] slab
    % The keep he has never once been invited into
-   -74 21 11 tower -57 12 9 tower -46 22 13 tower 47 15 9 tower 60 24 12 tower 74 10 9 tower
-   16#4C2A74 [-66 -40 30 44 52 -40 26 44] slab
-   16#5C3482 [-66 3 3 2 -61 3 3 2 -51 3 3 2 56 3 3 2 70 3 3 2] slab
-   16#FFD98A [-70 10 2 3 -53 3 2 3 -41 11 2 4 -36 11 2 4 -39 3 2 3 51 6 2 3 65 12 2 4 65 3 2 3 77 1 2 3 -62 -5 2 3 57 -6 2 3] slab
-   % pennants
-   16#2A1650 [-69 24 1 8 -40 25 1 8 65 27 1 8] slab
-   16#F4684F [-68 29 6 2 -68 28 4 4 -39 30 6 2 -39 29 4 4 66 32 6 2 66 31 4 4] slab
+   -75 17 12 tower -57 13 9 tower -46 20 10 tower 47 8 8 tower 60 20 12 tower
+   16#4C2A74 [-66 -40 30 42 52 -40 26 40] slab
+   16#8A4A94 [-66 2 4 1 -60 2 4 1 -54 2 4 1 55 0 4 1 70 0 4 1] slab
+   16#FFD98A [-70 9 2 3 -53 4 2 3 -42 12 2 3 -70 1 2 3 50 0 2 3 65 11 2 4 65 2 2 3 -62 -5 2 3 57 -6 2 3] slab
+   % pennants stream the same way as his plume
+   16#2A1650 [66 23 1 8] slab
+   16#F4684F [60 28 6 2 62 27 4 4] slab
   grestore
   % Near battlement
   gsave far 2 mul 4 mul 0 translate
-   16#2B2352 [-104 -50 208 31  -100 -19 10 6 -84 -19 10 6 -68 -19 10 6 -52 -19 10 6 -26 -19 10 6 20 -19 10 6 36 -19 10 6 52 -19 10 6 68 -19 10 6 84 -19 10 6] slab
-   16#5A4F8C [-104 -20 208 1  -100 -14 10 1 -84 -14 10 1 -68 -14 10 1 -52 -14 10 1 -26 -14 10 1 20 -14 10 1 36 -14 10 1 52 -14 10 1 68 -14 10 1 84 -14 10 1] slab
+   16#2B2352 [-104 -50 208 31  -100 -19 10 6 -84 -19 10 6 -66 -19 18 6 -40 -19 10 6 -24 -19 10 6 16 -19 10 6 40 -19 10 6 56 -19 10 6 72 -19 10 6 88 -19 10 6] slab
+   16#8A4A94 [-104 -20 208 1  -100 -14 10 1 -84 -14 10 1 -66 -14 18 1 -40 -14 10 1 -24 -14 10 1 16 -14 10 1 40 -14 10 1 56 -14 10 1 72 -14 10 1 88 -14 10 1] slab
    16#3C3268 [-98 -24 9 3 -86 -24 9 3 -74 -24 9 3 -62 -24 9 3 -50 -24 9 3 30 -24 9 3 42 -24 9 3 54 -24 9 3 66 -24 9 3 78 -24 9 3 90 -24 9 3
     -92 -29 9 3 -80 -29 9 3 -68 -29 9 3 -56 -29 9 3 -44 -29 9 3 36 -29 9 3 48 -29 9 3 60 -29 9 3 72 -29 9 3 84 -29 9 3
-    -98 -34 9 3 -86 -34 9 3 -74 -34 9 3 -62 -34 9 3 -50 -34 9 3 42 -34 9 3 54 -34 9 3 66 -34 9 3 78 -34 9 3
-    -92 -39 9 3 -80 -39 9 3 -68 -39 9 3 -56 -39 9 3 48 -39 9 3 60 -39 9 3 72 -39 9 3 84 -39 9 3] slab
-   % The save point: still lit, still his responsibility
-   16#1FB7A6 [-44 -3 1 1 -24 -8 1 1 -42 5 1 2 -26 4 1 1 -33 9 1 2 -23 0 1 1] slab
-   16#1A1230 [-41 -21 15 3 -39 -18 11 2] slab
-   16#8E86B8 [-40 -20 13 1 -38 -18 9 1] slab 16#5A4F8C [-40 -21 13 1] slab
-   16#B5FFD2 [-37 -17 7 1] slab
-   crystal -33 breath 1.2 mul neg snap 5 sub blit
+    -98 -34 9 3 -86 -34 9 3 -74 -34 9 3 -62 -34 9 3 -50 -34 9 3 30 -34 9 3 42 -34 9 3 54 -34 9 3 66 -34 9 3 78 -34 9 3
+    -92 -39 9 3 -80 -39 9 3 -68 -39 9 3 -56 -39 9 3 36 -39 9 3 48 -39 9 3 60 -39 9 3 72 -39 9 3 84 -39 9 3] slab
+   % The save point, briefly without its crystal but still glowing
+   /mote breath 1.5 mul snap def
+   16#1A1230 [-66 -13 18 3 -64 -10 14 2] slab
+   16#8E86B8 [-65 -12 16 1 -63 -10 12 1] slab 16#5A4F8C [-65 -13 16 1] slab
+   16#1FB7A6 [-61 -9 8 1 -62 -4 mote add 1 1 -55 -1 mote add 1 2 -52 -5 mote sub 1 1 -59 3 mote sub 1 1] slab
+   16#B5FFD2 [-60 -9 6 1 -58 -5 mote sub 1 2 -54 5 mote add 1 1] slab
   grestore
+  % Four save slots in the corner of the screen. One is taken.
+  16#1A1230 [-70 26 26 12] slab 16#D4922E [-69 27 24 10] slab 16#FFDC6B [-69 36 23 1 -69 28 1 8] slab 16#232C5C [-68 28 22 8] slab
+  16#1A1230 [-66 30 4 4 -61 30 4 4 -56 30 4 4 -51 30 4 4] slab 16#3A4C96 [-60 31 2 2 -55 31 2 2 -50 31 2 2] slab
+  16#1FB7A6 [-66 30 4 4] slab 16#5BE3B8 [-65 31 3 3] slab 16#B5FFD2 [-65 33 2 1 -65 32 1 1] slab
  }
- /torso {gsave steadyBody /leans false def bodySheet 0 0 blit grestore}
+ /torso {
+  /leans false def
+  /gust breath .35 gt {1}{breath -.35 lt {2}{0} ifelse} ifelse def
+  [cape0 cape1 cape2] gust get 0 0 blit
+  armSheet tilt neg .8 mul snap dup 0 lt {pop 0} if lift .7 mul snap blit
+  bodySheet 0 0 blit
+ }
  /head {
-  gsave steadyHead /leans true def
-   /turned yaw .5 gt def /slide yaw turned {.9 sub 6 mul}{4 mul} ifelse snap def
-   turned {headTurned}{headFront} ifelse 0 0 blit
-   /mouthX turned {6}{0} ifelse slide add def
-   pair
-   lips
-   /mood smile jaw .3 gt {.15 add} if def
-   turned
-    {mood .3 gt {tacheTurnedCurl}{mood -.3 lt {tacheTurnedDroop}{tacheTurnedRest} ifelse} ifelse}
-    {mood .3 gt {tacheFrontCurl}{mood -.3 lt {tacheFrontDroop}{tacheFrontRest} ifelse} ifelse} ifelse
-   mouthX jaw .55 gt {-5}{-6} ifelse blit
-   turned {noseTurned}{noseFront} ifelse mouthX turned {1 sub} if 0 blit
-  grestore
+  /leans true def
+  [plume0 plume1 plume2] gust get 0 0 blit
+  turned {headTurned}{headFront} ifelse 0 0 blit
+  /mouthX turned {5}{2} ifelse slide add def
+  pair
+  lips
+  /mood smile jaw .3 gt {.15 add} if def
+  mood .3 gt {tacheCurl}{mood -.3 lt {tacheDroop}{tacheRest} ifelse} ifelse mouthX jaw .55 gt {-5}{-6} ifelse blit
+  turned {noseTurned}{noseFront} ifelse slide 0 blit
  }
 >> put
 end

@@ -9,17 +9,17 @@
   "era": "1980s",
   "preview": "preview.png",
   "provenance": "PSAvatar original",
-  "dependencies": ["core", "expressions", "features/face", "styles/pastoral", "styles/print"],
-  "preferred": "pastoral",
-  "styles": ["pastoral", "print"],
+  "dependencies": ["core", "expressions", "features/face", "styles/gouache"],
+  "preferred": "gouache",
+  "styles": ["gouache"],
   "views": [0, 1],
   "bounds": [-160, -160, 160, 160],
   "anchors": {
-    "leftEye": [-26.0, 1.0],
-    "rightEye": [26.0, 1.0],
-    "neck": [0.0, -72.0],
-    "prop": [3.0, -109.0],
-    "gaze": [0.0, 1.0]
+    "leftEye": [-65.761154, 6.262512],
+    "rightEye": [-33.659142, 8.226013],
+    "neck": [-50.0, -33.799988],
+    "prop": [42.949997, -65.0],
+    "gaze": [-49.710152, 7.244263]
   },
   "controls": {
     "smile": [-1, 1],

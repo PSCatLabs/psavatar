@@ -1,157 +1,256 @@
 Avatar begin
-% Captain Isolde Vantage, thirty years under solar sail. Silver hair streams with
-% the photon wind. Sail panels recur in the brooch, the earrings and the sky.
+% Captain Isolde Vantage, thirty years under solar sail, seen from the deck below.
+% The photon wind comes off the star on her right and takes her hair and cape the
+% whole width of the stage. Sails recur in the brooch, the earring and the sky.
 actors /vantage <<
- /faceFrame {yaw 5 mul 0 translate}
- /prop [0 -140] /compatible << /spaceopera true >> /preferred /spaceopera
- /bg 16#1A0E3E /halo 16#7A2A6E /trim 16#F7B55A /sep 26 /eyeY 6 /mouthY -56
- /irisDeep {16#6A2A12 rgb} /irisMid {16#DF8726 rgb} /irisGlow {16#FFDC78 rgb}
- /browInk {16#2A1A3E rgb} /lidPaint {16#4F2A5E rgb}
- /lipDark {16#7E1F38 rgb} /lipPaint {16#B23A48 rgb} /lipGlow {16#EE8B78 rgb}
- /skin {16#9C5A3C rgb} /shade {16#6E3734 rgb} /glow {16#D08A5A rgb}
- /silver {16#F6EFFA rgb} /lilac {16#B9A6DE rgb} /iron {16#2A1D4E rgb} /sable {16#46347E rgb} /gleam {16#7C68C4 rgb}
- /teal {16#12787C rgb} /petrol {16#0B4654 rgb} /saffron {16#F4A93C rgb}
- /at {yaw mul add}
- /sailmark { % x y size: three filled sails on a mast
-  gsave 3 1 roll translate dup scale
-   gold 0 -10 M -2 2 -7 8 -12 9 C -11 0 -7 -8 0 -10 C F
-   0 -10 M 2 2 7 8 12 9 C 11 0 7 -8 0 -10 C F
-   16#FFF3C4 rgb 0 -10 M 4 0 4 8 0 14 C -4 8 -4 0 0 -10 C F
-   16#C8762A rgb 0 -10 M 0 12 L .9 S
-  grestore
+ % She stands right of centre with her chin up. The neck pivot stays at (0,-72).
+ /bodyFrame {/filmCTM matrix currentmatrix def 50 breath 1.6 mul lift 5 mul add 8 add translate}
+ /headScale .93
+ /headFrame {
+  0 -72 translate tilt 9 mul 11 add yaw 8 mul sub rotate headScale dup jaw elastic mul 1 add mul scale 12 124 translate
  }
- /stage {
-  << /ShadingType 3 /ColorSpace /DeviceRGB /Coords [-84 24 0 -84 24 350] /Extend [true true]
-   /Function << /FunctionType 3 /Domain [0 1] /Bounds [.2 .45 .72] /Encode [0 1 0 1 0 1 0 1] /Functions [
-     << /FunctionType 2 /Domain [0 1] /C0 [1 .86 .62] /C1 [.98 .58 .50] /N 1 >>
-     << /FunctionType 2 /Domain [0 1] /C0 [.98 .58 .50] /C1 [.70 .22 .48] /N 1 >>
-     << /FunctionType 2 /Domain [0 1] /C0 [.70 .22 .48] /C1 [.24 .11 .42] /N 1 >>
-     << /FunctionType 2 /Domain [0 1] /C0 [.24 .11 .42] /C1 [.05 .05 .21] /N 1 >>
-   ] >> >> shfill
-  % Wind-torn dust lanes drift against the glow
-  gsave .3 setalpha
-   16#2C0F4E rgb -400 190 M -300 120 -250 150 -190 128 C -130 104 -90 142 -20 134 C 60 126 110 158 190 140 C 260 126 330 150 400 130 C 400 210 L -400 210 L F
-   -400 176 M -330 150 -260 172 -200 150 C -140 130 -100 158 -30 150 C 70 140 130 172 220 156 C 300 146 340 166 400 150 C 400 210 L -400 210 L F
-   16#FFE6B0 rgb -300 44 M -250 66 -220 40 -170 60 C -140 72 -120 60 -96 72 C -130 40 -170 46 -200 30 C -240 14 -270 40 -300 44 C F
-   -240 -26 M -200 -8 -180 -32 -130 -14 C -160 -40 -190 -34 -240 -26 C F
-   16#2FD0C8 rgb 100 -60 M 150 -30 180 -64 230 -44 C 270 -30 290 -52 330 -36 C 290 -84 240 -62 210 -78 C 170 -94 140 -60 100 -60 C F
-  grestore
+ /faceFrame {}
+ /eyeX {0 lt {yaw 10 mul -9 add}{yaw 4 mul 28 add} ifelse}
+ /shift {yaw 9 mul 2 sub} /mouthX {yaw 5.4 mul 17 add}
+ /farEye {.64 yaw .2 mul sub}
+ /prop [14 -98] /compatible << /spaceopera true >> /preferred /spaceopera
+ /bg 16#0B1238 /halo 16#7A2A6E /trim 16#F7B55A /sep 18 /eyeY 0 /mouthY -47
+ /irisDeep {16#5A2410 rgb} /irisMid {16#DD8E2E rgb} /irisGlow {16#FFDC78 rgb}
+ /browInk {16#21122E rgb} /lidPaint {16#5B2C48 rgb}
+ /lipDark {16#6E1D2E rgb} /lipPaint {16#A53C41 rgb} /lipGlow {16#E58F74 rgb}
+ /skin {16#AD6A48 rgb} /shade {16#6F3838 rgb} /rim {16#FFCB8C rgb}
+ /violet {16#594A8C rgb} /dusk {16#2C1E5A rgb} /lilac {16#9C90CC rgb}
+ /silver {16#EAE3F0 rgb} /ash {16#9A8CC6 rgb} /frost {16#FFFFFF rgb}
+ /teal {16#2B6C78 rgb} /petrol {16#123C52 rgb}
+ /saffron {16#D99E45 rgb} /rust {16#935031 rgb}
+ /wine {16#96303C rgb} /claret {16#561534 rgb}
+ /star4 {gsave 3 1 roll translate dup scale 0 1 M .07 .07 L 1 0 L .07 -.07 L 0 -1 L -.07 -.07 L -1 0 L -.07 .07 L F grestore}
+ % One gradient paints both the giant and the air stacked on its limb
+ /sky << /ShadingType 3 /ColorSpace /DeviceRGB /Coords [230 -330 0 230 -330 800] /Extend [true true]
+  /Function << /FunctionType 3 /Domain [0 1] /Bounds [0.22 0.33 0.385 0.408 0.4145 0.435 0.48 0.56 0.68 0.83] /Encode [0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 ] /Functions [
+   << /FunctionType 2 /Domain [0 1] /C0 [0.01 0.02 0.1] /C1 [0.02 0.06 0.22] /N 1 >>
+   << /FunctionType 2 /Domain [0 1] /C0 [0.02 0.06 0.22] /C1 [0.04 0.2 0.42] /N 1 >>
+   << /FunctionType 2 /Domain [0 1] /C0 [0.04 0.2 0.42] /C1 [0.16 0.5 0.66] /N 1 >>
+   << /FunctionType 2 /Domain [0 1] /C0 [0.16 0.5 0.66] /C1 [0.62 0.88 0.9] /N 1 >>
+   << /FunctionType 2 /Domain [0 1] /C0 [0.62 0.88 0.9] /C1 [1 0.99 0.9] /N 1 >>
+   << /FunctionType 2 /Domain [0 1] /C0 [1 0.99 0.9] /C1 [0.72 0.9 0.9] /N 1 >>
+   << /FunctionType 2 /Domain [0 1] /C0 [0.72 0.9 0.9] /C1 [0.24 0.56 0.74] /N 1 >>
+   << /FunctionType 2 /Domain [0 1] /C0 [0.24 0.56 0.74] /C1 [0.1 0.28 0.58] /N 1 >>
+   << /FunctionType 2 /Domain [0 1] /C0 [0.1 0.28 0.58] /C1 [0.055 0.13 0.38] /N 1 >>
+   << /FunctionType 2 /Domain [0 1] /C0 [0.055 0.13 0.38] /C1 [0.025 0.05 0.2] /N 1 >>
+   << /FunctionType 2 /Domain [0 1] /C0 [0.025 0.05 0.2] /C1 [0.01 0.01 0.07] /N 1 >>
+  ] >> >>
+ /still {
+  % Sky: bands of air stacked on the limb of a giant that fills the lower right
+  sky shfill
+  % Gas and dust, sprayed loose
+  16#8A4A8E rgb -210 92 150 44 12 .55 31 mist 16#D9707C rgb -236 96 96 24 16 .6 47 mist
+  16#2C8FA4 rgb -120 30 130 40 14 .34 53 mist 16#F2B68A rgb -250 104 46 12 18 .55 61 mist
+  16#3E5CC0 rgb 60 120 150 34 -8 .4 71 mist 16#05081E rgb -190 70 110 11 17 .8 83 mist
+  16#05081E rgb 250 160 110 40 -20 .7 89 mist
+  % Stars: spatter flicked off a brush, thickest along the river of dust
+  .5 setalpha 16#CFE0FF rgb -190 100 230 40 14 420 .22 5 spatter 16#FFE9C8 rgb -230 96 130 26 14 260 .26 9 spatter 1 setalpha
   16#FFF6E4 rgb
-  0 1 74 {/n exch def
-   n .61803 mul dup floor sub 580 mul 290 sub n .75488 mul n .07 mul add dup floor sub 340 mul 160 sub
-   n 7 mod .2 mul .5 add disk
+  0 1 220 {/n exch def
+   /sx n .61803 mul dup floor sub 580 mul 290 sub def /sy n .75488 mul n .07 mul add dup floor sub def
+   sx n 3 mod 0 eq {sy 232 mul 66 sub}{sy .5 sub dup abs mul 190 mul 96 add sx .06 mul sub} ifelse
+   2 copy 330 add dup mul exch 230 sub dup mul add 114000 lt {pop pop 500 0} if
+   n 17 mod 0 eq {1.1}{n 5 mod .09 mul .24 add} ifelse disk
   } for
-  % A ringed giant fills the lower left, lit from her star
-  16#2B1450 rgb -232 -150 92 disk
-  gsave newpath -232 -150 92 0 360 arc clip newpath
-   16#8E2F6B rgb -214 -136 86 disk 16#E5694E rgb -196 -120 72 disk 16#FFC07A rgb -180 -104 48 disk grestore
-  % The Long Patience, all sails set
-  gsave 214 6 translate 8 rotate
-   ink 0 -118 M 0 150 L 2.4 S
-   .8 setalpha
-   16#FFE2A0 rgb 4 142 M 66 110 84 52 70 14 C 44 26 22 26 4 18 C F
-   16#F58E5A rgb 4 142 M 44 104 56 56 46 21 C 32 25 16 23 4 18 C F
-   16#FFD07E rgb -4 142 M -46 112 -58 56 -50 18 C -32 26 -16 24 -4 18 C F
-   16#D65A6A rgb 4 6 M 52 -10 60 -58 48 -92 C 30 -82 14 -80 4 -84 C F
-   16#FFB368 rgb -4 6 M -40 -12 -46 -56 -38 -90 C -24 -82 -12 -80 -4 -84 C F
-   1 setalpha
-   16#FFF3D0 rgb 4 142 M 66 110 84 52 70 14 C 1.4 S 4 6 M 52 -10 60 -58 48 -92 C 1.4 S
-   -4 142 M -46 112 -58 56 -50 18 C 1.2 S
-   0 146 M 72 16 L .7 S 0 146 M -52 20 L .7 S 0 146 M 49 -90 L .5 S
-   ink -34 -108 M 40 -108 L 30 -124 L -22 -124 L F
-   gold -14 -116 1.6 disk -4 -116 1.6 disk 6 -116 1.6 disk 16 -116 1.6 disk
+  -196 132 9 star4 -92 146 5 star4 -262 40 6 star4 120 138 6 star4 252 128 8 star4 -150 60 4 star4
+  % Weather on the giant, dragged along its curve
+  gsave newpath 230 -330 329 0 360 arc clip newpath
+   16#A8E4E6 rgb 210 -22 90 5 2 .5 101 mist 120 -48 80 5 14 .4 103 mist 240 -52 90 6 -2 .3 107 mist 16#5FB4C8 rgb 180 -84 120 9 6 .3 109 mist
+   16#061030 rgb 200 -36 100 4 4 .5 113 mist 150 -68 90 5 12 .45 127 mist
   grestore
-  108 104 34 lensStar
-  16#FFD9A0 rgb gsave .22 setalpha 144 142 7 disk 156 156 4 disk 82 74 12 disk grestore
+  % Dawn burning over the limb, feathered and lopsided
+  16#FFB27A rgb 152 2 104 26 -4 .5 131 mist 16#FFD9A0 rgb 168 4 70 15 -5 .6 137 mist 16#FF9C78 rgb 122 -4 50 30 10 .3 139 mist
+  16#FFF6DC rgb 150 -3 34 13 -3 .9 149 mist
+  .55 setalpha 16#FFEBC0 rgb 152 2 80 30 -4 260 .34 151 spatter 1 setalpha
+  % The Long Patience, all sails set, hull down against the dawn
+  gsave 226 52 translate 12 rotate .56 dup scale
+   16#BFE6F2 rgb -10 0 -60 -4 -120 -10 -200 -26 2.4 pen
+   16#F8E8C0 rgb -6 2 M -34 30 -34 64 -14 92 C 4 64 22 30 40 3 C F
+   16#C9A67C rgb -6 2 M -22 30 -22 64 -14 92 C -6 62 0 30 14 3 C F
+   16#F8E8C0 rgb -30 1 M -52 14 -64 34 -58 56 C -40 42 -24 22 -14 2 C F
+   16#6F9DBD rgb -6 -1 M -26 -18 -30 -40 -20 -58 C 0 -40 16 -20 32 -1 C F
+   16#0A1A3C rgb 54 0 10 5 -10 4 -40 0 6 pen 16#FFFFFF rgb 50 1 20 4 0 4 -30 1.4 1.2 pen
+  grestore
+  150 -4 40 lensStar
+  % Tooth of the board under the airbrush
+  .13 setalpha 16#FFF0D0 rgb -290 -162 580 324 2800 .4 157 grit 16#02030F rgb -290 -162 580 324 2800 .46 163 grit 1 setalpha
+ }
+ /stage {board}
+ % Well inside the solid parts of cape, coat, collar and head in every pose
+ /hides {
+  bodyFrame -330 -176 M -320 -164 L -250 -134 L -204 -120 L -180 -78 L -138 -52 L -96 -66 L -82 -66 L -64 -10 L -34 -56 L
+  0 -86 L 24 -104 L 60 -106 L 82 -126 L 98 -176 L closepath
+  headFrame 36 5 M 42 48 L 26 86 L -20 96 L -60 82 L -100 72 L -134 45 L -114 10 L -104 -18 L -84 -36 L -40 -34 L -4 -64 L
+  15 -80 L 23 -70 L 32 -44 L 37 -12 L closepath
+ }
+ % Hair hangs in the wind, so its tips lag behind the head
+ /drift2 {breath 5 mul lift 4 mul sub tilt 18 mul add}
+ /drift3 {breath -7 mul lift 9 mul sub tilt 52 mul add}
+ /trail { % x2 y2 x3 y3 halfwidth root: long locks lag further than short ones
+  /root exch def /lw exch def /far 2 index abs 300 div def
+  drift3 far mul add 4 2 roll drift2 far mul add 4 2 roll lw root
+ }
+ /violetLock {trail {violet}{dusk}{lilac}{rim} lock}
+ /innerLock {trail {violet}{dusk}{lilac}{} lock}
+ /mane {
+  dusk 0 80 M -60 90 -120 74 -150 44 C -130 30 -120 6 -112 -20 C -90 -44 -60 -50 -20 -40 C F
+  /gleam [.3 .46 .3 .22 .03] def -24 -24 -70 -16 -110 -130 -200 -122 11 1 violetLock
+  /gleam [.5 .74 .5 .2 -.03] def -20 -6 -120 14 -120 -120 -276 -86 17 1 violetLock
+  /gleam [] def 0 78 -100 154 -230 70 -318 146 18 1 violetLock
+  /gleam [.34 .46 .45 .36 .03] def -20 24 -150 74 -170 -60 -330 6 19 1 violetLock
+  /gleam [.6 .72 .4 .3 -.03] def -10 62 -160 130 -196 -10 -384 82 25 1 violetLock
+  /gleam [.34 .66 .5 .26 0] def -90 34 -160 20 -200 66 -262 26 7 .1 violetLock
+  -96 -50 -150 -84 -190 -30 -256 -40 6 .1 violetLock
+  lilac -60 92 -150 150 -220 90 -300 158 1.3 pen
+  dusk -80 -10 -160 -80 -230 -10 -330 -58 1.6 pen -60 -40 -120 -90 -200 -60 -290 -118 1.4 pen
+ }
+ /cape {
+  -52 -88 M -84 -66 -140 -60 -168 -96 C -210 -146 -262 -74 -350 -104 drift2 2 mul sub C
+  -330 -130 -330 -170 -350 -210 C -60 -210 L -70 -160 -60 -120 -52 -88 C
+ }
+ /coat {
+  -72 -210 M -72 -88 L -40 -78 L 20 -98 L 44 -96 74 -102 88 -122 C 100 -140 104 -170 106 -210 C
  }
  /torso {
-  % Collar, open like a raised sail
-  saffron -84 -40 M -96 -70 -84 -104 -52 -122 C 52 -122 L 84 -104 96 -70 84 -40 C
-   66 -58 48 -84 30 -98 C -30 -98 L -48 -84 -66 -58 -84 -40 C paint
-  16#C5702A rgb {20 -92 M 48 -82 70 -58 82 -46 C 82 -72 70 -96 46 -116 C 20 -116 L F} both
-  shade -24 -50 M -26 -84 -28 -106 -34 -124 C 34 -124 L 28 -106 26 -84 24 -50 C F
-  skin 24 -76 M 26 -96 28 -108 34 -124 C -8 -124 L 6 -108 14 -94 24 -76 C F
-  teal /coat {-150 -206 M -148 -140 -122 -112 -66 -100 C -30 -112 -12 -132 0 -158 C 12 -132 30 -112 66 -100 C 122 -112 148 -140 150 -206 C closepath} def
-  coat paint
-  gsave newpath coat clip newpath
-   petrol -160 -204 M -150 -120 L -100 -96 L -118 -130 -104 -160 -92 -204 C F
-   0 -158 M 14 -130 30 -112 60 -100 C 52 -130 36 -160 30 -206 C 0 -206 L F
-   16#1FA39A rgb 74 -100 M 110 -112 130 -128 138 -160 C 116 -136 98 -124 66 -118 C F
+  /deck matrix currentmatrix def
+  gsave headFrame mane grestore
+  % Inside of the collar, behind the neck
+  {-60 0 M -26 -30 34 -38 60 -10 C 62 -60 40 -90 26 -100 C -30 -100 L} {rust} {} 0 0 {} cel
+  % Neck, a long column turned against the light
+  /nk tilt -9 mul def
+  {-24 nk add 22 M -26 -16 -24 -50 -34 -76 C 14 -112 L 24 -86 L 14 -60 14 nk .5 mul add -40 17 nk add -8 C}
+  {skin} {
+   shade -40 30 M 30 nk add 6 L 18 nk add -14 L 2 nk .6 mul add -28 -2 -56 14 -92 C 10 -120 L -50 -100 L F
+   ink -10 -26 -4 -50 4 -66 12 -84 1.4 pen -18 -24 -16 -40 -11 -54 -4 -68 .9 pen
+  } 1.8 0 {rim} cel
+  {coat} {teal} {
+   petrol -80 -70 M 6 -90 L -6 -120 -2 -160 10 -214 C -90 -214 L F
+   ink 18 -100 26 -130 30 -170 28 -214 1.8 pen
+   saffron 26 -98 36 -130 40 -170 38 -214 2.4 pen
+   saffron 44 -128 3 disk 48 -154 3 disk rust 43.4 -128.8 1.6 disk 47.4 -154.8 1.6 disk
+  } 2.2 1.6 {rim} cel
+  % The cape turns over in the wind and shows its lining
+  {-150 -100 M -210 -100 -250 -34 -350 -64 drift2 2 mul sub C -350 -130 L -280 -110 -220 -120 -150 -100 C}
+  {rust} {saffron -180 -100 -230 -70 -270 -66 -340 -84 8 pen} 0 1.4 {rim} cel
+  {cape} {wine} {
+   claret -70 -96 -150 -104 -220 -178 -352 -138 22 pen
+   -70 -100 -130 -130 -190 -220 -330 -190 26 pen
+   -64 -100 -90 -130 -130 -180 -170 -230 24 pen
+   -56 -92 M -76 -130 -86 -170 -84 -214 C -56 -214 L F
+   16#BE4C42 rgb -90 -96 -170 -96 -240 -150 -350 -118 6 pen
+   -80 -110 -130 -140 -200 -194 -330 -164 6 pen -70 -110 -92 -140 -110 -170 -128 -214 6 pen
+   ink -70 -92 -150 -92 -230 -160 -340 -128 1.4 pen -70 -100 -130 -122 -190 -206 -330 -176 1.4 pen
+   -64 -100 -90 -124 -120 -170 -156 -220 1.4 pen
+  } -.6 1.5 {rim} cel
+  % Shoulder guard, two lapped plates
+  {-68 -90 M -96 -24 -178 -26 -214 -118 C -196 -142 -140 -150 -108 -136 C -90 -126 -76 -106 -68 -90 C}
+  {16#E9DFD2 rgb} {
+   16#7D7599 rgb -66 -90 M -98 -50 -164 -52 -216 -120 C -190 -152 L -60 -152 L F
+   saffron -70 -98 -88 -128 -140 -142 -212 -118 9 pen
+   ink -78 -98 -92 -122 -142 -134 -204 -114 1.1 pen -150 -72 -164 -80 -174 -90 -186 -108 1 pen -138 -70 -150 -78 -160 -88 -170 -104 1 pen -128 -72 -138 -78 -146 -86 -154 -98 .9 pen
+  } .6 2 {frost} cel
+  {-58 -80 M -82 -46 -122 -48 -146 -88 C -122 -104 -88 -108 -68 -96 C -62 -92 -60 -86 -58 -80 C}
+  {saffron} {
+   rust -58 -80 M -82 -60 -120 -64 -148 -90 C -120 -114 L -56 -110 L F
+   ink -64 -84 -88 -70 -112 -72 -138 -88 1 pen
+  } .6 1.6 {16#FFE9A8 rgb} cel
+  % Near collar panel, the nearest and largest form
+  {-62 8 M -52 -34 -18 -70 22 -92 C 14 -108 4 -114 -8 -116 C -38 -110 -70 -94 -88 -74 C -84 -42 -76 -14 -62 8 C}
+  {saffron} {
+   rust -66 6 M -64 -36 -40 -76 -4 -120 C -40 -130 L -100 -80 L F
+   ink -63 4 -57 -36 -32 -74 2 -103 1 pen
+  } 1.4 1.4 {16#FFE9A8 rgb} cel
+  {60 -9 M 56 -48 42 -76 22 -92 C 32 -110 L 56 -98 70 -90 78 -84 C 80 -54 72 -26 60 -9 C}
+  {saffron} {rust 59 -14 M 52 -50 40 -76 22 -92 C 32 -110 L 50 -84 58 -52 60 -10 C F} 1.6 1 {16#FFE9A8 rgb} cel
+  gsave 15 -102 translate 1.1 dup scale
+   {0 -14 M 14 -4 12 8 0 17 C -12 8 -14 -4 0 -14 C}{16#F3E2B4 rgb}{rust 0 -14 M -14 -4 -12 8 0 17 C -5 6 -5 -4 0 -14 C F} 1 1 {frost} cel
+   ink 0 -12 0 -4 0 6 0 15 1 pen
   grestore
-  % Turned lapels carry the collar down
-  {saffron 84 -40 M 100 -72 98 -108 72 -136 C 50 -124 32 -140 6 -172 C 0 -160 L 16 -128 34 -112 54 -102 C 70 -88 80 -66 84 -40 C paint
-   gold 86 -138 M 104 -150 112 -170 114 -206 C 2.6 S
-   gold 120 -122 7 disk ink 120 -122 7 0 360 newpath arc 1.6 S 16#FFF3C4 rgb 118 -120 2.2 disk} both
-  16#EFE6F6 rgb -26 -118 M -10 -110 10 -110 26 -118 C 14 -134 6 -148 0 -162 C -6 -148 -14 -134 -26 -118 C paint
-  0 -138 1.35 sailmark
  }
  /face {
-  -57 44 M -60 18 -60 2 -56 3 at -14 C -52 5 at -34 -44 7 at -52 -34 10 at -66 C -26 14 at -78 -16 18 at -89 -8 20 at -90 C
-  8 20 at -90 L 18 20 at -89 28 16 at -78 36 11 at -66 C 46 6 at -52 54 4 at -34 58 3 at -14 C 61 2 60 18 57 44 C
-  50 104 -50 104 -57 44 C closepath
+  -39 30 M -43 8 -41 -10 -37 -24 C -31 -42 -10 -60 5 cq add -75 cd sub C
+  10 cq add -80 cd sub 14 cq add -85 cd sub 18 cq add -86 cd sub C 22 cq add -87 cd sub 25 cq add -82 cd sub 26 cq add -73 cd sub C
+  28 cq add -58 cd .6 mul sub 32 cq .5 mul add -50 35 -38 C
+  37 -28 41 -20 41 -10 C 41 -2 38.6 yaw 2 mul sub 3 39 yaw 2.4 mul sub 9 C 40 15 42 20 41 30 C
+  40 56 20 70 -4 70 C -26 68 -38 50 -39 30 C
  }
- /mane {
-  60 14 M 88 48 90 94 54 114 C 26 131 -20 130 -50 115 C -82 100 -114 104 -148 132 C
-  -140 104 -120 86 -92 80 C -114 76 -136 76 -157 92 C -150 62 -124 50 -98 50 C
-  -120 42 -140 34 -158 44 C -144 14 -118 8 -94 16 C -112 4 -130 -12 -152 -10 C -134 -36 -106 -34 -86 -16 C
-  -92 -34 -102 -50 -122 -56 C -100 -76 -70 -62 -62 -32 C -56 -10 -50 0 -46 10 C closepath
- }
- /crest { % swept off a widow's peak
-  56 12 M 78 36 82 86 50 106 C 22 122 -18 121 -48 107 C -78 94 -106 96 -132 114 C
-  -122 94 -104 80 -82 74 C -100 68 -122 66 -140 78 C -132 54 -108 44 -84 46 C
-  -100 38 -118 26 -136 30 C -122 8 -98 6 -78 16 C -88 4 -98 -8 -114 -10 C -100 -26 -78 -22 -66 2 C
-  -60 10 -56 14 -52 14 C -56 32 -46 50 -24 58 C -8 62 4 56 12 44 C 24 58 46 46 56 12 C closepath
+ /cap {
+  43 24 M 52 46 49 78 28 93 C 6 107 -30 106 -60 88 C -84 70 -92 20 -66 -12 C -60 -16 -52 -10 -46 -4 C
+  -41 4 -36 6 -31 2 C -30 24 -18 40 -2 47 C 6 51 13 51 18 45 C 24 52 36 44 43 24 C
  }
  /head {
-  gsave yaw -4 mul 0 translate iron mane paint
-   sable -40 112 -100 98 -142 125 3 sliver -80 78 -124 66 -152 85 3 sliver -80 44 -128 28 -152 38 3 sliver
-   -76 10 -118 -20 -146 -13 3 sliver -66 -20 -88 -58 -115 -57 3.4 sliver
+  /cd jaw 11 mul def /cq yaw 4 mul 1 sub def
+  % Ear and sail earring, half under the hair
+  gsave -42 -32 translate tilt -9 mul gx 4 mul sub 14 sub breath 3 mul add rotate
+   {0 0 M 9 -10 10 -24 4 -38 C -4 -32 -10 -28 -15 -28 C -14 -16 -8 -6 0 0 C}{saffron}{rust 0 0 M -14 -10 -14 -28 -15 -30 C -4 -32 L -6 -20 L F} 1.2 0 {frost} cel
   grestore
-  % Ear and sail earring on the windward side
-  gsave yaw 7 mul 0 translate
-   skin -54 14 M -68 20 -70 -4 -60 -14 C -56 -14 L paint shade -58 8 M -64 8 -64 -4 -59 -8 C 1.8 S
-  grestore
-  gsave faceFrame
-   skin face paint
-   gsave face clip newpath
-    % One hard shadow, then sprayed light on the lit planes
-    shade -70 60 M -48 40 -50 20 -50 2 C -44 -14 -36 3 at -24 -36 5 at -40 C -32 7 at -58 -20 12 at -74 -4 20 at -94 C -80 -94 L F
-    shade -56 66 M -34 38 4 34 14 32 C 30 40 50 30 62 8 C 70 80 L F
-    glow 36 6 at -22 20 15 .5 spray 6 14 at 42 18 12 .35 spray 8 20 at -80 11 6 .4 spray
-    % Weather: hollow cheek, laugh line, tired and unrepentant eyes
-    shade 57 3 at -22 50 5 at -40 34 14 at -52 1.7 sliver
-    -11 16 at -34 -22 14 at -42 -24 15 at -56 1.1 sliver 13 22 at -34 25 17 at -42 26 16 at -56 1 sliver
-    {gsave side yaw mul 6 mul 30 add -4 translate -14 -8 0 -13 12 -8 .8 sliver grestore} both
+  {-34 -4 M -42 6 -52 -2 -48 -16 C -46 -26 -42 -34 -34 -30 C}{shade}{ink -48 -10 -46 -20 -44 -22 -42 -28 1 pen} 0 0 {} cel
+  % From below, the underside of the jaw shows as its own plane
+  16#4E232C rgb -36 -24 M -28 -44 -6 -62 20 cq add -86 jaw 11 mul sub C 16 -100 jaw 7 mul sub -10 -98 -34 -72 C F
+  {face}{skin}{
+   % One hard shadow falls from the fringe down the near side of the face
+   /sq yaw 7 mul def
+   shade -60 84 M 60 84 L 44 32 L 36 42 26 43 18 38 C 8 42 -8 38 -18 25 C -27 12 -29 sq add -2 -28 sq add -12 C
+    -26 sq add -28 -14 sq add -42 2 cq add -58 jaw 8 mul sub C 8 cq add -66 10 -72 14 -96 C -60 -96 L F
+   % Nose: a thin plane turned from the light, and the shadow under the tip
+   gsave shift 0 translate
+    shade 15.6 11 M 17 2 22 -12 29 -25 C 24 -18 18.6 -8 15.6 11 C F
+    15 -29 M 20 -31 26 -31 30 -28 C 28 -33 24 -36 20 -37 C 18 -35 16 -32 15 -29 C F
    grestore
-   % Nose, long and aquiline
-   shade 3 9 at 12 M 5 19 at -6 L 10 25 at -25 L 7 26 at -33 L -8 18 at -34 L -2 20 at -28 L F
-   glow -2 16 at 6 0 21 at -14 1 24 at -25 1.5 sliver
-   ink -8 17 at -30 -6 19 at -36 0 22 at -35 .9 sliver 3 24 at -35 9 25 at -34 10 25 at -29 .8 sliver
+   % Thirty years of weather
+   ink gsave -1 eyeX 7 add 0 translate -12 -11.6 -7 -14.6 -2 -15 5 -12.6 .9 pen grestore
+   smile .3 gt {/k smile .3 sub def mouthX 7 sub -34 mouthX 14 sub -38 mouthX 18 sub -42 mouthX 18 sub -48 k 1.6 mul pen
+    gsave -1 eyeX 7 add 0 translate -15 -10 -8 -13.4 0 -13 7 -9 k 2 mul pen grestore} if
+   smile -.3 lt {mouthX 7 sub -34 mouthX 13 sub -38 mouthX 16 sub -44 mouthX 17 sub -50 smile neg pen} if
+   brow -.3 lt {gsave shift 0 translate 15 18 16.6 14 16.4 11 14.6 8 brow -2 mul pen 20 18 19.4 15 19.6 12 21 9 brow -1.8 mul pen grestore} if
+   brow .7 gt {4 27 12 29 22 29 30 26 .9 pen} if
+  } 2 .4 {rim} cel
+  % The nib leans hardest along the shadowed jaw and is gone before the lit cheek
+  ink -38 -20 -32 -42 -11 -60 6 cq add -76 cd sub 3.4 pen -8 -63 cd .7 mul sub 6 cq add -76 cd sub 11 cq add -84 cd sub 22 cq add -86.4 cd sub 2.2 pen
+  gsave shift 0 translate
+   ink 23.6 2 26 -8 29 -18 32.4 -27 1.1 pen 32.6 -26 31 -31 27 -31 23 -32.4 1.3 pen
+   14.6 -27 13 -30 15 -32.6 18 -31.6 1 pen
   grestore
   pair
-  gsave faceFrame
-   lips
-   shade -7 20 at -73 jaw 8 mul sub 0 20 at -76 jaw 8 mul sub 7 20 at -73 jaw 8 mul sub 1 sliver
-  grestore
-  sable crest paint
-  gsave newpath crest clip newpath
-   iron 58 10 M 74 44 70 72 48 80 C 20 88 4 72 11 46 C 0 58 -10 62 -24 60 C -46 52 -56 34 -52 12 C -60 8 L
-    -86 40 -50 76 -10 84 C 30 94 70 90 84 50 C F
-   iron -58 86 -96 84 -130 111 3 sliver -62 60 -104 56 -136 74 3 sliver -58 30 -96 18 -130 28 3 sliver
-   % A swath of silver rides the wind
-   silver 12 44 M 24 58 30 66 32 78 C 34 98 6 104 -20 98 C -58 88 -98 90 -136 116 C -112 100 -86 100 -52 108 C
-    -6 122 48 116 52 88 C 54 70 34 58 12 44 C F
-   lilac 12 44 M 28 58 38 70 38 84 C 36 102 10 108 -16 102 C -50 94 -84 92 -110 102 C -84 96 -56 98 -30 106 C 10 114 46 106 46 84 C 44 70 30 56 12 44 C F
-   % Sprayed gleam following the curl
-   gleam 60 26 M 76 56 70 84 58 94 C 66 74 66 52 60 26 C F
-   -30 74 -66 72 -96 52 2 sliver -36 86 -76 82 -108 84 2 sliver -50 48 -78 32 -108 34 1.8 sliver -54 24 -78 2 -100 -10 1.8 sliver
-   8 52 -4 74 -34 72 1.6 sliver
-  grestore
-  gsave yaw 7 mul -63 add -16 translate gx 5 mul 6 add neg rotate
-   gold 0 0 2.6 disk 0 0 M 0 -8 L 1.4 S
-   saffron 0 -8 M 8 -20 9 -32 6 -44 C -2 -38 -8 -34 -14 -34 C -12 -24 -8 -14 0 -8 C paint
-   16#FFF3C4 rgb 0 -12 M 5 -22 6 -30 4 -39 C 0 -36 L 1 -28 1 -20 0 -12 C F
-  grestore
+  lips
+  % The crown is traced in its own shadow colour, so it melts into the mane
+  << /ink {dusk} >> begin
+  {cap}{violet}{
+   dusk 46 20 M 48 40 42 56 32 60 C 22 62 18 54 18 45 C 10 60 -10 60 -26 44 C -42 28 -48 10 -46 -10 C -110 -40 L
+   -140 40 L -90 66 L -70 72 -56 74 -44 72 C -10 82 24 78 44 52 C F
+   lilac 40 62 M 38 76 30 84 20 88 C 24 82 24 78 22 74 C 30 74 36 70 40 62 C F
+   ink 22 52 14 74 -12 84 -56 72 1.1 pen
+  } 1.4 1.4 {rim} cel end
+  dusk -34 60 -90 70 -130 24 -186 28 30 pen -34 22 -80 30 -120 -16 -176 -4 34 pen
+  -40 -8 -70 0 -96 -40 -140 -50 32 pen
+  /gleam [.14 .52 .5 .3 .04] def 4 92 -70 118 -140 56 -262 118 11 .1 innerLock
+  /gleam [] def -30 76 -96 92 -150 24 -250 92 13 .1 innerLock
+  /gleam [] def -20 48 -100 74 -140 -44 -244 8 18 .1 innerLock
+  /gleam [.4 .54 .5 .34 -.03] def -40 26 -92 14 -118 -40 -172 -30 9 .1 innerLock
+  /gleam [.16 .56 .4 .2 .03] def -46 2 -80 6 -96 -84 -164 -78 10 .1 innerLock
+  % Loose hair at the temples keeps the face from sitting in a cap
+  14 49 -14 50 -30 24 -40 -2 5 .1 innerLock
+  -34 16 -40 -6 -30 -26 -52 -46 4.4 .1 innerLock
+  20 48 44 54 52 26 41 2 4 .1 innerLock
+  % Ink gathers where locks leave the scalp
+  ink -30 30 -44 18 -48 2 -46 -10 3 pen 12 46 -8 50 -24 36 -36 16 2.2 pen 26 54 6 78 -30 78 -70 58 2 pen
+  -44 34 -70 36 -96 14 -118 -10 2.6 pen -50 4 -72 -4 -88 -30 -104 -54 2.4 pen -54 70 -86 70 -116 50 -140 30 2.4 pen
+  % Her silver shows as broken reflections along one bend of the crown
+  silver 18 47 M 17 62 8 76 -8 82 C -4 74 0 72 -2 66 C 6 64 12 58 18 47 C F
+  -12 85 M -34 96 -56 94 -78 80 C -62 84 -50 84 -44 81 C -34 86 -24 87 -12 85 C F
+  -92 78 M -110 78 -126 66 -148 60 C -132 60 -128 62 -124 60 C -112 66 -104 72 -92 78 C F
+  -166 57 -188 50 -206 60 -232 80 3.4 pen
+  ash -8 80 M -4 74 0 72 -2 66 C 6 64 12 58 18 47 C 14 64 6 72 -8 80 C F
+  % Two hairs the wind has got under
+  20 47 32 42 33 26 25 15 1 pen -36 0 -44 -20 -50 -30 -66 -40 1 pen
+  % Film stock lies over cel and board alike
+  transparent not {gsave filmCTM setmatrix film grestore} if
  }
 >> put
+styles /spaceopera get /prepare get /vantage exch exec
 end

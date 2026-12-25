@@ -1,87 +1,290 @@
 Avatar begin
-% Brush and ink on warm paper. Contours come from an oval nib, so a line swells
-% and thins as it turns. Loose strokes are filled shapes with split, dry ends.
-% A model may add /vista for its own scene in front of the mist.
+% Ink wash on absorbent paper. Every mark is a brushstroke with a load, a speed and a wetness, worked out
+% once while the package loads and kept as a small sheet of ink. A frame only lays those sheets down,
+% multiplied into the paper, so strokes darken where they cross.
+% A model bakes its strokes with /brushed, lays them with /lay, and may add /vista, a list of still sheets.
 styles /inkwash <<
  /elastic 0 /eyeRatio .6 /hatch false
- /ink {16#26211F rgb} /paper {16#F5EDDC rgb} /bone {16#FFFBF0 rgb}
- /halfInk {16#6E6861 rgb} /paleInk {16#B9B1A4 rgb} /cinnabar {16#C8391F rgb}
- /nib { % width -> strokes the current path with a slanted oval brush
-  gsave /girth exch def 38 rotate 1 .34 scale girth setlinewidth stroke grestore newpath
- }
- /paint {closepath gsave fill grestore ink 3.6 nib}
- /onCurve { % t -> loads px py, unit normal nx ny and half width hw of the current stroke
-  /t exch def /m 1 t sub def
-  /a0 m m mul m mul def /a1 m m mul t mul 3 mul def /a2 m t mul t mul 3 mul def /a3 t t mul t mul def
-  /px spine 0 get a0 mul spine 2 get a1 mul add spine 4 get a2 mul add spine 6 get a3 mul add def
-  /py spine 1 get a0 mul spine 3 get a1 mul add spine 5 get a2 mul add spine 7 get a3 mul add def
-  /b0 m m mul def /b1 m t mul 2 mul def /b2 t t mul def
-  /vx spine 2 get spine 0 get sub b0 mul spine 4 get spine 2 get sub b1 mul add spine 6 get spine 4 get sub b2 mul add def
-  /vy spine 3 get spine 1 get sub b0 mul spine 5 get spine 3 get sub b1 mul add spine 7 get spine 5 get sub b2 mul add def
-  /vl vx dup mul vy dup mul add sqrt .001 add def /nx vy vl div neg def /ny vx vl div def
-  /hw w0 m m mul mul w1 m t mul 2 mul mul add w2 t t mul mul add t 1290 mul sin .05 mul 1 add mul def
- }
- /edge {hw mul /reach exch def px nx reach mul add py ny reach mul add} % side -> x y
- /sweep { % [x0 y0 x1 y1 x2 y2 x3 y3] startWidth middleWidth endWidth dryness -> adds one stroke to the path
-  /dry exch def /w2 exch 2 div def /w1 exch def /w0 exch 2 div def /spine exch def
-  /body 1 dry .3 mul sub def
-  0 onCurve 1 edge M
-  1 1 18 {18 div body mul onCurve 1 edge L} for
-  18 -1 0 {18 div body mul onCurve -1 edge L} for closepath
-  dry 0 gt {
-   % The last of the ink parts into bristles
-   -3 1 3 {/hair exch def
-    /tipT body hair 2 add dup mul 5 mod 7 div .3 add dry mul .3 mul add def
-    body .08 sub onCurve px nx hw mul hair .3 mul .15 add mul add py ny hw mul hair .3 mul .15 add mul add M
-    body tipT add 2 div onCurve px nx hw mul hair .3 mul .13 add mul add py ny hw mul hair .3 mul .13 add mul add L
-    tipT onCurve px nx hw mul hair .3 mul mul add py ny hw mul hair .3 mul mul add L
-    body tipT add 2 div onCurve px nx hw mul hair .3 mul .13 sub mul add py ny hw mul hair .3 mul .13 sub mul add L
-    body .08 sub onCurve px nx hw mul hair .3 mul .15 sub mul add py ny hw mul hair .3 mul .15 sub mul add L closepath
+ /ink {16#211F22 rgb} /paper {16#F4ECDA rgb} /bone {16#F7F0E0 rgb}
+ /halfInk {16#6E6861 rgb} /paleInk {16#B9B1A4 rgb} /cinnabar {16#BF3A22 rgb}
+ /sootPot [.125 .12 .135] /cinnabarPot [.76 .19 .11]
+ /unit {dup 0 lt {pop 0.0} if dup 1 gt {pop 1.0} if} % number -> 0..1
+ % One pixel of ink. For each stroke: find the nearest point of its path, then ask how wet the edge is,
+ % which bristles still carry ink there, how the load leans across the brush and where it pooled.
+ /inkGrain { % i j -> 0..255, how much paper still shows
+  /gy exch def /gx0 exch def
+  /x gx0 .5 add grain div left add def /y gy .5 add grain div low add def
+  /shows 1.0 def
+  0 1 many 1 sub {
+   /k exch def
+   x lefts k get ge {x rights k get le {y lows k get ge {y highs k get le {
+   /o k 10 mul def /best 1e9 def /near 0 def /part 0.0 def
+   0 1 spans 1 sub {
+    /c exch def /z k spans mul c add 4 mul def
+    x boxes z get ge {x boxes z 1 add get le {y boxes z 2 add get ge {y boxes z 3 add get le {
+     c 4 mul 1 c 4 mul 3 add {
+      /q exch def /b k joints mul q add 6 mul def
+      /ex x spots b get sub def /ey y spots b 1 add get sub def
+      /tt ex spots b 2 add get mul ey spots b 3 add get mul add unit def
+      /fx ex spots b 4 add get tt mul sub def /fy ey spots b 5 add get tt mul sub def
+      /gap fx fx mul fy fy mul add def
+      gap best lt {/best gap def /near q def /part tt def} if
+     } for
+    } if} if} if} if
    } for
-  } if
- }
- /written { % {strokes} -> the same strokes as ready path data, for parts that never change
-  60 dict begin /M {/moveto cvx} def /L {/lineto cvx} def /closepath {/closepath cvx} def
-  mark exch exec ] cvx end
- }
- /stroke1 {newpath sweep fill} % same operands, painted at once
- /puddle { % path; colour is set -> a flat wash with a darker drying edge
-  closepath gsave fill grestore gsave .35 setalpha halfInk .9 S grestore newpath
- }
- /tint { % colourA colourB t -> selects the mixed colour
-  /mixT exch def /mixB exch def /mixA exch def
-  [65536 256 1] {/place exch def mixA place idiv 256 mod 1 mixT sub mul mixB place idiv 256 mod mixT mul add 255 div} forall setrgbcolor
- }
- /mist { % path; colour -> a far ridge dissolving downward into the paper
-  /shade exch def /ridge0 false upath def pathbbox /peak exch def pop /foot exch def pop newpath
-  0 1 5 {/step exch def
-   gsave 0 foot translate 1 1 step .1 mul sub scale 0 foot neg translate
-   shade 16#F5EDDC step 5 div sqrt tint /ridge0 load uappend fill grestore
+   best 1e8 lt {
+    /b k joints mul near add 6 mul def
+    /ex x spots b get sub def /ey y spots b 1 add get sub def
+    /dx spots b 4 add get def /dy spots b 5 add get def
+    /fx ex dx part mul sub def /fy ey dy part mul sub def
+    /j k joints 1 add mul near add def
+    /half girths j get dup girths j 1 add get exch sub part mul add def
+    /best fx fx mul fy fy mul add sqrt half sub def
+    best facts o 9 add get lt {
+    /tooth x .8 mul y .8 mul 2 .5 2.1 fbm2 def
+    /slow x .07 mul 31.7 add y .07 mul 3 .5 2 fbm2 def
+    /quick x .45 mul y .45 mul 9.2 add 2 .5 2 fbm2 def
+    /along near ex spots b 2 add get mul ey spots b 3 add get mul add add joints div def
+    /across dx ey mul dy ex mul sub dx dx mul dy dy mul add 1e-6 add sqrt div def
+    /tone facts o get def /fade facts o 1 add get def /lean facts o 2 add get def /bleed facts o 3 add get def
+    /dryA facts o 4 add get def /dryB facts o 5 add get def /pool facts o 6 add get def /rough facts o 7 add get def
+    /seed facts o 8 add get def /reach lengths k get def
+    % The wet start of a stroke creeps into the paper here and there. The drier end stays crisp
+    /span along unit def
+    /bleed bleed slow 2.6 mul 1 add dup .3 lt {pop .3} if dup 1.9 gt {pop 1.9} if mul 1 span span mul .7 mul sub mul def
+    /inside best neg slow rough mul 2 mul add quick rough mul add def
+    /cover inside bleed add bleed 2 mul div unit def
+    cover 0 gt {
+     /cover cover cover mul 3 2 cover mul sub mul def
+     /side across half .5 add div def
+     /dry dryA dryB dryA sub span span mul mul add side abs .1 mul add def
+     % Bristles part in a few uneven clusters. Between them the ink runs together into one mass
+     /hair along reach mul .013 mul seed add across .1 mul side reach .006 mul .6 add mul add seed 3.1 mul add
+       3 .5 2.2 fbm2 1.3 mul tooth .2 mul add .5 add def
+     /clump along reach mul .01 mul seed 1.7 mul add side 1.3 mul seed add gnoise2 .42 mul def
+     /held hair clump add dry sub .13 add 3.8 mul unit def
+     /cloud x .016 mul seed add y .016 mul 4 .45 2.2 fbm2 def
+     /rim inside .9 sub 1.3 div def
+     /wet tone 1 fade span mul sub mul 1 lean side mul add mul 1 cloud .55 mul add mul 1 tooth .22 mul add mul
+       1 pool 1 rim rim mul add div add mul cover mul held mul unit def
+     /shows shows 1 wet sub mul def
+    } if} if
+   } if
+   } if} if} if} if
   } for
-  % Hide the seam where every layer ends
-  paper -400 foot 1 sub 800 2.4 rectfill
+  shows 255 mul cvi
  }
- /sheet { % paper, its fibres and a slow darkening toward the edges
-  paper -400 -200 800 400 rectfill
-  16#EFE4CE rgb -400 -200 800 22 rectfill -400 178 800 22 rectfill
-  16#E9DEC8 rgb newpath
-  0 1 70 {/n exch def n 173 mul 797 mod 398 sub n 89 mul 353 mod 176 sub M
-   n 37 mul 13 mod 6 sub n 53 mul 7 mod 3 sub rlineto} for .7 S
+ % Mountains are one wet edge dissolving downward, with a few dragged creases in the rock.
+ /mistGrain { % i j -> 0..255
+  /gy exch def /gx0 exch def
+  /x gx0 .5 add grain div left add def /y gy .5 add grain div low add def
+  /tooth x .8 mul y .8 mul 2 .5 2.1 fbm2 def
+  /cloud x .022 mul seed add y .03 mul 4 .55 2 fbm2 def
+  /fall crests gx0 get y sub x .3 mul y .3 mul seed add 3 .55 2 fbm2 2.6 mul add def
+  /cover fall bleed add bleed 2 mul div unit def
+  /melt 1 fall 0 lt {0}{fall deep div} ifelse sub cloud .5 mul add unit def
+  /crease x .11 mul fall .035 mul add seed add y .035 mul x .03 mul sub 3 .6 2 fbm2 1.4 mul def
+  /cut crease .22 sub 3.2 mul unit melt mul def
+  /rim fall 1.6 sub 2.6 div def
+  /wet tone cover mul melt mul melt .35 mul .65 add mul 1 cloud 1.1 mul add mul 1 tooth .2 mul add mul
+    1 cut 1.1 mul add mul 1 .5 1 rim rim mul add div add mul
+    x left sub 34 div unit mul right x sub 34 div unit mul y low sub 26 div unit mul unit def
+  1 wet sub 255 mul cvi
  }
- /mountains {
-  newpath -400 -120 M -400 20 L -372 44 -350 40 -330 66 C -312 92 -300 96 -286 74 C -268 50 -252 62 -236 38 C
-   -214 10 -190 14 -168 -14 C -150 -36 -120 -60 -90 -120 C closepath 16#CFC7B8 mist
+ % Slow stains, tooth and a few long fibres
+ /paperGrain { % i j -> 0..255
+  /gy exch def /gx0 exch def
+  /x gx0 grain div left add def /y gy grain div low add def
+  /stain x .009 mul 4.4 add y .012 mul 4 .5 2 fbm2 def
+  /tooth x .9 mul y .9 mul 2 .5 2 fbm2 def
+  /strand x .05 mul y .33 mul x .11 mul add 7.7 add 3 .5 2 fbm2 abs def
+  /strand strand .012 lt {1 strand .012 div sub}{0.0} ifelse def
+  /edge x abs 330 div def /rise y abs 190 div def
+  .995 stain .07 mul add tooth .035 mul add strand .035 mul sub
+   edge edge mul edge mul .05 mul sub rise rise mul rise mul .06 mul sub unit 255 mul cvi
  }
- /stage {sheet model /vista known {vista}{mountains} ifelse}
+ /bend { % [x y w ...] t -> x y w on a smooth path through every point
+  12 dict begin /t exch def /pts exch def /last pts length 3 idiv 1 sub def
+  /f t last mul def /i f cvi dup last ge {pop last 1 sub} if def /f f i sub def
+  /at {/m exch def m 0 lt {/m 0 def} if m last gt {/m last def} if pts m 3 mul c add get} def
+  0 1 2 {/c exch def
+   /a i 1 sub at def /b i at def /d i 1 add at def /e i 2 add at def
+   b d a sub .5 mul f mul add a 2 mul b 5 mul sub d 4 mul add e sub .5 mul f f mul mul add
+   b 3 mul a sub d 3 mul sub e add .5 mul f f mul f mul mul add
+   c 2 eq {dup .1 lt {pop .1} if} if
+  } for end
+ }
+ /sheetOf { % pot kernel -> [x y w h samples copies pot], with left low right high grain in scope
+  /kernel exch def /pot exch def
+  /wide right left sub grain mul cvi def /tall high low sub grain mul cvi def
+  0 noiseseed
+  /raw wide tall /kernel load 1 kernelarray def
+  /data wide tall mul string def
+  0 1 data length 1 sub {dup raw exch get data 3 1 roll put} for
+  [left low wide grain div tall grain div
+   wide [ {inkImage wide 8 lt tall 8 lt or {exit} if counttomark 3 eq {exit} if halve} loop ] pot]
+ }
+ /tile 20
+ /inkImage { % -> [image ...], cut in patches so that bare paper costs nothing to lay down
+  /white tile string def 0 1 tile 1 sub {white exch 255 put} for
+  [0 tile tall 1 sub {/v exch def /high1 tall v sub dup tile gt {pop tile} if def
+    0 tile wide 1 sub {/u exch def /wide1 wide u sub dup tile gt {pop tile} if def
+     /patch wide1 high1 mul string def /bare true def
+     0 1 high1 1 sub {/n exch def
+      data v n add wide mul u add wide1 getinterval dup white 0 wide1 getinterval ne {/bare false def} if
+      patch n wide1 mul 3 -1 roll putinterval} for
+     bare not {
+      << /ImageType 1 /Width wide1 /Height high1 /BitsPerComponent 8 /Decode [0 255]
+       /ImageMatrix [wide 0 0 tall u neg v neg] /DataSource patch /Interpolate true >>} if
+    } for} for]
+ }
+ /halfGrain { % i j -> the mean of four samples
+  2 mul wide mul exch 2 mul add /n exch def
+  raw n get raw n 1 add get add raw n wide add get add raw n wide add 1 add get add 4 idiv
+ }
+ /halve { % a smaller copy for small pages, so dry streaks thin out instead of breaking up
+  /raw2 wide 2 idiv tall 2 idiv {halfGrain} 1 kernelarray def
+  /wide wide 2 idiv def /tall tall 2 idiv def /raw raw2 def
+  /data raw length string def 0 1 data length 1 sub {dup raw exch get data 3 1 roll put} for
+ }
+ /potTable { % [r g b] -> lookup for how much paper shows
+  /tint exch def /table 768 string def
+  0 1 255 {/n exch def 0 1 2 {/c exch def
+   % Thin ink stays a little cooler than thick
+   table n 3 mul c add 255 1 n 255 div sub 1 tint c get sub mul 255 mul sub cvi put} for} for
+  table
+ }
+ /brushed { % left low right high grain pot [[[x y w ...] tone fade lean bleed dryStart dryEnd pool rough seed] ...] -> sheet
+  40 dict begin
+  /strokes exch def /pot exch def /grain exch def /high exch def /right exch def /low exch def /left exch def
+  /many strokes length def
+  % Four short pieces between each pair of given points
+  /joints 4 strokes {0 get length 3 idiv 1 sub 4 mul 2 copy lt {exch} if pop} forall def
+  /points strokes {0 get /path exch def [0 1 joints {joints div path exch bend 2 div} for]} forall many array astore def
+  /girths [points {/line exch def 2 3 line length 1 sub {line exch get} for} forall] def
+  % Per joint: start, step over its squared length, step
+  /spots [points {/line exch def 0 3 line length 4 sub {
+    line exch 6 getinterval aload pop pop /y1 exch def /x1 exch def pop /y0 exch def /x0 exch def
+    /dx x1 x0 sub def /dy y1 y0 sub def /ll dx dup mul dy dup mul add 1e-6 add def
+    x0 y0 dx ll div dy ll div dx dy} for} forall] def
+  % How far wet ink can stray past the brush, then a box around every four joints
+  /facts [strokes {dup 1 exch length 1 sub getinterval aload pop} forall] def
+  /strays [strokes {dup 4 get 1.5 mul exch 8 get 1.1 mul add .6 add} forall] def
+  /facts [0 1 many 1 sub {/k exch def facts k 9 mul 9 getinterval aload pop strays k get} for] def
+  /spans joints 4 idiv def
+  /boxes [0 1 many 1 sub {/k exch def 0 1 spans 1 sub {/c exch def
+    /lx 1e9 def /ly 1e9 def /hx -1e9 def /hy -1e9 def
+    c 4 mul 1 c 4 mul 4 add {3 mul points k get exch 3 getinterval aload pop
+     strays k get add /w exch def /y exch def /x exch def
+     x w sub lx lt {/lx x w sub def} if x w add hx gt {/hx x w add def} if
+     y w sub ly lt {/ly y w sub def} if y w add hy gt {/hy y w add def} if} for
+    lx hx ly hy} for} for] def
+  % And one box around the whole stroke
+  0 1 3 {/way exch def
+   [0 1 many 1 sub {spans mul /at exch def boxes at 4 mul way add get
+     at 1 at spans add 1 sub {4 mul way add boxes exch get 2 copy way 2 mod 0 eq {gt}{lt} ifelse {exch} if pop} for} for]
+   [/lefts /rights /lows /highs] way get exch def} for
+  /lengths [points {/line exch def 0 0 3 line length 4 sub {
+    line exch 6 getinterval aload pop pop /y1 exch def /x1 exch def pop y1 sub dup mul exch x1 sub dup mul add sqrt add} for} forall] def
+  % The brush's own footprint, for a figure that has to stand without its paper
+  /footprint [0 1 many 1 sub {/k exch def /line points k get def
+   0 line length 3 sub line length 3 sub {/at exch def [360 -45 45 {/n exch def /r line at 2 add get .4 add def
+    n cos r mul line at get add n sin r mul line at 1 add get add} for]} for [
+    1 -2 -1 {/way exch def way 0 gt {0 3 line length 3 sub}{line length 3 sub -3 0} ifelse {/at exch def
+     /m at 0 eq {0}{at 3 sub} ifelse def /n at line length 3 sub eq {at}{at 3 add} ifelse def
+     /dx line n get line m get sub def /dy line n 1 add get line m 1 add get sub def
+     /r line at 2 add get .4 add way mul dx dup mul dy dup mul add sqrt 1e-6 add div def
+     line at get dy r mul sub line at 1 add get dx r mul add} for} for]} for] def
+  pot {inkGrain} sheetOf aload pop footprint 8 array astore end
+ }
+ /misted { % left low right high grain [x y w ...] tone deep bleed seed -> sheet of far mountain
+  40 dict begin
+  /seed exch def /bleed exch def /deep exch def /tone exch def /peaks exch def
+  /grain exch def /high exch def /right exch def /low exch def /left exch def
+  0 noiseseed
+  /crests [0 1 right left sub grain mul cvi {
+    grain div /u exch def peaks u right left sub div dup 1 gt {pop 1} if bend pop exch pop
+    u .045 mul seed add 1.7 5 .5 2 fbm2 15 mul add} for] def
+  soot {mistGrain} sheetOf aload pop [] 8 array astore end
+ }
+ /lay { % sheet
+  gsave
+  /transparent where {pop transparent}{false} ifelse {
+   newpath dup 7 get {/line0 exch def line0 0 get line0 1 get M 2 2 line0 length 2 sub {line0 exch 2 getinterval aload pop L} for closepath} forall
+   gsave bone fill grestore clip newpath} if
+  0 7 getinterval aload pop [/Indexed /DeviceRGB 255 5 -1 roll] setcolorspace /Multiply setblendmode
+  6 1 roll /samples exch def 4 2 roll translate scale
+  % Take the copy nearest to the page's own resolution
+  1 0 dtransform dup mul exch dup mul add sqrt samples div
+  dup .62 gt {pop 0}{.29 gt {1}{2} ifelse} ifelse
+  1 index length 1 sub 2 copy gt {exch} if pop get {image} forall grestore
+ }
+ /tether { % x0 y0 x1 y1 X0 Y0 X1 Y1 -> turns and stretches space so both points land where they should
+  8 dict begin {/Y1 /X1 /Y0 /X0 /y1 /x1 /y0 /x0} {exch def} forall
+  X0 Y0 translate
+  Y1 Y0 sub X1 X0 sub atan y1 y0 sub x1 x0 sub atan sub rotate
+  X1 X0 sub dup mul Y1 Y0 sub dup mul add x1 x0 sub dup mul y1 y0 sub dup mul add div sqrt dup scale
+  x0 neg y0 neg translate end
+ }
+ % Small live marks, for lids and lips that change shape: one loaded touch, solid ink
+ /touch { % [x0 y0 x1 y1 x2 y2 x3 y3] startWidth middleWidth endWidth
+  24 dict begin /w2 exch 2 div def /w1 exch def /w0 exch 2 div def /spine exch def
+  /at { % t side -> x y
+   /s exch def /t exch def /m 1 t sub def
+   /a0 m m mul m mul def /a1 m m mul t mul 3 mul def /a2 m t mul t mul 3 mul def /a3 t t mul t mul def
+   /b0 m m mul def /b1 m t mul 2 mul def /b2 t t mul def
+   spine aload pop {/y3 /x3 /y2 /x2 /y1 /x1 /y0 /x0} {exch def} forall
+   /vx x1 x0 sub b0 mul x2 x1 sub b1 mul add x3 x2 sub b2 mul add def
+   /vy y1 y0 sub b0 mul y2 y1 sub b1 mul add y3 y2 sub b2 mul add def
+   /r w0 b0 mul w1 b1 mul add w2 b2 mul add t 1130 mul s 90 mul add sin .07 mul 1 add mul s mul
+    vx dup mul vy dup mul add sqrt .001 add div def
+   x0 a0 mul x1 a1 mul add x2 a2 mul add x3 a3 mul add vy r mul sub
+   y0 a0 mul y1 a1 mul add y2 a2 mul add y3 a3 mul add vx r mul add
+  } def
+  newpath 0 1 at M 1 1 9 {9 div 1 at L} for 9 -1 0 {9 div -1 at L} for closepath fill end
+ }
+ /paint {closepath gsave fill grestore ink 2.4 S}
+ /kept [4 {[null null null]} repeat] /oldest 0 % finished boards: model, page matrix, copy
+ /paintBoard { % matrix -> slot, with /model in scope
+  /at exch def /slot kept oldest get def
+  styles /inkwash get /oldest oldest 1 add 4 mod put
+  slot 0 model put slot 1 at put
+  slot 2 << /PatternType 1 /PaintType 1 /TilingType 1 /BBox [-400 -170 400 170] /XStep 800 /YStep 340
+   /PaintProc {pop paper -400 -170 800 340 rectfill blankSheet lay model /vista known {vista {dup xcheck {exec}{lay} ifelse} forall} if} >>
+   matrix makepattern put
+  slot
+ }
+ % A player may roll memory back after every frame, so a model readies its full-page board while
+ % loading. The interpreter paints the cell on first use and keeps it
+ /prepare { % /actor
+  gsave 8 dict begin /model actors 3 -1 roll get def styles /inkwash get begin model begin 6 dict begin
+   /page currentpagedevice /PageSize get def
+   page 0 get 2 div page 1 get 2 div translate page 1 get 320 div dup scale
+   matrix currentmatrix paintBoard pop
+  end end end end grestore
+ }
+ /stage { % One painting per model and page place, then a plain copy each frame
+  /place matrix currentmatrix def /found null def
+  kept {/slot exch def
+   slot 0 get model eq {true 0 1 5 {dup place exch get exch slot 1 get exch get eq and} for {/found slot def} if} if
+  } forall
+  found null eq {/found place paintBoard def} if
+  gsave found 2 get setpattern -400 -165 800 330 rectfill grestore
+ }
  /lips {
   gsave yaw 26 mul mouthY translate 1 roundness .5 mul sub yaw .14 mul sub 1 scale
    /corn smile 7 mul def /drop jaw 21 mul def
-   /left corn asym 3 mul sub def /right corn asym 3 mul add def
+   /cornL corn asym 3 mul sub def /cornR corn asym 3 mul add def
    ink jaw .035 gt {
-    -17 left M -8 -3 8 -3 17 right C 12 -3 drop 1.3 mul sub -12 -3 drop 1.3 mul sub -17 left C
-    closepath gsave fill grestore gsave clip newpath halfInk 0 -3 drop sub 10 drop .36 mul oval grestore 2.6 nib
-   }{[-17 left -8 -3 8 -3 17 right] 1.5 3 1 0 stroke1} ifelse
+    -17 cornL M -8 -3 8 -3 17 cornR C 12 -3 drop 1.3 mul sub -12 -3 drop 1.3 mul sub -17 cornL C F
+   }{[-17 cornL -8 -3 8 -3 17 cornR] 1.5 3 1 touch} ifelse
   grestore
  }
 >> put
+styles /inkwash get begin
+ styles /inkwash get dup /soot sootPot potTable put /vermilion cinnabarPot potTable put
+ styles /inkwash get /blankSheet
+  12 dict begin /left -400 def /low -170 def /right 400 def /high 170 def /grain .7 def /tile 1000 def
+  soot {paperGrain} sheetOf aload pop [] 8 array astore end put
+end
 end

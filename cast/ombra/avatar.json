@@ -4,7 +4,7 @@
   "name": "Ombra",
   "asset": 1,
   "core": 1,
-  "tags": ["silhouette", "shadow play", "cut paper", "1920s", "fortune teller", "moon"],
+  "tags": ["silhouette", "shadow play", "cut paper", "profile", "tinted film", "1920s", "fortune teller", "moon"],
   "collection": "Early animation",
   "era": "1920s",
   "preview": "preview.png",
@@ -15,11 +15,11 @@
   "views": [0, 1],
   "bounds": [-160, -160, 160, 160],
   "anchors": {
-    "leftEye": [-24.0, 6.0],
-    "rightEye": [24.0, 6.0],
-    "neck": [0.0, -72.0],
-    "prop": [0.0, -134.0],
-    "gaze": [0.0, 6.0]
+    "leftEye": [-27.52, 16.23999],
+    "rightEye": [-11.880001, 16.23999],
+    "neck": [24.0, -70.23999],
+    "prop": [-110.0, -84.0],
+    "gaze": [-19.700001, 16.23999]
   },
   "controls": {
     "smile": [-1, 1],

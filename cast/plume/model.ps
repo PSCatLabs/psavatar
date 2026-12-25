@@ -1,210 +1,529 @@
 Avatar begin
-% Octave Plume, airmail balloonist and amateur botanist: silver moustache, garden in the hatband, scarf cut like an envelope
+% Octave Plume, airmail balloonist and amateur botanist, hanging out of his basket to find the right street.
+% Silver moustache, a garden in the hatband, a scarf cut like an airmail envelope.
 actors /plume <<
- /faceFrame {yaw 10 mul 0 translate 1 yaw .05 mul sub 1 scale}
- /prop [58 -140] /compatible << /clearline true /print true >>
- /preferred /clearline /bg 16#A8DCEC /halo 16#F7EFD2 /trim 16#17161C
- /sep 25 /eyeY 7 /mouthY -58
- /skin {16#B9784E rgb} /blush {16#A65F3F rgb} /silver {16#F3F1EA rgb}
- /felt {16#7FA37A rgb} /canvas {16#E9AE3E rgb} /wicker {16#D9A864 rgb} /leather {16#8A4F2B rgb}
- /post {16#D8392F rgb} /air {16#2C5FA8 rgb}
+ /prop [105 -84] /compatible << /clearline true /print true >>
+ /preferred /clearline /bg 16#9CC6C9 /halo 16#EADFC3 /trim 16#17161C
+ /sep 21 /eyeY 1 /mouthY -67
+ /skin {16#B87C52 rgb} /silver {16#F3EFE2 rgb} /felt {16#5F8F6B rgb} /band {16#A8443A rgb}
+ /coat {16#E0A73F rgb} /lapel {16#C98C2E rgb} /wicker {16#D6AE70 rgb} /leather {16#8F5A36 rgb} /brass {16#E3BC58 rgb}
+ /post {16#CC4B3C rgb} /air {16#3C6494 rgb} /rope {16#E9D7AC rgb} /leaf {16#6C9A58 rgb}
  % Stand-ins for styles that bring their own pen
- /contour {gsave ink 2 S grestore newpath}
- /afar {closepath gsave fill grestore gsave ink 1.1 S grestore newpath}
- /house { % x y size
-   gsave 3 1 roll translate dup scale
-    silver 0 0 M 0 8 L 5 13 L 10 8 L 10 0 L afar
-    16#EADFC4 rgb 10 0 M 10 8 L 22 8 L 22 0 L afar
-    post 5 13 M 17 13 L 22 8 L 10 8 L afar
-    ink 3.6 0 3 5 rectfill 13 3 2.4 3 rectfill 17.4 3 2.4 3 rectfill
-   grestore}
- /tree {gsave 3 1 roll translate dup scale ink 0 -3 M 0 -8 L 1.6 S 16#4F8F4F rgb newpath 0 0 5 0 360 arc afar grestore}
- /balloon {
-   ink -11 -26 M -5 -44 L 1 S 11 -26 M 5 -44 L 1 S 0 -30 M 0 -44 L 1 S
-   16#F7EFD2 rgb 0 30 M -34 30 -36 -4 -12 -28 C 12 -28 L 36 -4 34 30 0 30 C afar
-   post 0 30 M -15 26 -16 -6 -5 -28 C 5 -28 L 16 -6 15 26 0 30 C afar
-   -20 23 M -34 12 -32 -6 -18 -21 C -24 -6 -26 10 -20 23 C F 20 23 M 34 12 32 -6 18 -21 C 24 -6 26 10 20 23 C F
-   leather -6 -44 M 6 -44 L 5 -53 L -5 -53 L afar}
- /cloud {gsave 3 1 roll translate dup scale
-   silver -44 0 M -56 2 -54 18 -40 17 C -38 32 -16 34 -10 24 C -2 38 26 32 24 18 C 42 22 50 2 36 0 C closepath
-   gsave fill grestore ink 1.6 S grestore}
+ /nib {gsave ink pageCTM setmatrix h 320 div mul setlinewidth stroke grestore newpath}
+ /contour {1.12 nib} /afar {closepath gsave fill grestore .72 nib}
+ % He looks past us, down to the right, so the resting face is already three-quarter
+ /eyeX {0 lt {yaw 12 mul 7 sub}{yaw 9 mul 35 add} ifelse}
+ /bob {breath 1.5 mul lift 4 mul add}
+ /bodyFrame {16 51 bob add translate}
+ /headFrame {0 -72 translate tilt 10 mul 9 sub rotate .65 dup scale 5 70 translate}
+ /ashore {-16 -51 bob sub translate 5 20 translate .9 dup scale} % back to the page: ropes and wickerwork do not breathe
+ /tube { % x0 y0 x1 y1 half width: one rope
+  6 dict begin /w exch def {/y1 /x1 /y0 /x0} {exch def} forall
+  x0 w sub y0 M x1 w sub y1 L x1 w add y1 L x0 w add y0 L end paint}
+ /letter { % x y angle size: one airmail envelope
+  gsave 4 2 roll translate exch rotate dup scale
+   silver -13 -8.5 M 13 -8.5 L 13 8.5 L -13 8.5 L paint
+   post -12 -7.6 M -8 -7.6 L -10 -5 L -12 -5 L F 2 -7.6 M 6 -7.6 L 4 -5 L 0 -5 L F
+   air -5 -7.6 M -1 -7.6 L -3 -5 L -7 -5 L F 9 -7.6 M 12 -7.6 L 11 -5 L 7 -5 L F
+   -13 8.5 M 0 -.5 L 13 8.5 L contour grestore}
+ /envelope { % the letter he is delivering, bordered in airmail stripes
+  silver -24 -17 M 25 -17 L 25 17 L -24 17 L paint
+  gsave newpath -24 -17 49 34 rectclip newpath
+   0 1 8 {/n exch def n 2 mod 0 eq {post}{air} ifelse n 6.4 mul 26 sub dup -17 M dup 3.6 add -17 L dup 6 add -13.6 L 2.4 add -13.6 L F
+     n 2 mod 0 eq {air}{post} ifelse n 6.4 mul 26 sub dup 13.6 M dup 3.6 add 13.6 L dup 6 add 17 L 2.4 add 17 L F} for grestore
+  newpath -24 -17 M 25 -17 L 25 17 L -24 17 L closepath contour
+  leaf 13 3 M 20.5 3 L 20.5 11 L 13 11 L afar
+  -8 1 M 7 1 L -8 -4 M 11 -4 L -8 -9 M 3 -9 L .8 nib}
+ /gull { % x y angle size
+  gsave 4 2 roll translate exch rotate dup scale
+   silver -20 5 M -13 11 -6 7 0 1 C 7 8 14 12 21 8 C 15 5 8 0 3 -4 C 2 -8 -3 -8 -4 -3 C -9 0 -14 4 -20 5 C closepath gsave fill grestore .9 nib
+   ink -20 5 M -16 9 L -13 6 L F 21 8 M 16 11 L 14 7 L F grestore}
+ % ---- Everything that stays put behind him ----
+ /still {
+  16#EADFC3 rgb -400 -170 800 340 rectfill
+  port
+  % small swell, and the far shore
+  16#A9BF82 rgb -400 120 M -400 134 L -330 142 -300 146 -262 140 C -230 138 -214 130 -190 124 C -230 120 -300 118 -400 120 C afar
+  -160 84 M -156 86.5 -152 86.5 -148 84 C -98 78 M -94 80.5 -90 80.5 -86 78 C -236 108 M -232 110 -229 110 -225 108 C -64 84 M -60 86 -56 86 -52 84 C
+  90 92 M 94 94.5 98 94.5 102 92 C 176 118 M 180 120 184 120 188 118 C 240 124 M 244 126 248 126 252 124 C 116 86 M 120 88 124 88 128 86 C 226 88 M 230 90 234 90 238 88 C .72 nib
+  % the envelope, too big for the frame
+  gsave 0 21 translate
+  silver -300 176 M -250 138 -160 118 -96 116 C -44 116 L 30 118 120 138 176 176 C paint
+  gsave newpath -300 176 M -250 138 -160 118 -96 116 C -44 116 L 30 118 120 138 176 176 C clip newpath
+   post -90 114 M -150 126 -210 146 -240 180 C -178 180 L -150 146 -110 126 -80 114 C F
+    -76 114 M -90 130 -112 150 -120 180 C -28 180 L -36 150 -56 130 -64 114 C F
+    -60 114 M -30 126 16 146 42 180 C 104 180 L 70 146 0 126 -50 114 C F
+   -90 114 M -150 126 -210 146 -240 180 C -80 114 M -110 126 -150 146 -178 180 C -76 114 M -90 130 -112 150 -120 180 C
+    -64 114 M -56 130 -36 150 -28 180 C -60 114 M -30 126 16 146 42 180 C -50 114 M 0 126 70 146 104 180 C contour
+  grestore
+  -300 176 M -250 138 -160 118 -96 116 C -44 116 L 30 118 120 138 176 176 C contour
+  grestore
+  -84 125 M -100 139 L -72 126 M -76 138 L -46 126 M -42 138 L -34 125 M -18 139 L contour
+ }
+ % One finished copy, readied while loading for a figure that fills the page. Any other place is drawn afresh.
+ /kept [matrix null]
  /stage {
-  16#9FD8EC rgb -400 -200 800 400 rectfill
-  16#C6E9F0 rgb -400 0 800 44 rectfill
-  -226 92 1.05 cloud 176 118 .8 cloud 262 40 .62 cloud -150 34 .5 cloud
-  ink -128 122 M -122 128 -118 126 -116 121 C -113 126 -108 128 -103 122 C 1.4 S
-   -146 108 M -141 113 -138 111 -136 107 C -134 111 -130 113 -126 108 C 1.4 S
-  gsave 206 62 translate .82 dup scale balloon grestore
-  % hills, then fields to the horizon
-  16#7FB7B4 rgb -400 0 M -400 22 L -340 40 -300 18 -262 16 C -226 14 -200 32 -160 24 C -80 4 60 34 140 20 C 200 8 260 34 400 18 C 400 0 L afar
-  /hedges [8 -8 -28 -54 -92 -204] def
-  /patch [16#8FBF5F 16#E6C958 16#5F9E57 16#B9D272 16#D9A54A 16#74AE62 16#A8C95E] def
-  0 1 4 {/row exch def
-   /top hedges row get def /low hedges row 1 add get def
-   /px {row .43 mul add 9 row sub 1.9 mul 6 add mul exch 70 exch sub 62 div mul} def
-   -14 1 13 {/col exch def
-    patch col 14 add 3 mul row 5 mul add col col mul add 7 mod get rgb
-    /xa top col px def /xb top col 1 add px def /xc low col 1 add px def /xd low col px def
-    % skip what the frame, his face or the basket always hides
-    /seen xa 402 lt xd 402 lt or xb -402 gt xc -402 gt or and
-     xa -22 gt xd -22 gt and xb 48 lt xc 48 lt and and not and row 4 eq xa -190 gt xb 190 lt and xd -240 gt and xc 240 lt and and not and def
-    seen {xa top M xb top L xc low L xd low L F} if
-   } for
-  } for
-  newpath 0 1 4 {/row exch def /top hedges row get def /low hedges row 1 add get def
-   -400 top M 400 top L
-   -14 1 14 {/col exch def /xa top col px def /xd low col px def
-    xa abs 402 lt xd abs 402 lt or row 4 eq xa abs 180 lt and not and {xa top M xd low L} if} for} for ink 1.2 S
-  % a river that takes its time
-  16#5FB4D6 rgb 214 8 M 200 -6 262 -14 236 -30 C 204 -48 150 -44 168 -66 C 186 -92 290 -100 300 -204 C 218 -204 L
-   222 -120 128 -96 130 -66 C 132 -34 214 -44 216 -27 C 218 -14 186 -8 204 8 C afar
-  silver 246 -92 M 246 -76 L 257 -90 L afar leather 240 -94 M 260 -94 L 256 -100 L 244 -100 L afar
-  silver 176 -52 M 176 -42 L 183 -51 L afar
-  % the village waiting for its letters
-  -262 -34 1 house -236 -30 .9 house -206 -34 1 house -178 -28 .85 house
-  silver -224 -46 M -224 -14 L -218 -14 L -218 -46 L afar
-  16#4F6D8C rgb -227 -14 M -221 8 L -215 -14 L afar
-  silver -218 -46 M -218 -28 L -194 -28 L -194 -46 L afar 16#4F6D8C rgb -218 -28 M -214 -20 L -198 -20 L -194 -28 L afar
-  -282 -62 1.35 house -244 -68 1.45 house
-  [[-250 -40 1] [-186 -40 1.1] [-158 -34 1] [-148 -42 1.2] [-258 -92 1.7] [-160 -80 1.5] [-150 -90 1.8] [-274 -88 1.4]
-   [122 -20 .9] [134 -24 1.1] [146 -20 .9] [262 -54 1.4] [276 -60 1.6] [250 -22 1] [202 -92 1.5] [106 -40 1.3]]
-   {aload pop tree} forall
-  % rigging
-  /ropes { % half width: long thin quads in one path
-   /hw exch def newpath
-   [[-206 -66] [-184 -52] [206 66] [184 52] [-120 -36] [120 36]] {
-    aload pop /xt exch def /xb exch def
-    xb hw sub -88 M xt hw sub 190 L xt hw add 190 L xb hw add -88 L closepath} forall fill
-  } def
-  ink 2.7 ropes 16#E8D2A0 rgb 1.15 ropes
-  leather -86 166 M 86 166 L 82 178 L -82 178 L paint
-  % basket: far wall, two sides
-  16#B98746 rgb -214 -98 M -262 -204 L -206 -204 L -196 -98 L paint 214 -98 M 262 -204 L 206 -204 L 196 -98 L paint
-  wicker -204 -98 M -214 -204 L 214 -204 L 204 -98 L paint
-  gsave newpath -204 -204 408 104 rectclip newpath
-   0 1 7 {/r exch def -210 r 2 mod 11 mul add 22 210 {dup abs 86 lt {pop}{r 13 mul 200 sub M 5 5 11 5 16 0 rcurveto} ifelse} for} for
-   16#8F5F2C rgb 1.8 S
-  grestore
-  leather -222 -86 M -222 -102 L 222 -102 L 222 -86 L paint
-  16#B0703F rgb -216 -91 M 216 -91 L 2.4 S
-  % specimens riding on the rim
-  gsave -150 -86 translate
-   16#4F8F4F rgb -4 16 M -30 22 -34 40 -30 46 C -16 44 -4 32 0 16 C paint 2 16 M 28 20 32 38 30 44 C 14 42 4 32 0 16 C paint
-   16#6FB063 rgb -3 16 M -12 34 -6 50 0 58 C 8 48 12 34 4 16 C paint
-   16#C96A3E rgb -13 18 M -9 0 L 9 0 L 13 18 L paint -15 18 M 15 18 L 15 23 L -15 23 L paint grestore
-  gsave 160 -86 translate
-   silver -22 0 M -22 24 L 24 24 L 24 0 L paint -22 24 M 1 9 L 24 24 L contour
-   post 11 6 8 7 rectfill grestore
+  true 0 1 5 {dup matrix currentmatrix exch get exch kept 0 get exch get eq and} for kept 1 get null ne and
+  {gsave kept 1 get setpattern -400 -165 800 330 rectfill grestore}{still} ifelse
+  gsave 0 breath 2 mul translate
+   44 -147 breath 4 mul 16 add .95 letter 146 -138 breath -6 mul 34 sub .7 letter 178 -114 breath 4 mul 58 add .5 letter 208 -92 12 .34 letter
+   -218 26 8 .8 gull 236 34 breath 4 mul 14 sub .62 gull grestore
  }
- /band { % diagonal airmail stripes over the current clip, x range
-   3 dict begin /x1 exch def /x0 exch def /n 0 def
-   x0 13 x1 {/x exch def
-    n 4 mod 0 eq {post x -130 M x 40 add -40 L x 49 add -40 L x 9 add -130 L F} if
-    n 4 mod 2 eq {air x -130 M x 40 add -40 L x 49 add -40 L x 9 add -130 L F} if
-    /n n 1 add def} for end}
- /tailcut {52 -92 M 78 -78 94 -112 122 -92 C 136 -82 148 -84 158 -90 C 154 -108 L 160 -122 L 142 -128 132 -118 122 -120 C 98 -128 84 -112 56 -116 C closepath}
- /wrap {-46 -72 M -30 -88 30 -88 46 -72 C 60 -84 62 -100 52 -110 C 26 -126 -26 -126 -52 -110 C -62 -100 -60 -84 -46 -72 C closepath}
+ % ---- Wickerwork, rigging and cargo ----
+ /weave { % canes bowing over one stake and under the next, clipped to the current path
+  gsave clip newpath
+   0 1 14 {/c exch def /x c 12 mul 232 sub def
+    /y c 2 mod 3 mul c .62 mul add 121 add neg def
+    1 1 9 {-6 mul y add x exch M 3.4 1.5 8.6 .9 12 -.6 rcurveto} for
+    c 2 mod 0 eq {x -118 M x 1 add -186 L x 12 add -118 M x 13 add -186 L} if} for
+   16#94682F rgb .85 S
+  grestore newpath}
+ /flank {-56 -128 M -24 -88 L -36 -152 L -66 -182 L} /wall {-226 -118 M -56 -128 L -66 -182 L -214 -174 L}
+ /pad { % the padded rim: one even tube
+  gsave ink 7.6 setlinewidth stroke grestore gsave leather 5.1 setlinewidth stroke grestore newpath}
+ /hold {
+  % inside of the basket, then what he packed
+  16#A97F48 rgb -226 -118 M -186 -78 L -24 -88 L -56 -128 L paint
+  -186 -78 M -190 -86 L contour
+  16#B79F6E rgb -154 -76 M -150 -66 -112 -66 -108 -76 C -112 -84 -150 -84 -154 -76 C paint
+  -142 -64 18 .8 letter -118 -66 -24 .74 letter -132 -70 4 .8 letter
+  16#DDCFAB rgb -156 -76 M -150 -86 -112 -86 -106 -76 C -98 -92 -96 -112 -102 -134 C -162 -134 L -168 -112 -164 -92 -156 -76 C paint
+  -146 -90 M -152 -100 -152 -108 -150 -116 C -118 -92 M -112 -100 -112 -108 -113 -116 C contour
+  gsave -184 -100 translate
+   leaf -3 14 M -26 18 -34 34 -32 44 C -16 40 -4 30 1 14 C paint 1 14 M 24 18 30 32 30 42 C 14 40 4 30 -1 14 C paint
+   -4 14 M -12 32 -8 48 -2 58 C 8 46 12 30 4 14 C paint -2 18 M -3 30 -3 38 -2 46 C contour
+   16#C97250 rgb -14 14 M -10 -10 L 10 -10 L 14 14 L paint -16 14 M 16 14 L 16 20 L -16 20 L paint grestore
+  -24 -88 M -186 -78 L -226 -118 L pad
+ }
+ /rigging {
+  rope -186 -78 -90 116 1.5 tube rope -24 -88 -46 116 1.5 tube rope -226 -118 -94 116 1.7 tube
+  leather -100 116 M -100 110 -36 110 -36 116 C -36 122 -100 122 -100 116 C paint 16#C98C5A rgb -91 116.5 M -91 114 -45 114 -45 116.5 C -45 119 -91 119 -91 116.5 C paint}
+ /front {
+  16#C29858 rgb flank paint
+  gsave newpath flank clip newpath 0 1 14 {/r exch def -70 r -7 mul 121 sub M -20 r -7 mul 80 sub L} for 16#9A713C rgb .8 S grestore
+  wicker wall paint newpath wall weave wall closepath contour
+  -24 -88 M -56 -128 L -226 -118 L pad
+  % skid at the foot
+  -37 -153 M -66 -182 L -214 -174 L pad
+  % ballast
+  [-172 -96] {gsave dup .05 mul neg 131 sub translate
+   ink -4 8 M -3 -4 L 4 8 M 3 -4 L contour 16#CDBB94 rgb -4 -4 M -13 -14 -13 -34 -8 -40 C 8 -40 L 13 -34 13 -14 4 -4 C paint -5 -5 M 5 -5 L contour grestore} forall
+ }
+ % ---- The man ----
+ /tail { % scarf end in the wind; w swings it
+  /w breath 5 mul lift 5 mul add def
+  -2 -34 M -22 -8 -36 18 w .3 mul add -62 21 w .5 mul add C -88 24 w .7 mul add -106 6 w add -138 24 w add C
+  -147 2 w add L -114 -16 w add -92 4 w .7 mul add -68 -3 w .5 mul add C -48 -9 w .3 mul add -30 -32 -20 -48 C}
  /torso {
-  % scarf end, out in the wind
-  gsave 0 breath 3 mul gx 2 mul add translate
-  silver tailcut paint
-  gsave tailcut clip newpath 0 10 translate gsave 1 1.1 scale 20 170 band grestore grestore newpath
-  tailcut contour grestore
-  canvas -134 -186 M -132 -130 -108 -112 -44 -96 C 44 -96 L 108 -112 132 -130 134 -186 C paint
-  ink -92 -186 M -92 -166 -94 -156 -98 -146 C contour 94 -186 M 94 -168 96 -158 98 -148 C contour
-  % shirt, lapels
-  silver -26 -100 M 0 -186 L 26 -100 L paint
-  16#D1932A rgb -44 -98 M -66 -122 L -50 -130 L -58 -140 L -4 -186 L 6 -186 L -24 -108 L paint
-  44 -98 M 66 -122 L 50 -130 L 58 -140 L 10 -186 L 0 -186 L 24 -108 L paint
-  % satchel strap
-  leather -104 -114 M -92 -110 L -38 -186 L -54 -186 L paint
-  % a pocket for letters and one for leaves
-  gsave 74 -152 translate 6 rotate
-   16#4F8F4F rgb 14 2 M 10 20 18 30 26 34 C 30 22 28 10 20 0 C paint
-   silver -16 -20 M -16 22 L 10 22 L 10 -20 L paint -16 22 M -3 10 L 10 22 L contour
-   canvas -20 -40 M -20 4 L 24 4 L 24 -40 L paint 16#D1932A rgb -22 6 M 26 6 L 26 -5 L 2 -11 L -22 -5 L paint
-   leather 2 -5 2.6 disk grestore
-  % neck and scarf
-  skin -26 -46 M -28 -96 L 28 -96 L 26 -46 L paint
-  blush -25 -60 M -10 -86 20 -86 27 -58 C 27 -84 L -27 -84 L F
-  silver wrap paint gsave wrap clip newpath -110 70 band grestore newpath wrap contour
-  -40 -96 M -22 -106 12 -108 32 -102 C contour
+  gsave ashore
+   hold rigging
+   /b bob def
+   % scarf tail with its airmail border
+   silver tail paint
+   gsave newpath tail clip newpath
+    -150 21 12 {/x exch def /n x 150 add 21 idiv def n 2 mod 0 eq {post}{air} ifelse
+      x 5 sub -50 M x 21 add 70 L x 31 add 70 L x 5 add -50 L F} for grestore
+   newpath tail closepath contour
+   % trousers inside the basket, then the coat leaning out over the side
+   16#5D7183 rgb -102 -96 M -108 -140 L -44 -140 L -28 -94 L paint -76 -112 M -80 -140 L contour
+   coat -106 -108 M -98 -88 -66 -52 b .5 mul add -34 -22 b add C -24 -12 b add -2 -16 b add 12 -24 b add C
+    30 -36 b add L 46 -46 b add 52 -64 b add 42 -80 b add C 26 -90 b .5 mul add 0 -90 b .5 mul add -22 -96 C -46 -110 -78 -116 -106 -108 C paint
+   % seam and lapel
+   lapel 4 -22 b add M -18 -40 b add L -8 -48 b add L -22 -58 b add L 0 -84 L 24 -44 b add L paint
+   silver 12 -28 b add M -2 -80 b add L 26 -42 b add L paint
+   lapel 28 -40 b add M 40 -60 b add L 28 -66 b add L 28 -78 b add L 2 -86 L 12 -52 b add L paint
+   leather -34 -24 b add M -26 -18 b add L 20 -96 b add L 8 -100 b add L paint
+   -10 -88 M -22 -92 -34 -97 -44 -107 C contour ink -30 -80 1.5 disk -48 -97 1.5 disk
+   % patch pocket with this morning's cutting in it
+   leaf -48 -62 M -56 -50 -54 -42 -46 -36 C -38 -44 -38 -54 -42 -64 C paint
+   coat -62 -68 M -44 -54 L -35 -68 L -52 -83 L paint -64 -70 M -45 -55 L -41 -61 L -60 -76 L paint
+   % satchel hangs straight down off the shoulder strap
+   gsave 16 -102 b add translate breath 3 mul tilt 2 mul add rotate
+    brass gsave 9 2 translate -14 rotate -3.4 0 M -3.4 20 L 3.4 20 L 3.4 0 L paint -4.4 20 M -4.4 25 L 4.4 25 L 4.4 20 L paint grestore
+    silver -10 2 M -14 16 L 2 20 L 6 4 L paint     leather -19 4 M 20 4 L 17 -28 L -16 -28 L paint -19 5 M 20 5 L 17 -10 6 -17 0 -17 C -8 -17 -17 -10 -19 5 C paint
+    brass -3.5 -14 M 3.5 -14 L 3.5 -20 L -3.5 -20 L paint
+   grestore
+   farArm
+   % near arm goes behind the rope
+   coat -10 -12 b add M -40 2 b .6 mul add -74 6 -98 2 C -106 -8 -106 -20 -96 -26 C -70 -24 -44 -34 -24 -52 b add C paint
+   % the rope in the crook of his arm
+   rope -56 -128 -69 113 1.7 tube
+   coat -104 -18 M -110 0 -98 20 -87 38 C -78 45 L -59 32 L -67 12 -72 -6 -80 -20 C -88 -28 -100 -28 -104 -18 C paint
+   ink -92 -12 M -86 -10 -82 -6 -80 0 C contour
+   lapel -91 37 M -77 48 L -56 34 L -67 21 L paint
+   % fist closed on the rope, clear of the scarf
+   gsave -1 14 translate
+    skin -74 28 M -80 36 -78 46 -72 50 C -66 54 -56 53 -54 47 C -51 45 -51 41 -53 39 C -51 36 -52 32 -55 31 C -54 26 -58 22 -64 22 C paint
+    -54 47 M -58 48 -62 47 -65 45 C -53 39 M -58 40 -62 39 -66 37 C -55 31 M -59 32 -62 31 -66 29 C contour
+   grestore
+   front
+  grestore
+  % neck and the turns of the scarf, in the body's own frame
+  gsave 0 -72 translate .9 dup scale 0 72 translate
+  skin -10 -52 M -14 -84 L 18 -84 L 16 -52 L paint
+  silver wrap paint gsave newpath wrap clip newpath -44 18 38 {/x exch def /n x 44 add 18 idiv def
+    n 2 mod 0 eq {post}{air} ifelse x -104 M x 20 add -50 L x 28 add -50 L x 8 add -104 L F} for grestore
+  newpath wrap closepath contour -26 -76 M -14 -86 10 -90 28 -80 C contour
+  grestore
  }
+ /wrap {-26 -62 M -14 -72 14 -74 28 -66 C 36 -72 38 -82 32 -88 C 16 -98 -14 -96 -28 -84 C -34 -76 -32 -68 -26 -62 C}
+ /farArm {
+  coat 28 -34 b add M 48 -36 b add 68 -46 b add 89 -53 b add C 91 -76 b add L 74 -79 b add 54 -84 b add 34 -84 b add C 20 -70 b add 18 -48 b add 28 -34 b add C paint
+  40 -76 b add M 48 -72 b add 54 -70 b add 62 -70 b add C contour
+  gsave 95 -64 b add translate breath 2 mul tilt 4 mul add rotate
+   lapel -10 13 M 2 11 L 4 -12 L -8 -14 L paint
+   % palm, glass, fingers
+   skin 2 9 M 10 14 18 14 24 8 C 26 -2 20 -12 4 -10 C paint
+   gsave 34 3 translate -9 tilt 3 mul add rotate envelope grestore
+   % thumb over the corner, fingers behind
+   skin 2 9 M 8 14 15 13 20 9 C 26 8 27 2 21 1 C 15 1 12 2 9 0 C 6 -6 2 -8 2 -9 C paint
+  grestore}
  /eye {
-  /eh openEye 8.8 mul dup 12.5 gt {pop 12.5} if def
-  openEye 1.14 gt {
-   silver newpath 0 1 openEye 1.14 sub 9 mul 11 add dup 15 gt {pop 15} if 0 360 arc paint} if
-  gsave gx 4 mul yaw 1.5 mul sub gy 3.4 mul 1 add translate
-   openEye .2 gt {
-    ink 0 0 6 eh .4 gt {eh dup 9.2 gt {pop 9.2} if}{.4} ifelse oval
-    1 setgray -1.6 eh .38 mul dup 3 gt {pop 3} if 1.7 disk
-   } if
-  grestore
-  openEye .2 le {-10 1 M -5 -6 5 -6 10 1 C contour} if
-  openEye .2 gt openEye .72 lt and {gsave ink -10 eh 2.4 add M -4 eh 5 add 4 eh 5 add 10 eh 2.4 add C 2.3 S grestore newpath} if
-  smile .3 gt openEye .2 gt and {side 14 mul 0 M side 19 mul 3 L contour side 14 mul -4 M side 20 mul -5 L contour} if
-  % silver brows do most of the talking
-  0 raise 9 mul 25 add translate side 1 scale raise dup 0 lt {-22}{-16} ifelse mul rotate
-  silver -14 -4 M -12 6 4 9 19 0 C 21 -4 19 -7 16 -6 C 6 -1 -4 -2 -9 -8 C -13 -9 -15 -7 -14 -4 C paint
+  /eh openEye 7 mul dup 10 gt {pop 10} if def
+  openEye 1.14 gt {silver newpath 0 0 openEye 1.14 sub 9 mul 9.5 add dup 13 gt {pop 13} if 0 360 arc paint} if
+  openEye .2 gt {gsave gx 3 mul 1 add gy 3 mul 1 sub translate ink 0 0 4.8 eh oval grestore}{ink -8 1 M -4 -5 4 -5 8 1 C contour} ifelse
+  openEye .2 gt openEye .72 lt and {ink -9 eh 3 add M -3 eh 5 add 3 eh 5 add 9 eh 3 add C contour} if
+  % the brows do most of the talking
+  0 raise 8 mul 20 add translate 1.1 dup scale side 1 scale raise dup 0 lt {-32}{-18} ifelse mul rotate
+  silver -12 -4 M -10 5 4 9 16 1 C 19 -3 17 -6 13 -6 C 5 -2 -3 -3 -8 -8 C -12 -9 -14 -7 -12 -4 C paint
  }
- /skull {-62 18 M -62 86 62 86 63 24 C yaw 1 mul 64 add 4 yaw 2 mul 64 add -16 yaw 4 mul 58 add -36 C
-   yaw 8 mul 50 add -62 yaw 18 mul 28 add -86 jaw 9 mul sub yaw 20 mul -88 jaw 9 mul sub C yaw 16 mul 30 sub -87 jaw 9 mul sub -52 -62 -59 -36 C -64 -18 -63 0 -62 18 C closepath}
- /whisker { % s: +1 or -1, drawn from the nose out to a curled tip
-   /up smile 7 mul asym s mul 4 mul add jaw 4 mul sub def
-   0 -4 M s 14 mul 4 s 26 mul 0 s 40 mul -8 C
-   s 56 mul -16 s 68 mul up 8 sub s 64 mul up 4 add C
-   s 62 mul up 12 add s 51 mul up 10 add s 53 mul up 1 add C
-   s 44 mul up 10 add s 58 mul up 24 add s 71 mul up 13 add C
-   s 86 mul up 1 sub s 72 mul -30 s 46 mul -28 C
-   s 26 mul -28 s 10 mul -20 0 -14 C closepath}
+ /skull {-52 54 M -57 24 -56 -26 -46 -52 C -36 -78 jaw 6 mul sub -12 -95 jaw 11 mul sub 12 -95 jaw 11 mul sub C
+   36 -95 jaw 11 mul sub 51 -74 jaw 8 mul sub 56 -44 C 61 -26 57 -10 53 4 C 57 20 58 36 54 54 C}
+ /whisk { % reach side: from under the nose out to a curled tip
+   /s exch def /up smile 9 mul asym s mul 5 mul add jaw 3 mul sub def
+   0 -4 M s 12 mul 5 s 24 mul 1 s 36 mul -8 C
+   s 48 mul -15 s 58 mul up 6 sub s 55 mul up 6 add C
+   s 60 mul up 16 add s 72 mul up 9 add s 68 mul up 5 sub C
+   s 64 mul up 24 sub s 44 mul -30 s 28 mul -26 C s 14 mul -24 s 5 mul -18 0 -13 C}
  /head {
-  % ears and side hair
-  {gsave yaw -8 mul 0 translate
-   silver 54 34 M 72 36 76 16 72 -2 C 68 -14 58 -16 54 -18 C paint
-   skin 60 14 M 70 26 84 16 80 0 C 78 -12 66 -20 58 -14 C paint 66 8 M 74 8 74 -4 68 -8 C contour grestore} both
-  gsave faceFrame
+  % ear and side hair on the near side
+  gsave yaw -5 mul 0 translate
+   silver -40 46 M -66 44 -76 24 -68 8 C -74 -4 -68 -20 -56 -20 C -52 -28 -44 -26 -42 -18 C paint
+  grestore
   skin skull paint
-  {gsave 40 yaw side mul 12 mul add -20 translate blush 0 0 11 8 oval grestore} both
-  yaw .1 gt {/ex yaw 14 mul 62 sub def
-   silver -66 42 M ex 42 L ex 6 add 22 ex 3 sub 6 -62 -1 C -62 20 L -66 25 L F ex 42 M ex 6 add 22 ex 3 sub 6 -62 -1 C contour} if
-  pair
-  lips
-  % moustache first, nose on top
-  gsave yaw 24 mul -30 translate 1 yaw .06 mul sub 1 scale
-   silver /s -1 def whisker paint
-   gsave s 1 add pop yaw 0 gt {1 yaw .2 mul sub 1 scale} if /s 1 def whisker paint grestore
-   ink -12 -8 M -22 -8 -32 -14 -42 -19 C contour 12 -8 M 22 -8 32 -14 42 -19 C contour
-  grestore
-  gsave yaw 23 mul 0 translate
-   skin -7 -6 M -18 -10 -20 -28 -8 -27 C -4 -33 6 -33 9 -27 C 21 -28 19 -10 8 -7 C closepath gsave fill grestore
-   newpath -7 -6 M -18 -10 -20 -28 -8 -27 C -4 -33 6 -33 9 -27 C 21 -28 19 -10 8 -7 C contour
-  grestore
-  grestore
-  % hat with goggles and this morning's cuttings
-  gsave yaw 6 mul 7 translate -3 rotate
-   16#4F8F4F rgb -50 56 M -76 70 -100 96 -104 126 C -88 118 -60 98 -44 66 C paint
-   ink -52 62 M -70 78 -88 98 -98 118 C contour -66 76 M -82 80 L contour -78 90 M -93 97 L contour -68 78 M -66 92 L contour -80 92 M -80 106 L contour
-   felt -62 44 M -66 84 -52 118 -22 118 C -8 118 -4 110 6 112 C 34 120 58 110 62 44 C paint
-   -14 116 M -8 104 8 102 18 113 C contour
-   16#5B7E5A rgb -64 48 M -64 62 L -30 72 30 72 63 62 C 63 48 L paint
-   felt -114 40 M -112 56 -80 58 -62 54 C -30 44 30 44 62 54 C 82 58 112 56 114 40 C
-    106 28 80 34 62 38 C 30 30 -30 30 -62 38 C -80 34 -106 28 -114 40 C paint
-   % goggles
-   gsave yaw 14 mul 74 translate
-    leather -60 -8 M -60 4 L 58 4 L 58 -8 L gsave 0 0 M grestore newpath
-    {gsave 21 0 translate 1 yaw side 1 eq {.22}{0} ifelse mul sub 1 scale
-     leather newpath 0 0 19 0 360 arc paint 16#F2C14E rgb newpath 0 0 15.5 0 360 arc paint
-     16#BFE6F0 rgb newpath 0 0 11.5 0 360 arc paint 1 setgray -7 2 M -2 8 L 0 8 L -5 1 L F grestore} both
-    leather newpath -4 -4 8 8 rectfill
+  gsave faceFrame
+   gsave yaw 8 mul 0 translate
+    silver -58 50 M -36 50 L -33 26 -38 8 -42 -14 C -50 -18 -56 -10 -55 0 C paint
+    skin -40 12 M -50 20 -62 12 -60 -2 C -58 -14 -48 -18 -42 -10 C paint -46 4 M -52 6 -54 0 -50 -5 C contour
    grestore
-   % poppy and daisies
-   gsave -58 62 translate
-    post [[-8 6 9] [8 7 9] [7 -7 9] [-7 -8 9]] {aload pop 0 360 newpath arc paint} forall 0 0 8 disk
-    ink 0 0 4.4 disk 16#F2C14E rgb 0 60 300 {dup cos 6.4 mul exch sin 6.4 mul 1 disk} for
-    silver 0 60 300 {gsave -24 -9 translate rotate newpath 6 0 3.6 0 360 arc closepath gsave fill grestore ink 1.4 S grestore} for
-    16#F2C14E rgb -24 -9 4 disk
+   pair
+   gsave 16 yaw 9 mul sub 0 translate lips grestore
+   gsave yaw 16 mul 18 add -34 translate
+    silver gsave 1 yaw .24 mul sub .82 mul 1 scale 1 whisk paint grestore -1 whisk paint
+    ink -8 -10 M -18 -8 -28 -13 -36 -18 C 8 -10 M 16 -9 22 -12 28 -17 C contour
    grestore
+   % a plain round nose
+   skin gsave yaw 18 mul 20 add -18 translate -6 15 M -14 4 -16 -14 -2 -17 C 10 -20 20 -14 18 -3 C 17 6 8 9 4 7 C gsave closepath fill grestore contour grestore
+  grestore
+  hat
+ }
+ /hat {
+  gsave yaw 5 mul 1 add 17 translate -4 rotate
+   % fern and seedlings growing out of the band, bent by the wind
+   /sway breath 4 mul lift 4 mul add tilt 3 mul add def
+   gsave -36 50 translate sway rotate
+    leaf 4 0 M -14 14 -44 44 -46 78 C -24 70 4 40 14 6 C paint ink 6 4 M -6 24 -26 50 -40 70 C -4 21 M -20 26 L -14 36 M -30 40 L -1 23 M 0 31 L -11 41 M -10 49 L contour grestore
+   felt -54 34 M -60 66 -46 96 -20 98 C -8 99 0 92 8 94 C 34 100 54 84 56 34 C paint
+   -14 97 M -6 86 6 84 14 95 C contour
+   band -56 36 M -58 52 L -28 60 28 60 57 50 C 57 34 L paint
+   % brim, turned up on the windward side
+   felt -88 44 M -84 54 -66 46 -54 42 C -24 32 26 32 56 38 C 72 44 88 40 96 28 C 92 16 74 20 58 24 C 26 16 -26 16 -56 26 C -72 28 -90 32 -88 44 C paint
+   gsave -34 54 translate sway .4 mul rotate
+    leaf 10 6 M 22 22 L 34 20 38 10 34 4 C paint
+    post newpath [[-7 5 8.5] [8 6 8.5] [6 -7 8.5] [-6 -7 8.5]] {aload pop 0 360 newpath arc paint} forall ink 0 0 4 disk
+    silver 0 60 300 {gsave 25 -2 translate rotate newpath 5.4 0 3.2 0 360 arc closepath gsave fill grestore contour grestore} for brass 25 -2 3.6 disk
+   grestore
+   ink 34 54 M 36 66 40 74 46 82 C contour leaf 40 72 M 32 74 26 82 28 88 C 36 88 42 80 42 74 C paint leaf 44 78 M 52 74 62 78 64 86 C 54 90 46 86 44 78 C paint
   grestore
  }
 >> put
+% Surveyor's table. The port is laid out in metres and seen by one camera 130 m up, looking 40 degrees down.
+% It is projected here, while the package loads, into plain page paths. No frame pays for the arithmetic.
+actors /plume get begin
+/port 80 dict dup begin
+ /cl {closepath} bind def
+ /pt { % X Y Z -> x y in studio units
+  130 exch sub /pz exch def /py exch def
+  343 mul py .76604 mul pz .64279 mul add /pd exch def pd div
+  py .64279 mul pz .76604 mul sub 343 mul pd div} bind def
+ /tone {dup 65536 idiv 255 div exch 65536 mod dup 256 idiv 255 div exch 256 mod 255 div /setrgbcolor load} bind def
+ /black {.09 .086 .11 /setrgbcolor load} bind def
+ /fl {/fill load} bind def /thin {black .7 /setlinewidth load /stroke load} bind def
+ /q [] def
+ /line { % [x0 y0 x1 y1 ..] -> path tokens
+  /q exch def q 0 get q 1 get /moveto load
+  2 2 q length 2 sub {/k exch def q k get q k 1 add get /lineto load} for} bind def
+ /lay {line /closepath load} bind def
+ /flat { % [X Y X Y ..] Z -> projected points
+  /gz exch def /g exch def [0 2 g length 2 sub {/k exch def g k get g k 1 add get gz pt} for]} bind def
+ /plot {/pp exch def pp lay fl pp lay thin} bind def
+ /at { % u v z -> x y in the block's own frame
+  /z exch def /v exch def /u exch def
+  bx u ca mul add v sa mul sub by u sa mul add v ca mul add z pt} bind def
+ /set {dup cos /ca exch def sin /sa exch def /by exch def /bx exch def} bind def % x y heading
+ /front {/q exch def % seen from outside its corners run counterclockwise
+  q 2 get q 0 get sub q 5 get q 1 get sub mul q 3 get q 1 get sub q 4 get q 0 get sub mul sub 0 gt} bind def
+ /seen {[exch {exec dup front not {pop} if} forall]} bind def
+ % Openings differ from house to house: half width, height, spacing, storey. Farther off there are fewer and smaller.
+ /openings [[.5 1.6 3 3.1] [.42 2.1 3.7 3.9] [.7 1.2 4 3.2] [.38 1.7 2.7 3.3] [.5 1.5 4.6 3.1]] def
+ /sash openings 0 get def /away 120 def
+ /panes { % u0 v0 u1 v1: rows of window openings along one wall
+  /v1 exch def /u1 exch def /v0 exch def /u0 exch def
+  sash aload pop /storey exch def /pitch exch def /ht exch def /hw exch def
+  away 132 gt {/hw hw .8 mul def /ht ht .75 mul def /pitch pitch 1.7 mul def /storey storey 1.5 mul def} if
+  /len u1 u0 sub dup mul v1 v0 sub dup mul add sqrt def
+  /n len pitch div cvi dup 1 lt {pop 1} if def
+  /du u1 u0 sub len div def /dv v1 v0 sub len div def
+  lo 1.3 add storey h ht sub .3 sub {/zz exch def
+   0 1 n 1 sub {.5 add len mul n div /m exch def
+    [[hw neg 0] [hw 0] [hw ht] [hw neg ht]] {aload pop zz add exch m add dup du mul u0 add exch dv mul v0 add 3 -1 roll at} forall
+    8 array astore lay} for} for} bind def
+ /solid { % wall tint, roof tint, windows? and four walls plus roof planes in /walls /roofs
+  /wins exch def /rt exch def /wt exch def
+  /walls walls seen def /roofs roofs seen def
+  wt tone walls {lay} forall fl rt tone roofs {lay} forall fl
+  wins {16#6F7780 tone
+   {a neg b neg a b neg} {a b a neg b} {a b neg a b} {a neg b a neg b neg}
+   4 array astore /sides exch def 0 1 3 {/i exch def /edge [sides i get exec] def
+     [edge 0 get edge 1 get lo at edge 2 get edge 3 get lo at edge 2 get edge 3 get h at] front {edge aload pop panes} if} for fl} if
+  walls {lay} forall roofs {lay} forall thin} bind def
+ /lo 0 def
+ /pitched { % x y heading a b h r: half sizes along and across the ridge, eaves, rise
+  /r exch def /h exch def /b exch def /a exch def set
+  /walls [{[a neg b neg lo at a b neg lo at a b neg h at a neg b neg h at]} {[a b lo at a neg b lo at a neg b h at a b h at]}
+   {[a b neg lo at a b lo at a b h at a 0 h r add at a b neg h at]} {[a neg b lo at a neg b neg lo at a neg b neg h at a neg 0 h r add at a neg b h at]}] def
+  /roofs [{[a neg b neg h at a b neg h at a 0 h r add at a neg 0 h r add at]} {[a b h at a neg b h at a neg 0 h r add at a 0 h r add at]}] def} bind def
+ /spired { % the same block under a pyramid
+  pitched
+  /walls [walls 0 get walls 1 get {[a b neg lo at a b lo at a b h at a b neg h at]} {[a neg b lo at a neg b neg lo at a neg b neg h at a neg b h at]}] def
+  /roofs [{[a neg b neg h at a b neg h at 0 0 h r add at]} {[a b neg h at a b h at 0 0 h r add at]}
+   {[a b h at a neg b h at 0 0 h r add at]} {[a neg b h at a neg b neg h at 0 0 h r add at]}] def} bind def
+ /boxed { % and under a flat top
+  0 spired /roofs [{[a neg b neg h at a b neg h at a b h at a neg b h at]}] def} bind def
+ /hipped { % and under a roof that slopes on all four sides
+  spired /a2 a b .75 mul sub def
+  /roofs [{[a neg b neg h at a b neg h at a2 0 h r add at a2 neg 0 h r add at]} {[a b neg h at a b h at a2 0 h r add at]}
+   {[a b h at a neg b h at a2 neg 0 h r add at a2 0 h r add at]} {[a neg b h at a neg b neg h at a2 neg 0 h r add at]}] def} bind def
+ /wallTints [16#F5ECD4 16#ECDDB6 16#E8CBB2 16#DCE0D3 16#F1D89C] def
+ /roofTints [16#CB6B4B 16#B65840 16#7D919D 16#D28E52] def
+ /shopTints [0 16#C4483A 16#3C6494 16#5F8F6B 16#D28E52] def
+ /nearWall { % -> index of the wall that faces us, v side first
+  0 {/i exch def [sides i get exec] /edge exch def i 3 ge
+     [edge 0 get edge 1 get lo at edge 2 get edge 3 get lo at edge 2 get edge 3 get h at] front or {i exit} if i 1 add} loop} bind def
+ /broad {/q exch def q 2 get q 0 get sub abs 343 pd div /m exch def m div} bind def % metres of its foot that we see across the page
+ /stepped { % a parapet climbing past the roof on the gable that faces us
+  [a -1 a mul] {/uu exch def /ss uu 0 gt {1}{-1} ifelse def
+   /gg [uu b ss mul neg 0 at uu b ss mul 0 at
+     [[1 1.15] [.62 1.15] [.62 1.6] [.26 1.6] [.26 2.1] [-.26 2.1] [-.26 1.6] [-.62 1.6] [-.62 1.15] [-1 1.15]]
+     {aload pop 1 sub r mul h add exch b ss mul mul exch uu 3 1 roll at} forall] def
+   gg front gg broad b 1.05 mul gt and {wt tone gg lay fl 16#6F7780 tone uu b ss mul neg uu b ss mul panes fl gg lay thin} if} forall} bind def
+ /dormer { % u: a little gabled window standing in the slope that faces us
+  /du0 exch def /sv [a neg b neg 0 at a b neg 0 at a b neg h at] front {-1}{1} ifelse def
+  /z1 h r .62 mul add def /z2 h r .9 mul add def
+  /back {h sub r div 1 exch sub b mul sv mul} def /vf b sv mul .8 mul def
+  [du0 1 sub vf z1 at du0 1 add vf z1 at] broad 1.1 gt {
+  rt tone [du0 1 sub vf z1 at du0 vf z2 at du0 z2 back z2 at du0 1 sub z1 back z1 at] plot
+  rt tone [du0 1 add vf z1 at du0 vf z2 at du0 z2 back z2 at du0 1 add z1 back z1 at] plot
+  wt tone [du0 1 sub vf h r .2 mul add at du0 1 add vf h r .2 mul add at du0 1 add vf z1 at du0 vf z2 at du0 1 sub vf z1 at] plot
+  16#6F7780 tone [du0 .5 sub vf h r .28 mul add at du0 .5 add vf h r .28 mul add at du0 .5 add vf z1 at du0 .5 sub vf z1 at] lay fl} if} bind def
+ /stack { % u: one chimney, on or beside the ridge
+  0 h r add .5 sub at /y0 exch def /x0 exch def 343 pd div /m exch def
+  16#E8CBB2 tone [x0 .7 m mul sub y0 x0 .7 m mul add y0 x0 .8 m mul add y0 2.3 m mul add x0 .6 m mul sub y0 2.3 m mul add] plot} bind def
+ /home { % x y heading width depth eaves rise roof tint, wall tint, roof shape, chimneys, shop
+  /shop exch def /pots exch def /gable exch def /wc exch def /rc exch def /rr exch def /hh exch def /dd exch def /ww exch def /hd exch def
+  dup /away exch def
+  /sash openings wc get def
+  gable 0 gt gable 3 lt and {hd 90 add dd 2 div ww 2 div}{hd ww 2 div dd 2 div} ifelse hh rr gable 3 eq {hipped}{pitched} ifelse
+  % far streets are plain walls and roofs; windows, dormers and shops come in as they get nearer
+  wallTints wc get roofTints rc get away 162 lt solid
+  {a neg b neg a b neg} {a b a neg b} {a b neg a b} {a neg b a neg b neg} 4 array astore /sides exch def
+  gable 2 eq {stepped} if
+  gable 0 eq away 150 lt and pots 1 ne and {ww 20 gt {[-.7 -.25 .2 .65]}{[0]} ifelse {a mul dormer} forall} if
+  away 200 lt {pots 1 and 1 eq {a -.6 mul stack} if pots 2 and 2 eq {a .8 mul stack} if} if
+  shop 0 gt {
+   /edge [sides nearWall get exec] def /ex edge 2 get edge 0 get sub def /ey edge 3 get edge 1 get sub def
+   /el ex dup mul ey dup mul add sqrt def /ox ey el div 1.7 mul def /oy ex el div -1.7 mul def
+   /on {/oo exch def /zz exch def /mm exch def edge 0 get ex mm mul add ox oo mul add edge 1 get ey mm mul add oy oo mul add zz at} def
+   16#5A666E tone [.1 0 0 on .9 0 0 on .9 2.6 0 on .1 2.6 0 on] lay fl
+   shopTints shop get tone [.05 2.3 1 on .95 2.3 1 on .95 3.5 0 on .05 3.5 0 on] plot
+   16#F5ECD4 tone [.25 .45 .65 .85] {/mm0 exch def [mm0 .06 sub 2.3 1 on mm0 .04 add 2.3 1 on mm0 .04 add 3.5 0 on mm0 .06 sub 3.5 0 on] lay} forall fl} if
+ } bind def
+ /lawn { % x y heading half width, half depth
+  /b exch def /a exch def set 16#A9BF82 tone [a neg b neg 0 at a b neg 0 at a b 0 at a neg b 0 at] plot} bind def
+ /disc { % x y r in studio units
+  /cr exch def /cy exch def /cx exch def /kk cr .5523 mul def
+  cx cr add cy /moveto load
+  cx cr add cy kk add cx kk add cy cr add cx cy cr add /curveto load
+  cx kk sub cy cr add cx cr sub cy kk add cx cr sub cy /curveto load
+  cx cr sub cy kk sub cx kk sub cy cr sub cx cy cr sub /curveto load
+  cx kk add cy cr sub cx cr add cy kk sub cx cr add cy /curveto load /closepath load} bind def
+ /scaleAt {pt pop pop 343 pd div} bind def
+ % Crowns are cut by hand: five shapes of uneven lobes, as [angle reach] around the middle
+ /crowns [
+  [[-70 .95] [-8 1.12] [38 .9] [82 1.12] [128 .98] [176 1.1] [226 .92]]
+  [[-58 .8] [4 .84] [44 1.02] [78 1.42] [108 1.38] [142 .98] [184 .84] [236 .82]]
+  [[-64 .8] [-14 1.22] [24 1.12] [62 .8] [100 .92] [146 1.02] [190 1.28] [240 .84]]
+  [[-80 .9] [-24 1.05] [26 1.18] [70 1.04] [122 1.2] [168 .92] [214 1.08]]
+  [[-62 .62] [0 .62] [58 .98] [84 1.75] [98 1.72] [124 .96] [180 .6] [242 .62]]] def
+ /tree { % x y r, in metres
+  /tr exch def /ty exch def /tx exch def
+  /m tx ty tr scaleAt def tx ty tr 1.5 add pt /sy exch def /sx exch def
+  sx sy /moveto load sx .4 add sy tr 2 add m mul sub /lineto load thin
+  /kind tx 3 mul ty add tr 10 mul add cvi abs def
+  /lobes crowns kind 5 mod get def /many lobes length def
+  /crown [0 1 many {/k exch def lobes k many mod get aload pop tr mul m mul /rr exch def /an exch def an cos rr mul sx add an sin rr mul sy add} for] def
+  /puff { % each lobe bulges out between two notches
+   crown 0 get crown 1 get /moveto load
+   0 1 many 1 sub {2 mul /k exch def
+    /xa crown k get def /ya crown k 1 add get def /xb crown k 2 add get def /yb crown k 3 add get def
+    /nx yb ya sub .5 mul def /ny xa xb sub .5 mul def
+    xa nx add ya ny add xb nx add yb ny add xb yb /curveto load} for /closepath load} def
+  [16#7FA065 16#94AF6B 16#6F9560 16#A3B36C] kind 7 idiv 4 mod get tone puff fl puff
+  % one or two leaf marks inside, only close to
+  ty 135 lt {sx tr m mul .62 mul sub sy tr m mul .1 mul sub /moveto load sx tr m mul .5 mul sub sy tr m mul .42 mul sub sx tr m mul .2 mul sub sy tr m mul .42 mul sub sx tr m mul .1 mul sub sy tr m mul .2 mul sub /curveto load} if
+  thin} bind def
+ /church { % x y heading
+  /hd exch def /ky exch def /kx exch def
+  /away 0 def /sash [.6 5.5 4.4 90] def
+  kx ky hd 13 6.5 11 8 pitched 16#F5ECD4 16#7D919D true solid
+  /sash [.6 2.6 3.4 7.5] def hd cos -16 mul kx add hd sin -16 mul ky add hd 4 4 23 17 spired 16#F5ECD4 16#5F7F86 true solid} bind def
+ /hall { % x y heading
+  /hd exch def /ky exch def /kx exch def
+  /away 0 def /sash [.55 2.4 3.4 4] def
+  kx ky hd 12 6 13 8 pitched 16#F1D89C 16#7D919D true solid
+  kx ky hd 3.2 3.2 27 10 spired 16#F1D89C 16#5F7F86 true solid} bind def
+ /car { % x y heading tint
+  /tint exch def /hd exch def /ky exch def /kx exch def
+  kx ky hd 2.4 1 1.1 boxed tint tint false solid kx ky hd 1.1 .9 2 boxed 16#F5ECD4 tint false solid} bind def
+ /tram {/away 0 def /sash openings 0 get def /lo 4 def 6 1.4 7.4 boxed 16#E3B24A 16#F5ECD4 true solid /lo 0 def} bind def
+ /bridge { % x y heading half length
+  /half exch def /hd exch def /ky exch def /kx exch def kx ky hd set
+  % near parapet with its arches, then the deck
+  /b 4.5 def
+  16#DCCBA4 tone [half neg b neg 0 at half b neg 0 at half b neg 4 at half neg b neg 4 at] dup front {-1}{pop 1 [half neg b 0 at half b 0 at half b 4 at half neg b 4 at] exch} ifelse
+   /nearSide exch def plot
+  16#5F939E tone
+  /third half 1.4 mul 3 div def
+  [-1 0 1] {third mul /mid exch def /vv b nearSide mul def
+   mid third .36 mul sub vv 0 at /moveto load
+   mid third .36 mul sub vv 4 at mid third .36 mul add vv 4 at mid third .36 mul add vv 0 at /curveto load /closepath load} forall fl
+  16#EFE4C8 tone [half neg b neg 4 at half b neg 4 at half b 4 at half neg b 4 at] plot} bind def
+ /hull { % x y heading half length, half beam, height, tint
+  /tint exch def /h exch def /b exch def /a exch def set
+  /ring {/z0 exch def [a neg b -.6 mul z0 at a neg b .6 mul z0 at a -.8 mul b z0 at a .62 mul b z0 at a 0 z0 at a .62 mul b neg z0 at a -.8 mul b neg z0 at]} def
+  [a neg b -.6 mul a neg b .6 mul a -.8 mul b a .62 mul b a 0 a .62 mul b neg a -.8 mul b neg] /g exch def
+  /sides [0 2 12 {/k exch def /k2 k 2 add 14 mod def
+    [g k2 get g k2 1 add get 0 at g k get g k 1 add get 0 at g k get g k 1 add get h at g k2 get g k2 1 add get h at] dup front not {pop} if} for] def
+  tint tone sides {lay} forall fl sides {lay} forall thin
+  16#E3C48E tone h ring lay fl h ring lay thin} bind def
+ /steamer { % x y heading size
+  /sz exch def /hd exch def /ky exch def /kx exch def
+  /away 0 def /sash openings 0 get def
+  kx ky hd 27 sz mul 4.6 sz mul 6 sz mul 16#3E4C5A hull
+  /lo 6 sz mul def kx ky hd 13 sz mul 3 sz mul 11 sz mul boxed 16#F5ECD4 16#F5ECD4 true solid
+  /lo 11 sz mul def [-6 5] {sz mul /off exch def
+   kx hd cos off mul add ky hd sin off mul add hd 1.7 sz mul 1.5 sz mul 21 sz mul boxed 16#C4483A 16#3E4C5A false solid} forall /lo 0 def} bind def
+ /folk { % x y tint
+  /ci exch def 0 pt /y0 exch def /x0 exch def 343 pd div /m exch def
+  [16#C4483A 16#3C6494 16#5D7183 16#F5ECD4] ci get tone [x0 .7 m mul sub y0 x0 .7 m mul add y0 x0 .5 m mul add y0 1.9 m mul add x0 .5 m mul sub y0 1.9 m mul add] plot
+  black x0 y0 2.6 m mul add .75 m mul disc fl} bind def
+ /sail { % x y heading size
+  /sz exch def /hd exch def /ky exch def /kx exch def
+  kx ky hd 5 sz mul 1.7 sz mul 1.3 sz mul 16#B65840 hull
+  /h 1.3 sz mul def
+  16#F7F1E0 tone [0 0 h 1 add at sz -5 mul 0 h 1 add at 0 0 sz 13 mul at] plot
+  16#D8584A tone [sz .6 mul 0 h 1 add at sz 4.6 mul 0 h 1 add at sz .6 mul 0 sz 11 mul at] plot} bind def
+ /barge {/tint exch def /hd exch def /ky exch def /kx exch def
+  kx ky hd 15 3.4 1.8 tint hull
+  hd cos -8 mul kx add hd sin -8 mul ky add hd 2.6 2 4.4 boxed 16#F5ECD4 16#7D919D false solid
+  hd cos 2 mul kx add hd sin 2 mul ky add hd 5 2 2.8 boxed 16#D28E52 16#D28E52 false solid} bind def
+ /light { % x y: the lamp at the end of the mole
+  0 set
+  16#F5ECD4 tone [-2.6 0 0 at 2.6 0 0 at 1.8 0 20 at -1.8 0 20 at] plot
+  16#C4483A tone [-2.3 0 7 at 2.3 0 7 at 2 0 13 at -2 0 13 at] plot
+  16#F1D89C tone [-1.5 0 20 at 1.5 0 20 at 1.5 0 24 at -1.5 0 24 at] plot
+  16#C4483A tone [-2.2 0 24 at 2.2 0 24 at 0 0 28 at] plot} bind def
+  /water [-460 226  116 225 114 217 112 208 111 198 111 188 112 179 112 171 112 163 112 154 112 146 110 139 108 133 104 127 98 121 91 115 84 109 76 104 67 100 57 95 47 90 38 85 30 80 23 75 17 70 12 65 9 59 7 55 7 55 30 45 31 48 31 49 32 50 33 51 38 55 44 59 51 64 59 68 67 72 77 77 88 82 98 88 107 95 116 103 124 111 130 121 134 132 136 143 137 153 137 162 137 172 137 182 136 190 136 197 137 204 138 212 140 219 141 225 460 226 900 1500 -900 1500] def
+  /dock [-12 229 -4 119 15 108 36 93 43 83 72 95 80 115 83 136 82 179 86 229] def
+  /kerbs [[6 56 6 56 7 60 11 65 16 71 22 76 29 81 38 86 46 91 56 96 66 101 75 105 83 110 91 116 98 122 103 128 107 133 109 139 110 146 111 154 111 163 111 171 110 179 110 188 110 198 111 208 113 218] [31 44 32 47 33 49 33 49 34 50 38 54 45 58 52 63 60 67 68 71 78 76 88 81 99 87 108 94 117 102 125 111 131 121 136 132 138 143 138 153 139 162 139 172 138 182 137 190 137 197 138 204 140 212 141 219] [1 58 1 58 2 62 6 69 13 75 19 80 27 85 35 90 44 96 54 101 64 106 73 110 80 114 87 120 94 126 99 131 102 136 104 140 105 146 105 154 106 163 106 170 105 179 104 188 104 199 106 209 108 219] [36 42 37 46 37 46 37 46 38 46 41 49 48 53 55 58 62 62 70 66 80 71 91 76 102 83 111 90 120 98 129 107 136 118 141 131 143 142 144 153 144 162 144 172 143 182 142 190 142 196 143 203 145 210 147 218 148 223]] def
+  /square [139 94 136 103 129 109 119 111 109 109 102 103 99 94 102 86 109 79 119 77 129 79 136 86] def
+  /plaza [-92 157 -96 169 -104 178 -116 181 -128 178 -137 169 -140 157 -137 145 -128 136 -116 133 -104 136 -96 145] def
+  /moles [[109 238 116 238 149 287 211 304 214 311 144 293] [-116 238 -110 238 -127 271 -192 291 -190 285 -132 266]] def
+  /life { % far to near, each at x y in metres. home: heading width depth eaves rise, roof tint, wall tint, roof shape (0 ridge along the street, 1 gable, 2 stepped, 3 hipped), chimneys, shop
+   263 323 200 1.2 sail  212 307 light  120 304 20 1.2 sail  -174 289 8 1 steamer  -104 287 190 1.1 sail  -227 279 10 1.1 sail  214 267 20 1 sail  163 264 160 .62 steamer
+   -194 257 150 .7 sail  -170 195 24 13 11 lawn  -82 179 112 13 11 lawn  111 218 2.6 tree  89 218 2.1 tree  152 217 258 7 10 10 5 0 1 0 2 0 home
+   -54 217 115 10 10 8 4 0 1 0 1 0 home  -211 216 293 11 10 11 5 2 4 0 1 0 home  165 215 75 7 10 13 4 0 3 3 0 0 home  -195 214 111 7 10 8 5 1 4 1 0 0 home
+   -25 214 94 10 10 11 5 0 2 1 1 0 home  -102 213 291 7 10 12 4 0 1 3 0 0 home  -38 212 277 10 10 11 4 3 3 0 3 0 home  -65 212 294 9 10 8 4 1 1 0 1 0 home  141 212 2.8 tree
+   -86 211 113 9 10 8 5 0 1 0 1 0 home  71 210 100 .8 sail  3 210 80 .8 sail  -122 210 115 11 10 12 6 0 4 1 3 0 home  -208 209 293 7 10 10 4 1 1 0 3 0 home
+   188 208 255 8 10 7 6 2 1 1 0 0 home  150 208 256 10 10 12 5 0 2 1 1 0 home  -50 208 112 9 10 6 6 0 2 1 2 0 home  88 207 1.9 tree  -136 207 291 9 10 14 4 2 1 3 1 0 home
+   -175 207 24 34 8 8 4 0 0 0 2 0 home  163 206 75 8 10 11 4 1 0 3 3 0 home  -98 205 294 8 10 9 5 1 1 0 0 0 home  140 205 3.4 tree  -24 204 94 8 10 12 5 0 4 1 2 0 home
+   98 204 268 11 10 13 4 0 2 0 3 0 home  -62 204 293 8 10 9 5 1 0 2 3 0 home  -37 203 276 9 10 13 4 0 2 0 0 0 home  108 201 2.7 tree  -158 200 114 17 8 8 4 0 0 0 2 0 home
+   -118 200 112 9 10 8 5 1 1 1 0 0 home  -204 200 291 10 10 10 5 0 3 3 1 0 home  186 200 258 8 10 9 4 3 4 0 1 0 home  -132 199 293 11 10 13 5 3 3 1 0 0 home
+   147 198 263 11 10 11 6 2 4 2 2 0 home  162 198 82 9 10 9 4 0 4 3 1 0 home  139 197 2.7 tree  87 196 2.3 tree  -173 196 2.4 tree  -165 195 2.4 tree
+   98 195 267 8 10 7 4 0 2 3 0 0 home  -23 195 92 10 10 11 4 0 3 0 1 0 home  -37 194 275 8 10 14 4 2 4 0 3 0 home  199 193 78 9 10 9 4 1 0 3 0 0 home  107 192 2.9 tree
+   186 192 275 8 10 8 4 0 2 0 2 0 home  -114 192 111 10 10 8 6 0 1 1 1 0 home  -87 191 202 17 8 8 4 2 1 0 2 0 home  71 190 94 .8 sail  3 190 86 .8 sail  139 190 2.0 tree
+   -182 190 114 17 8 9 4 0 0 0 2 0 home  161 188 94 11 10 8 5 2 3 3 1 0 home  -128 188 293 10 10 12 6 3 2 1 0 0 home  96 186 268 10 10 9 5 0 2 2 3 0 home
+   -23 185 95 10 10 11 6 2 1 1 2 0 home  108 185 3.0 tree  86 185 2.3 tree  -55 185 291 11 10 6 5 1 4 3 2 0 home  -35 184 272 11 10 7 5 3 3 1 3 0 home
+   -70 184 112 34 8 7 4 2 1 0 2 0 home  -165 183 24 34 8 7 4 0 0 0 2 0 home  139 183 2.5 tree  148 181 274 8 10 13 5 0 0 2 1 0 home  -146 179 115 10 10 9 5 0 3 0 1 0 home
+   -83 175 2.4 tree  -82 183 2.4 tree  162 177 92 9 10 9 4 0 4 0 0 0 home  -110 177 3.3 tree  -50 176 295 9 10 10 5 0 3 3 1 0 home  86 175 1 folk
+   96 175 272 11 10 9 5 1 2 2 0 0 home  -94 174 112 34 8 8 4 2 1 0 2 0 home  150 173 270 9 10 11 6 0 4 1 0 0 home  71 173 90 .8 sail  187 172 272 11 10 9 4 0 3 3 1 0 home
+   -100 171 3.7 tree  -141 170 114 10 10 10 5 2 1 3 2 0 home  86 168 2.0 tree  -176 167 113 10 10 8 5 0 1 1 2 0 home  -77 167 202 17 8 9 4 2 1 0 2 0 home
+   -46 167 295 10 10 10 5 0 0 2 0 0 home  -153 165 295 10 10 12 5 0 4 3 2 0 home  -35 165 276 8 10 14 4 1 0 0 3 0 home  -21 164 96 10 10 12 5 2 3 1 3 0 home
+   149 164 268 9 10 11 5 0 2 2 1 2 home  119 162 0 folk  -98 160 2.8 tree  -172 158 115 10 10 10 5 0 3 0 2 0 home  86 158 3.1 tree  -34 157 274 8 10 10 5 0 4 3 3 0 home
+   162 157 90 11 10 9 5 2 0 2 0 0 home  -116 157 205 church  -63 155 112 10 10 12 6 0 4 2 2 1 home  -21 155 93 8 10 12 6 0 4 1 0 0 home  97 155 269 9 10 13 4 3 1 3 0 0 home
+   125 168 2 16.5 bridge  149 154 267 10 10 14 5 0 1 1 1 4 home  -135 152 2.5 tree  -76 152 291 9 10 6 5 0 4 1 2 4 home  140 149 2.6 tree  86 148 2.0 tree
+   -33 148 274 9 10 14 5 0 1 1 1 1 home  -84 148 110 16#D28E52 car  -65 148 0 folk  -99 148 3.6 tree  -21 147 96 9 10 11 6 1 1 2 2 0 home
+   -145 147 294 11 10 9 5 1 0 0 1 0 home  -59 146 115 8 10 9 6 0 0 2 1 2 home  109 146 3.3 tree  97 145 269 11 10 13 6 0 1 2 2 0 home  162 145 85 11 10 9 5 0 0 0 2 0 home
+   148 144 267 8 10 15 6 0 2 2 1 0 home  87 144 0 folk  -129 144 3.5 tree  -165 143 112 8 10 7 5 0 2 2 1 1 home  -108 142 3.0 tree  -72 142 294 9 10 7 5 0 1 1 2 0 home
+   139 141 3.2 tree  -119 141 2.8 tree  107 139 3.0 tree  119 138 78 16#4F7A5C barge  -84 138 2 folk  -32 137 273 11 10 8 6 1 1 2 1 0 home
+   -19 136 95 11 10 8 6 1 3 2 0 2 home  -142 136 293 11 10 13 4 3 2 3 2 2 home  -116 136 0 folk  98 136 263 8 10 13 5 1 0 2 1 2 home  138 135 2.0 tree
+   161 135 82 10 10 11 4 0 0 3 2 3 home  87 135 3.2 tree  -162 135 113 10 10 10 6 0 1 2 1 0 home  -90 135 115 10 10 10 4 3 4 0 1 0 home  -59 135 1 folk  105 132 3.3 tree
+   -117 91 20 13 11 lawn  -125 131 113 8 10 10 5 1 3 2 3 0 home  -103 130 291 11 10 9 5 0 1 0 3 0 home  -67 129 291 9 10 9 4 0 3 3 0 4 home  86 129 2 folk
+   -31 127 272 9 10 13 4 0 4 0 2 0 home  -80 127 108 16#C4483A car  -18 127 96 8 10 12 5 0 1 3 0 0 home  -51 126 111 10 10 9 5 0 0 1 2 2 home
+   -137 126 291 11 10 11 6 1 2 1 2 1 home  -110 123 108 16#3C6494 car  -120 122 113 10 10 8 5 1 4 2 1 2 home  134 120 98 hall  -62 119 295 11 10 7 5 2 2 0 2 2 home
+   85 119 2.0 tree  91 119 2.7 tree  131 117 2.1 tree  -75 117 1 folk  -133 117 292 9 10 13 6 0 1 1 1 1 home  -47 116 111 11 10 8 5 2 1 0 1 4 home
+   -17 114 142 8 10 7 5 0 1 0 2 0 home  -81 114 115 10 10 8 5 0 3 0 0 0 home  129 114 2.9 tree  -106 113 3 folk  -29 112 317 11 10 12 5 2 2 3 3 0 home
+   -58 110 295 8 10 10 6 2 2 1 0 0 home  -8 108 140 10 10 10 6 1 2 2 2 0 home  -94 108 291 10 10 8 5 1 4 1 0 3 home  -96 64 115 13 11 lawn  115 104 0 folk
+   -78 104 114 10 10 9 5 3 3 0 1 0 home  128 103 1 folk  -122 103 20 34 8 8 4 1 2 0 2 0 home  -55 103 294 8 10 10 4 3 2 3 1 0 home  -1 103 142 9 10 11 6 1 1 1 0 0 home
+   -40 100 237 8 10 10 4 2 0 0 0 0 home  117 100 2.1 tree  106 100 2.4 tree  117 100 1 folk  -89 99 295 9 10 11 5 3 4 3 2 0 home  -15 98 316 7 10 9 4 0 2 3 1 3 home
+   6 97 140 9 10 11 5 1 4 1 1 3 home  108 96 2 folk  132 96 2.4 tree  -73 96 113 8 10 13 6 2 1 2 2 0 home  -105 95 110 17 8 8 4 1 2 0 2 0 home  80 95 30 .8 sail
+   120 95 3 folk  112 95 20 16#3E6E8C car  -28 95 50 10 10 8 5 2 0 0 2 0 home  111 94 3.0 tree  -44 94 238 8 10 9 6 2 2 1 1 3 home  126 93 150 16#D28E52 car
+   -121 92 2.4 tree  -113 90 2.4 tree  113 91 0 folk  106 91 3.2 tree  -86 90 293 9 10 9 6 0 4 1 3 2 home  105 90 2.4 tree  116 89 100 16#B65840 car
+   22 89 32 8 10 13 5 1 2 1 2 0 home  -70 87 113 10 10 12 4 1 0 0 1 0 home  37 87 3.3 tree  37 87 3 folk  -129 87 110 17 8 9 4 1 2 0 2 0 home
+   -34 86 63 10 10 10 4 0 1 0 2 0 home  -48 86 246 9 10 10 4 0 3 0 2 0 home  131 84 2.4 tree  31 84 2.0 tree  -7 82 228 11 10 7 5 0 3 3 1 3 home  27 82 2.1 tree
+   86 95 120 16.5 bridge  86 95 120 tram  112 81 2.4 tree  122 80 2.4 tree  -51 79 250 7 10 8 4 0 2 0 2 1 home  -113 79 20 34 8 7 4 1 2 0 2 0 home
+   10 79 327 9 10 10 5 0 1 0 0 1 home  -114 78 2.6 tree  25 78 0 folk  21 77 3.2 tree  -38 77 69 9 10 8 4 1 4 0 2 1 home  41 76 32 16#8F4A3A barge
+   -102 76 205 17 8 8 4 3 3 0 2 0 home  25 75 0 folk  17 74 2.8 tree  76 74 2.3 tree  97 74 207 10 10 7 5 0 0 3 2 0 home  -106 73 3.2 tree
+   -13 73 242 10 10 11 6 0 1 2 2 1 home  13 71 3.3 tree  68 70 3.1 tree  -84 70 115 34 8 7 4 3 3 0 2 0 home  1 70 57 10 10 8 5 0 0 1 0 1 home
+   114 68 37 11 10 9 5 1 1 2 2 0 home  87 68 206 10 10 10 5 2 1 2 0 0 home  63 66 2.4 tree  -3 66 2.2 tree  8 65 2.8 tree  -97 61 2.4 tree  -96 69 2.4 tree  57 64 3.3 tree
+   -58 64 3 tree  -8 64 3 tree  106 63 32 8 10 8 4 0 0 0 1 3 home  -53 62 2.4 tree  71 61 208 9 10 11 5 1 1 2 1 4 home  -5 61 3.4 tree  50 60 2.1 tree  5 59 1.9 tree
+   -108 59 115 34 8 8 4 3 3 0 2 0 home  98 58 25 10 10 11 4 0 3 3 3 0 home  62 57 209 10 10 14 5 1 3 1 2 2 home  43 54 2.0 tree  89 54 23 10 10 11 4 0 2 3 3 0 home
+   -71 54 291 8 10 11 4 0 0 0 2 3 home  -91 53 205 17 8 9 4 3 3 0 2 0 home  53 51 211 10 10 12 6 1 1 2 1 3 home  38 50 2.6 tree  72 47 27 11 10 11 4 2 1 3 2 0 home
+  } def
+ /build { % the whole page of tokens
+  black .45 /setlinewidth load kerbs {0 flat line} forall /stroke load
+  % sea, river and dock share one outline: ink first, then the water over it
+  black 1.4 /setlinewidth load water 0 flat lay dock 0 flat lay /stroke load
+  16#9CC6C9 tone water 0 flat lay fl dock 0 flat lay fl
+  16#F5ECD4 tone square 0 flat plot 16#A9BF82 tone plaza 0 flat plot
+  moles {/mm exch def 16#D8C9A6 tone mm 0 flat plot} forall
+  life} def
+ /made [build] cvx def
+end
+/made get def
+end
+% Print the port once at load. A player may roll memory back after every frame, so nothing is kept while drawing.
+actors /plume get begin
+ gsave 10 dict begin
+  /page currentpagedevice /PageSize get def /pageCTM matrix currentmatrix def /h page 1 get def
+  page 0 get 2 div h 2 div translate h 320 div dup scale
+  /spot matrix currentmatrix def
+  kept 0 spot put
+  /wide page 0 get h div 160 mul 2 add def
+  kept 1 << /PatternType 1 /PaintType 1 /TilingType 1 /BBox [wide neg -162 wide 162] /XStep wide 2 mul /YStep 324
+   /PaintProc {pop Avatar begin actors /plume get begin styles /clearline get begin 4 dict begin
+     1 setlinejoin 1 setlinecap /pageCTM matrix currentmatrix def /h 320 def still end end end end}
+  >> matrix makepattern put
+ end grestore
+end
 end

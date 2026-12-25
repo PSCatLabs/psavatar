@@ -1,28 +1,30 @@
 Avatar begin
-% One pen for everything: closed shapes, an even black contour, flat local colour, no hatching.
+% One pen for everything: closed shapes, a thin contour that never swells, flat local colour, no shading and no hatching.
 styles /clearline <<
  /elastic 0 /eyeRatio .7 /hatch false
  /ink {16#17161C rgb}
- /paint {closepath gsave fill grestore gsave ink 2.3 S grestore newpath}
- /contour {gsave ink 2.3 S grestore newpath}
- % The same pen seen from far away
- /afar {closepath gsave fill grestore gsave ink 1.2 S grestore newpath}
+ % The nib keeps its width on the page however the shape under it is scaled, turned or foreshortened
+ /nib {gsave ink pageCTM setmatrix h 320 div mul setlinewidth stroke grestore newpath}
+ /contour {1.12 nib}
+ /paint {closepath gsave fill grestore contour}
+ % The same pen on distant things
+ /afar {closepath gsave fill grestore .72 nib}
  % A plain album mouth: one line shut, one flat shape open
  /lips {
    gsave
     yaw 24 mul mouthY translate
-    /pinch 1 roundness .5 mul sub yaw .1 mul sub def /mx {pinch mul} def
-    /cl smile 8 mul asym 4 mul sub def /cr smile 8 mul asym 4 mul add def
-    /dp jaw 24 mul def
+    /pinch 1 roundness .45 mul sub yaw .1 mul sub def /mx {pinch mul} def
+    /cl smile 11 mul asym 5 mul sub def /cr smile 11 mul asym 5 mul add def
+    /dp jaw 30 mul def
     jaw .035 gt {
-      16#5C1620 rgb -17 mx cl M -9 mx 1 9 mx 1 17 mx cr C
-      13 mx -3 dp 1.12 mul sub -13 mx -3 dp 1.12 mul sub -17 mx cl C closepath
+      16#7A2A2C rgb -23 mx cl M -9 mx 1 9 mx 1 23 mx cr C
+      19 mx -4 dp 1.15 mul sub -19 mx -4 dp 1.15 mul sub -23 mx cl C closepath
       gsave fill grestore gsave
-       gsave clip newpath 16#E5696B rgb 0 dp -.95 mul 1 add 11 mx dp .42 mul oval
-        16#FFFFFF rgb -20 cl cr add .22 mul 1 sub 40 9 rectfill grestore
+       gsave clip newpath 16#DE7F74 rgb 0 dp -.95 mul 1 add 11 mx dp .4 mul oval
+        jaw .25 gt {16#FBF6E8 rgb -27 cl cr add .22 mul 2 sub 54 12 rectfill} if grestore
       grestore contour
     }{
-      -17 mx cl M -8 mx -3 8 mx -3 17 mx cr C contour
+      -23 mx cl M -9 mx -3 9 mx -3 23 mx cr C contour
     } ifelse
    grestore
  }

@@ -1,42 +1,52 @@
 Avatar begin
-% Limited television cel: a confident even contour, flat fills, a sliding lid and a mouth
-% that is the only part redrawn while talking. A model may supply lidTone for its eyelids.
+% Limited television cel: a broad angled pen for the contour, a finer tapered line inside,
+% flat fills, a sliding lid and a side mouth that is the only part redrawn while talking.
+% A model supplies side placement, and may supply lidTone for its eyelids.
 styles /limited <<
  /elastic 0 /eyeRatio 1 /hatch false
- /paint {closepath gsave fill grestore gsave ink 4 S grestore newpath}
+ % The pen is an ellipse, so one path gains thick and thin without extra marks
+ /pen {gsave -38 rotate 1.35 .72 scale S grestore newpath}
+ % Finer pen for anything inside the silhouette
+ /cel {closepath gsave fill grestore gsave ink 3 pen grestore newpath}
+ /paint {closepath gsave fill grestore gsave ink 4.6 pen grestore newpath}
  /brightEye {
   gsave
-   /capY openEye 27 mul 19 sub def
-   gsave 15 19 scale newpath 0 0 1 0 360 arc closepath clip newpath 1 15 div 1 19 div scale
-    16#FFFDF2 rgb -16 -20 32 40 rectfill
-    ink gx 5.6 mul yaw add gy 7 mul 2 sub capY 9 sub 2 copy gt {exch} if pop 7.4 9.6 oval
+   side 0 lt {17 24}{14 22} ifelse /eh exch def /ew exch def
+   /cut openEye 36 mul 27 sub def
+   /slant raise 0 lt {raise 9 mul}{0} ifelse side mul def
+   /shell {newpath 0 eh M ew .62 mul eh ew eh .5 mul ew -.08 eh mul C ew eh -.7 mul ew .5 mul eh neg 0 eh neg C
+    ew -.62 mul eh neg ew neg eh -.55 mul ew neg 0 C ew neg eh .6 mul ew -.55 mul eh 0 eh C closepath} def
+   shell gsave 16#FBF3DC rgb fill grestore
+   gsave clip newpath
+    ink gx 6.5 mul 2 add gy 9 mul 2 sub cut 7 sub 2 copy gt {exch} if pop 5.6 8.6 oval
     /lidTone where {pop lidTone}{ink} ifelse
-    -18 capY M -8 capY 3 add 8 capY 3 add 18 capY C 18 24 L -18 24 L F
-    ink -18 capY M -8 capY 3 add 8 capY 3 add 18 capY C 3.4 S
-   grestore
-   gsave 15 19 scale newpath 0 0 1 0 360 arc closepath 1 15 div 1 19 div scale ink 3.6 S grestore
+    -22 cut slant sub M 22 cut slant add L 22 30 L -22 30 L F
+    ink -22 cut slant sub M 22 cut slant add L 3.2 S
+   grestore newpath
+   ink shell 3.4 pen
+   openEye .12 lt {-14 -9 M -6 -14 6 -14 14 -9 C 3 S} if
   grestore
  }
  /lips {
   gsave
    yaw 29 mul mouthY translate
-   1 roundness .5 mul sub yaw .13 mul sub 1 scale
-   /corn smile 11 mul def /drop jaw 27 mul def
-   /left corn asym 5 mul sub def /right corn asym 5 mul add def
+   roundness 9 mul 0 translate 1 roundness .5 mul sub 1 scale
+   /corn smile 13 mul asym 4 mul add def /drop jaw 31 mul def
+   % The lip sags with a smile and arches with a frown
+   /sag smile 14 mul 2 add neg def
+   /upper {-37 corn M -20 corn .3 mul sag add 12 sag 37 smile 2 mul 3 add C} def
    jaw .04 gt {
-    /cavity {-25 left M -13 -4 13 -4 25 right C
-     19 -5 drop sub 11 -7 drop sub 0 -7 drop sub C -11 -7 drop sub -19 -5 drop sub -25 left C closepath} def
-    16#4A1626 rgb cavity gsave fill grestore
+    /cavity {upper 37 drop .8 mul 4 sub neg 14 drop 1.18 mul 8 add neg -8 drop 1.12 mul 7 add neg C
+     -24 drop 5 add neg -35 corn 9 sub -37 corn C closepath} def
+    16#4B1C2C rgb cavity gsave fill grestore
     gsave clip newpath
-     16#E8604F rgb 0 -9 drop sub 15 5 drop .3 mul add oval
-     16#FFFDF2 rgb -17 -5 34 5 rectfill
+     16#DB5B45 rgb -2 -10 drop sub 20 5 drop .34 mul add oval
+     16#FBF3DC rgb -30 -11 M 40 -9 L 40 10 L -30 10 L F
     grestore newpath
-    ink cavity 3.8 S
-   }{
-    ink -25 left M -13 -4 13 -4 25 right C 4 S
-   } ifelse
-   ink -28 left 4 add M -26 left -23 left 1 sub -21 left 3 sub C 3 S
-   28 right 4 add M 26 right 23 right 1 sub 21 right 3 sub C 3 S
+    ink cavity 3 pen
+   }{ink upper 3.4 pen} ifelse
+   % Cheek tick
+   ink -45 corn 7 add M -38 corn 7 add -33 corn 1 add -35 corn 8 sub C -38 corn 1 sub -40 corn 3 add -45 corn 7 add C F
   grestore
  }
 >> put

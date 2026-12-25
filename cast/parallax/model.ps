@@ -1,105 +1,113 @@
 Avatar begin
-% Margo Parallax. Her face is a front view and a profile sharing one sheet of paper.
+% Margo Parallax, all one diagonal: hair swept up behind her, one long arm running down to the pencil.
+% The empty paper on the right is the rest of the drawing.
 actors /parallax <<
- /faceFrame {yaw 11 mul 0 translate}
- /prop [-56 -140] /compatible << /midcentury true /print true >>
- /preferred /midcentury /bg 16#F2E4C4 /halo 16#E2A92E /trim 16#2B2230
- /sep 27 /eyeY 6 /mouthY -47
- /ink {16#2B2230 rgb}
- /skin {16#B26A43 rgb} /shade {16#8A4731 rgb} /coral {16#E8583A rgb} /mustard {16#E2A92E rgb}
- /teal {16#1D7F80 rgb} /olive {16#8C8B3C rgb} /cream {16#FBF1D9 rgb} /lipTone {16#D63F2C rgb}
- /burst { % x y radius
-  gsave 3 1 roll translate dup scale
-  .035 setlinewidth 0 30 150 {gsave rotate -1 0 M 1 0 L stroke grestore} for
-  15 60 135 {gsave rotate -.6 0 M .6 0 L stroke grestore} for
-  0 60 300 {gsave rotate 1 0 .085 disk grestore} for 0 0 .16 disk
-  grestore
+ /prop [204 -132] /compatible << /midcentury true /print true >>
+ /preferred /midcentury /bg 16#F3E6C8 /halo 16#E2A92E /trim 16#2B2230
+ /sep 28 /eyeY 6 /mouthY -50
+ /ink {16#231B28 rgb}
+ /skin {16#925236 rgb} /shade {16#6F392C rgb} /coral {16#E8583A rgb} /mustard {16#E2A92E rgb}
+ /teal {16#1D7F80 rgb} /deep {16#14595F rgb} /olive {16#96944A rgb} /cream {16#FBF1D9 rgb} /lipTone {16#DB452E rgb}
+ /hair {16#2C2233 rgb}
+ % She never faces you squarely, so the resting view already turns a third of the way
+ /bodyFrame {/yaw yaw .7 mul .3 add def -82 breath 1.4 mul lift 4 mul add translate}
+ /bob {breath 1.4 mul lift 4 mul add}
+ /headFrame {
+  0 -72 translate tilt 9 mul rotate
+  /stretch jaw elastic mul def 1 stretch sub .84 mul 1 stretch add .84 mul scale 4 118 translate
  }
- /boomerang { % x y scale angle
-  gsave 4 2 roll translate rotate dup scale
-  -60 -34 M -44 -4 -22 34 0 38 C 22 34 44 -4 60 -34 C 72 -56 46 -62 36 -42 C 24 -18 12 -4 0 -4 C
-  -12 -4 -24 -18 -36 -42 C -46 -62 -72 -56 -60 -34 C F grestore
- }
+ /faceFrame {yaw 9 mul 2 add 0 translate}
+ % The print style has no nib or baked texture of its own, so both borrow this one
+ styles /midcentury get begin
+ /nib /nib load /line /line load /grain /grain load /burst /burst load /rays /rays load /lay /lay load
+ /oliveSolid {-262 60 M -270 128 -214 158 -140 154 C -70 150 -8 166 2 120 C 12 74 -34 42 -30 -8 C -26 -58 -48 -112 -112 -112 C -180 -112 -190 -60 -214 -24 C -232 4 -258 24 -262 60 C closepath} bake
+ /oliveCrumbs {
+  -20 140 40 40 -30 8 1.6 11 sponge -36 -40 34 80 -20 12 1.5 12 sponge -232 -6 50 80 204 14 1.8 13 sponge
+  -250 120 30 60 160 9 1.5 14 sponge} bake
+ /oliveHoles {
+  6 100 90 80 196 20 1.6 21 sponge -24 60 40 90 -120 9 1.5 22 sponge -262 70 90 70 -30 26 1.7 23 sponge -196 -52 70 50 80 12 1.5 24 sponge} bake
+ /oliveDrag {-262 84 170 56 26 6 18 .7 31 drag -206 -6 130 60 -58 -14 16 .8 32 drag} bake
+ /hairDrag {54 60 210 40 146 26 16 .6 41 drag -52 30 90 26 128 -6 8 .7 42 drag} bake
+ /hairEnds {-60 122 90 50 152 10 14 .6 43 drag} bake
+ /bandDrag {-60 52 120 14 16 -20 6 .8 44 drag} bake
+ /faceDrag {58 50 130 34 -106 -14 14 .5 45 drag} bake
+ /sleeveDark {-46 -150 180 50 -2 14 16 .7 51 drag 70 -134 100 20 -2 0 8 .8 52 drag} bake
+ /sleeveLight {20 -92 130 14 -22 14 6 .9 53 drag} bake
+ end
  /stage {
   bg rgb -400 -200 800 400 rectfill
-  16#C9C48A rgb -400 -200 M -400 200 L -214 200 L -262 -200 L F
-  olive -160 132 M -88 186 34 158 62 96 C 86 40 40 26 60 -40 C 78 -112 -40 -168 -116 -120 C -186 -74 -128 -26 -168 30 C -196 72 -196 106 -160 132 C F
-  coral 226 -200 M 400 -200 L 400 60 L 196 -20 L F
-  mustard 96 104 1.12 -24 boomerang
-  teal 104 -14 M 182 -2 L 170 -122 L 112 -112 L F
-  teal -318 84 .95 160 boomerang
-  mustard -340 -112 46 disk 16#F2E4C4 rgb -326 -104 22 disk
-  teal 300 92 M 372 108 L 352 176 L 282 160 L F
-  % Line work that ignores the blocks
-  gsave ink 0 setlinecap [60 3 28 5] 0 setdash
-   -154 140 M -80 192 42 164 70 104 C 92 48 48 34 68 -34 C 1.6 S
-   294 86 M 366 102 L 346 170 L 276 154 L closepath 1.6 S
-   newpath -346 -106 46 0 360 arc 1.6 S
-   98 -8 M 176 4 L 164 -116 L 106 -106 L closepath 1.6 S
-   218 -200 M 188 -14 L 400 70 L 1.6 S
-   -206 200 M -254 -200 L 1.6 S
-  grestore
-  cream 138 -58 23 burst ink -122 92 25 burst -232 -20 34 burst 252 40 40 burst -372 26 20 burst 348 -120 30 burst
-  cream 178 146 12 burst
-  % Harlequin border
-  0 1 6 {/slot exch def slot 2 mod 0 eq {coral}{teal} ifelse
-   gsave -386 slot 26 mul add 184 translate 0 12 M 9 0 L 0 -12 L -9 0 L F grestore} for
+  olive oliveSolid lay oliveCrumbs lay 16#ACA95F rgb oliveDrag lay bg rgb oliveHoles lay
+  ink 92 92 40 burst
+  % What she has just written
+  ink 124 -148 160 -138 196 -160 262 -130 3.4 .3 line
+ }
+ /neck {
+  skin -22 -20 M 20 -20 L 4 -60 4 -96 24 -140 C -40 -140 L -20 -100 -16 -60 -22 -20 C closepath fill
+  shade 22 -36 M 14 -70 -6 -86 -20 -82 C -20 -92 L 0 -96 8 -100 11 -112 C 4 -80 10 -60 22 -36 C closepath fill
  }
  /torso {
-  % Long neck
-  skin -17 -40 M 19 -40 L 21 -100 L 48 -116 L 4 -166 L -44 -118 L -21 -102 L paint
-  shade 3 -40 M 19 -40 L 21 -100 L 48 -116 L 4 -164 L -2 -124 L 9 -92 L F
-  % Suit cut with a ruler
-  teal -122 -188 M -100 -128 L -34 -108 L 0 -150 L 38 -106 L 104 -130 L 118 -188 L paint
-  16#155F63 rgb 2 -152 M 42 -108 L 104 -132 L 116 -188 L 10 -188 L F
-  coral -40 -98 M -78 -126 L -30 -176 L 4 -150 L paint
-  coral 44 -96 M 86 -126 L 40 -190 L -2 -150 L paint
-  16#B93E2C rgb 44 -102 M 78 -126 L 40 -178 L F
-  cream -8 -170 5 disk
-  % Starburst pin
-  mustard -56 -140 16 burst -56 -140 4 disk
+  gsave headFrame 0 -30 translate neck grestore
+  teal -10 -92 M -34 -104 -54 -112 -66 -190 C 70 -190 L
+   90 -156 bob .5 mul sub 128 -146 bob sub 170 -139 bob sub C 172 -121 bob sub L 110 -112 58 -112 14 -76 C closepath fill
+  deep sleeveDark lay 16#3B9A94 rgb sleeveLight lay
+  coral -26 -74 M -64 -108 L 4 -176 L 44 -92 L 20 -70 L 2 -122 L closepath fill
+  cream 16 -134 9 burst
+  hand
+  ink 22 -70 60 -112 112 -106 190 -124 bob sub 4.6 .3 line
+ }
+ /hand {
+  gsave 0 bob neg translate
+   cream 166 -119 M 177 -117 L 176 -142 L 165 -141 L closepath fill
+   shade 176 -130 M 202 -126 L 207 -136 205 -147 197 -151 C 188 -154 179 -149 175 -141 C closepath fill
+   skin 175 -118 M 182 -107 192 -102 203 -105 C 214 -109 220 -126 219 -142 C 218 -147 212 -147 211 -142 C
+    209 -130 205 -123 196 -124 C 176 -134 L closepath fill
+   ink 180 -106 198 -94 216 -104 223 -132 3 .4 line
+   gsave 208 -152 translate breath 3 mul rotate
+    mustard -3 12 M -34 100 L -26 102 L 4 14 L closepath fill cream -3 12 M 4 14 L 1 0 L closepath fill ink .2 5 M 2.2 5.4 L 1 -1 L closepath fill
+    coral -34 100 M -36.500 108 L -28.500 110 L -26 102 L closepath fill
+   grestore
+   skin 175 -124 M 188 -121 198 -126 209 -138 C 213 -143 208 -148 203 -144 C 194 -138 186 -138 175 -140 C closepath fill
+   coral 211 -139 M 211 -147 219 -147 219 -140 C 216 -137 L closepath fill
+   ink 180 -138 190 -135 199 -138 207 -148 2 .6 line
+  grestore
  }
  /eye {
   brightEye
   gsave side 1 scale
-   coral -21 -2 M -20 13 L 14 14 L 34 27 L 27 -4 L 14 -17 L -10 -16 L closepath
-   gsave 4.6 S grestore gsave ink 0 setlinecap [40 2 21 3] 0 setdash 1.3 S grestore newpath
-   ink 0 25 raise 9 mul add translate raise -16 mul rotate
-   -20 -4 M 2 7 L 27 2 L 2 1 L F
+   lipTone -26 5 M -22 17 L 0 18 22 20 43 37 C 34 -4 L 15 -22 L -14 -19 L closepath
+    -21 5 M -12 -15 L 13 -18 L 28.500 -3 L 32 24 L 18 16 0 14 -18.500 13 C closepath eofill
+   ink -26 18.500 0 20 24 21 50 42 2.6 .7 line
+   0 30 raise 13 mul add translate raise -17 mul rotate
+   -22 0 -8 10 12 10 38 0 7 .35 line
   grestore
  }
  /head {
-  gsave yaw -7 mul 0 translate
-   % Updo, a leaning wedge
-   16#33283C rgb -56 -22 M -72 20 L -104 96 L -92 130 -34 142 14 124 C 52 110 70 70 62 -14 C paint
-   gsave teal 0 setlinecap [50 3 22 4] 0 setdash
-    -84 98 M -40 126 14 112 38 76 C 1.8 S -78 82 M -40 108 8 98 28 72 C 1.4 S -70 64 M -40 88 -4 82 14 68 C 1.2 S
-   grestore
+  % Hair first: one loaded sweep, dry where it leaves the page
+  gsave yaw -5 mul 0 translate
+   hair 62 40 M 58 92 10 124 -70 142 C -104 150 -132 142 -122 124 C -106 104 -72 70 -56 -22 C -40 -10 L closepath fill
+   hairEnds lay
+   16#4F3E60 rgb hairDrag lay
   grestore
-  % Ear and mobile
-  skin -56 yaw 5 mul add 0 M -66 yaw 5 mul add 14 L -68 yaw 5 mul add -8 L -54 yaw 5 mul add -24 L paint
-  gsave -60 yaw 5 mul add -20 translate
-   tilt -11 mul rotate
-   ink 0 0 M 0 -16 L 1.6 S -13 -14 M 13 -19 L 1.6 S -13 -14 M -13 -24 L 1.4 S 13 -19 M 13 -36 L 1.4 S
-   mustard -13 -30 7.5 disk teal 13 -34 M 21 -52 L 5 -50 L F
+  skin -52 yaw 5 mul add 6 M -68 yaw 5 mul add 16 -70 yaw 5 mul add -14 -48 yaw 5 mul add -22 C fill
+  gsave -60 yaw 5 mul add -20 translate tilt -11 mul rotate
+   ink 0 1 0 -5 0 -10 0 -18 2.2 .3 nib -28 -22 -14 -20 -4 -18 12 -12 2.8 .6 nib -25 -21 -25 -26 -25 -32 -25 -42 1.8 .3 nib 7 -14 7 -18 7 -20 7 -26 1.8 .3 nib fill
+   mustard 7 -32 8 disk coral -26 -39 M -15 -62 L -35 -59 L F
   grestore
-  /chin -78 jaw 8 mul sub def
+  /chin -92 jaw 9 mul sub def
   gsave faceFrame
-   skin -58 18 M -50 56 L 44 58 L 58 yaw 6 mul sub 20 L 50 yaw 6 mul sub -30 L 14 yaw 10 mul add chin L -10 yaw 12 mul add chin L -48 -34 L paint
-   % The other viewpoint
-   /nx yaw 17 mul def
-   shade nx 4 add 58 M nx 1 sub 12 L nx 15 add -24 L nx 3 add -29 L nx 9 add -38 L nx 6 add -60 L 10 yaw 10 mul add chin L
-    16 yaw 10 mul add chin L 50 yaw 6 mul sub -30 L 58 yaw 6 mul sub 20 L 44 58 L F
-   coral -40 -22 M -20 -20 L -34 -34 L F
-   ink nx 1 sub 12 M nx 15 add -24 L nx 3 add -29 L 2 S
-  grestore
-  % Head band and hairline
-  mustard -62 yaw 2 mul add 34 M -30 58 24 66 58 yaw 2 mul add 40 C 55 yaw 1 mul add 62 L 24 84 -34 78 -68 yaw 2 mul add 56 C paint
-  gsave faceFrame
+   /face {-57 56 M -64 6 -48 -50 4 chin C 16 chin 2 add L 52 yaw 3 mul sub -32 L 62 yaw 2 mul sub 60 L closepath} def
+   skin face gsave fill grestore
+   gsave clip newpath shade faceDrag lay
+    70 70 M 50 62 L 44 20 50 -10 26 -56 C 16 -84 L 60 -80 L closepath fill
+   coral -46 -22 M -20 -20 L -36 -36 L closepath fill grestore newpath
    pair
-   coral -7 yaw 8 mul add 10 M 7 yaw 10 mul add 10 L 4 S
-   ink 27 yaw 2 mul add -30 1.8 disk
+   /near -1 eyeX 21 add def /far 1 eyeX 1 yaw .3 mul sub 21 mul sub def
+   lipTone near 7 M far 8 L far 12.5 L near 11.5 L closepath fill
+   ink yaw 14 mul 0 translate 4 4 10 -8 17 -18 20 -24 3 .8 nib 24 -21 16 -29 8 -31 -2 -26 4.4 .4 nib fill
   grestore
+  mustard -66 40 M -34 70 24 78 70 52 C 73 70 L 26 98 -40 90 -72 62 C fill
+  16#F0C65A rgb bandDrag lay
+  ink -124 120 -98 104 -74 60 -62 -30 6 .3 line -42 -62 -32 -80 -12 -96 24 -97 5.5 .4 line
   lips
  }
 >> put

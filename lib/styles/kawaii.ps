@@ -1,81 +1,141 @@
 Avatar begin
-% Soft goods. Every contour is a thick line tinted from its own fill, features are
-% tiny and low, and the lids are always on the point of closing. Optional model
-% colours /eyeInk /eyeGlow /mouthInk.
+% Character goods, as printed on stationery: a few flat spot colours, one soft brown line of
+% uneven weight, tiny features set low and far apart. Contours are traced once at load into
+% ink ribbons, so each frame only fills finished shapes. /feel turns the pose into mood
+% weights that a model can use to squash a body or droop a leaf.
 styles /kawaii <<
  /elastic .05 /eyeRatio .6 /hatch false
- /tint {currentrgbcolor dup mul .64 mul 3 1 roll dup mul .60 mul 3 1 roll dup mul .72 mul 3 1 roll setrgbcolor}
- /paint {closepath gsave fill grestore gsave tint 4 S grestore newpath}
+ /white {1 setgray} /cocoa {16#7B5145 rgb} /sky {16#8DBBD6 rgb} /peach {16#F6A79D rgb} /butter {16#F8D37C rgb} /paper {16#FFF9EA rgb}
  /unit {dup 0 lt {pop 0} if dup 1 gt {pop 1} if} bind
- /hue {1 index where {pop pop load exec}{exch pop exec} ifelse} bind
- /blush { % x y: two-tone cheek with a pair of soft ticks
-  gsave translate 16#FFB3A8 rgb 0 0 15 8.4 oval 16#FF9C98 rgb 0 -1 10.5 5.4 oval
-  16#FFE3DA rgb -5 -2.6 M -3 2.4 L 2.2 S 2 -2.6 M 4 2.4 L 2.2 S grestore
+ % Load time: {path} weight seed closed -> [fill ink]
+ /trace {
+  40 dict begin /closed exch def /seed exch def /half exch 2 div def /route exch def
+  gsave [10 0 0 10 0 0] setmatrix newpath route flattenpath
+  /raw [{2 array astore}{2 array astore}{}{} pathforall] def grestore newpath
+  % Even spacing
+  /step 2 def /spots [ raw 0 get /was exch def was /left step def
+   closed {[raw aload pop raw 0 get]}{raw} ifelse {
+    /next exch def
+    { /dx next 0 get was 0 get sub def /dy next 1 get was 1 get sub def
+      /far dx dup mul dy dup mul add sqrt def
+      far left lt {/left left far sub def /was next def exit} if
+      /was [was 0 get dx left far div mul add was 1 get dy left far div mul add] def was /left step def
+    } loop } forall ] def
+  /n spots length def /laps n step mul 46 div round cvi dup 2 lt {pop 2} if def
+  /calm n 26 div dup 1 gt {pop 1} if def
+  /at {closed {n add n mod}{dup 0 lt {pop 0} if dup n 1 sub gt {pop n 1 sub} if} ifelse spots exch get aload pop} def
+  /ribbon { % side -> points
+   /edge exch def [ 0 1 n 1 sub {
+    /i exch def /turnT 360 i mul n div def
+    i 2 add at /ny exch def /nx exch def i 2 sub at ny exch sub /ty exch def nx exch sub /tx exch def
+    /len tx dup mul ty dup mul add sqrt dup .001 lt {pop 1} if def
+    /wander turnT laps mul seed 37 mul add sin .5 mul turnT laps 2 mul 1 add mul seed 71 mul add sin .2 mul add calm mul def
+    /press turnT laps 2 idiv 1 add mul seed 53 mul add sin .2 mul turnT laps 1 add mul seed 19 mul add sin .12 mul add 1 add half mul def
+    closed not {/press press i n 1 sub i sub 2 copy gt {exch} if pop 4 div dup 1 gt {pop 1} if .5 mul .5 add mul def} if
+    /off press edge mul wander add len div def
+    i at /py exch def /px exch def px ty off mul sub py tx off mul add 2 array astore
+   } for ] } def
+  /a 1 ribbon def /b -1 ribbon def
+  /walk {true exch {aload pop 3 -1 roll {M false}{L false} ifelse} forall pop} def
+  closed { newpath spots walk closepath false upath cvlit
+   newpath a walk closepath [n 1 sub -1 0 {b exch get} for] walk closepath false upath cvlit
+  }{ null newpath [a aload pop n 1 sub -1 0 {b exch get} for] walk closepath false upath cvlit } ifelse
+  newpath 2 array astore end
  }
- /cloud { % x y size
-  gsave 3 1 roll translate dup scale
-  -26 -9 M -39 -9 -39 9 -25 9 C -23 24 -2 25 3 14 C 14 22 27 13 24 4 C 38 4 38 -9 26 -9 C paint grestore
+ /ring { % x y rx ry -> path
+  matrix currentmatrix 5 1 roll 4 2 roll translate scale newpath 0 0 1 0 360 arc closepath setmatrix
  }
- /drop { % x y size
-  gsave 3 1 roll translate dup scale 0 9 M 3 3 6 0 6 -4 C 6 -11 -6 -11 -6 -4 C -6 0 -3 3 0 9 C paint grestore
+ /flat {newpath 0 get uappend fill} bind
+ /line {cocoa newpath 1 get uappend fill} bind
+ /cutting false
+ /printed { % colour set by the caller; while cutting, only the white margin of a sticker
+  cutting {white newpath 0 get uappend 19 S}{dup flat line} ifelse
+ } bind
+ /offprint { % colour procedure and shape: the spot colour lands a little out of register
+  cutting {printed pop}{paper dup flat gsave 3.6 -3 translate exch exec dup flat grestore line} ifelse
+ } bind
+ /ring { % x y rx ry -> path
+  matrix currentmatrix 5 1 roll 4 2 roll translate scale newpath 0 0 1 0 360 arc closepath setmatrix
  }
- /flake { % x y size
-  gsave 3 1 roll translate dup scale 3 {60 rotate 0 -12 M 0 12 L 3 S -4 11 M 0 7 L 4 11 L 2.6 S -4 -11 M 0 -7 L 4 -11 L 2.6 S} repeat grestore
+ /flat {newpath 0 get uappend fill} bind
+ /line {cocoa newpath 1 get uappend fill} bind
+ /cutting false
+ /printed { % colour set by the caller; while cutting, only the white margin of a sticker
+  cutting {white newpath 0 get uappend 19 S}{dup flat line} ifelse
+ } bind
+ /crayon { % x y size {strokes}: waxy, twice over and never quite in the same place
+  gsave 4 1 roll 3 1 roll translate dup scale
+  gsave dup exec 3.4 setlinewidth stroke grestore .7 -.6 translate 3 rotate exec [5 1.6 9 1.2] 0 setdash 2 setlinewidth stroke grestore
  }
- /sunny { % x y size
-  gsave 3 1 roll translate dup scale
-  gsave 10 {36 rotate 0 17 M 0 22 L 4.4 S} repeat grestore
-  newpath 12 0 M 0 0 12 0 360 arc paint grestore
+ /lump { % load time: {path} -> a flat with no line
+  gsave newpath exec closepath false upath cvlit newpath grestore 1 array astore
+ }
+ /feel {
+  /cold smile -1.6 mul unit def /up brow 1.7 mul unit def /down brow neg def
+  /glum cold up mul lid -2 mul unit mul def
+  /fear cold up mul lid 1.7 mul unit mul def
+  /cross cold down 1.8 mul .7 sub unit mul def
+  /yuck smile -2.2 mul unit down 3 mul unit mul asym 2.2 mul .2 sub unit mul def
+  /startle up lid 1.7 mul unit mul smile 2 mul 1 add unit mul def
+  /glad smile .5 sub 2.5 mul unit def
+  /wry smile 3 mul unit down 3 mul unit mul asym -2.6 mul unit mul def
+  /doubt smile 6 mul unit asym 1.8 mul .5 sub unit mul def
  }
  /eye {
-  gsave side 1 scale
-   /joy smile .72 sub 6 mul unit def
-   /wide openEye dup 1.5 gt {pop 1.5} if def
-   /size wide 1.15 gt {wide 1.15 sub .7 mul 1 add}{1} ifelse def
-   /eyeInk {16#5B3350 rgb} hue
-   joy .5 gt {
-    -11 -4 M -6 7 6 7 11 -4 C 4.2 S
-   }{ wide .2 lt {
-    -11 1 M -6 -6 6 -6 11 1 C 4.2 S
+  /near side 1 eq def
+  /vis openEye .58 mul def
+  /lively raise abs glum add yuck add doubt add 1.9 mul unit def
+  gsave
+   glad .5 gt blink .5 lt and {
+    cocoa -9.5 -3 M -6 6.5 6 6.5 9.5 -3 C 4.4 S
+   }{ vis .14 lt {
+    cocoa -10 1 M -6 -5.5 6 -5.5 10 1 C 4.4 S
+   }{ openEye 1.28 gt {
+     % Wide awake, for once
+     paper 0 1 11 12.5 ring gsave fill grestore cocoa 3.4 S
+     cocoa gx 4 mul gy 4 mul 1 add 5.4 fear 1.6 mul sub dup 1.1 mul oval
+   }{ cross yuck add wry add glum add doubt add .3 lt {
+    % Dozy: a flattened bean under a slack lid that droops at the outside
+    /tall openEye 1.45 mul dup mul 2.3 mul .1 sub dup 2.6 lt {pop 2.6} if dup 9.6 gt {pop 9.6} if def
+    cocoa gx 3.4 mul gy 2.4 mul 9 tall oval
+    lively .4 lt {cocoa -11 tall side 2.4 mul add .4 sub M -5 tall side add 5 add 5 tall side sub 5 add 11 tall side 2.4 mul sub .4 sub C 3.6 S} if
    }{
-    /droop brow 0 lt {brow 2.6 mul 1 add}{smile 0 lt {1 smile sub}{1} ifelse} ifelse def
-    /lidY wide 17 mul 9.5 sub dup 11.5 gt {pop 14} if def
-    gsave size dup scale
-     gsave newpath -16 -16 M -16 lidY droop 4 mul add L 16 lidY droop 4 mul sub L 16 -16 L closepath clip newpath
-      gx 2.6 mul side mul gy 2.2 mul translate
-      0 0 9.2 11.6 oval
-      /eyeGlow {16#A9608E rgb} hue 0 -5.6 6 4.4 oval
-      16#F3B6C8 rgb 0 -8 3.4 1.8 oval
-     grestore
-     gsave newpath -16 -16 M -16 lidY droop 4 mul add L 16 lidY droop 4 mul sub L 16 -16 L closepath clip newpath
-      1 setgray side -3.2 mul lidY 12 gt {4}{lidY 4.4 sub} ifelse 3.3 3.5 oval side 3.6 mul -4 1.5 disk grestore
-    grestore
-    lidY 13 lt {
-     /eyeInk {16#5B3350 rgb} hue
-     -11 lidY droop 2.8 mul 1 sub add M -4 lidY droop add 2.4 add 6 lidY droop sub 2.4 add 13 lidY droop 3.2 mul 1 add sub C 3.8 S
-    } if
-   } ifelse } ifelse
-   0 23 raise 7 mul add translate raise raise 0 lt {-36}{-20} ifelse mul smile 0 lt brow 0 gt and {smile 14 mul add} if rotate
-   gsave .75 setalpha -7 1 M -2 3 3 2 7 -2 C 3.6 S grestore
+    /lidY vis 1.15 mul .58 sub 15 mul def
+    /slant cross 5.5 mul yuck 3 mul add glum 5 mul sub 1 cross sub 1 yuck sub mul .9 mul sub side mul def
+    gsave newpath -14 -16 M -14 lidY slant sub L 14 lidY slant add L 14 -16 L closepath clip newpath
+     cocoa gx wry .9 mul add 3.4 mul gy 2.4 mul 1 sub 7.8 9.6 oval grestore
+    cocoa -10.5 lidY slant sub 1 sub M -4 lidY slant .4 mul sub .9 add 4 lidY slant .4 mul add .9 add 10.5 lidY slant add 1 sub C 4 S
+   } ifelse } ifelse } ifelse } ifelse
+   % Brows only turn up when something has happened
+   lively .3 gt {
+    0 19 raise 7 mul add startle 4 mul add translate
+    glum fear add 24 mul cross 30 mul sub yuck 20 mul sub side mul neg rotate
+    cocoa -7.5 lively mul -1 M -2.5 1.6 2.5 1.6 7.5 lively mul -1 C 3.6 cross add S
+   } if
   grestore
  }
  /lips {
-  gsave yaw 24 mul mouthY translate
-   1 roundness .34 mul sub yaw .08 mul sub 1 scale
-   /half smile 0 gt {smile 2.5 mul 9 add}{9} ifelse jaw 4 mul add def
-   /bend smile 0 lt {smile 5 mul}{smile 3 mul} ifelse def
-   /lc bend asym 2 mul sub def /rc bend asym 2 mul add def
-   /sag bend -1.7 mul .6 sub def
-   jaw .035 gt {
-    /deep jaw 27 mul 2 add bend 0 lt {bend .5 mul sub} if def
-    /arch roundness jaw mul 8 mul def
-    half neg lc M half -.5 mul sag .3 mul arch add half .5 mul sag .3 mul arch add half rc C
-    half 1.1 mul deep -1.12 mul half -1.1 mul deep -1.12 mul half neg lc C closepath
-    gsave /mouthInk {16#A24560 rgb} hue fill grestore
-    gsave clip newpath 16#FF9FA4 rgb 0 deep -.78 mul half .7 mul deep .3 mul oval grestore
-    /eyeInk {16#5B3350 rgb} hue 3.2 S
-   }{
-    /eyeInk {16#5B3350 rgb} hue half neg lc M half -.5 mul sag half .5 mul sag half rc C 3.4 S
+  gsave yaw 20 mul mouthY translate
+   1 roundness .32 mul sub yaw .1 mul sub 1 scale 1.24 dup scale cocoa
+   /half 8 glad 6 mul add cross 1.5 mul sub wry 3 mul add doubt add jaw 3.5 mul add def
+   /bend smile dup 0 lt {6 mul}{3.4 mul} ifelse 1.4 add 1 yuck wry add unit sub mul def
+   /lc bend asym 3 mul sub def /rc bend asym 3 mul add def
+   jaw .05 gt yuck .4 lt and {
+    /deep jaw 23 mul 3 add glad 3 mul add def /top bend -.9 mul 1 add def
+    gsave half neg lc M half -.5 mul top half .5 mul top half rc C
+     half 1.25 mul deep -1.15 mul half -1.15 mul deep -1.2 mul half neg lc C closepath
+     gsave 16#C9606A rgb fill grestore
+     gsave clip newpath 16#F8B4A8 rgb 1 deep -.86 mul half .72 mul deep .34 mul oval grestore
+     cocoa 3.6 S grestore
+   }{ yuck .4 gt {
+     % A crumpled line and the tip of a tongue
+     gsave 16#F08C8C rgb 1 -2 M 0 -13 jaw 6 mul sub 12 -13 jaw 6 mul sub 11 -1 C closepath gsave fill grestore cocoa 3 S grestore
+     -13 -3 M -9 4 -7 4 -4 0 C -1 -4 2 -3 4 0 C 7 4 10 4 14 -2 C 3.8 S
+    }{ glum .4 gt {
+     -10 -4 M -7 2 -5 2 -2.6 0 C 0 -2 1 2.6 4 2 C 7 2 8 -1 10 -4 C 3.8 S
+    }{
+     half neg lc M half -.5 mul bend -.9 mul half .5 mul bend -.9 mul half rc C 3.8 S
+    } ifelse } ifelse
    } ifelse
   grestore
  }

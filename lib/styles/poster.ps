@@ -1,54 +1,220 @@
 Avatar begin
-% Psychedelic poster ink: flat vibrating colour, a swelling whiplash contour and nested bands.
-% A model may supply lidBands, three colours for the ringed eyelids, and irisTone.
+% Psychedelic poster ink: vibrating flats, long ribbons whose stripes swell and pinch with the form,
+% a brushed contour of uneven weight, and a colour plate that never quite meets the ink plate.
+% Ribbons are authored as two edges of through-points. Everything between them is interpolated.
 styles /poster <<
  /elastic .03 /eyeRatio .8 /hatch false
- /paint {closepath gsave fill grestore gsave ink 3.4 S grestore newpath}
- /ringTone {/lidBands where {pop lidBands}{[16#2FC4B2 16#FFC21A 16#F0457D]} ifelse exch get rgb}
- /brightEye {
-  gsave side 1 scale
-   /lidY openEye 13.4 mul def
-   % Rings follow the lid, so a blink opens the fan
-   2 -1 0 {/ring exch def
-    ring ringTone
-    -20 ring 1.6 mul sub -1 M -11 lidY .62 mul 8 add ring 4.4 mul add 6 lidY .62 mul 10 add ring 4.6 mul add 23 ring 2 mul add 5 ring add C
-    10 -3 L -10 -4 L F
-   } for
-   /petal {-19 -2 M -9 lidY 1.12 mul 7 lidY 1.3 mul 21 4 C 10 lidY -.78 mul -8 lidY -.86 mul -19 -2 C closepath} def
-   lidY 1.5 gt {
-    gsave 16#FFF6DC rgb petal gsave fill grestore clip newpath
-     side gx 6.4 mul yaw 1.5 mul add mul gy 4 mul translate
-     /irisTone where {pop irisTone}{16#1A9BA0 rgb} ifelse 0 1 10.6 disk
-     16#FFC21A rgb 0 1 7.4 disk ink 0 1 5.6 disk
-     1 setgray side -3 mul 5 2.4 disk
-    grestore
-   } if
-   ink -21 -3 M -9 lidY 1.36 mul 2 add 7 lidY 1.6 mul 2.4 add 27 7 C
-   18 2 L 7 lidY 1.18 mul 1.8 sub -9 lidY 1.02 mul 2 sub -21 -3 C F
+ /slip {1.1 -.9 translate} % how far the colour plate missed
+ /smooth { % [x y ...] -> [x y  c1 c2 p ...] a curve through every point
+  12 dict begin /sp exch def /sn sp length 2 sub def
+  /tan {/si exch def sp si 2 add dup sn 1 add gt {pop si} if get sp si 2 sub dup 0 lt {pop si} if get sub 6 div} def
+  [ sp 0 get sp 1 get
+   0 2 sn 2 sub {/sk exch def
+    sp sk get sk tan add sp sk 1 add get sk 1 add tan add
+    sp sk 2 add get sk 2 add tan sub sp sk 3 add get sk 3 add tan sub
+    sp sk 2 add get sp sk 3 add get
+   } for ] end
+ }
+ /trace { % [curve] joins? -> appends it forward
+  exch dup 0 get 1 index 1 get 4 -1 roll {lineto}{moveto} ifelse
+  2 6 2 index length 6 sub {1 index exch 6 getinterval aload pop curveto} for pop
+ }
+ /retrace { % [curve] -> appends it backward, joined to the current point
+  /bk exch def bk bk length 2 sub get bk bk length 1 sub get lineto
+  bk length 8 sub -6 0 {/bi exch def
+   bk bi 4 add get bk bi 5 add get bk bi 2 add get bk bi 3 add get bk bi get bk bi 1 add get curveto} for
+ }
+ /ribbon { % [edge points] [edge points] -> ribbon, ready to slice
+  6 dict begin smooth /rb exch def smooth /ra exch def
+  /rd [0 1 ra length 1 sub {dup rb exch get exch ra exch get sub} for] def
+  /rn [0 2 ra length 2 sub {rd exch 2 getinterval aload pop 2 copy dup mul exch dup mul add sqrt .01 add dup 3 1 roll div 3 1 roll div exch} for] def
+  [ra rd rn rb] end
+ }
+ /slice { % ribbon t -> [curve]
+  /rt exch def aload pop pop pop /rd exch def /ra exch def
+  [0 1 ra length 1 sub {dup ra exch get exch rd exch get rt mul add} for]
+ }
+ /swell [.35 .6 1 1.35 1.1 .7 .45 .8 1.25 1.5 1 .55]
+ /edge { % ribbon t weight phase -> [curve], one side of an ink line that thickens and starves along its length
+  /rp exch def /rw exch def /rt exch def aload pop pop /rn exch def /rd exch def /ra exch def
+  [0 2 ra length 2 sub {
+   dup 4 idiv rp add 12 mod swell exch get rw mul /rs exch def
+   dup ra exch get 1 index rd exch get rt mul add 1 index rn exch get rs mul add
+   exch 1 add dup ra exch get 1 index rd exch get rt mul add exch rn exch get rs mul add} for]
+ }
+ % Every ribbon is an ink silhouette with colour let into it, each colour from its own badly hung screen
+ /spine { % ribbon weight -> appends the silhouette
+  1.5 mul /weight exch def dup 0 weight neg 2 edge false trace 1 weight 4 edge retrace closepath
+ }
+ /lane { % ribbon cuts index weight -> appends one stripe
+  /weight exch def /ci exch def /cuts exch def /band exch def
+  band cuts ci get weight ci 5 mul 2 idiv edge false trace
+  band cuts ci 2 add get weight neg ci 5 mul 2 idiv 7 add edge retrace closepath
+ }
+ /hang { % colour -> sets it, and shifts the screen it prints from
+  dup rgb 7 mod [[1.7 -1.2][-1.4 .9][.8 1.5][-1 -1.5][1.6 .6][.2 -1.7][-1.6 .3]] exch get aload pop translate
+ }
+ /stripes { % ribbon [t colour t colour ... t] weight
+  /weight1 exch def /cuts exch def /band exch def
+  ink newpath band weight1 spine fill
+  0 2 cuts length 3 sub {/ci exch def gsave cuts ci 1 add get hang newpath band cuts ci weight1 lane fill grestore} for
+ }
+ /plates { % ribbon cuts weight -> [ink colour path ...], a still ribbon separated once at load
+  /weight1 exch def /cuts exch def /band exch def
+  [{band weight1 spine} frozen
+   0 2 cuts length 3 sub {/ci exch def cuts ci 1 add get {band cuts ci weight1 lane} frozen} for]
+ }
+ /pull { % plates
+  dup 0 get ink thaw
+  1 2 2 index length 2 sub {1 index exch 2 getinterval gsave aload pop exch hang thaw grestore} for pop
+ }
+ /whip { % x0 y0 x1 y1 x2 y2 x3 y3 weight -> appends one tapered stroke
+  /ww exch def /wh exch def /wg exch def /wf exch def /we exch def /wd exch def /wc exch def /wb exch def /wa exch def
+  /wx wb wh sub def /wy wg wa sub def /wl wx dup mul wy dup mul add sqrt .01 add def
+  /wx wx wl div ww mul def /wy wy wl div ww mul def
+  wa wb moveto wc wx add wd wy add we wx add wf wy add wg wh curveto
+  we wx .7 mul sub wf wy .7 mul sub wc wx .5 mul sub wd wy .5 mul sub wa wb curveto closepath
+ }
+ % Shape with a heavy lee side: one broad ink line, shifted, then colour over its inner half
+ /cut { % {path} {colour} weight
+  /cw exch def /cc exch def /cp exch def
+  gsave ink cw .22 mul cw -.28 mul translate newpath cp cw 1.5 mul setlinewidth stroke grestore
+  gsave cc cw -.1 mul cw .12 mul translate newpath cp fill grestore
+ }
+ % The same, but the colour plate has slipped far enough to show paper on one side and spill on the other
+ /misprint { % {path} {colour} weight slipx slipy
+  /my exch def /mx exch def /cw exch def /cc exch def /cp exch def
+  16#FFF0C9 rgb newpath cp fill
+  gsave cc mx my translate newpath cp fill grestore
+  gsave ink cw .2 mul cw -.26 mul translate newpath cp cw setlinewidth stroke grestore
+ }
+ /paint {closepath gsave fill grestore gsave ink 3 S grestore newpath}
+ % Half-asleep eye. Inner corner at the left; the lid is a painted awning that rises off the iris.
+ /lidPaint [16#17A6A6 16#FFC21A 16#E8307A]
+ /irisPaint [16#17A6A6 16#FFC21A]
+ /dreamEye {
+  /knit raise 0 lt {raise 9 mul}{0} ifelse def /droop raise 0 gt smile 0 lt and {smile 6 mul}{0} ifelse def
+  /lidY openEye 0 gt {openEye 19.5 mul 12 sub}{-10} ifelse def
+  /glad smile 0 gt {smile}{0} ifelse def
+  /lowY -12 glad 4 mul add 1 blink sub mul -10 blink mul add def
+  /crease lidY 5 add dup 17 lt {pop 17} if raise 2.4 mul add def
+  gsave slip .8 0 translate
+   2 -1 0 {/ring exch def lidPaint ring get rgb newpath
+    -22 ring 1.4 mul sub -4 M -12 crease ring 5 mul add 8 crease 3 add ring 6 mul add 27 ring 5 mul add 8 ring 2.6 mul add C
+    24 2 L 10 lowY -6 lowY -22 -4 C closepath fill} for
+  grestore
+  lidY -6 gt {
+   gsave newpath -21 -4 M -10 lidY knit add 9 lidY 3 add droop add 24 4 C 13 lowY -7 lowY -21 -4 C closepath
+    16#FFF4D6 rgb gsave fill grestore clip newpath
+    gx side mul 7 mul 1.5 add gy 4.5 mul 1 add translate
+    ink 0 0 11.6 disk irisPaint 0 get rgb -.3 .4 10 disk irisPaint 1 get rgb .4 -.3 7.2 disk ink 0 0 5 disk
+    ink newpath -10 -8 -3 -12 4 -11 9 -6 1 whip fill
+    1 setgray newpath side -5 mul 3 M side -4 mul 8 side 1 mul 8 side .5 mul 5 C side -1.5 mul 5 side -3 mul 4 side -5 mul 3 C fill
+   grestore
+  } if
+  ink newpath
+   % crease, lash line with its wing, lower lid, lashes
+   -20 0 -11 crease 8 crease 3 add 27 8 .9 whip
+   -23 -6 M -11 lidY 1.5 add knit add 8 lidY 5.5 add droop add 24 5.5 C 29 8.5 33 9 37 lidY .18 mul 9.5 add C 32 4 27 2 23 2.4 C 9 lidY .8 sub droop add -9 lidY 1.8 sub knit add -23 -6 C closepath
+   -14 lowY .5 mul 2.6 sub -5 lowY .82 mul 1.4 sub 11 lowY .9 mul 23 2 1.3 whip
+  fill
+ }
+ /sleepBrow { % a brush laid down at the nose and lifted at the temple
+  gsave 1 crease 13 add raise 7 mul add translate raise -14 mul 4 add rotate
+   ink newpath -21 -4 M -22 .6 -19 2.6 -15 4 C -2 10 14 8.6 31 -6 C 15 3.4 0 4 -14 -2.6 C -17 -4.4 -20 -5.6 -21 -4 C closepath fill
   grestore
  }
- /lips {
-  gsave
-   yaw 29 mul mouthY translate
-   1 roundness .48 mul sub yaw .13 mul sub 1 scale
-   /corn smile 8 mul def /drop jaw 18 mul def /dip smile -2.5 mul def
-   /left corn asym 4 mul sub def /right corn asym 4 mul add def
-   /lipTone where {pop lipTone}{16#E3264F rgb} ifelse
-   /outer {-22 left M -14 dip 5 add -7 dip 9 add 0 dip 4.6 add C 7 dip 9 add 14 dip 5 add 22 right C
-    14 dip 9 sub drop sub 7 dip 11.5 sub drop sub 0 dip 11.5 sub drop sub C
-    -7 dip 11.5 sub drop sub -14 dip 9 sub drop sub -22 left C closepath} def
-   outer fill
+ /poutLips { % near corner, far corner
+  /farX exch def /nearX exch def
+  gsave mouthX mouthY translate
+   1 roundness .44 mul sub 1 scale
+   /corn smile 8.5 mul def /drop jaw 21 mul def /dip smile -3 mul def
+   /nearX nearX smile 3.5 mul sub def /farX farX smile 2.5 mul add def
+   /left corn asym 5 mul sub 1 add def /right corn asym 5 mul add def
+   /upper {nearX left M nearX .62 mul dip 6 add -6 dip 11 add 0 dip 6 add C 5 dip 10.4 add farX .6 mul dip 6 add farX right C}  def
+   /lower {farX .72 mul dip 10 sub drop sub farX .4 mul dip 14 sub drop sub 0 dip 14 sub drop sub C
+    nearX .42 mul dip 14 sub drop sub nearX .74 mul dip 9.5 sub drop sub nearX left C closepath} def
+   ink gsave .8 -1.4 translate newpath upper lower fill grestore
+   newpath upper lower 1.5 S
+   gsave slip lipPaint newpath upper lower fill grestore
    jaw .04 gt {
-    /inner {-17 left .85 mul M -8 dip 1 add 8 dip 1 add 17 right .85 mul C
-     11 dip 4 sub drop sub 6 dip 5 sub drop sub 0 dip 5 sub drop sub C
-     -6 dip 5 sub drop sub -11 dip 4 sub drop sub -17 left .85 mul C closepath} def
-    16#3A0F3D rgb inner gsave fill grestore gsave clip newpath
-     16#FF8A5C rgb 0 dip 6 sub drop sub 12 drop .4 mul oval
-     16#FFF6DC rgb 0 dip 3 add 14 5 oval
-    grestore newpath
-   }{ink -22 left M -9 dip 1 sub -4 dip 1 add 0 dip .5 sub C 4 dip 1 add 9 dip 1 sub 22 right C 2.6 S} ifelse
-   ink 0 dip 15.5 sub drop sub 6 1.2 oval
+    /mouth {nearX .84 mul left .9 mul M nearX .5 mul dip 2 add -5 dip 4 add 0 dip 2.4 add C 5 dip 4 add farX .5 mul dip 2 add farX .84 mul right .9 mul C
+     farX .6 mul dip 3.4 sub drop sub farX .3 mul dip 6.4 sub drop sub 0 dip 6.4 sub drop sub C
+     nearX .36 mul dip 6.4 sub drop sub nearX .64 mul dip 3 sub drop sub nearX .84 mul left .9 mul C closepath} def
+    ink newpath mouth gsave fill grestore gsave clip newpath
+     16#F4502A rgb -3 dip 8.5 sub drop sub 12 drop .42 mul 2 add oval
+     16#FFF4D6 rgb newpath nearX 6 M nearX .6 mul dip -.5 add -4 dip -2.6 add 0 dip -2.8 add C 5 dip -2.6 add farX .6 mul dip -.5 add farX 6 C farX 14 L nearX 14 L closepath fill
+    grestore
+   }{ink newpath nearX 2.5 sub left 1 add M nearX .5 mul dip -1 add -5 dip 2.6 add 0 dip .2 add C 5 dip 2.4 add farX .5 mul dip -.6 add farX 2 add right 1 add C
+     farX .5 mul dip -3 add 5 dip -.2 add 0 dip -1.8 add C -5 dip 0 add nearX .5 mul dip -4 add nearX 2.5 sub left 1 add C fill} ifelse
+   % one lick of gloss where the paper shows
+   16#FFB7B0 rgb newpath nearX .46 mul dip 6.6 sub drop sub nearX .3 mul dip 9.8 sub drop sub -3 dip 10.6 sub drop sub 2 dip 10 sub drop sub 1 whip fill
+   ink newpath nearX .36 mul dip 17.6 sub drop sub -3 dip 19.8 sub drop sub 3 dip 19.8 sub drop sub 7 dip 17.8 sub drop sub 1.1 whip fill
   grestore
  }
+ /along { % [curve] u -> x y, one unit of u for each authored point
+  /uu exch def /cv exch def
+  /us uu cvi cv length 8 sub 6 idiv 2 copy gt {exch} if pop def /uu uu us sub def /ub 1 uu sub def
+  /k0 ub ub mul ub mul def /k1 ub ub mul uu mul 3 mul def /k2 ub uu mul uu mul 3 mul def /k3 uu uu mul uu mul def
+  /ai us 6 mul def
+  k0 cv ai get mul k1 cv ai 2 add get mul add k2 cv ai 4 add get mul add k3 cv ai 6 add get mul add
+  k0 cv ai 1 add get mul k1 cv ai 3 add get mul add k2 cv ai 5 add get mul add k3 cv ai 7 add get mul add
+ }
+ /weave { % ribbon t0 t1 first last step -> appends a two-row check that bends and stretches with the ribbon
+  /wstep exch def /wlast exch def /wfirst exch def /wt1 exch def /wt0 exch def /wrib exch def
+  /rows [wrib wt0 slice wrib wt0 wt1 add 2 div slice wrib wt1 slice] def
+  /odd 0 def
+  wfirst wstep wlast {/wu exch def
+   rows odd get wu along moveto rows odd get wu wstep add along lineto
+   rows odd 1 add get wu wstep add along lineto rows odd 1 add get wu along lineto closepath
+   /odd 1 odd sub def} for
+ }
+ /starve { % ribbon [t from to weight ...] -> appends streaks where the squeegee ran dry
+  /sl exch def /sr exch def
+  0 4 sl length 4 sub {sl exch 4 getinterval aload pop /s4 exch def /s2 exch def /s1 exch def sr exch slice /sc exch def
+   sc s1 along sc s1 2 mul s2 add 3 div along sc s1 s2 2 mul add 3 div along sc s2 along s4 whip} for
+ }
+ /scroll { % turns weight -> appends a whiplash spiral of radius one, entering from the right
+  /sw exch def /st exch 360 mul def
+  /sp1 {/sa exch def /so exch def /sr 1 sa st div .86 mul sub def
+   /sr sr sw so mul sa st div dup 1 exch sub mul 4 mul .25 add mul add def sa cos sr mul sa sin sr mul} def
+  [0 30 st {1 exch sp1} for] smooth false trace
+  [0 30 st {-1 exch sp1} for] smooth retrace closepath
+  sw 1.5 mul 0 exch 1 st sp1 pop pop st cos .16 mul st sin .16 mul 3 -1 roll 0 360 arc closepath pop
+ }
+ % Grain is thrown once at load, always from the same seed. It gathers in blotches, as ink does on a tired screen.
+ /dice {/die die 171 mul 7 add 30269 mod def die 30269 div} % -> 0..1
+ /grain { % seed count size {-> x y} -> appends fine torn specks wherever the sampler lands
+  /throw exch def /gs exch def /gn exch def /die exch def
+  gn {throw /gy exch def /gx exch def
+   gx abs 290 lt gy -163 gt and gx 2.3 mul gy 1.7 mul add sin gy 3.1 mul gx .9 mul sub sin mul .5 mul .62 add dice gt and {
+    /gr dice dup mul dup mul dup mul dup mul .85 mul .27 add gs mul def
+    gx gr add gy gr dice .6 sub mul add moveto gx gr .4 mul sub gy gr dice .4 add mul add lineto
+    gx gr sub gy gr dice .5 sub mul add lineto gx gr .3 mul add gy gr dice .4 add mul sub lineto closepath} if} repeat
+ }
+ /onRibbon { % ribbon [cuts] first last -> x y somewhere on it, half the time worrying at the edge of a stripe
+  /u1 exch def /u0 exch def /oc exch def /or exch def
+  /ot dice .55 lt {oc dice oc length 1 add 2 idiv mul cvi 2 mul get dice .5 sub .035 mul add}{dice} ifelse def
+  /ou dice u1 u0 sub mul u0 add def
+  or 0 get ou along /oy exch def /ox exch def or 3 get ou along oy sub ot mul oy add exch ox sub ot mul ox add exch
+ }
+ /frozen {newpath exec false upath cvlit newpath} % {path} -> kept path
+ /thaw {newpath uappend fill}
 >> put
+% Look up plain arithmetic and path operators once, and no other name: a host may own words such as
+% raise. Only for the drawing procedures named here, none of which reads a control.
+12 dict begin
+ /plain 50 dict def
+ [/add /sub /mul /div /neg /exch /dup /pop /get /put /def /index /roll /length /cvi /mod /idiv /sin /cos /sqrt /moveto
+  /lineto /curveto /closepath /aload /getinterval /if /ifelse /for /forall /repeat /gt /lt /begin /end] {dup load plain 3 1 roll put} forall
+ /hasten { % {proc}
+  4 dict begin /whole exch def
+  0 1 /whole load length 1 sub {/at exch def /word /whole load at get def
+   /word load xcheck {
+    /word load type /nametype eq {plain /word load known {/whole load at plain /word load get put} if} if
+    /word load type /arraytype eq {/word load hasten} if
+   } if} for end
+ } def
+ [/smooth /trace /retrace /ribbon /slice /edge /spine /lane /whip /along /weave /starve] {styles /poster get exch get hasten} forall
+end
 end

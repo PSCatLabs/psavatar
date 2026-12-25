@@ -9,17 +9,17 @@
   "era": "Late 1960s",
   "preview": "preview.png",
   "provenance": "PSAvatar original",
-  "dependencies": ["core", "expressions", "features/face", "styles/poster", "styles/print"],
+  "dependencies": ["core", "expressions", "features/face", "styles/poster"],
   "preferred": "poster",
-  "styles": ["poster", "print"],
+  "styles": ["poster"],
   "views": [0, 1],
   "bounds": [-160, -160, 160, 160],
   "anchors": {
-    "leftEye": [-28.0, 4.0],
-    "rightEye": [28.0, 4.0],
+    "leftEye": [-83.052559, -9.535889],
+    "rightEye": [-35.421162, 17.964111],
     "neck": [0.0, -72.0],
-    "prop": [0.0, -146.0],
-    "gaze": [0.0, 4.0]
+    "prop": [22.0, -40.0],
+    "gaze": [-59.236862, 4.214111]
   },
   "controls": {
     "smile": [-1, 1],

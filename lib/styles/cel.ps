@@ -1,86 +1,220 @@
 Avatar begin
-% Inked and painted cel over a soft gouache backdrop. The contour is drawn with a tilted
-% flat nib, so it swells and thins with direction. cel paints a shape in three tones.
-% Models using celEye supply /lidTone and /lidEdge. Copy helpers to use them elsewhere.
+% Inked and painted cel over a watercolour backdrop. Nothing is stroked. Every contour is a
+% filled brush mark that opens on the side turned from the key light and closes to a hair on
+% the lit side, and every mark tapers where the hand would lift. Compile fixed forms once
+% while loading; build moving ones each frame with the same words.
 styles /cel <<
- /ink {16#1C1226 rgb} /milk {16#FFF6E0 rgb}
- /nib {gsave 38 rotate 1 .4 scale setlinewidth stroke grestore} % width nib, keeps the path
- /paint {closepath gsave fill grestore ink 4.8 nib newpath}
- /elastic .06 /eyeRatio 1.1 /hatch false
- /mx {yaw mul add}
- /ellipse {matrix currentmatrix 5 1 roll 4 2 roll translate scale newpath 0 0 1 0 360 arc closepath setmatrix}
- % {closed path} base shade rim cel: rim up and left, form shadow down and right
+ /ink {16#1D0F1C rgb} /milk {16#FFF7E2 rgb}
+ /paint {closepath gsave fill grestore ink 2.6 setlinewidth stroke newpath}
+ /elastic .07 /eyeRatio 1.1 /hatch false
+ /hash {127.1 mul sin 437.58 mul dup floor sub 2 mul 1 sub} bind % number -> -1..1, always the same
+ % x y w ... knots -> smooth tangents. Private to the two builders below.
+ /splineSetup { % knots stride closed
+  /closed_ exch def /st_ exch def /k_ exch def
+  /n_ k_ length st_ idiv def
+  /X_ n_ array def /Y_ n_ array def /TX_ n_ array def /TY_ n_ array def
+  0 1 n_ 1 sub {/i_ exch def X_ i_ k_ i_ st_ mul get put Y_ i_ k_ i_ st_ mul 1 add get put} for
+  0 1 n_ 1 sub {/i_ exch def
+   /a_ i_ 1 sub dup 0 lt {pop closed_ {n_ 2 sub}{0} ifelse} if def
+   /b_ i_ 1 add dup n_ ge {pop closed_ {1}{n_ 1 sub} ifelse} if def
+   /dx_ X_ b_ get X_ a_ get sub def /dy_ Y_ b_ get Y_ a_ get sub def
+   /d_ dx_ dx_ mul dy_ dy_ mul add sqrt .0001 add def
+   TX_ i_ dx_ d_ div put TY_ i_ dy_ d_ div put} for
+ }
+ /hop { % ax ay atx aty bx by btx bty: one curve between two knots, left on the stack
+  /q8 exch def /q7 exch def /q6 exch def /q5 exch def /q4 exch def /q3 exch def /q2 exch def /q1 exch def
+  /h_ q5 q1 sub dup mul q6 q2 sub dup mul add sqrt .36 mul def
+  q1 q3 h_ mul add q2 q4 h_ mul add q5 q7 h_ mul sub q6 q8 h_ mul sub q5 q6 /curveto load
+ }
+ % [x y halfwidth ...] times plus ribbon: leaves path tokens for a tapered, round-ended mark
+ /ribbon {
+  40 dict begin /plus_ exch def /times_ exch def 3 false splineSetup
+  /LX n_ array def /LY n_ array def /RX n_ array def /RY n_ array def
+  0 1 n_ 1 sub {/i_ exch def
+   /r_ k_ i_ 3 mul 2 add get times_ mul plus_ 1 i_ 137 mul n_ 61 mul add sin .42 mul add mul add dup .05 lt {pop .05} if def % an uneven rim
+   /u_ TY_ i_ get r_ mul def /v_ TX_ i_ get r_ mul def /x_ X_ i_ get def /y_ Y_ i_ get def
+   LX i_ x_ u_ sub put LY i_ y_ v_ add put RX i_ x_ u_ add put RY i_ y_ v_ sub put
+   i_ 0 eq {/a_ u_ 1.33 mul def /b_ v_ 1.33 mul def} if} for
+  /m_ n_ 1 sub def /c_ u_ 1.33 mul def /d_ v_ 1.33 mul def
+  LX 0 get LY 0 get /moveto load
+  0 1 m_ 1 sub {/i_ exch def /j_ i_ 1 add def
+   LX i_ get LY i_ get TX_ i_ get TY_ i_ get LX j_ get LY j_ get TX_ j_ get TY_ j_ get hop} for
+  LX m_ get d_ add LY m_ get c_ add RX m_ get d_ add RY m_ get c_ add RX m_ get RY m_ get /curveto load
+  m_ -1 1 {/i_ exch def /j_ i_ 1 sub def
+   RX i_ get RY i_ get TX_ i_ get neg TY_ i_ get neg RX j_ get RY j_ get TX_ j_ get neg TY_ j_ get neg hop} for
+  RX 0 get b_ sub RY 0 get a_ sub LX 0 get b_ sub LY 0 get a_ sub LX 0 get LY 0 get /curveto load /closepath load
+  end
+ }
+ /brush {[ 4 1 roll ribbon ] cvx} % knots times plus -> path procedure
+ /many {dup 0 get type /arraytype eq not {[ exch ]} if} % one mark or a list of them -> a list
+ /inkset {many [ exch {1 0 brush /exec load} forall ] cvx} % marks -> one path procedure
+ /ticks {many {1 0 brush exec} forall}
+ % [weight [x y ...] weight [x y ...]] form -> [fill ink]. Strokes run clockwise and join
+ % end to end. A corner is where one stroke stops and the next begins.
+ /form {
+  40 dict begin /s_ exch def /loop_ s_ length 2 eq def
+  [
+   [ s_ 1 get dup 0 get exch 1 get /moveto load
+    1 2 s_ length 1 sub {s_ exch get 2 loop_ splineSetup
+     0 1 n_ 2 sub {/i_ exch def /j_ i_ 1 add def
+      X_ i_ get Y_ i_ get TX_ i_ get TY_ i_ get X_ j_ get Y_ j_ get TX_ j_ get TY_ j_ get hop} for} for
+    /closepath load ] cvx
+   [ 0 2 s_ length 2 sub {/z_ exch def /weight_ s_ z_ get def weight_ 0 gt { % weight 0 is left open
+     s_ z_ 1 add get 2 loop_ splineSetup
+     /press_ { % x y tangentx tangenty u -> x y halfwidth: heavy away from the lamp, and never even
+       /u_ exch def /ty_ exch def /tx_ exch def /oy_ exch def /ox_ exch def ox_ oy_
+       ty_ neg .42 mul tx_ -.9 mul add dup 0 lt {.18 mul} if % faces away from the lamp
+       .62 mul .5 add
+       loop_ not {u_ 180 mul sin dup 0 lt {pop 0} if sqrt .84 mul .16 add mul} if
+       ox_ 3.1 mul oy_ 5.3 mul add hash dup 0 lt {.62}{.4} ifelse mul 1 add mul % the hand leans and lifts
+       weight_ mul} def
+     [ 0 1 n_ 1 sub {/i_ exch def X_ i_ get Y_ i_ get TX_ i_ get TY_ i_ get i_ n_ 1 sub div press_
+       i_ n_ 1 sub lt {/j_ i_ 1 add def
+        /gap_ X_ j_ get X_ i_ get sub dup mul Y_ j_ get Y_ i_ get sub dup mul add sqrt def
+        gap_ 9 gt { % and changes its mind between knots
+         X_ i_ get X_ j_ get add 2 div TX_ i_ get TX_ j_ get sub gap_ .135 mul mul add
+         Y_ i_ get Y_ j_ get add 2 div TY_ i_ get TY_ j_ get sub gap_ .135 mul mul add
+         X_ j_ get X_ i_ get sub gap_ div Y_ j_ get Y_ i_ get sub gap_ div i_ .5 add n_ 1 sub div press_} if} if
+      } for ] 1 0 ribbon} if} for ] cvx
+  ] end
+ }
+ /flat {rgb 0 get newpath exec fill} % form colour
+ /line {1 get newpath exec fill}     % form, in the current colour
+ % form base {shadow marks} cel: flat paint, shadows held inside, then the brush line
  /cel {
-  /rim_ exch def /shade_ exch def /base_ exch def /form_ exch def
-  newpath form_ rim_ rgb gsave fill grestore
-  gsave clip newpath
-   2.4 -2.8 translate form_ shade_ rgb gsave fill grestore clip newpath
-   -10 10.5 translate form_ base_ rgb fill
-  grestore
-  newpath form_ ink 4.8 nib newpath
+  /shadow_ exch def /base_ exch def /form_ exch def
+  form_ base_ flat
+  gsave form_ 0 get newpath exec clip newpath shadow_ grestore
+  ink form_ line
  }
- /celEye {
-  gsave
-   /tall openEye dup 1.55 gt {pop 1.55} if dup .82 lt {pop .82} if 22 mul def
-   /capY openEye tall 22 div div dup 1 gt {pop 1} if 2.1 mul 1 sub tall mul def
-   gsave 0 0 18 tall ellipse
-    gsave milk fill grestore gsave clip newpath
-     16#CFC0DC rgb 0 tall 1 sub 20 7 oval
-     gsave gx 7 mul yaw 2 mul sub gy 7 mul translate
-      ink 0 0 11 13.5 oval 16#B5642A rgb 0 -.6 9.2 11.4 oval 16#F2B14B rgb 1.4 -5 6.4 6 oval
-      ink 0 0 5.8 7.8 oval 1 setgray -3.8 5 3.4 disk 4 -4.6 1.5 disk
-     grestore
-     % slanted upper lid follows the brow
-     /slant side raise mul 11 mul def
-     capY tall 1 sub lt {
-      lidTone rgb -20 capY slant add M 0 capY 6 add 0 capY 6 add 20 capY slant sub C 22 40 L -22 40 L closepath
-      gsave fill grestore lidEdge rgb 2.4 S
-     } if
-     % cheek pushing up
-     smile .4 gt {lidTone rgb 0 tall neg 15 sub smile 12 mul add 26 13 oval} if
-    grestore
-    ink 4.4 nib newpath
-   grestore
-   openEye .16 lt {
-    lidEdge rgb -15 -5 M -8 -13 8 -13 15 -5 C 2.6 S
-   }{
-    ink side 17 mul 7 M side 21 mul 9 side 25 mul 12 side 28 mul 17 C side 22 mul 17 side 18 mul 15 side 14 mul 13 C F
-   } ifelse
-  grestore
+ % the same, for touches that already sit inside the form
+ /daub {/shadow_ exch def /base_ exch def /form_ exch def form_ base_ flat shadow_ ink form_ line}
+ % marks base shade limb: a rubbery sleeve, or fused fingers, with one thick-bottomed line
+ /sleeve {
+  many /kn_ exch def
+  [[1 1.5] [1 0] [.8 0]] {aload pop /plus_ exch def /times_ exch def
+   [ kn_ {times_ plus_ brush /exec load} forall ] cvx} forall 3 array astore
  }
- /celMouth {
-  gsave yaw 24 mul mouthY translate
-   /wide 27 1 roundness .52 mul sub mul 1 yaw .16 mul sub mul def
-   /drop jaw 31 mul def
-   /lc smile 9 mul asym 4 mul sub def /rc smile 9 mul asym 4 mul add def
-   /top smile 0 lt {smile -9 mul 3 sub}{-4 smile 3 mul sub} ifelse roundness jaw mul 9 mul add def
-   /upper {wide neg lc M wide -.5 mul top wide .5 mul top wide rc C} def
-   jaw .035 gt {
-    /open_ {upper wide top drop 1.38 mul sub wide neg top drop 1.38 mul sub wide neg lc C closepath} def
-    16#5E1730 rgb newpath open_ gsave fill grestore
-    gsave clip newpath
-     16#D9566A rgb 2 top drop 1.02 mul sub wide .72 mul drop .5 mul oval
-     16#F48A8C rgb -2 top drop .98 mul sub wide .5 mul drop .33 mul oval
-     milk wide neg 30 M wide neg lc 3 sub L wide -.5 mul top drop .22 mul 3 add sub
-      wide .5 mul top drop .22 mul 3 add sub wide rc 3 sub C wide 30 L F
-    grestore
-    newpath open_ ink 4.2 nib newpath
-   }{newpath upper ink 4.6 nib newpath} ifelse
-  grestore
+ /limb {
+  12 dict begin /shade_ exch def /base_ exch def
+  dup 0 get dup type /arraytype eq exch xcheck and not {sleeve} if aload pop /lit_ exch def /body_ exch def
+  % the lamp stays put however the part is turned
+  matrix currentmatrix pageCTM matrix invertmatrix matrix concatmatrix dup 1 get exch 0 get atan /turn_ exch def
+  gsave turn_ neg rotate .7 -1 translate turn_ rotate ink newpath exec fill grestore
+  shade_ rgb newpath body_ fill
+  gsave turn_ neg rotate -1.3 1.5 translate turn_ rotate base_ rgb newpath lit_ fill grestore
+  end
  }
- % x y r glow: a lamp halo in the current colour
- /glow {gsave .1 setalpha 4 {3 copy disk .7 mul} repeat pop pop pop grestore}
- % Sky wash laid in narrow strips, which is far cheaper than a shading
- /duskwash {
-  0 1 39 {
-   /k exch def /t k 39 div def
-   t .42 lt {/u t .42 div def [.13 .13 .34][.42 .24 .50]}{
-    t .74 lt {/u t .42 sub .32 div def [.42 .24 .50][.88 .45 .46]}
-     {/u t .74 sub .26 div def [.88 .45 .46][.99 .77 .48]} ifelse} ifelse
-   /to_ exch def /from_ exch def
-   0 1 2 {/n exch def from_ n get 1 u sub mul to_ n get u mul add} for setrgbcolor
-   -400 200 k 1 add 9 mul sub 800 k 39 eq {-60}{12} ifelse rectfill % generous overlap hides the seams
-  } for
+ % proc bake -> the same procedure with each constant "[...] ticks" and "[...] c c limb" laid
+ % beforehand, nested procedures included.
+ /bake {
+  30 dict begin dup /src exch def /end_ exch length def /at 0 def
+  /isProc {dup type /arraytype eq {xcheck}{pop false} ifelse} def
+  /isWord { % object string
+   exch dup type /nametype eq {dup xcheck}{false} ifelse {eq}{pop pop false} ifelse
+  } def
+  /item {dup end_ lt {/src load exch get}{pop null} ifelse} def
+  [ {at end_ ge {exit} if
+     at item isProc {at item bake}{
+      at item ([) isWord {
+       /depth 1 def /z_ at 1 add def
+       {depth 0 eq z_ end_ ge or {exit} if
+        z_ item type dup /integertype eq exch /realtype eq or not {
+         z_ item ([) isWord {/depth depth 1 add def}{z_ item (]) isWord {/depth depth 1 sub def}{/z_ end_ def exit} ifelse} ifelse
+        } if /z_ z_ 1 add def} loop
+       z_ item (ticks) isWord {/src load at z_ at sub getinterval cvx exec inkset /exec cvx /at z_ def}{
+        z_ 2 add item (limb) isWord {/src load at z_ at sub getinterval cvx exec sleeve /at z_ 1 sub def}{at item} ifelse
+       } ifelse
+      }{at item} ifelse
+     } ifelse
+     /at at 1 add def} loop ] cvx end
+ }
+ % --- watercolour ------------------------------------------------------------
+ % [x y ...] blob -> smooth closed path through the points
+ /blob {
+  40 dict begin /ring_ exch def [ ring_ aload pop ring_ 0 get ring_ 1 get ] /ring_ exch def
+  [ ring_ 0 get ring_ 1 get /moveto load ring_ 2 true splineSetup
+    0 1 n_ 2 sub {/i_ exch def /j_ i_ 1 add def
+     X_ i_ get Y_ i_ get TX_ i_ get TY_ i_ get X_ j_ get Y_ j_ get TX_ j_ get TY_ j_ get hop} for
+    /closepath load ] cvx end
+ }
+ % [x y ...] reach seed puddle -> the same corners, joined by edges that wander like a loaded brush
+ /puddle {
+  40 dict begin /seed_ exch def /reach_ exch def /p_ exch def /np_ p_ length 2 idiv def
+  /jog_ {/seed_ seed_ 1 add def seed_ 127.1 mul sin 43.7 mul dup floor sub .5 sub 2 mul reach_ mul} def
+  [ p_ 0 get p_ 1 get /moveto load
+   0 1 np_ 1 sub {/e_ exch def /f_ e_ 1 add np_ mod def
+     /ax_ p_ e_ 2 mul get def /ay_ p_ e_ 2 mul 1 add get def
+     /ex_ p_ f_ 2 mul get ax_ sub def /ey_ p_ f_ 2 mul 1 add get ay_ sub def
+     /cuts_ ex_ dup mul ey_ dup mul add sqrt 24 div cvi 1 add def
+     [ ax_ ay_ 1 1 cuts_ 1 sub {cuts_ div /u_ exch def
+       ax_ ex_ u_ mul add jog_ add ay_ ey_ u_ mul add jog_ add} for p_ f_ 2 mul get p_ f_ 2 mul 1 add get ]
+     2 false splineSetup
+     0 1 n_ 2 sub {/i_ exch def /j_ i_ 1 add def
+      X_ i_ get Y_ i_ get TX_ i_ get TY_ i_ get X_ j_ get Y_ j_ get TX_ j_ get TY_ j_ get hop} for} for
+    /closepath load ] cvx
+  end
+ }
+ /wash { % {path} colour opacity: a flat glaze and the darker rim where pigment settles
+  gsave setalpha rgb newpath exec gsave fill grestore settle grestore
+ }
+ /glaze {gsave setalpha rgb newpath exec fill grestore} % wash without the rim: still wet
+ /settle {currentalpha .22 mul setalpha 16#2B2433 rgb 1.1 setlinewidth stroke}
+ % [[x y run rise hairs] ...] scumble -> a dry brush dragged across the paper
+ /scumble {30 dict begin [ exch
+   {aload pop /hairs_ exch def /ry_ exch def /rx_ exch def /oy_ exch def /ox_ exch def /len_ rx_ dup mul ry_ dup mul add sqrt def
+    0 1 hairs_ 1 sub {/h_ exch def /o_ h_ hairs_ 1 sub 2 div sub 2.7 mul def /q_ h_ 97 mul sin def
+     /sx_ ox_ ry_ len_ div o_ mul sub rx_ q_ .09 mul mul add def /sy_ oy_ rx_ len_ div o_ mul add ry_ q_ .09 mul mul add def
+     [ sx_ sy_ .15 sx_ rx_ .4 mul add q_ 1.5 mul add sy_ ry_ .4 mul add q_ .8 mul add .9 q_ .4 mul add
+       sx_ rx_ .85 q_ .12 mul add mul add sy_ ry_ .85 q_ .12 mul add mul add .15 ] 1 0 brush /exec load} for} forall ] cvx end}
+ % c0 c1 blend2 -> function; [x y w h ...] touches -> loose dabs
+ /blend2 {/c1_ exch def /c0_ exch def << /FunctionType 2 /Domain [0 1] /C0 c0_ /C1 c1_ /N 1 >>}
+ /touches {10 dict begin /lot_ exch def [ 0 4 lot_ length 4 sub {/i_ exch def lot_ i_ 4 getinterval aload pop
+   /h_ exch def /w_ exch def /y_ exch def /x_ exch def x_ y_ /moveto load w_ .06 mul h_ /rlineto load
+   w_ .5 mul 1.4 w_ .8 mul .4 w_ -.4 /rcurveto load w_ .1 mul h_ neg /rlineto load /closepath load} for ] cvx end}
+ % [x y ...] colour opacity layers reach seed bleed: one wash laid again and again, each time to a
+ % slightly different edge. Along some of its outline the edges agree and dry crisp, elsewhere they
+ % scatter and the colour is lost in its neighbour.
+ /bleed {
+  16 dict begin /seed_ exch def /reach_ exch def /layers_ exch def /tint_ exch def /hue_ exch def /p_ exch def
+  gsave tint_ setalpha hue_ rgb
+  1 1 layers_ {/lay_ exch def newpath spill fill} for grestore end
+ }
+ /spill { % p_ reach_ seed_ lay_ -> one closed path
+  p_ length 2 idiv /np_ exch def
+  [ 0 1 np_ 1 sub {/e_ exch def /f_ e_ 1 add np_ mod def
+    /ax_ p_ e_ 2 mul get def /ay_ p_ e_ 2 mul 1 add get def
+    /ex_ p_ f_ 2 mul get ax_ sub def /ey_ p_ f_ 2 mul 1 add get ay_ sub def
+    /cuts_ ex_ dup mul ey_ dup mul add sqrt 17 div cvi 1 add def
+    0 1 cuts_ 1 sub {/c_ exch def /u_ c_ cuts_ div def
+     /at_ e_ 5 mul c_ add seed_ add def
+     /loose_ at_ 41 mul sin dup mul 1.5 mul .15 add reach_ mul def % how lost the edge is just here
+     ax_ ex_ u_ mul add at_ lay_ 31 mul add hash loose_ mul add
+     ay_ ey_ u_ mul add at_ lay_ 67 mul add 9 add hash loose_ mul add} for} for ] blob exec
+ }
+ % count seed colour opacity [x y w h] speckle: pigment settling in the tooth of the paper
+ /speckle {
+  14 dict begin aload pop /bh_ exch def /bw_ exch def /by_ exch def /bx_ exch def gsave setalpha rgb /seed_ exch def newpath
+  1 exch 1 exch {/i_ exch def /r_ i_ seed_ add 3 mul hash .5 mul .62 add def
+   i_ 1.7 mul seed_ add hash 1 add .5 mul bw_ mul bx_ add i_ 2.3 mul seed_ add 40 add hash 1 add .5 mul bh_ mul by_ add moveto
+   r_ .5 r_ mul rlineto r_ .2 mul r_ -.8 mul rlineto r_ -.9 mul r_ -.3 mul rlineto closepath} for fill grestore end
+ }
+ % A player rolls memory back after every frame, so the painted street is readied while the package
+ % loads: one sheet, sized to the page, that each frame then copies.
+ /prepare { % /actor
+  gsave 8 dict begin /who_ exch def /page currentpagedevice /PageSize get def
+   page 0 get 2 div page 1 get 2 div translate page 1 get 320 div dup scale
+   /place_ matrix currentmatrix def
+   actors who_ get /board [ place_ << /PatternType 1 /PaintType 1 /TilingType 1 /BBox [-400 -170 400 170] /XStep 800 /YStep 340
+    /PaintProc {pop still} >> matrix makepattern ] put
+   % A fill through an empty clip leaves no mark, but has the sheet painted now, not in the first frame
+   actors who_ get begin newpath 0 0 0 0 rectclip board 1 get setpattern -400 -165 800 330 rectfill end
+  end grestore
+ }
+ /stage { % the sheet where it fits, or the painting itself at any other size
+  /here_ matrix currentmatrix def
+  /board where {pop true 0 1 5 {dup here_ exch get exch board 0 get exch get sub abs .001 lt and} for}{false} ifelse
+  {gsave bg rgb -400 -165 800 330 rectfill board 1 get setpattern -400 -165 800 330 rectfill grestore}{still} ifelse
  }
 >> put
 end

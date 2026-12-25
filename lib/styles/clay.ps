@@ -1,120 +1,399 @@
 Avatar begin
-% Stop-motion clay. No outlines: every painted shape becomes a rounded volume under a warm
-% key light from the upper left, with soft occlusion at its rim. Wearers supply /skin and
-% the integers /lidTone and /browTone.
+% Stop-motion clay, sculpted rather than outlined. A model describes each prop once as a
+% height field built from pinched primitives. The tables are lit when the package loads: one
+% studio lamp at the upper left, real cast shadows, soft occlusion, fingerprints in the relief.
+% Frames only resample those tables and relight the eyes and mouth.
 styles /clay <<
- /clayRamp { % r g b -> shading function, sunlit to plum shadow, keeping the pigment rich
-  4 dict begin /cb exch def /cg exch def /cr exch def
-  << /FunctionType 2 /Domain [0 1] /N 1
-     /C0 [[cr cg cb] {1.14 mul .06 add dup 1 gt {pop 1} if} forall]
-     /C1 [cr .66 mul cg .55 mul cb .70 mul] >> end
- }
- /clayLit { % path already clipped: x0 y0 x1 y1
-  6 dict begin /y1 exch def /x1 exch def /y0 exch def /x0 exch def
-  /w x1 x0 sub def /h y1 y0 sub def
-  << /ShadingType 3 /ColorSpace /DeviceRGB /Extend [true true] /BBox [x0 y0 x1 y1]
-     /Coords [x0 w .33 mul add y0 h .74 mul add 0
-              x0 w .43 mul add y0 h .60 mul add w dup mul h dup mul add sqrt .60 mul]
-     /Function currentrgbcolor clayRamp >> shfill end
- }
- /ell { % x y rx ry -> appends an ellipse
-  matrix currentmatrix 5 1 roll 4 2 roll translate scale 1 0 moveto 0 0 1 0 360 arc setmatrix
- }
- /elastic .075 /eyeRatio .95 /hatch false
- /paint {
-  closepath gsave
-   gsave pathbbox 4 copy 3 -1 roll sub 3 1 roll exch sub 2 copy gt {exch} if pop /thick exch def
-    clip clayLit
-    .2 .06 .24 setrgbcolor
-    % Occlusion deepens towards the rim. Small beads need only one pass.
-    thick 50 lt {.2 setalpha [3.6]}{.085 setalpha thick 120 lt {[8 3]}{[14 7.5 2.8]} ifelse} ifelse
-    {setlinewidth gsave stroke grestore} forall
-   grestore
-  grestore newpath
- }
- % x y rx ry: soft contact shadow
- /dusk {
-  gsave 4 2 roll translate scale .2 .05 .22 setrgbcolor
-   .13 setalpha [1 .76 .48] {newpath 0 exch 0 exch 0 360 arc fill} forall
-  grestore newpath
- }
- % x y size angle: the animator was here
- /thumb {
-  gsave 4 2 roll translate rotate dup scale
-   .2 .05 .22 setrgbcolor .07 setalpha newpath 0 0 1 1.35 ell fill
-   [.26 .53 .80] {
-    /ring exch def
-    .2 .05 .22 setrgbcolor .17 setalpha newpath 0 -.12 ring -25 205 arc .085 S
-    1 .95 .85 setrgbcolor .24 setalpha newpath 0 -.20 ring -25 205 arc .065 S
-   } forall
-  grestore newpath
- }
- % x0 y0 x1 y1 width: a groove from a modelling tool, lit on its lower lip
- /groove {
-  gsave /gw exch def /ey exch def /ex exch def /sy exch def /sx exch def
-   .2 .05 .22 setrgbcolor .32 setalpha newpath sx sy M ex ey L gw S
-   1 .95 .85 setrgbcolor .4 setalpha
-   newpath sx gw .4 mul add sy gw .62 mul sub M ex gw .4 mul add ey gw .62 mul sub L gw .45 mul S
-  grestore newpath
- }
- % x y rx ry: wet-looking highlight
- /glint {gsave 1 .97 .9 setrgbcolor .5 setalpha oval grestore newpath}
- /eye {
-  gsave
-   /open openEye dup 1.45 gt {pop 1.45} if def
-   % Pressed socket, then a glass bead rolling inside it
-   0 -1 23 24 dusk
-   gsave newpath 0 0 20 18 open .75 gt {open .75 sub 6 mul add} if ell clip newpath
-    16#FFF3DC rgb -26 -26 52 52 rectfill
-    gx 6 mul yaw 2.5 mul sub gy 5 mul translate
-    16#2A1526 rgb 0 0 14.2 disk
-    gsave newpath 0 0 14.2 0 360 arc clip newpath
-     16#7A3B22 rgb 0 -6 11 8 oval 16#C9772F rgb 0 -9 7.5 4.6 oval
-     16#1B0D1A rgb 0 1 7.6 disk
-    grestore
-    1 .98 .93 setrgbcolor -4.6 6 4.4 disk .75 setalpha 5.4 -5.4 1.9 disk
-   grestore
-   % Lids are separate rolls of clay. The upper one comes down over the bead.
-   /drop open 1.04 div dup 1 gt {pop 1} if def
-   /rim -15 drop 33 mul add def
-   /cant raise 0 lt drop .3 gt and {raise -9 mul side mul}{0} ifelse def % a frown leans on the lid
-   lidTone rgb
-   -23 0 M -24 32 24 32 23 0 C 22 rim 6 sub cant add 13 rim cant add 9 rim cant .7 mul add C
-   -4 rim 1 add -21 rim 3 sub cant sub -23 0 C paint
-   gsave .2 .05 .22 setrgbcolor .55 setalpha
-    -21.5 -1 M -18 rim 3 sub cant sub -5 rim 9 rim cant .7 mul add C 14 rim cant add 20 rim 6 sub cant add 21.5 0 C 1.8 S grestore
-   lidTone rgb -23 1 M -20 -10 -9 -17 1 -17 C 11 -17 20 -10 23 1 C 25 -13 13 -24 0 -24 C -13 -24 -25 -13 -23 1 C paint
-   % Hand-rolled brow
-   0 31 raise 10 mul add translate side 1 scale raise -25 mul 6 sub rotate
-   browTone rgb -19 -1 M -19 7 -10 9 -2 9 C 8 10 20 6 21 -1 C 21 -6 13 -4 6 -2 C -3 0 -8 -4 -14 -5 C -18 -5 -19 -4 -19 -1 C paint
-   -6 1 -4 7 1 groove 4 1 6 7 1 groove
-  grestore
- }
- % Replacement mouths: the opening is chosen from nine sculpted shapes.
- /lips {
-  gsave
-   yaw 27 mul mouthY translate
-   1 roundness .5 mul sub yaw .13 mul sub 1 scale
-   /gape jaw 8 mul ceiling 8 div jaw add 2 div def
-   /corn smile 11 mul def /drop gape 27 mul roundness 4 mul gape mul add def
-   /lc corn asym 4 mul sub def /rc corn asym 4 mul add def
-   /upper {-25 lc M -13 -4 smile 2 mul sub 13 -4 smile 2 mul sub 25 rc C} def
-   % lower lip roll
-   lidTone rgb
-   -27 lc 1 add M -15 -5 15 -5 27 rc 1 add C
-   21 -11 drop 1.22 mul sub -21 -11 drop 1.22 mul sub -27 lc 1 add C paint
-   gape .03 gt {
-    16#4A1230 rgb upper 17 -4 drop 1.18 mul sub -17 -4 drop 1.18 mul sub -25 lc C closepath
-    gsave fill grestore gsave clip newpath
-     16#FFF3DC rgb -14 1 28 lc rc add 2 div 0 lt {3}{6} ifelse neg rectfill
-     16#EE6F7C rgb 0 -5 drop .98 mul sub 15 drop .42 mul oval
-     1 .9 .85 setrgbcolor .4 setalpha -4 -3 drop .72 mul sub 6 drop .09 mul oval
-    grestore newpath
+ /elastic .035 /eyeRatio .95 /hatch false
+ % Unit vector towards the lamp
+ /lx -.58 /ly .64 /lz .504
+ /sat {0 max 1 min} bind
+
+ % ---- Sculpting. Every procedure below runs inside a kernel on the current point (px,py)
+ % and maintains H height, Q pigment, E signed distance to the silhouette.
+ /merge { % z d pigment k
+  /mk exch def /mq exch def /md exch def /mz exch def
+  md E lt {/E md def} if
+  mk 0 eq {mz H gt {/H mz def /Q mq def} if}{
+   /mw mk H mz sub abs sub 0 max mk div def
+   mz H gt {/Q mq def} if
+   /H H mz max mw mw mul mk mul .25 mul add def
+  } ifelse
+ } bind
+ /blob { % cx cy cz rx ry rz pigment k
+  /bk exch def /bq exch def /rz exch def /ry exch def /rx exch def /cz exch def
+  /v exch py exch sub ry div def /u exch px exch sub rx div def
+  /q u u mul v v mul add def
+  q 1.4 lt {
+   /d q sqrt 1 sub rx ry min mul def
+   d 2.2 lt {cz rz 1 q sub 0 max sqrt mul add d 0 max 3 mul sub d bq bk merge} if
+  } if
+ } bind
+ /slant { % cx cy cz rx ry rz degrees pigment k -> a rotated blob
+  /bk exch def /bq exch def /an exch def /rz exch def /ry exch def /rx exch def /cz exch def
+  /v exch py exch sub def /u exch px exch sub def
+  /ca an cos def /sa an sin def
+  /q u ca mul v sa mul add rx div dup mul v ca mul u sa mul sub ry div dup mul add def
+  q 1.4 lt {
+   /d q sqrt 1 sub rx ry min mul def
+   d 2.2 lt {cz rz 1 q sub 0 max sqrt mul add d 0 max 3 mul sub d bq bk merge} if
+  } if
+ } bind
+ /stick { % x0 y0 z0 r0 x1 y1 z1 r1 pigment k -> a tapered sausage
+  /bk exch def /bq exch def /r1 exch def /z1 exch def /y1 exch def /x1 exch def
+  /r0 exch def /z0 exch def /y0 exch def /x0 exch def
+  /ex x1 x0 sub def /ey y1 y0 sub def
+  /t px x0 sub ex mul py y0 sub ey mul add ex ex mul ey ey mul add div sat def
+  /rr r0 r1 r0 sub t mul add def
+  /q px x0 sub ex t mul sub dup mul py y0 sub ey t mul sub dup mul add def
+  q rr 2.2 add dup mul lt {
+   /d q sqrt rr sub def
+   z0 z1 z0 sub t mul add rr rr mul q sub 0 max sqrt add d 0 max 3 mul sub d bq bk merge
+  } if
+ } bind
+ /ring { % cx cy cz R r squash pigment k
+  /bk exch def /bq exch def /sq exch def /rr exch def /R exch def /cz exch def
+  /v exch py exch sub def /u exch px exch sub sq div def
+  /d u u mul v v mul add sqrt R sub abs rr sub def
+  d 2.2 lt {cz rr rr mul d rr add dup mul sub 0 max sqrt add d 0 max 3 mul sub d bq bk merge} if
+ } bind
+ /boxd { % cx cy hw hh corner -> signed distance
+  /rc exch def /hh exch def /hw exch def
+  /v exch py exch sub abs hh sub rc add def /u exch px exch sub abs hw sub rc add def
+  u 0 max dup mul v 0 max dup mul add sqrt u v max 0 min add rc sub
+ } bind
+ /bevel {0 max dup 1 gt {pop 1} if 1 exch sub dup mul 1 exch sub sqrt} bind
+ /slab { % cx cy hw hh corner ztop round pigment
+  /bq exch def /rn exch def /cz exch def boxd /d exch def
+  d 2.2 lt {cz rn 1 d neg rn div bevel sub mul sub d 0 max 3 mul sub d bq 0 merge} if
+ } bind
+ /dot {/rn exch def py exch sub exch px exch sub dup mul exch dup mul add sqrt rn sub} bind % x y r -> d
+ /bar { % x0 y0 x1 y1 r -> d
+  /rr exch def /y1 exch def /x1 exch def /y0 exch def /x0 exch def
+  /ex x1 x0 sub def /ey y1 y0 sub def
+  /t px x0 sub ex mul py y0 sub ey mul add ex ex mul ey ey mul add div sat def
+  px x0 sub ex t mul sub dup mul py y0 sub ey t mul sub dup mul add sqrt rr sub
+ } bind
+ % d thickness width pigment: a flattened piece pressed onto whatever is beneath
+ /press {
+  /bq exch def /rn exch def /th exch def /d exch def
+  d 0 lt {/H H th d neg rn div bevel mul add def /Q bq def} if
+ } bind
+ /dent { % cx cy rx ry depth
+  /dp exch def /ry exch def /rx exch def
+  /v exch py exch sub ry div def /u exch px exch sub rx div def
+  /q 1 u u mul sub v v mul sub def
+  q 0 gt {/H H dp q mul q mul sub def} if
+ } bind
+ /score { % x0 y0 x1 y1 width depth -> the cut of a modelling tool
+  /dp exch def /rr exch def /y1 exch def /x1 exch def /y0 exch def /x0 exch def
+  /ex x1 x0 sub def /ey y1 y0 sub def
+  /t px x0 sub ex mul py y0 sub ey mul add ex ex mul ey ey mul add div sat def
+  /q 1 px x0 sub ex t mul sub dup mul py y0 sub ey t mul sub dup mul add sqrt rr div sub def
+  q 0 gt {/H H dp q mul sub def} if
+ } bind
+ /whorl { % cx cy radius degrees amount -> a thumbprint: a pressed flat with a few broken arcs in it
+  /am exch def /an exch def /rn exch def
+  /v exch py exch sub def /u exch px exch sub def
+  /q 1 u u mul v v mul add rn dup mul div sub def
+  q 0 gt {
+   /uu u an cos mul v an sin mul add def /vv v an cos mul u an sin mul sub rn 1.15 mul add def
+   /rr uu uu mul vv vv mul 1.5 mul add sqrt def
+   /H H q am mul sub rr 112 mul px .2 mul py .17 mul gnoise2 70 mul add sin am mul q 2 mul 1 min mul
+     px .15 mul py .19 mul 4.1 add gnoise2 2.4 mul .55 add sat mul add def
+  } if
+ } bind
+ /handled { % strength -> broad dimples, and where fingers have been, their marks
+  /hs exch def
+  H -500 gt {
+   /H H px .036 mul py .036 mul 2 .38 2.1 fbm2 2.7 mul hs mul add def
+   fingers {
+    /H H px .17 mul py .23 mul gnoise2 .09 mul add def
    } if
-   gsave .29 .07 .19 setrgbcolor upper 3 S grestore
-   % thumbed corners
-   16#4A1230 rgb -25 lc 2.3 disk 25 rc 2.3 disk
-  grestore
+  } if
+ } bind
+ /fingers true
+ /wobble { % i j -> px py, with the edge nudged about by hand
+  /j exch def /i exch def
+  /px i rs div x0s add def /py j rs div y0s add def /ox px def /oy py def
+  /px ox oy .031 mul ox .017 mul gnoise2 wob mul add def
+  /py oy ox .029 mul 7.3 add oy .021 mul gnoise2 wob mul add def
+  /H -900 def /Q 0 def /E 9 def
+ } bind
+
+ % ---- Lighting pass. Reads the tables HT and QT, returns packed colour.
+ /pat {p0 add 0 max htop min HT exch get} bind % index offset -> height
+ /crease .24 /spread .26
+ /umbra { % i j of a half-size cell -> how much lamp arrives, how closed in it is
+  /j exch 2 mul 1 add def /i exch 2 mul 1 add def
+  j shared 4 add gt {1 0}{
+   /H i j at i 1 sub j at max i j 1 sub at max i 1 sub j 1 sub at max def
+   % just off the edge, carry on with whatever is nearest
+   H -500 lt {/H i 3 add j at i 4 sub j at max i j 3 add at max i j 4 sub at max def} if
+   H -500 lt {1 0}{
+    /px i rs div x0s add def /py j rs div y0s add def
+    /sh 1 def /t 1.9 def
+    reach {
+     /hz H lz t mul add .5 add def
+     /zz i lx t mul rs mul add j ly t mul rs mul add at
+       px lx t mul add py ly t mul add ghost max def
+     /sh sh hz zz sub t spread mul 1.5 add div .5 add min def
+     sh 0 le {/sh 0 def exit} if hz tall gt {exit} if
+     /t t stride mul def
+    } repeat
+    /sh sh dup mul 3 sh 2 mul sub mul def
+    sh .01 gt {/sh sh shadeOf mul def} if
+    /ao 0 def
+    /gx1 i 2 sub j at i 2 add j at 2 copy min -500 lt {pop pop 0}{sub slope rs mul .25 mul} ifelse def
+    /gy1 i j 2 sub at i j 2 add at 2 copy min -500 lt {pop pop 0}{sub slope rs mul .25 mul} ifelse def
+    .5 .87 -1 .05 .5 -.87 7 creases 1 0 -.5 .87 -.5 -.87 4.5 creases /ao ao .62 mul def
+    sh ao
+   } ifelse
+  } ifelse
+ } bind
+ /at { % i j -> height. Off the sides it reads the empty margin.
+  cvi ws mul exch cvi add 0 max htop min HT exch get} bind
+ /steep 3.2 /edgy 6 /edge .85 /slope {steep neg max steep min} bind
+ /ghost {pop pop -900} /shadeOf {1} /grade {}
+ /creases { % three directions, radius
+  /rr exch def
+  3 {/dv exch rr mul def /du exch rr mul def
+   i du rs mul add .5 add j dv rs mul add .5 add at H sub gx1 du mul add gy1 dv mul add rr div .10 sub 0 max 1.4 min ao add /ao exch def
+  } repeat
+ } bind
+ /lit {
+  /j exch def /i exch def
+  /p0 j ws mul i add def /H HT p0 get def
+  H -500 lt {0}{
+   /px i rs div x0s add def /py j rs div y0s add def
+   /Q QT p0 get def
+   /nx -1 pat 1 pat 2 copy min -500 lt {pop pop 0}{sub slope rs mul .5 mul} ifelse def
+   /ny ws neg pat ws pat 2 copy min -500 lt {pop pop 0}{sub slope rs mul .5 mul} ifelse def
+   /nl 1 nx nx mul ny ny mul add 1 add sqrt div def
+   /nx nx nl mul def /ny ny nl mul def /nz nl def
+   % Cast shadow and wide occlusion are read, smoothly, from the half-size tables
+   /fx i .5 sub .5 mul 0 max hw 1.01 sub min def /fy j .5 sub .5 mul 0 max hh 1.01 sub min def
+   /p fy floor cvi hw mul fx floor cvi add def /fx fx dup floor sub def /fy fy dup floor sub def
+   /wd fx fy mul def /wb fx wd sub def /wc fy wd sub def /wa 1 fx sub wc sub def
+   /sh ST p get wa mul ST p 1 add get wb mul add ST p hw add get wc mul add ST p hw 1 add add get wd mul add def
+   /ao AT p get wa mul AT p 1 add get wb mul add AT p hw add get wc mul add AT p hw 1 add add get wd mul add def
+   % Tight contact where pieces meet
+   /gx1 nx nz .25 max div def /gy1 ny nz .25 max div def
+   o1 pat H sub gx1 2.2 mul add gy1 .22 mul add 2.2 div .10 sub 0 max 1.4 min
+   o2 pat H sub gx1 1.32 mul sub gy1 1.76 mul add 2.2 div .10 sub 0 max 1.4 min add
+   o3 pat H sub gx1 .88 mul sub gy1 1.98 mul sub 2.2 div .10 sub 0 max 1.4 min add ao add /ao exch def
+   /ao 1 1 ao crease mul add div def
+   % Pigment, streaked with the last colour on the table
+   /a0 Pr Q get def /a1 Pg Q get def /a2 Pb Q get def
+   /mr px .05 mul py .09 mul 3 .5 2 fbm2 .20 mul px .7 mul py .7 mul gnoise2 .05 mul add 1 add def
+   /a0 a0 mr mul def /a1 a1 mr mul def /a2 a2 mr mul def
+   /e0 0 def /e1 0 def /e2 0 def % light of its own
+   grade
+   /nd nx lx mul ny ly mul add nz lz mul add def
+   /ke nd .10 add 1.10 div 0 max sh mul 1.74 mul def
+   /fi nx .55 mul ny .15 sub -.35 mul add nz .6 mul add 0 max .105 mul ao mul def
+   /am .10 nz .085 mul add ny .05 mul add ao mul def
+   /bo ny neg 0 max ao mul .16 mul def
+   /sp nx lx mul ny ly mul add nz lz 1 add mul add 1.734 div 0 max dup mul dup mul dup mul
+     sh mul Pw Q get mul def
+   a0 ke 1.06 mul fi .80 mul add am .92 mul add bo 1.3 mul add mul sp add e0 add out
+   a1 ke fi .86 mul add am .92 mul add bo add mul sp .95 mul add e1 add out
+   a2 ke .86 mul fi 1.15 mul add am 1.2 mul add bo .7 mul add mul sp .82 mul add e2 add out pack
+  } ifelse
+ } bind
+ % Light to print: a soft shoulder and a square-root curve
+ /out {0 max dup .28 mul 1 add div 1.18 mul sqrt 1 min 255 mul cvi} bind
+ /pack {exch 256 mul add exch 65536 mul add} bind
+
+ % Rows above `shared` may be borrowed from the previous sculpt, shifted `sharedBy` texels.
+ /shared 99999 /sharedBy 0 /HA [0] /QA [0] /EA [0] /CA [0]
+ /lend {/HA HT def /QA QT def /EA ET def /CA CT def}
+ % A sprite is [mips outline x0 y0 w h extra]. Each mip is [packed columns rows texelsPerUnit].
+ /sculpt { % {field} x0 y0 width height texels wobble seeds
+  /seeds exch def /wob exch def /rs exch def /hu exch def /wu exch def /y0s exch def /x0s exch def /field exch def
+  /ws wu rs mul cvi def /hs0 hu rs mul cvi def /ws1 ws 1 sub def /hs1 hs0 1 sub def /htop ws hs0 mul 1 sub def
+  ws hs0 {dup shared gt {ws mul add sharedBy sub dup dup HA exch get 3 1 roll QA exch get exch EA exch get}{wobble field H Q E} ifelse} 3 kernelarrays /ET exch def /QT exch def /HT exch def
+  % offsets to the three points the contact shading looks at
+  /o1 rs .22 mul round cvi ws mul rs 2.2 mul round cvi add def /o2 rs 1.76 mul round cvi ws mul rs 1.32 mul round cvi sub def
+  /o3 rs 1.98 mul round cvi ws mul rs .88 mul round cvi add neg def
+  /soft null def /rsy rs def /hw ws 2 idiv def /hh hs0 2 idiv def hw hh {umbra} 2 kernelarrays /AT exch def /ST exch def
+  ws hs0 {dup shared gt {ws mul add sharedBy sub CA exch get}{lit} ifelse} 1 kernelarray /CT exch def
  }
+ % Carry the edge colours a little way past the silhouette, so smoothing never mixes in black.
+ /bleed {
+  /TB CT def /top ws hs0 mul 1 sub def
+  /CT ws hs0 {
+   ws mul add /p exch def
+   TB p get dup 0 eq {
+    [1 -1 ws ws neg ws 1 add ws 1 sub 1 ws sub -1 ws sub] {p add 0 max top min TB exch get max} forall
+    dup 0 eq {[3 -3 ws 3 mul ws -3 mul ws 2 mul 2 add ws 2 mul 2 sub 2 ws 2 mul sub -2 ws 2 mul sub] {p add 0 max top min TB exch get max} forall} if
+   } if
+  } 1 kernelarray def
+ }
+ /half { % packed w h -> packed w/2 h/2
+  /mh exch def /mw exch def /mt exch def
+  mw 2 idiv mh 2 idiv {2 mul mw mul exch 2 mul add /p exch def
+   /a mt p get def /b mt p 1 add get def /c mt p mw add get def /d mt p mw add 1 add get def
+   a -2 bitshift 16#3F3F3F and b -2 bitshift 16#3F3F3F and add c -2 bitshift 16#3F3F3F and add
+   d -2 bitshift 16#3F3F3F and add 16#010101 add
+  } 1 kernelarray
+ }
+ /mips { % -> array, finest first
+  [[CT ws hs0 rs]
+   CT ws hs0 half [exch ws 2 idiv hs0 2 idiv rs 2 div]
+   dup aload pop pop half [exch ws 4 idiv hs0 4 idiv rs 4 div]]
+ }
+ % Follow the zero line of ET from each seed. Inside stays on the left.
+ /cutout {
+  /exits [0 1 2 1 0 -1 2 1 3 3 -2 3 0 0 2 0] def % 0 right 1 left 2 down 3 up
+  /e {ws mul add ET exch get} def
+  [seeds {
+   aload pop y0s sub rs mul cvi /cy exch def x0s sub rs mul cvi /cx exch def
+   {cx cy e 0 ge {exit} if /cx cx 1 sub def} loop
+   /bx cx def /by cy def /go 1 def /n 0 def
+   [{
+     /ea cx cy e def /eb cx 1 add cy e def /ec cx 1 add cy 1 add e def /ed cx cy 1 add e def
+     /k ea 0 lt {1}{0} ifelse eb 0 lt {2 add} if ec 0 lt {4 add} if ed 0 lt {8 add} if def
+     /go exits k get dup -1 eq {pop go 3 eq {1}{0} ifelse} if dup -2 eq {pop go 1 eq {2}{3} ifelse} if def
+     n 3 mod 0 eq {
+      go 0 eq {cx 1 add cy eb eb ec sub div add} if go 1 eq {cx cy ea ea ed sub div add} if
+      go 2 eq {cx ea ea eb sub div add cy} if go 3 eq {cx ed ed ec sub div add cy 1 add} if
+      rs div y0s add exch rs div x0s add exch
+     } if
+     go 0 eq {/cx cx 1 add def} if go 1 eq {/cx cx 1 sub def} if
+     go 2 eq {/cy cy 1 sub def} if go 3 eq {/cy cy 1 add def} if
+     /n n 1 add def n 6000 ge cx bx eq cy by eq and n 2 gt and or {exit} if
+   } loop]
+  } forall]
+ }
+ % Throw pieces away from the focal depth out of focus: focalDepth radiusPerUnit
+ /defocus {
+  /dofk exch def /dofz exch def
+  /CT ws hs0 {
+   /j exch def /i exch def
+   /h0 HT j ws mul i add get def /c CT j ws mul i add get def
+   h0 -500 lt j shared gt or {c}{
+   /br h0 dofz sub abs dofk mul .45 sub 0 max 5 min rs mul def
+   % Torn edges between pieces get a hair of softness, like film grain settling
+   br edge lt i 0 gt i ws1 lt and j 0 gt and j hs1 lt and and {
+    /p j ws mul i add def
+    QT p 1 add get QT p 1 sub get ne QT p ws add get QT p ws sub get ne or
+    HT p 1 add get HT p 1 sub get sub abs HT p ws add get HT p ws sub get sub abs max edgy gt or {/br edge def} if
+   } if
+   br .45 lt {c}{
+    % Two fields per word: red and blue in one sum, green in the other
+    /s0 c 16#FF00FF and def /s1 c 16#FF00 and def /sw 1 def
+    0 1 5 {/k exch def
+     /rr k .5 add 6 div sqrt br mul def
+     /pp i k 137.5 mul cos rr mul add .5 add cvi 0 max ws1 min j k 137.5 mul sin rr mul add .5 add cvi 0 max hs1 min ws mul add def
+     HT pp get dup h0 45 add lt exch -500 gt and {
+      /c CT pp get def
+      /s0 s0 c 16#FF00FF and add def /s1 s1 c 16#FF00 and add def /sw sw 1 add def} if
+    } for
+    s0 -16 bitshift sw idiv s1 -8 bitshift sw idiv s0 16#FFFF and sw idiv pack
+   } ifelse } ifelse
+  } 1 kernelarray def
+ }
+ % Pieces that never relight are also kept as image strings: one paint, no arithmetic.
+ /keep { % sprite -> sprite
+  dup 0 get dup 0 get aload pop /rs exch def /th exch def /tw exch def /TB exch def
+  /st tw th mul 3 mul string def
+  0 TB {
+   st 2 index 2 index -16 bitshift put
+   st 2 index 1 add 2 index -8 bitshift 255 and put
+   st 2 index 2 add 3 -1 roll 255 and put
+   3 add} bind forall pop
+  0 [TB tw th rs << /ImageType 1 /Width tw /Height th /BitsPerComponent 8 /Decode [0 1 0 1 0 1]
+    /ImageMatrix [tw 0 0 th 0 0] /DataSource st /Interpolate false >>] put
+ }
+ /soften { % a small round blur over the whole plate
+  /TB CT def /top ws hs0 mul 1 sub def
+  /CT ws hs0 {
+   ws mul add /p exch def /c TB p get def
+   /rb c 16#FF00FF and 4 mul def /gg c 65280 and 4 mul def
+   [1 -1 ws ws neg] {p add 0 max top min TB exch get dup 16#FF00FF and 2 mul rb add /rb exch def 65280 and 2 mul gg add /gg exch def} forall
+   [ws 1 add ws 1 sub ws neg 1 add ws neg 1 sub] {p add 0 max top min TB exch get dup 16#FF00FF and rb add /rb exch def 65280 and gg add /gg exch def} forall
+   rb -4 bitshift 16#FF00FF and gg -4 bitshift 65280 and add
+  } 1 kernelarray def
+ }
+ /finer { % sprite texelsPerUnit -> the same sprite, its first table resampled to suit a 720-line frame
+  /TB CT def /tw ws def /th hs0 def /by exch rs div def
+  dup 0 get 0 [ws by mul cvi hs0 by mul cvi {
+   /ty exch .5 add by div .5 sub 0 max th 1.01 sub min def /tx exch .5 add by div .5 sub 0 max tw 1.01 sub min def
+   blend -8 bitshift 65280 and exch -8 bitshift 16#FF00FF and or
+  } 1 kernelarray ws by mul cvi hs0 by mul cvi rs by mul] put
+ }
+ % Soft scenery is smoothed up to finer texels here, each leaning on its two nearest neighbours,
+ % so a frame can copy it straight and no steps show.
+ /enlarge { % whole factors across and up
+  /by exch def /bx0 exch def
+  soft null eq {/soft [CT ws hs0 rs] def} if
+  /leanx [0 [0] [-1 1] [-1 0 1]] bx0 get def /leany [0 [0] [-1 1] [-1 0 1]] by get def
+  /TB CT def /tw ws def /th hs0 def /top tw th mul 1 sub def /ws tw bx0 mul def /hs0 th by mul def /rs rs bx0 mul def /rsy rsy by mul def
+  /CT ws hs0 {
+   /j exch def /i exch def /p j by idiv tw mul i bx0 idiv add def
+   TB p get -1 bitshift 16#7F7F7F and
+   TB leanx i bx0 mod get p add 0 max top min get -2 bitshift 16#3F3F3F and add
+   TB leany j by mod get tw mul p add 0 max top min get -2 bitshift 16#3F3F3F and add
+   16#010101 add
+  } 1 kernelarray def
+ }
+ /plate { % the soft table it grew from serves the small sizes
+  [[[CT ws hs0 rs] soft dup aload pop pop half [exch soft 1 get 2 idiv soft 2 get 2 idiv soft 3 get 2 div]] [] x0s y0s ws rs div hs0 rsy div]
+ }
+ /sprite {[mips cutout x0s y0s ws rs div hs0 rs div]}
+ /outline {5 dict begin {/pts exch def pts 0 get pts 1 get moveto
+   2 2 pts length 2 sub {dup pts exch get exch 1 add pts exch get lineto} for closepath} forall end}
+ % Pick the table that suits the page, then resample it at device density.
+ /mip { % mips density -> table
+  /den exch def dup 2 get exch dup 1 get exch 0 get
+  dup 3 get den 1.35 mul le {3 1 roll pop pop}{pop dup 3 get den 1.35 mul le {exch pop}{pop} ifelse} ifelse
+ }
+ /far .5 /fine 1 /density {1 0 dtransform dup mul exch dup mul add sqrt fine mul}
+ /blend { % tx ty -> red and blue in one word, green in another, each times 256
+  /p ty floor cvi tw mul tx floor cvi add def
+  /fu tx tx floor sub 256 mul cvi def /fv ty ty floor sub 256 mul cvi def
+  /wd fu fv mul -8 bitshift def /wc fv wd sub def /wb fu wd sub def /wa 256 fv sub wb sub def
+  /a TB p get def /b TB p 1 add get def /c TB p tw add get def /d TB p tw 1 add add get def
+  a 16#FF00FF and wa mul b 16#FF00FF and wb mul add c 16#FF00FF and wc mul add d 16#FF00FF and wd mul add
+  a 65280 and wa mul b 65280 and wb mul add c 65280 and wc mul add d 65280 and wd mul add
+ } bind
+ /unpackMix {
+  blend /gg exch def /rb exch def
+  rb -16 bitshift 65280 div gg 16711680 div rb 65535 and 65280 div
+ } bind
+ /texel {
+  /ty exch .5 add sy mul .5 sub 0 max th 2 sub min def
+  /tx exch .5 add sx mul .5 sub 0 max tw 2 sub min def
+  unpackMix
+ } bind
+ /plain {texel}
+ /place { % sprite {pixel} fineness
+  gsave 18 dict begin /fine exch def
+   /pixel exch def aload pop /hu exch def /wu exch def /y0s exch def /x0s exch def /cuts exch def
+   /den density def den mip dup length 5 eq {dup 4 get /still exch def 0 4 getinterval}{/still null def} ifelse aload pop /tr exch def /th exch def /tw exch def /TB exch def
+   cuts length 0 gt {newpath cuts outline clip newpath} if
+   x0s y0s translate wu hu scale
+   still null ne tr den .40 mul ge and {/DeviceRGB setcolorspace still image}{
+    still null ne {/den den far mul def} if
+    den 1.2 lt {/den den 1.7 mul def} if % small pictures can afford finer steps
+    /gw wu den mul ceiling cvi 2 max 1400 min def /gh hu den mul ceiling cvi 2 max 1400 min def
+    /sx tw gw div def /sy th gh div def
+    gw gh [gw 0 0 gh 0 0] /pixel load 3 kernelimage
+   } ifelse
+  end grestore newpath
+ }
+ % Relight a piece that moves between frames: nx ny nz red green blue key -> r g b, squared light
+ /relight {
+  /ky exch def /b2 exch def /b1 exch def /b0 exch def /nz exch def /ny exch def /nx exch def
+  /nl nx nx mul ny ny mul add nz nz mul add sqrt .001 add def
+  /dl nx lx mul ny ly mul add nz lz mul add nl div .08 add 1.08 div 0 max ky mul 1.74 mul def
+  /al .13 nz nl div .13 mul add nx nl div .04 mul add def
+  /hl nx lx mul ny ly mul add nz 1.504 mul add nl div 1.734 div 0 max dup mul dup mul dup mul ky mul def
+  b0 dl 1.06 mul al add mul hl .055 mul add
+  b1 dl al .96 mul add mul hl .052 mul add
+  b2 dl .86 mul al 1.25 mul add mul hl .045 mul add
+ } bind
+ /tone {0 max dup .28 mul 1 add div 1.18 mul sqrt} bind
 >> put
 end

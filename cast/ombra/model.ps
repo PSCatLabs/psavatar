@@ -1,101 +1,292 @@
 Avatar begin
-% Ombra, a shadow-theatre seer: ink-dark cards, a comb of moon phases, a lamp behind.
+% Ombra is a hinged card puppet in profile at a small table, with a crystal between her hands.
+% She is drawn facing right inside a mirror and performs facing left, so x leads with her nose below.
+% Brow, lids, the set of the head and the hovering hand do the acting. The mouth is a small cut that
+% opens on a jaw pin, and the lips keep their natural line whatever she feels.
 actors /ombra <<
- styles /silhouette get {} forall
- /faceFrame {yaw 11 mul 0 translate}
- /prop [0 -134] /compatible << /silhouette true >>
- /preferred /silhouette /bg 16#0F4A55 /halo 16#F7C062 /trim 16#FFF0C4
- /sep 24 /eyeY 6 /mouthY -47
- /face {16#153440 rgb} /veil {16#1D5B63 rgb}
- /stage {
-  lamplight
-  % distant paper: hills and pale ferns
-  16#1B5F66 rgb
-   -400 -200 M -400 -64 L -330 -20 -270 -92 -196 -92 C -120 -92 -80 -128 0 -128 C
-    80 -128 120 -92 196 -92 C 270 -92 330 -20 400 -64 C 400 -200 L F
-   {newpath 168 -150 1.5 -14 -4 14 bough 262 -140 1.9 -4 4 13 bough 345 -150 1.7 8 3 14 bough fill} both
-  % near paper: an arbour cut from one sheet
-  {16#0C2A33 rgb newpath
-   400 -200 M 400 -96 L 340 -118 300 -150 214 -152 C 180 -153 150 -170 140 -200 C closepath
-   178 -160 1.35 18 5 12 bough 232 -156 2.1 -10 5 15 bough 330 -130 2.2 10 6 15 bough
-   392 204 1.9 118 6 13 bough 300 204 1.5 150 -6 10 bough 214 206 1.15 128 8 10 bough 400 60 1.7 72 7 10 bough
-   fill
-   16#CF9A44 rgb newpath
-    196 -166 4 dot 222 -164 5 dot 250 -164 4 dot 278 -158 6 dot 308 -146 5 dot 336 -136 6 dot 366 -124 5 dot
-    236 -182 3 8 90 almond 270 -180 3 9 86 almond 308 -170 3 9 76 almond 344 -158 3 9 74 almond fill} both
+ % the crystal stays on the table while she breathes, so undo the body frame
+ /prop {[yaw 7 mul 134 sub .92 div breath 1.6 mul lift 4 mul add 80 add -.92 div]} /compatible << /silhouette true >>
+ /preferred /silhouette /bg 16#2C6B76 /halo 16#FFF4D3 /trim 16#F7B94F
+ /sep 8 /eyeY 33 /mouthY -15
+ /bodyFrame {
+  /stageCTM matrix currentmatrix def
+  24 yaw 7 mul sub breath 1.6 mul lift 4 mul add 4 sub translate .92 dup scale
+ }
+ /headFrame {
+  0 -72 translate tilt 9 mul yaw 8 mul sub gy 3 mul sub
+   smile 0 lt {smile -4 mul add} if temper 4 mul add startle 5 mul sub scorn 7 mul sub -18 14 bound rotate 0 61 translate
+ }
+ % Moods the head and hand share
+ /temper {brow 0 lt smile 0 lt and {brow smile mul}{0} ifelse}
+ /startle {brow 0 gt lid 0 gt and {brow lid mul 1.4 mul}{0} ifelse}
+ /scorn {asym 0 gt smile 0 lt and {asym smile neg mul 2.4 mul 1 min}{0} ifelse}
+ % One eye is cut; the other only shows its lashes past the bridge of the nose
+ /eyeX {0 lt {-56}{-39} ifelse}
+ /mirror {-1 1 scale}
+ /near {controls /rightBrow known {rightBrow}{brow asym .8 mul add} ifelse -1.2 1.4 bound}
+ /far {controls /leftBrow known {leftBrow}{brow asym .8 mul sub} ifelse -1.2 1.4 bound}
+ /bound {3 -1 roll 2 copy lt {pop}{exch pop} ifelse 2 copy gt {pop}{exch pop} ifelse}
+
+ /hinge {/jdy exch 14 sub def /jdx exch 2 add def
+  jdx jcos mul jdy jsin mul add 2 sub jaw 4 mul add 14 jaw 2 mul sub jdx jsin mul sub jdy jcos mul add}
+ /setFace {
+  /jawA jaw 12.5 mul smile 0 lt {smile neg .5 mul add} if def /jcos jawA cos def /jsin jawA sin def
+  /mood smile 1.1 mul asym .4 mul add -1.2 1.3 bound def
+  /purse roundness jaw .3 add 1 min mul def
+  /glad smile 0 gt {smile}{0} ifelse def
+  /pout smile 0 lt {smile neg}{0} ifelse def
+  /lipX 62.2 purse 1.6 mul add glad 1.6 mul sub def
+  /cornX 47 purse 6 mul add mood abs 3 mul sub def
+  /cornY -3 mood 5.5 mul add def
+  /knit near 0 lt {near neg}{0} ifelse def
+ }
+ /head {
+  gsave mirror setFace
+   comb
+   % Jaw first, tucked under the skull
+   newpath cornX cornY M
+    cornX 2 add cornY jaw 9 mul sub .8 sub lipX 9 sub -5 hinge lipX 4 sub -4.4 hinge C
+    lipX 1.6 sub -3.9 hinge lipX .8 sub -5 hinge lipX .9 sub -7 hinge C
+    lipX 1.2 sub -9 hinge lipX 3.6 sub -9.6 hinge lipX 4.8 sub -12 hinge C
+    57 -14.6 hinge 59.6 -16.4 hinge 59.2 -20.4 hinge C
+    58.6 -25 hinge 54 -27.4 hinge 49 -26.8 hinge C
+    40 -25 hinge 28 -18 hinge 18 -11 hinge C 10 -8 hinge 4 0 hinge 2 10 hinge C 14 16 L card
+   % Skull, face and neck
+   newpath 20 106 M 42 100 53 88 55.6 72 C
+    57 64 57.4 60 57 near 2 mul 53 add C
+    56.8 near 2 mul 49 add 54.4 near 45.6 add 54.2 42 C
+    54.2 39 56 36.6 58 33.4 C 62.6 27 66.6 22.4 70.4 18.6 C
+    72.6 16.2 71.6 13 68 12.4 C 64.6 12 61.6 11.2 60.2 9.2 C
+    59 7 58.8 4.6 lipX 1.6 sub 2.6 C
+    lipX .4 add 1.2 lipX .6 add -1 lipX 1 sub -2.2 C
+    lipX 3 sub -3 lipX 5 sub -2.8 purse add lipX 7 sub -3 purse 2 mul add C
+    lipX 10 sub -3 purse 3 mul add cornX 5 add cornY purse add cornX cornY C
+    26 -14 L 17 -22 12 -46 17 -73 C 18 -87 -18 -87 -18 -73 C -16 -50 -24 -22 -38 8 C -40 60 L card
+   % a choker of beads covers the neck joint
+   newpath 13 -55 1.8 dot 6.5 -57.6 1.8 dot -7 -57.6 1.8 dot -13 -55 1.8 dot 0 -58.4 3 dot lit ink newpath 1 -57.4 2.3 dot fill
+   hair face
+  grestore
+ }
+ /face {
+  /open1 1 lid .5 mul add near .1 mul add 1 blink sub mul 0 1.5 bound def
+  % lashes beyond the bridge
+  newpath
+   [[0 18][-14 15][-27 10]] {aload pop /ll exch def /lo exch def
+    gsave 51 38 translate .86 dup scale open1 34 mul 12 sub far 11 mul add lo add rotate
+     0 -2.2 M ll .5 mul -2 ll .8 mul 0 ll 5 C ll .7 mul 3.4 ll .4 mul 2.4 0 2 C closepath ink fill grestore} forall
+  % the cut eye: anger drops its front corner, sorrow lifts it
+  /slant knit 4 mul pout near 0 gt {near mul 5 mul sub}{pop} ifelse def
+  open1 .14 gt {
+   /eh open1 7.2 mul def
+   gsave 36 33.5 translate -3 rotate .9 dup scale
+    newpath -25 -1 slant .5 mul sub M -15 eh .3 mul 1 sub -5 eh 1.35 mul slant .5 mul sub 4 eh 1.2 mul slant sub C
+     10 eh slant sub 14 eh .3 mul 15 -2.6 C
+     9 -4 eh .3 mul sub 3 -4.6 eh .3 mul sub glad 2.6 mul add -4 -4.4 eh .3 mul sub glad 2 mul add C -11 -4 -17 -3 slant .5 mul sub -25 -1 slant .5 mul sub C
+    gsave milk fill grestore clip newpath
+    ink gx -5.5 mul 2.6 add gy 2.6 mul 1 add open1 add 6 dot fill
+   grestore
+  }{
+   milk newpath 15 33 26 26 40 25 49.5 31 -1.4 slit fill
+  } ifelse
+  gsave 36.5 near 0 lt {near 9 mul}{near 7 mul} ifelse 55 add translate near 0 lt {near 17 mul}{near -6 mul smile 0 lt {near 38 mul add} if} ifelse rotate
+   milk newpath -23 -4 -10 5 6 6 18 -2 1.7 slit fill grestore
+  % nostril, and the small fold where the mouth ends
+  milk newpath 58.6 scorn 1.5 mul 14.6 add 58.6 scorn 2 mul 18 add 62 scorn 2 mul 18.6 add 64 scorn 1.5 mul 15.6 add .8 slit
+   mood abs .12 gt {
+    cornX 3 sub cornY mood 3 mul sub cornX 7 sub cornY mood sub cornX 7 sub cornY mood 5 mul add cornX 3 sub cornY mood 8 mul add 1 slit} if
+  fill
+  % ear, and a crescent that hangs true when she moves
+  milk newpath -2 28 8 30 8 14 0 12 1.6 slit -1 23 4 23 4 17 0 17 .9 slit fill
+  gsave -1 4 translate tilt 9 mul yaw 8 mul sub rotate
+   newpath 0 0 1.5 dot 0 -5 1 dot lit milk newpath 0 -16 8.5 dot fill ink newpath 2.8 -14 7.3 dot fill grestore
+ }
+ /comb { % phases of the moon, cut in a tall comb
+  gsave -46 80 translate 38 rotate
+   newpath -66 -10 M -74 30 -44 70 0 70 C 44 70 74 30 66 -10 C closepath
+    0 12 180 {/ca exch def ca cos 71 mul ca sin 71 mul ca 24 mod 0 eq {7.4}{5.6} ifelse dot} for joined
+   milk newpath [20 45 70 95 120 145] {/ca exch def ca cos 56 mul ca sin 56 mul 9.4 dot} forall fill
+   ink newpath [[20 -5][45 -7][70 -4][120 4][145 7]] {aload pop /cs exch def /ca exch def ca cos 56 mul cs add ca sin 56 mul 9.1 dot} forall fill
+   newpath 0 12 180 {/ca exch def ca cos 71.4 mul ca sin 71.4 mul ca 24 mod 0 eq {2.3}{1.4} ifelse dot} for
+    32.5 25 150 {/ca exch def ca cos 56 mul ca sin 56 mul 1.4 6.5 ca 90 sub leaf} for
+    8 12 172 {/ca exch def ca cos 39 mul ca sin 39 mul 1 3.4 ca 90 sub leaf} for lit
+  grestore
+ }
+ /sway {tilt 2.4 mul breath 1.4 mul add}
+ /hair {
+  % a lock that slipped the pins
+  newpath -36 -4 M -39 -16 -33 -28 -41 sway sub -42 C -44 sway sub -50 -52 sway sub -50 -53 sway sub -43 C
+   -53 sway sub -39 -49 sway sub -37 -48 sway sub -40.4 C -50 sway sub -46 -43 sway sub -45 -40 sway sub -40 C -31 -26 -31 -10 -25 -2 C closepath joined
+  % the crown, set in waves, and a roll at the back
+  newpath 47 86 M 54 86 60 91 59 97 C 65 102 63 110 55 112 C 55 118 45 123 37 121 C 30 131 17 132 10 128 C 0 135 -16 134 -23 127 C -34 129 -45 125 -50 117 C -60 116 -66 110 -68 102 C
+   -78 107 -96 105 -106 94 C -115 95 L -111 89 L -122 78 -124 60 -116 46 C -122 41 L -113 40 L -106 28 -92 22 -82 28 C
+   -74 30 -68 16 -56 2 C -46 -8 -36 -14 -32 -22 C -26 -8 L -20 -2 -14 6 -17 15 C -8 20 -6 28 -10 36 C 0 38 6 45 3 53 C 14 52 22 58 22 65 C 34 63 44 73 47 86 C card
+  newpath
+   53 93 34 98 44 123 14 121 1.9 slit 47 90 30 91 38 111 8 111 .8 slit 9 121 -6 122 -8 108 -34 116 1.8 slit
+   40 83 22 83 28 104 2 101 1.8 slit 4 111 -10 112 -14 98 -38 107 .8 slit -38 118 -50 116 -50 104 -61 104 1.3 slit
+   32 75 16 75 20 94 -5 91 .8 slit -3 100 -18 102 -20 88 -46 97 1.9 slit -43 107 -54 104 -52 94 -62 92 .8 slit
+   24 71 8 70 11 85 -13 80 1.8 slit -10 90 -24 90 -26 78 -50 85 .8 slit -50 94 -58 90 -54 82 -64 78 1.2 slit
+   15 63 0 62 2 75 -20 69 .8 slit -18 79 -32 78 -32 66 -54 71 1.8 slit
+   3 60 -10 56 -7 68 -28 58 1.7 slit -26 67 -38 65 -36 54 -57 57 .8 slit
+   -3 48 -15 46 -14 57 -34 46 .8 slit -34 56 -44 53 -40 42 -56 42 1.6 slit
+   -13 42 -22 36 -22 46 -38 34 1.6 slit -40 43 -48 38 -42 28 -52 24 .8 slit
+   -17 28 -25 24 -26 33 -38 20 .8 slit -20 17 -29 10 -30 20 -38 6 1.4 slit
+   -72 97 -96 99 -116 78 -110 52 1.8 slit -76 90 -92 90 -106 76 -104 60 .8 slit -76 82 -94 82 -101 66 -94 42 1.6 slit
+   -79 73 -88 72 -94 62 -89 50 .8 slit -80 64 -87 60 -87 50 -80 40 1.4 slit
+  lit
  }
  /torso {
-  % fan collar, a paler card behind the neck
-  veil newpath 0 -150 M -60 -150 L -112 -112 L
-   -120 -96 -118 -84 -108 -78 C -112 -66 -104 -54 -92 -54 C -90 -42 -78 -36 -66 -42 C
-   -50 -70 -30 -88 0 -92 C 30 -88 50 -70 66 -42 C 78 -36 90 -42 92 -54 C 104 -54 112 -66 108 -78 C
-   118 -84 120 -96 112 -112 C 60 -150 L closepath
-   [-1 1] {/s exch def
-    s 72 mul -54 3 9 s 34 mul almond s 86 mul -68 3.2 10 s 48 mul almond s 95 mul -86 3.2 10 s 62 mul almond s 98 mul -104 2.8 8 s 74 mul almond
-    s 58 mul -72 2 dot s 70 mul -84 2 dot s 78 mul -98 2 dot} forall
-  paint
-  % lamplight behind the lace, then neck and shoulders
-  amber -20 -118 M -60 -118 L -118 -150 L -128 -200 L 128 -200 L 118 -150 L 60 -118 L 20 -118 L F
-  ink newpath -15 -40 M -15 -86 L -20 -112 -60 -112 -92 -126 C -118 -138 -130 -162 -136 -200 C
-   136 -200 L 130 -162 118 -138 92 -126 C 60 -112 20 -112 15 -86 C 15 -40 L closepath
-   % lace yoke
-   [-1 1] {/s exch def
-    [[30 -123 -76][50 -128 -70][70 -136 -62][88 -148 -50][101 -164 -36]] {aload pop /a exch def /y exch def /x exch def
-     s x mul y 2.8 7.6 s a mul almond} forall
-    [[40 -137][60 -143][78 -154][91 -169][21 -132]] {aload pop /y exch def s mul y 1.9 dot} forall
-    [[30 -152 -72][50 -160 -62][67 -173 -48]] {aload pop /a exch def /y exch def /x exch def
-     s x mul y 3.4 9 s a mul almond} forall
-   } forall
-  paint
-  % moon pendant on a thread of light
-  amber -14 -94 M -10 -112 -4 -118 0 -121 C 4 -118 10 -112 14 -94 C 1.4 S
-  milk 0 -134 12 disk ink 4.5 -131 9.6 disk amber 0 -152 4.5 gem 0 -146.5 1.2 disk
-  -104 -140 pin 104 -140 pin
+  gsave mirror
+   % a tissue shawl hangs behind the card one, longer and paler
+   gsave transparent {1}{.55} ifelse setalpha shade newpath -24 -72 M -62 -82 -98 -104 -113 -138 C -122 -140 -126 -150 -119 -157 C -128 -160 -131 -171 -123 -178 C
+    -132 -182 -134 -196 -126 -210 C 0 -210 L closepath fill grestore
+   newpath -12 -60 M -15 -76 L -26 -88 -58 -94 -76 -112 C -84 -112 -88 -122 -83 -128 C -92 -129 -95 -140 -90 -146 C -99 -148 -101 -160 -96 -166 C
+    -105 -168 -106 -180 -101 -186 C -104 -210 L
+    52 -210 L 42 -184 36 -172 38 -154 C 40 -136 32 -110 20 -96 C 15 -86 13 -72 12 -60 C card
+   newpath
+    [[-30 -94 64][-44 -99.6 60][-58 -107 50][-69 -118 36][-77 -132 24][-83 -148 16][-88 -165 12]] {aload pop /ra exch def 1.9 6.4 ra leaf} forall
+    [[-27 -101 -26][-39 -107 -30][-51 -114 -40][-61 -125 -54][-68 -139 -64][-73 -154 -72][-77 -170 -76]] {aload pop /ra exch def 1.9 6 ra leaf} forall
+    [[-79 -121][-86 -138][-92 -157][-97 -177][-34 -113][-45 -120][-53 -131][-59 -145][-64 -160]] {aload pop 1.9 dot} forall
+    [[-24 -112][-28 -117][-36 -122][-42 -129][-47 -138][-51 -149][-55 -161]] {aload pop 1.1 dot} forall
+   lit
+   /shoulderX -22 def /shoulderY -106 def shoulderX shoulderY transform
+  grestore
+  gsave stageCTM setmatrix mirror
+   itransform /shY exch def /shX exch def
+   table
+   cupped raised
+  grestore
  }
- /eye {lanternEye}
- /head {
-  % comb of moon phases
-  gsave yaw -7 mul 38 translate
-   ink newpath 0 15 180 {/a exch def a cos 84 mul a sin 84 mul 10 dot} for fill
-   newpath 30 -46 M 60 -46 84 -30 86 0 C 0 0 86 0 180 arc -84 -30 -60 -46 -30 -46 C closepath
-    18 24 162 {/a exch def a cos 69 mul a sin 69 mul 7.6 dot} for
-    30 24 150 {/a exch def a cos 70 mul a sin 70 mul 1.8 7 a 90 sub almond} for
-    7.5 15 172.5 {/a exch def a cos 84 mul a sin 84 mul 1.9 dot} for
-   paint
-   newpath 0 15 180 {/a exch def a cos 86 mul a sin 86 mul 2 dot} for milk fill
-   % phases wax and wane from left to right
-   ink newpath [[162 -5][138 -3][114 0][66 0][42 3][18 5]] {aload pop /slide exch def /a exch def
-    slide 0 ne {a cos 69 mul slide add a sin 69 mul 7.4 dot} if} forall fill
-   milk 0 69 5.5 gem
+ % shoulder to wrist through an elbow that hangs down; leaves elX elY
+ /bend { % x0 y0 x1 y1 upper lower
+  /bl exch def /bu exch def /by1 exch def /bx1 exch def /by0 exch def /bx0 exch def
+  /bd bx1 bx0 sub dup mul by1 by0 sub dup mul add sqrt bu bl add 1 sub 2 copy gt {exch} if pop def
+  /bc bu dup mul bd dup mul add bl dup mul sub 2 bu mul bd mul div def
+  /ba by1 by0 sub bx1 bx0 sub atan 1 bc dup mul sub 0 100 bound sqrt bc atan sub def
+  /elX bx0 ba cos bu mul add def /elY by0 ba sin bu mul add def
+ }
+ /raised { % the hand that hovers
+  /wrX 80 yaw 10 mul add def /wrY -27 yaw 18 mul add breath 2 mul add jaw 5 mul add lift 5 mul add startle 14 mul add scorn 12 mul add def
+  shX shY wrX wrY 74 85 bend
+  newpath shX shY 13 elX elY 9 limb elX elY 8 wrX wrY 4 limb joined
+  % bell sleeve, cut to a point with a scalloped hem
+  /slX elX wrX elX sub .56 mul add def /slY elY wrY elY sub .56 mul add def
+  newpath slX 5.4 sub slY 4 add M slX 8 add slY 4 sub L
+   slX 9 add slY 11 sub slX 3 add slY 13 sub slX 3 add slY 15 sub C slX 5 add slY 22 sub slX 1 sub slY 24 sub slX 1.6 sub slY 26 sub C
+   slX slY 33 sub slX 6 sub slY 35 sub slX 6.6 sub slY 37 sub C slX 6 sub slY 43 sub slX 12 sub slY 44 sub slX 14 sub slY 46 sub C
+   elX elY 24 sub elX 14 sub elY 14 sub shX 6 add shY 12 sub C shX shY 13 add L closepath joined
+  newpath
+   slX 1.4 add slY 9 sub 1.5 dot slX 2.6 sub slY 20 sub 1.5 dot slX 7 sub slY 31 sub 1.5 dot slX 12.4 sub slY 40 sub 1.5 dot
+   slX 6.4 sub slY 9.6 sub 2 5 60 leaf slX 11 sub slY 20.6 sub 2 5 54 leaf slX 16 sub slY 31 sub 2 5 46 leaf
+   slX 15 sub slY 9 sub 1.6 4 -20 leaf slX 20 sub slY 20 sub 1.6 4 -28 leaf
+   [.3 .44 .58 .72] {/k exch def elX shX elX sub k mul add elY shY elY sub k mul add 4 add 1.7 6.4 k mul 1.6 add shY elY sub shX elX sub atan 60 add leaf} forall
+  lit
+  % bracelets are slivers of light
+  % a beaded hem along its lower edge parts the sleeve from what lies under it
+  newpath [.14 .26 .38 .5 .62 .74 .86 .97] {/k exch def /u 1 k sub def
+   /k0 u u mul u mul def /k1 u u mul k mul 3 mul def /k2 u k mul k mul 3 mul def /k3 k k mul k mul def
+   slX 14 sub k0 mul elX k1 mul add elX 14 sub k2 mul add shX 6 add k3 mul add
+   slY 46 sub k0 mul elY 24 sub k1 mul add elY 14 sub k2 mul add shY 12 sub k3 mul add 3.6 add 1.5 dot} forall lit
+  gsave wrX wrY translate wrY elY sub wrX elX sub atan rotate milk newpath -13 0 .7 4.6 6 leaf -17 0 .7 4.8 6 leaf fill grestore
+  gsave wrX wrY translate yaw 26 mul breath 4 mul add -26 add startle 24 mul add scorn 40 mul add rotate /grip temper 34 mul startle 14 mul sub scorn 16 mul sub def
+   newpath 0 0 4.6 dot 0 4 M 8 7 16 8 22 6 C 24 -4 L 16 -8 8 -7 0 -4 C closepath
+    19 3 yaw 10 mul 10 add 17 -20 breath 5 mul sub grip sub 19 3.1 finger 20 0 -8 18 -42 breath 4 mul sub grip sub 19 3.1 finger
+    19 -2.4 -27 17 -66 grip sub 17 3 finger 15 -4 -48 14 -88 grip .6 mul sub 14 2.7 finger 7 -3 -66 12 -34 12 2.9 finger joined
   grestore
-  % tendrils fall behind the cheeks
-  ink {gsave yaw side mul -5 mul 0 translate
-   46 -14 M 60 -40 58 -66 78 -68 C 93 -68 94 -49 81 -48 C 73 -48 72 -58 79 -59 C 4.6 S
-   grestore} both
-  % hair, one dark card combed from a centre parting
-  ink newpath 0 -62 M -66 -62 -70 4 -64 34 C -58 74 -34 91 0 91 C 34 91 58 74 64 34 C 70 4 66 -62 0 -62 C paint
-  gsave .75 setalpha amber yaw 7 mul 0 translate
-   {6 84 M 34 78 56 56 60 22 C 53 52 34 73 6 84 C closepath 12 74 M 34 65 50 48 55 22 C 47 44 32 62 12 74 C fill} both
+  milk newpath elX elY 1.7 dot wrX wrY 1.4 dot fill
+ }
+ /cupped { % the hand that steadies the crystal, clear of the table
+  /wrX 66 def /wrY -110 breath .8 mul add def
+  newpath -4 -131 8 wrX wrY 4 limb joined
+  gsave wrX wrY translate 4 rotate
+   newpath 0 0 4.6 dot 0 4.6 M 8 6.4 14 6.4 20 4.6 C 22 -4.6 L 14 -7 8 -7 0 -4.6 C closepath
+    15 3 74 13 52 14 2.8 finger 18 2 44 16 24 17 2.9 finger 19 -1 14 18 -4 17 2.7 finger 17 -4 -14 15 -26 13 2.4 finger joined
   grestore
-  % crescent earrings swing from the shadow
-  {gsave 59 yaw side 1 eq {13}{4} ifelse mul sub -26 translate
-    ink 0 4 M 0 -8 L 1.6 S 0 -17 10 disk 0 -33 3 disk 0 -26 M 0 -31 L 1.6 S
-    milk 0 -17 7 disk ink 2.6 -15 5.8 disk grestore} both
-  gsave faceFrame
-   /chin jaw -13 mul def
-   face newpath 0 64 M 22 52 48 42 52 1 mx 12 C
-    50 1 mx 2 52 5 mx -12 45 6 mx -28 C
-    38 5 mx -50 20 -82 chin add 2 7 mx -84 chin add C
-    -19 7 mx -84 chin add -38 -52 -46 -28 C -53 -10 -52 42 0 64 C paint
-   pair
-   % moonlight along one side of the nose
-   amber 5 10 mx 6 M 5.5 11.5 mx -8 10 12.5 mx -17 8.5 11 mx -23 C 7 9 mx -26 2 9 mx -25 -2 8 mx -24 C
-    7 9 mx -22 9 8 mx -17 5 10 mx 4 C F
-   % third eye, a new moon; tears of lace on the cheeks
-   milk yaw 9 mul 41 6.6 disk face yaw 9 mul 2 add 43 5.6 disk
-   amber newpath {34 yaw side mul 5 mul sub -21 1.5 dot 40 yaw side mul 6 mul sub -15 1.2 dot 28 yaw side mul 4 mul sub -26 1.2 dot fill} both
-   lanternMouth
+  milk newpath wrX wrY 1.5 dot fill
+ }
+ /table {
+  % crystal: tissue over tissue, and the only future she is sure of
+  gsave 110 -84 translate
+   milk 0 0 28 disk
+   gsave newpath 0 0 28 0 360 arc clip newpath
+    .35 setalpha 16#6FA3A0 rgb -30 -12 M -12 -4 8 -16 30 -8 C 30 -30 L -30 -30 L closepath fill
+    .35 setalpha -30 4 M -22 -14 -6 -24 14 -26 C 0 -34 L -30 -30 L closepath fill 1 setalpha
+   grestore
+   gsave 8 3 translate breath 3 mul 8 sub rotate .92 dup scale
+    ink newpath -13 2 M -12 12 -5 16 0 16 C 6 16 13 11 13 2 C 10 4.5 7 4.5 4.4 2 C 1.6 4.4 -1.6 4.4 -4.4 2 C -7 4.6 -10 4.6 -13 2 C closepath fill
+    0 18 M 0 -9 L 0 -13 -5 -13 -5 -9 C 1.3 S
+   grestore
+  grestore
+  newpath 98 -137 M 101 -131 L 107 -127 L 107 -120 L 97 -114 L 95 -109 L 126 -109 L 124 -114 L 114 -120 L 114 -127 L 120 -131 L 123 -137 L card
+  % a small round table in a cut lace cloth
+  newpath 48 -136 M 174 -135 L 179 -139 L 177 -146 L
+   -1 1 6 {/k exch def /tx 168 k 1 add 16 mul sub def tx 8 add -157 tx 6 sub -158 tx 8 sub -148 C} for
+   42 -146 L 40 -140 L card
+  newpath -1 1 6 {/k exch def 152 k 16 mul sub -150.4 1.6 dot} for 0 1 6 {/k exch def 160 k 16 mul sub -143 1.3 3.4 k 2 mod 0 eq {50}{-50} ifelse leaf} for lit
+ }
+ /house { % x y wide high lean: a crooked house with one lit window
+  5 dict begin /le exch def /hh exch def /hw exch def /hy exch def /hx exch def
+   hx hw .5 mul sub hy M hx hw .5 mul sub le add hy hh add L hx hw .68 mul sub le add hy hh add 1 sub L
+   hx le 1.6 mul add hy hh add hw .95 mul add L hx hw .7 mul add le add hy hh add 1 add L hx hw .5 mul add le add hy hh add L hx hw .5 mul add hy L closepath
+   hx hw .2 mul add hy hh add hw .3 mul add M 0 hw .7 mul rlineto hw .16 mul 0 rlineto 0 hw -.8 mul rlineto closepath
+  end
+ }
+ /pane {milk rectfill}
+ /still { % sheets from the far side of the glass to the near
+  16#FFF9E4 .55 {-68 30 92 dot} sheet
+  % cloud strips, torn along the grain
+  16#6C9E9A .3 {-400 66 M -300 74 L -214 70 L -150 78 L -96 73 L -40 76 L -8 70 L -60 65 L -120 67 L -170 59 L -236 62 L -300 56 L -400 60 L closepath} sheet
+  16#6C9E9A .26 {-190 12 M -150 17 L -110 14 L -60 20 L 10 16 L 60 18 L 20 10 L -40 9 L -90 5 L -140 8 L closepath
+   40 108 M 90 116 L 150 112 L 230 120 L 400 114 L 400 98 L 260 104 L 180 98 L 100 104 L closepath} sheet
+  % far hills
+  16#4F8C8E .42 {-400 -170 M -400 -20 L -340 -8 L -292 -14 L -250 4 L -214 -2 L -176 -26 L -130 -40 L -82 -38 L -30 -54 L 40 -50 L 96 -34 L 150 -38 L
+   196 -14 L 240 -18 L 290 6 L 400 -6 L 400 -170 L closepath} sheet
+  % town on the hill
+  16#2F6F78 .55 {-400 -170 M -400 -40 L -300 -34 L -262 -28 L -206 -36 L -168 -54 L -120 -66 L -60 -62 L 0 -80 L 90 -76 L 150 -60 L 230 -44 L 400 -52 L 400 -170 L closepath
+   -268 -30 20 26 -2 house -240 -34 15 38 2 house -214 -38 22 20 1 house -188 -48 14 24 -2 house 206 -52 18 24 2 house 232 -48 14 36 -2 house 262 -50 22 20 0 house} sheet
+  -271 -14 4 6 pane -240 -8 4 7 pane -240 -20 4 5 pane -217 -28 5 6 pane -190 -36 3.6 5 pane 205 -40 4 6 pane 230 -26 4 6 pane 262 -42 5 6 pane
+  % the slope with someone who did bring the umbrella
+  16#1E5260 .62 {-400 -170 M -400 -96 L -320 -84 L -262 -80 L -216 -86 L -170 -100 L -120 -112 L -40 -108 L 40 -122 L 130 -112 L 210 -92 L 280 -88 L 400 -98 L 400 -170 L closepath} sheet
+  16#123A48 .9 {
+   leafCTM currentmatrix pop 22 -4 translate
+   -222 -88 M -219 -70 L -223 -60 L -219 -54 L -212 -54 L -209 -61 L -206 -72 L -208 -88 L -212 -88 L -213 -76 L -218 -88 L closepath -215 -49 4.4 dot
+   -209 -64 M -200 -58 L -202 -34 L -200.6 -34 L -198 -60 L -208 -68 L closepath
+   -220 -41 M -219 -28 -208 -24 -201 -24 C -192 -24 -182 -30 -182 -42 C -188 -38 -191 -38 -195 -42 C -199 -38 -204 -38 -208 -41 C -212 -38 -216 -37 -220 -41 C closepath leafCTM setmatrix} sheet
+  % curtains of plain tissue, torn by hand down their near edge
+  16#1E5260 .5 {104 170 M 110 148 L 122 131 L 125 112 L 139 97 L 143 78 L 156 64 L 158 43 L 168 30 L 167 8 L 176 -9 L 173 -31 L 180 -46 L 174 -70 L 177 -92 L 169 -112 L 171 -138 L 163 -170 L
+   400 -170 L 400 170 L closepath} sheet
+  16#143F4E .55 {176 170 M 180 150 L 192 137 L 194 119 L 207 101 L 209 86 L 221 66 L 219 51 L 230 28 L 226 7 L 233 -18 L 228 -37 L 233 -66 L 225 -88 L 228 -116 L 219 -140 L 221 -170 L
+   400 -170 L 400 170 L closepath} sheet
+  16#0A2430 .26 {214 170 M 250 104 262 20 254 -170 C 262 -170 L 274 20 264 104 232 170 C closepath 252 170 M 282 100 290 10 282 -170 C 298 -170 L 308 10 300 100 284 170 C closepath} smoke
+  % vines trail over it, no two alike
+  16#0F2F3C .62 {
+   57 reseed [[150 164 86 -84 1.5][176 168 58 -98 1.3][196 168 132 -86 1.7][238 166 74 -94 1.4][256 168 168 -92 1.8][282 166 104 -84 1.5]] {
+    aload pop /vw exch def /va exch def /vl exch def /vy exch def /vx exch def /vt 0 def
+    {vt vl ge {exit} if /vs 7 3 about def /va2 va vt 9 mul sin 13 mul add 0 9 about add def
+     vx vy vw 1 vt vl div .75 mul sub mul vx va2 cos vs mul add dup /vx exch def vy va2 sin vs mul add dup /vy exch def vw 1 vt vl div .8 mul sub mul limb
+     rnd .82 lt {vx vy 3 1.1 about 1 vt vl div .45 mul sub mul 10 3 about 1 vt vl div .4 mul sub mul va2 90 sub rnd .5 lt {52 18 about}{-48 20 about} ifelse add blade} if
+     /vt vt vs add def} loop} forall} smoke
+  % the crystal's own light, spilled on the paper behind the table
+  [[1.2 0 1] [1.08 7 0] [.96 -5 1] [.84 5 -1] [.72 -7 1] [.6 4 0] [.48 -3 1] [.36 3 0]] {aload pop /gy1 exch def /gx1 exch def /gs exch def
+   16#FFEDB4 .1 {leafCTM currentmatrix pop -76 gx1 add -121 gy1 add translate gs dup scale
+    -104 -4 M -92 9 L -70 16 L -44 23 L -16 20 L 16 24 L 44 18 L 70 19 L 92 10 L 104 -3 L 86 -13 L 58 -19 L 20 -24 L -24 -21 L -62 -25 L -88 -14 L closepath leafCTM setmatrix} smoke} forall
+  % a bare tree leans in from the near side
+  16#0F2F3C .92 {
+   -336 -180 M -312 -160 L -301 -128 L -297 -92 L -301 -60 L -294 -34 L -299 18 L -284 20 L -277 -14 L -280 -40 L -272 -66 L -276 -96 L -266 -124 L -258 -150 L -236 -166 L -226 -180 L closepath
+   41 reseed -291 12 40 7.6 66 4 branch -284 -24 42 5.4 38 4 branch -293 20 42 6 104 3 branch -272 -78 26 2.6 24 2 branch} sheet
+  % the second lamp
+  16#0A2430 .85 {212.4 170 M 213.6 170 L 213.6 86 L 212.4 86 L closepath 204 86 M 222 86 L 219 91 L 207 91 L closepath 206 38 M 220 38 L 217 33 L 209 33 L closepath
+   212 33 M 210 20 L 213 16 L 216 20 L 214 33 L closepath} smoke
+  16#F6E0AC .74 {204 86 M 222 86 L 230 62 L 220 38 L 206 38 L 196 62 L closepath} smoke
+  16#0A2430 .85 {212 86 M 214 86 L 214 38 L 212 38 L closepath 197 63 M 229 63 L 229 61 L 197 61 L closepath 205 74 4 dot 221 74 4 dot 205 50 4 dot 221 50 4 dot 206.4 75 3.4 dot 222.4 75 3.4 dot 206.4 51 3.4 dot 222.4 51 3.4 dot} lace
+ }
+ /scene { % a moth, the only other guest
+  gsave -128 92 lift 3 mul add translate -18 breath 6 mul add rotate .85 setalpha 16#1A4654 rgb
+   /flap 1 breath .22 mul sub jaw .3 mul sub def
+   [-1 1] {gsave flap mul 1 scale newpath 1 4 M 8 14 L 20 15 L 18 6 L 11 0 L 14 -7 L 9 -13 L 4 -9 L 1 -3 L closepath 12.5 9 2.2 dot 9 -5 1.4 dot eofill grestore} forall
+   newpath 0 7 M 2 2 L 1 -9 L 0 -11 L -1 -9 L -2 2 L closepath fill
+   newpath 0 6 M 3 10 4 13 7 15 C 0 6 M -3 10 -4 13 -7 15 C .7 S
   grestore
  }
 >> put
+styles /silhouette get /prepare get /ombra exch exec
 end

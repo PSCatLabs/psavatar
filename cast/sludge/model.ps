@@ -1,118 +1,350 @@
 Avatar begin
-% Fergus Sludge, swamp newt, telephone customer support, eleven years without a proper lunch
+% Fergus Sludge, swamp newt, telephone customer support, eleven years without a proper lunch.
+% Seen through a cheap wide lens held crooked: the near eye, fist and foot loom, the desk climbs away.
+% Room, desk, body, hands, crest and gills are cut out while loading. Face, neck and phone lead are drawn live.
 actors /sludge <<
- /faceFrame {yaw 13 mul 0 translate}
- /prop [46 -138] /compatible << /wobble true >>
+ /prop [29 -168] /compatible << /wobble true >>
  /preferred /wobble /bg 16#A8536B /halo 16#D98A86 /trim 16#4C234A
- /sep 29 /eyeY 32 /mouthY -36
- /bulge [27 21] /lidTone 16#A3AE2C /bagTone 16#B0708A /browTone 16#EBA39A /irisTone 16#E8902E
- /skin {16#BFCB3A rgb} /shade {16#94A02B rgb} /plum {16#5E2B57 rgb} /blush {16#DD8790 rgb} /shirt {16#EADDB8 rgb}
- /blotch { % x y rx ry
-  gsave 4 2 roll translate scale -1 0 M -.9 .8 -.1 1.1 .5 .8 C 1.2 .5 1 -.5 .5 -.8 C -.1 -1.1 -.9 -.8 -1 0 C fill grestore}
- /stage {
-  2 dict begin /wstep 17 def % broad set pieces need fewer tremors
-  bg rgb -400 -62 800 262 rectfill
-  16#BF6B78 rgb -400 -40 800 240 130 drybrush
-  16#8E4263 rgb gsave -7 rotate -400 -60 800 230 60 drybrush grestore
-  % Window on the swamp, always half past dusk
-  gsave gx -1.5 mul 36 add 0 translate
-   16#33585A rgb -276 -36 M -282 118 L -150 126 L -146 -34 L paint
-   gsave -270 -30 M -275 111 L -156 119 L -152 -28 L closepath clip newpath
-    16#4F7F74 rgb -290 -40 150 110 60 drybrush
-    16#E9DE8C rgb -196 78 19 disk 16#C7C465 rgb -190 74 5 disk -203 84 3 disk
-    16#1F3A40 rgb -290 -40 M -290 0 L -262 10 -238 -6 -214 4 C -190 12 -170 0 -146 6 C -146 -40 L F
-    [[-262 58] [-246 34] [-234 70] [-174 44] [-162 62]] {aload pop /ry exch def /rx exch def
-     rx -30 M rx 2 add ry 2 div rx 1 sub ry 2 div rx ry C 1.6 S rx ry 3 8 oval} forall
-   grestore
-   plum -214 122 M -210 40 -212 20 -212 -30 C 3 S
-   16#E0A493 rgb -288 -36 M -286 -46 L -140 -44 L -139 -34 L paint
-  grestore
-  % Pinboard of other people's problems
-  gsave 180 62 translate gx -1.5 mul 0 translate 3 rotate
-   16#B98A4E rgb -58 -44 M -60 46 L 62 44 L 60 -46 L paint
-      [[-42 8 16#E6DC6A 5] [-8 14 16#F1C9B8 -6] [24 6 16#E6DC6A 3] [-34 -30 16#B9D0A8 -4] [6 -32 16#E6DC6A 7]] {
-    aload pop gsave 4 2 roll translate exch rgb rotate
-     0 0 M -1 24 L 25 25 L 26 1 L closepath gsave fill grestore gsave ink 2.6 S grestore newpath
-     ink 5 18 M 20 19 L 1.2 S 5 12 M 17 13 L 1.2 S 5 7 M 12 7 L 1.2 S
-     16#D2445A rgb 13 24 2.6 disk grestore
-   } forall
-  grestore
-  % Cubicle wall
-  plum -410 -210 M -410 -58 L -300 -52 -200 -62 -100 -56 C 60 -50 200 -62 410 -54 C 410 -210 L F
-  16#6F3865 rgb -400 -140 800 74 70 drybrush
-  16#D98A86 rgb -410 -60 M -300 -52 -200 -62 -100 -56 C 60 -50 200 -62 410 -54 C 410 -46 L
-   200 -54 60 -42 -100 -48 C -200 -54 -300 -44 -410 -50 C paint
-  % Today's fourth coffee, gone cold on the partition
-  ink 201 -46 M 220 -46 220 -20 200 -22 C 5 S
-  16#3FA08F rgb 172 -52 M 170 -12 L 202 -11 L 201 -52 L closepath gsave fill grestore gsave ink 3 S grestore newpath
-  ink 186.5 -13 14 3 oval 16#E6DC6A rgb 179 -28 3 disk 192 -28 3 disk 178 -38 M 183 -33 190 -33 195 -38 C 2 S
-  end
+ /eyeY 32 /mouthY -30 /sep 40
+ /eyeX {0 lt {yaw 5 mul 30 sub}{yaw 3 mul 46 add} ifelse}
+ /bulge [38 23] /lidTone 16#A5AD33 /bagTone 16#A9658A /browTone 16#EBA39A /irisTone 16#E07A22
+ /skin {16#BCCB3C rgb} /shade {16#8D9A2E rgb} /plum {16#5E2B57 rgb} /blush {16#DD8790 rgb} /shirt {16#EDDDB4 rgb}
+ /teal {16#3FA08F rgb} /coral {16#D9533F rgb}
+ % What the nerves are doing, each 0..1
+ /unit {dup 0 lt {pop 0} if dup 1 gt {pop 1} if}
+ /fright {lid .1 sub 1.7 mul unit}
+ /fury {brow neg .3 sub 1.6 mul unit}
+ /gloom {smile neg .3 sub 1.5 mul unit fury 1 exch sub mul fright 1 exch sub mul}
+ /joy {smile .3 sub 1.5 mul unit}
+ /swell {1 fright .17 mul add fury .05 mul add gloom .04 mul sub}
+ /shrink {1 fright .42 mul sub fury .2 mul sub joy .12 mul add}
+ /grit {fury jaw 3 mul 1 exch sub unit mul}
+ % The collar sits high on his hunched back. Page coordinates start at the middle of the picture
+ /bodyFrame {-95 breath 1.6 mul lift 5 mul add 95 add translate}
+ /page {95 -95 translate}
+ /still {0 breath 1.6 mul lift 5 mul add neg translate}
+ /headFrame {
+  page 36 fright 7 mul sub fury 7 mul add fright 21 mul fury 8 mul sub gloom 8 mul sub joy 3 mul add breath 1.5 mul add translate
+  tilt 9 mul 2 add gloom 9 mul sub fury 3 mul sub rotate
+  /stretch jaw elastic mul fright .07 mul add gloom .03 mul add fury .05 mul sub def 1 stretch .7 mul sub 1 stretch add scale
  }
+ /faceFrame {5 rotate}
  /torso {
-  % Neck, a little too long for the collar
-  shade -34 -50 M -28 -90 -36 -110 -40 -128 C 40 -128 L 36 -110 30 -90 34 -50 C paint
-  blush -16 -60 M -12 -90 -14 -110 -16 -124 C 16 -124 L 14 -110 12 -90 16 -60 C F
-  shirt -118 -190 M -122 -150 -108 -124 -78 -116 C -52 -110 -36 -106 -28 -100 C 0 -116 L 28 -100 L
-   40 -108 56 -112 80 -118 C 110 -128 122 -152 118 -190 C paint
-  gsave -112 -184 M -112 -150 -102 -130 -76 -121 C -50 -115 -34 -111 -28 -106 C 0 -120 L 28 -106 L
-   40 -113 56 -118 78 -124 C 104 -133 112 -154 110 -184 C closepath clip newpath
-   16#D5A73A rgb [-98 -84 -70 -56 -42 42 56 70 84 98] {/rx exch def rx -190 M rx 2 add -150 L rx .92 mul -100 L 1.4 S} forall
-  grestore
-  % Collar and a tie that has given up
-  shirt -34 -96 M -44 -112 -46 -120 -44 -132 C -28 -130 -14 -124 -2 -114 C -10 -104 -22 -98 -34 -96 C paint
-  shirt 34 -96 M 44 -112 46 -120 46 -130 C 28 -128 14 -122 2 -114 C 10 -104 22 -98 34 -96 C paint
-  16#2F7C78 rgb -8 -130 M -18 -150 -22 -170 -26 -192 C 14 -192 L 14 -170 8 -148 6 -130 C paint
-  16#E6DC6A rgb -9 -146 3 disk 1 -154 3 disk -13 -164 3 disk 3 -170 3 disk
-  16#2F7C78 rgb -11 -113 M -14 -122 -12 -130 -8 -134 C 7 -134 L 12 -128 12 -120 10 -113 C paint
-  % Badge: a smile, supplied by the company
-  gsave 46 -138 translate -8 rotate
-   16#E6DC6A rgb -18 -11 M -19 11 L 19 12 L 18 -11 L paint
-   ink -5 3 1.8 disk 5 3 1.8 disk -7 -2 M -4 -7 4 -7 7 -2 C 1.7 S
+  [/fright /fury /gloom /joy /swell /shrink /grit] {dup load exec def} forall /wstep 8.6 def % settle the nerves once a frame
+  gsave page
+  % the room is already on the board; without it he still needs something to sit at
+  transparent {gsave still furniture reel seat reel grestore} if
+  % where the neck joins the skull, and where the lead goes, follow the head
+  gsave -95 95 translate headFrame -62 34 transform -80 -18 transform grestore
+  itransform /earY exch def /earX exch def itransform /napeY exch def /napeX exch def
+  trunk cutout
+  skin [-110 14 -150 74 fright 26 mul add napeX 40 sub napeY 52 add napeX napeY] 21 15 fright 3 mul sub 25 tube
+  % a frill down the back of the neck, stiff when alarmed
+  /barb 15 fright 9 mul add fury 7 mul add gloom 7 mul sub def
+  plum newpath sx 0 get kx 0 get .4 mul add sy 0 get ky 0 get .4 mul add M
+  0 1 9 {/i exch def /j i 1 add def /kl kx i get ky i get 2 copy dup mul exch dup mul add sqrt exch pop exch pop def
+   sx i get kx i get kl barb add kl div mul add sy i get ky i get kl barb add kl div mul add 5 add L
+   sx j get kx j get 1.06 mul add sy j get ky j get 1.06 mul add L} for
+  9 -1 0 {/i exch def sx i get sy i get L} for paint
+  skin [-110 14 -150 74 fright 26 mul add napeX 40 sub napeY 52 add napeX napeY] 21 15 fright 3 mul sub 25 tube
+  paint
+  /belt {/i exch def sx i get kx i get .82 mul sub sy i get ky i get .82 mul sub M
+   sx i get kx i get .3 mul sub ky i get .4 mul sub sy i get ky i get .3 mul sub kx i get .4 mul add
+   sx i get kx i get .3 mul add ky i get .4 mul sub sy i get ky i get .3 mul add kx i get .4 mul add
+   sx i get kx i get .7 mul add sy i get ky i get .7 mul add C} def
+  shade 3 belt 1.9 scrawl 5 belt 2.1 scrawl 7 belt 1.8 scrawl
+  collar cutout
+  gsave still leg cutout grestore
+  gsave still 205 -96 transform grestore % the phone does not breathe
+  gsave -120 -20 translate breath 1.4 mul tilt 1.6 mul add rotate 120 20 translate
+   itransform /plugY exch def /plugX exch def
+   16#E58C3C rgb [plugX plugY plugX 30 sub plugY 62 sub 116 -178 88 -104] 11 4.8 lead
+   arm cutout grestore
   grestore
  }
- /gill { % three limp fronds, drawn on the +x side
-  blush 78 -34 M 96 -28 112 -20 122 -4 C 116 -28 108 -36 100 -42 C 112 -42 122 -40 132 -32 C
-   124 -52 112 -56 100 -54 C 110 -58 116 -62 122 -66 C 104 -74 88 -66 74 -54 C paint
-  16#B25471 rgb 80 -42 M 96 -36 106 -28 114 -18 C 1.4 S 80 -48 M 96 -48 110 -46 120 -42 C 1.4 S 80 -53 M 94 -58 104 -62 112 -65 C 1.4 S
- }
- /skull {-88 -18 M -92 16 -70 46 -34 56 C -12 62 14 62 36 54 C 72 44 92 14 88 -20 C
-   86 -52 54 -80 2 -82 C -52 -82 -84 -54 -88 -18 C closepath}
  /head {
-  gsave yaw -8 mul 0 translate
-   {gill} both
-   % Crest: a comb-over with a dorsal fin's ambitions
-   plum -30 52 M -52 70 -54 92 -40 108 C -36 98 -30 94 -24 92 C -26 108 -18 122 -2 130 C -2 118 2 110 8 104 C
-    14 116 26 122 42 120 C 34 110 34 104 36 96 C 46 102 58 100 66 92 C 52 86 48 70 36 52 C paint
-   16#8A4A7C rgb -26 60 M -36 74 -40 84 -40 94 C 1.8 S -8 62 M -14 84 -14 98 -8 114 C 1.8 S
-    12 62 M 14 84 20 98 30 110 C 1.8 S 28 60 M 36 76 44 84 54 90 C 1.8 S
-  grestore
-  % Headset band goes over the crest and behind the eyes
-  ink -84 -2 M -96 104 90 112 86 -2 C 9 S
-  16#3FA08F rgb -84 -2 M -96 104 90 112 86 -2 C 4.6 S
-  skin skull paint
-  % throat
-  gsave skull clip newpath -90 -14 M -60 -62 60 -60 90 -16 C 90 -90 L -90 -90 L closepath clip newpath
-   blush -90 -90 180 90 rectfill 16#C56C80 rgb -90 -84 180 50 40 drybrush grestore
-  gsave skull clip newpath ink skull 2.6 S grestore
-  shade -70 26 9 7 blotch -80 8 5 6 blotch 66 24 8 9 blotch 76 6 5 4 blotch
-  plum -66 28 5 3.6 blotch 69 27 4.4 5 blotch
-  % ear cups
-  gsave yaw -7 mul 0 translate
-   ink -99 -16 M -104 14 -84 18 -78 6 C -74 -4 -74 -20 -80 -28 C -90 -36 -98 -30 -99 -16 C paint
-   16#3FA08F rgb -90 -8 8 14 blotch
-   ink 98 -16 M 102 14 84 18 78 6 C 74 -4 74 -20 80 -28 C 90 -36 98 -30 98 -16 C paint
-   16#3FA08F rgb 90 -8 7 13 blotch
-  grestore
   gsave faceFrame
-   shade yaw 17 mul 6 M yaw 17 mul 4 sub 8 yaw 17 mul 8 sub 4 yaw 17 mul 8 sub 0 C 2 S
-   pair
-   ink yaw 22 mul 7 sub -6 1.9 2.7 oval yaw 24 mul 7 add -6 1.9 2.7 oval
-   lips
-   shade -50 -22 2.6 disk -58 -14 2 disk 52 -18 2.4 disk
+  /x1 -1 eyeX def /x2 1 eyeX def /r1 bulge 0 get swell mul 7 add def /r2 bulge 1 get swell mul 1 yaw .22 mul sub mul 5 add def
+  /flare 1 fury .28 mul add fright .22 mul add gloom .2 mul sub def /d jaw 36 mul grit 9 mul add def
+  gsave 92 2 translate yaw -10 mul 0 translate fury 14 mul fright 16 mul add gloom 26 mul sub breath 3 mul sub 30 add rotate flare -.44 mul flare .5 mul scale gill cutout grestore
+  gsave 6 56 translate yaw -5 mul 0 translate tilt -5 mul rotate 1 fright .12 mul sub 1 fright .42 mul add fury .2 mul add gloom .3 mul sub scale crest cutout grestore
+  band cutout
+  gsave ink 92 6 9 15 oval teal 93 7 5.4 10.6 oval grestore
+  % flat runs and knuckly turns along the jaw, none of it matching the other side
+  /skull {-89 -10 M -92 2 L -85 14 -82 17 x1 r1 .95 mul sub 32 r1 .28 mul sub C x1 32 r1 197 42 arcn
+   x2 r2 .45 mul sub 32 r2 .82 mul add L x2 32 r2 118 -28 arcn
+   82 13 92 7 99 -1 C 106 -9 106 -20 103 -29 C 100 -43 d .2 mul sub L 97 -52 88 -55 82 -61 d .6 mul sub C 59 -70 d .9 mul sub L
+   51 -77 d sub 45 -75 d sub 38 -80 d sub C 4 -84 d 1.05 mul sub L -4 -80 d 1.05 mul sub -13 -84 d 1.03 mul sub -20 -81 d sub C -46 -71 d .92 mul sub L
+   -56 -70 d .85 mul sub -62 -60 d .7 mul sub -70 -56 d .55 mul sub C -82 -40 d .3 mul sub L -89 -33 -86 -22 -89 -10 C closepath} def
+  skin newpath skull 2 dict begin /wstep 7 def paint end
+  gsave newpath skull clip newpath
+   blush -92 -24 M -72 -50 d .3 mul sub -56 -62 d .9 mul sub -20 -61 d 1.02 mul sub C 20 -60 d 1.02 mul sub 60 -56 d .7 mul sub 108 -20 C 120 -140 L -110 -140 L F
+   16#BE6480 rgb 108 -36 M 74 -66 d .7 mul sub 34 -72 d sub 6 -84 d sub C 40 -140 L 120 -140 L F
+   throat gsave 0 d neg translate reel grestore
+   shade 60 6 M 84 2 92 -10 90 -24 C 100 -16 112 -8 112 8 C 100 24 L F spots cutout
+  grestore newpath
+  gsave 0 d neg translate chinInk cutout grestore cheekInk cutout
+  % near gill and ear cup
+  gsave -80 -20 translate fury -14 mul 17 sub fright 18 mul sub gloom 24 mul add breath 4 mul add rotate flare dup scale gill cutout grestore
+  gsave -79 -4 translate cup cutout grestore
+  ink 40 0 M 41 -3 43 -3 44 -1 C 1.9 scrawl 57 -2 M 58 -5 60 -5 61 -2 C 1.7 scrawl
   grestore
+  faceFrame pair lips
   % microphone, hovering anxiously
-  ink gsave yaw -7 mul 0 translate -90 -26 M -88 -50 -76 -62 yaw 24 mul 50 sub -62 C 3.4 S grestore
-  ink yaw 17 mul 46 sub -61 8 6 blotch 16#3FA08F rgb yaw 17 mul 48 sub -59 3 2 blotch
+  gsave 0 d -.35 mul translate mike cutout grestore
+  fright .4 gt {gsave 0 fright 6 mul translate fright dup scale sweat cutout grestore} if
  }
 >> put
+
+styles /wobble get begin actors /sludge get begin defaults 40 dict copy begin
+/yaw 0 def /act null def /sheet {exch actors /sludge get 3 1 roll put} def
+
+% ---- the room, sponged and spattered ----
+{
+  % desk: top, front, and the drawer that will not shut
+  16#6E2E33 rgb 86 -100 M 100 -124 98 -150 108 -176 C 310 -176 L 310 -140 L paint
+  {86 -100 M 100 -124 98 -150 108 -176 C 310 -176 L 310 -140 L closepath}{
+   71 reseed 16#8C3F39 rgb 210 -134 90 12 60 5 sponge 16#4C1E33 rgb 150 -172 80 16 80 6 sponge 16#A5533F rgb 110 -120 190 9 5 -9 scumble} masked
+  16#C9703A rgb 84 -98 M 132 -46 L 200 -38 250 -32 310 -30 C 310 -142 L 240 -134 150 -112 84 -98 C paint
+  {84 -98 M 132 -46 L 310 -30 L 310 -142 L closepath}{
+   73 reseed 16#E39A4C rgb 170 -70 90 22 150 5 sponge 16#A34F38 rgb 270 -110 60 26 130 6 sponge 16#8C3F39 rgb 200 -44 90 7 80 4 sponge
+   16#F0B963 rgb 130 -84 120 12 6 -4 scumble 16#F0B963 rgb 150 -60 60 6 4 3 scumble} masked
+  16#A8503A rgb 196 -140 M 201 -166 L 296 -178 L 292 -150 L paint ink 236 -152 M 240 -160 254 -162 258 -155 C 3 scrawl
+  16#F1E9B8 rgb 214 -140 M 209 -118 L 236 -113 L 238 -143 L paint 16#C9DDB4 rgb 246 -144 M 250 -124 L 274 -130 L 272 -148 L paint
+  % coffee rings and a long wet shadow
+  16#7A3437 rgb .5 setalpha 176 -88 M 210 -62 260 -50 300 -60 C 300 -76 L 250 -86 L F 1 setalpha
+  16#7A3437 rgb gsave 128 -84 translate 1 .42 scale newpath 0 0 13 20 330 arc 2 S grestore
+  % telephone, ringing off its hook
+  gsave -20 3 translate
+  16#A93340 rgb 216 -112 M 212 -86 226 -70 236 -66 C 288 -62 L 302 -72 306 -100 304 -118 C paint
+  coral 222 -98 M 222 -82 232 -72 240 -70 C 284 -67 L 294 -74 298 -90 297 -104 C paint
+  0 1 8 {/i exch def /kx0 i 3 mod 15 mul 238 add def /ky0 i 3 idiv -9 mul 78 sub def
+   [16#F6E9B4 16#F6E9B4 16#E6DC6A] i 3 mod get rgb kx0 ky0 M kx0 1 sub ky0 5.6 sub L kx0 10 add ky0 6.6 sub L kx0 10 add ky0 .8 sub L gsave closepath fill grestore ink closepath 1.4 S} for
+  16#B7F03C rgb 291 -84 4 disk
+  gsave 252 -34 translate 16 rotate
+   coral -40 -8 M -44 10 -30 16 -20 10 C -10 7 10 7 20 10 C 30 17 44 10 40 -8 C 32 -14 22 -12 18 -4 C 8 -1 -8 -1 -18 -4 C -22 -13 -34 -14 -40 -8 C paint
+   16#F2947A rgb -34 6 M -28 10 -22 7 -18 5 C 0 2 12 3 20 5 C 1.8 scrawl
+   ink -52 -14 M -58 -2 -56 8 -50 18 C 2.2 scrawl -62 -10 M -67 0 -66 8 -60 16 C 1.8 scrawl 50 -10 M 57 0 55 10 50 18 C 2.2 scrawl
+   -14 20 M -18 30 L 1.9 scrawl 4 20 M 5 32 L 2.1 scrawl 20 20 M 27 29 L 1.9 scrawl
+  grestore
+  grestore
+  % ticket stack, held up by despair
+  4 dict begin /heavy 1.1 def
+  0 1 25 {/i exch def
+   /px i 25 div dup mul -44 mul i 38 mul sin 6 mul add tooth i 17 mod get 5 mul add 186 add def /py i 7.6 mul 74 sub def
+   gsave px py translate tooth i 5 mul 17 mod get 9 mul i .5 mul add rotate 1 i .008 mul add dup scale
+    [16#F1E7A6 16#E9B5A2 16#F1E7A6 16#BCD3A6 16#E6DC6A 16#F5EFCB 16#D9A7B8] i 7 mod get rgb -24 -5 M -25 3 L -8 5 10 4 26 5 C 24 -4 L paint
+    ink -16 -1 M -4 1 L 1.1 S 4 0 M 12 1 L 1.1 S grestore} for
+  end
+  gsave 143 129 translate 14 rotate
+   16#E6DC6A rgb -29 -9 M -32 12 L -10 18 12 12 32 16 C 28 -8 L paint coral -22 1 M -20 9 L -6 10 L -7 2 L F ink 0 6 M 20 8 L 1.5 S 0 1 M 14 2 L 1.5 S
+  grestore
+  % fourth coffee: something moved in
+  teal 134 -98 M 130 -54 L 144 -49 162 -50 172 -56 C 166 -100 L 156 -106 142 -105 134 -98 C
+  gsave ink 170 -66 M 196 -62 192 -94 167 -88 C 9 S teal 170 -66 M 196 -62 192 -94 167 -88 C 4.4 S grestore paint
+  16#2D7470 rgb 158 -99 M 162 -80 164 -70 165 -60 C 169 -62 L 164 -97 L F
+  16#E6DC6A rgb 143 -72 3.4 disk 157 -71 2.8 disk 142 -88 M 147 -80 154 -80 159 -86 C 2.6 scrawl
+  ink 151 -53 19 6 oval
+  16#8FA7B8 rgb 134 -53 M 128 -40 138 -34 143 -38 C 144 -28 156 -28 159 -36 C 168 -32 174 -42 168 -53 C paint
+  16#C9D8D4 rgb 143 -46 3 disk 152 -42 4 disk 161 -47 2.4 disk
+  16#E9DFC0 rgb [158 -40 160 -28 154 -22 159 -14] 2.6 2.4 2.2 tube paint
+  16#C7508A rgb 147 -16 M 148 -2 170 0 173 -14 C 166 -19 154 -20 147 -16 C paint 16#F5D9E0 rgb 155 -9 2.2 disk 164 -8 2.8 disk
+  16#E9DFC0 rgb [142 -40 138 -34 141 -30 137 -25] 2 2 1.8 tube paint 16#C7508A rgb 129 -26 M 131 -17 143 -16 146 -24 C 140 -28 134 -29 129 -26 C paint
+ } trace /furniture sheet
+
+% ---- chair and tail ----
+{
+ 16#7C4274 rgb -176 -164 M -214 -182 -262 -166 -282 -132 C -290 -112 -286 -82 -262 -62 C -250 -52 -236 -48 -226 -52 C
+  -238 -40 -258 -40 -268 -52 C -276 -48 -284 -54 -286 -64 C -296 -66 -300 -80 -298 -90 C -308 -100 -308 -118 -300 -126 C -306 -142 -296 -156 -284 -156 C
+  -280 -174 -262 -182 -250 -178 C -220 -190 -190 -186 -176 -176 C paint
+ skin [-150 -146 -230 -176 -300 -110 -238 -58] 23 15 3.5 tube paint
+ 29 reseed shade -250 -136 5 blot fill -240 -126 3 blot fill -262 -108 4 blot fill -220 -144 5 blot fill
+ % chair back and seat
+ 16#33284F rgb -150 -150 M -196 -120 L -190 -20 L -174 -24 L -178 -112 L -130 -138 L paint
+ 16#2F7C78 rgb -206 -96 M -216 -40 -206 16 -186 34 C -168 44 -150 34 -148 10 C -146 -40 -150 -80 -160 -104 C -172 -116 -200 -114 -206 -96 C paint
+ {-206 -96 M -216 -40 -206 16 -186 34 C -168 44 -150 34 -148 10 C -146 -40 -150 -80 -160 -104 C closepath}{
+  31 reseed 16#4FA596 rgb -192 0 12 34 50 4 sponge 16#1F5560 rgb -166 -50 16 60 70 5 sponge} masked
+ 16#F1D9A0 rgb -198 -30 M -190 -24 -184 -30 -180 -38 C -188 -36 -192 -42 -200 -44 C paint
+ 16#2F7C78 rgb -166 -138 M -150 -124 -60 -118 40 -128 C 74 -132 78 -150 60 -158 C 0 -172 -120 -168 -160 -156 C -172 -152 -172 -144 -166 -138 C paint
+ 16#4FA596 rgb -140 -134 M -100 -128 -40 -128 20 -134 C 2 scrawl
+} trace /seat sheet
+
+[
+ {
+  % the open office above the partition
+  0 60 30 165 16#8E8B3A 16#D2B44A fade shfill
+  11 reseed 16#B79A3C rgb -20 130 330 34 260 8 sponge 16#7D7B3A rgb -60 98 260 22 260 7 sponge 16#E8D06A rgb 150 150 160 20 200 6 sponge
+  16#6B5E37 rgb 40 104 200 10 120 6 sponge
+  % strip lights, one of them going
+  16#6B5E37 rgb 30 176 M 60 138 L 300 148 L 310 176 L F
+  16#F6F3B8 rgb 66 170 M 80 146 L 290 153 L 300 172 L paint
+  16#8E8B4A rgb 150 156 3 2 oval 214 160 2.4 1.6 oval 240 157 3.2 2 oval 118 158 2 1.4 oval ink 184 152 M 182 170 L 1.2 S
+  % window on the swamp, always half past dusk
+  16#D98A6A rgb -308 34 M -300 152 L -206 160 -160 158 -146 154 C -158 58 L -200 44 L paint
+  {-296 46 M -290 142 L -210 148 -176 148 -158 144 C -168 64 L closepath}{
+   -240 40 -220 150 16#4F8A78 16#1F3F54 fade shfill
+   13 reseed 16#7FB59A rgb -230 74 80 14 130 6 sponge 16#2F5D68 rgb -230 130 80 20 160 7 sponge
+   16#F0E7A0 rgb -192 116 M -191 134 -164 136 -162 117 C -162 100 -190 98 -192 116 C closepath fill 16#CFC46C rgb -180 122 4 disk -172 110 5.5 disk -183 108 2.4 disk
+   16#16303C rgb -310 40 M -310 74 L -280 84 -262 66 -244 72 C -220 82 -200 66 -150 78 C -150 40 L F
+   [[-278 118 5] [-262 98 3] [-246 126 4] [-222 104 -3] [-207 120 2]] {aload pop /ln exch def /ry exch def /rx exch def
+    rx ln sub 66 M rx ln sub 90 rx 100 rx ry C 2 S rx ry 3.6 10 oval} forall
+  } masked
+  16#D98A6A rgb -226 48 M -220 150 L -212 150 L -217 50 L paint
+  % the partition climbs to the right because the camera has slipped
+  /wall {-310 20 M -190 38 -60 84 40 96 C 140 107 240 116 310 116 C 310 -176 L -310 -176 L closepath} def
+  16#9E4E66 rgb newpath wall fill
+  {wall}{
+   -300 0 60 40 16#6B2F58 16#B8637A fade shfill
+   17 reseed 16#C97C86 rgb 30 20 200 80 420 9 sponge 16#7B3560 rgb 220 40 110 80 420 9 sponge 16#4F2350 rgb -10 -140 260 40 420 10 sponge
+   16#D79A8E rgb 60 60 130 32 170 6 sponge 16#8A9A66 rgb -60 40 160 60 80 4 sponge
+   16#5B2A56 rgb 250 100 90 24 240 7 sponge
+   16#C97C86 rgb -150 20 200 26 7 14 scumble 16#7B3560 rgb 60 -30 180 22 7 10 scumble
+   16#42204A rgb 100 118 -80 170 40 5 flick 16#E0A97E rgb -170 60 -30 150 34 4 flick 16#D9D27A rgb 170 -40 120 140 30 3.4 flick
+   % his shadow, rather larger than he is
+  16#3D1745 rgb .42 setalpha -112 -120 M -150 -10 -130 96 -60 100 C -20 128 60 140 104 104 C 150 90 172 40 166 0 C 160 -60 110 -110 60 -122 C F 1 setalpha
+   % the side panel, much too close
+   16#5C2A55 rgb -310 40 M -196 40 L -206 -40 -210 -110 -204 -176 C -310 -176 L F
+   19 reseed 16#7A3D68 rgb -262 -20 44 60 200 7 sponge 16#3D1C42 rgb -270 -120 50 50 220 9 sponge 16#A65F78 rgb -250 10 40 16 70 5 sponge
+   ink -196 40 M -206 -40 -210 -110 -204 -176 C 2.8 scrawl
+  } masked
+  16#E0935C rgb -312 14 M -190 32 -60 78 40 90 C 140 101 240 110 312 110 C 312 121 L 240 121 140 114 40 103 C -60 90 -190 46 -312 27 C paint
+  % other people's problems
+  [[-268 -8 -14 16#E6DC6A 1.1] [-236 -34 8 16#E9B5A2 .95] [-272 -52 -4 16#BCD3A6 1] [-232 4 12 16#E6DC6A .8]] {
+   aload pop /zs exch def /tone exch def /za exch def gsave translate za rotate zs 1.1 zs mul scale
+    16#3D1C42 rgb -13 -17 M -14 13 L 17 12 L 18 -18 L F
+    tone rgb -16 -15 M -15 16 L 14 17 L 16 -10 L 9 -17 L paint
+    ink -9 9 M 8 10 L 1.3 S -9 3 M 6 4 L 1.3 S -9 -3 M 9 -3 L 1.3 S -9 -9 M 0 -9 L 1.3 S coral 0 15 3 disk grestore} forall
+  % carpet
+  16#33284F rgb -310 -112 M -220 -122 -120 -126 -10 -122 C 110 -118 L 110 -176 L -310 -176 L paint
+  {-310 -112 M -220 -122 -120 -126 -10 -122 C 110 -118 L 110 -176 L -310 -176 L closepath}{
+   23 reseed 16#4B3E6B rgb -190 -140 130 24 260 6 sponge 16#1F1836 rgb -200 -168 140 16 220 7 sponge 16#8A9A66 rgb -200 -142 100 20 60 3 sponge
+   16#6E5B80 rgb -180 -134 120 10 70 4 sponge} masked
+ } trace aload pop furniture aload pop seat aload pop
+] /set sheet
+
+% ---- hunched trunk ----
+{
+ % spines through the shirt
+ plum -140 26 M -152 40 -158 40 -164 36 C -160 26 L -172 22 -178 14 -180 4 C -172 4 L -182 -8 -186 -20 -184 -32 C -176 -30 L -184 -46 -184 -58 -180 -68 C -150 -40 L paint
+ /blouse {-84 12 M -100 26 -124 32 -140 24 C -164 8 -178 -40 -174 -84 C -172 -120 -160 -148 -140 -184 C -10 -184 L -14 -130 -34 -100 -52 -76 C -62 -56 -70 -20 -84 12 C closepath} def
+ shirt newpath blouse paint
+ {blouse}{
+  16#D3A23E rgb -164 -10 M -168 -60 -160 -120 -140 -164 C 2.6 scrawl -146 14 M -152 -40 -146 -110 -120 -164 C 2.6 scrawl
+  -126 20 M -130 -30 -122 -100 -96 -164 C 2.6 scrawl -106 16 M -108 -30 -98 -90 -68 -164 C 2.6 scrawl -88 0 M -86 -40 -74 -90 -40 -164 C 2.4 scrawl
+  16#B98C82 rgb -186 -20 M -160 -70 -152 -120 -120 -170 C -200 -170 L F
+  16#B98C82 rgb -52 -76 M -76 -86 -90 -110 -96 -170 C 0 -170 L F
+  41 reseed 16#D6B79C rgb -154 -70 20 60 12 5 sponge
+  ink -164 -88 M -150 -80 -136 -84 -128 -94 C 1.6 scrawl -160 -98 M -148 -92 -140 -96 -134 -104 C 1.3 scrawl
+ } masked
+} takes /trunk sheet
+
+{ % collar and tie, in the shadow of his own head
+ 16#23585E rgb -92 6 M -72 -14 -70 -44 -82 -70 C -86 -84 -76 -98 -60 -106 C -50 -92 -50 -80 -58 -64 C -52 -40 -58 -12 -80 10 C paint
+ 16#E6DC6A rgb -70 -26 3.4 disk -68 -48 3 disk -72 -70 3.4 disk -62 -88 3 disk
+ shirt -134 22 M -142 4 -130 -8 -112 -12 C -100 -6 -92 2 -88 10 C -104 6 -122 10 -134 22 C paint
+ 16#C9A08C rgb -86 14 M -82 0 -76 -8 -66 -10 C -62 0 -64 12 -72 20 C -76 16 -82 14 -86 14 C paint
+ 16#2F7C78 rgb -94 8 M -98 -4 -90 -12 -80 -10 C -74 -2 -76 10 -84 14 C paint
+ % lead looped twice round him
+ 16#E58C3C rgb [-176 -52 -150 -86 -100 -60 -66 -30] 9 4 lead
+} takes /collar sheet
+
+{ % knee up to the chin, big wet foot on the seat
+ 16#54406E rgb -110 -150 M -92 -124 -44 -80 -8 -76 C 16 -76 22 -92 12 -108 C -2 -122 -20 -128 -28 -146 C -72 -146 L -80 -140 -90 -150 -96 -168 C paint
+ ink 2 -88 M 6 -96 4 -102 0 -108 C 1.6 scrawl
+ 16#E9B5A2 rgb -80 -120 M -62 -112 -40 -112 -24 -120 C -22 -134 L -82 -134 L paint
+ % one broad flipper, nearly under the lens
+ skin -74 -128 M -84 -140 -98 -142 -108 -146 C -118 -152 -112 -164 -100 -162 C -88 -158 -80 -156 -74 -158 C
+  -70 -168 L -40 -172 L -32 -158 -20 -154 -6 -158 C 8 -162 16 -150 6 -142 C -8 -138 -18 -136 -28 -126 C -42 -120 -60 -120 -74 -128 C paint
+ blush -70 -138 M -80 -146 -90 -150 -98 -153 C -88 -154 -78 -152 -68 -160 C -64 -152 -66 -146 -70 -138 C F
+  -38 -138 M -30 -144 -18 -148 -6 -150 C -18 -150 -30 -152 -42 -162 C -46 -152 -44 -146 -38 -138 C F
+ ink -70 -138 M -66 -146 -66 -152 -68 -162 C 1.7 scrawl -38 -138 M -44 -146 -44 -152 -42 -162 C 1.7 scrawl
+ 16#EEF4A8 rgb -102 -150 4 2.4 oval 0 -147 4 2.4 oval -66 -130 M -58 -126 -48 -126 -38 -129 C 2 scrawl
+} takes /leg sheet
+
+{ % near arm, elbow out, and four long wet fingers strangling the lead
+ gsave -66 -73 translate 12 rotate 1.25 dup scale
+  16#E6DC6A rgb -17 -12 M -19 12 L 18 13 L 19 -11 L paint
+  ink -6 4 2.2 disk 6 4 2.2 disk -9 -3 M -5 -8 5 -8 9 -3 C 2 scrawl
+ grestore
+ skin -122 -92 M -118 -106 -108 -114 -98 -122 C -84 -125 L -78 -135 -68 -131 -64 -128 C -36 -128 L -28 -137 -16 -131 -12 -125 C 6 -118 L
+  14 -108 14 -96 4 -86 C -4 -90 L -12 -92 -18 -98 -24 -106 C -48 -107 L -54 -116 -64 -114 -68 -106 C -86 -99 L -96 -84 L 2 dict begin /wstep 5 def paint end
+ ink -92 -128 M -80 -140 -68 -136 -50 -133 C 2.3 scrawl -40 -131 M -28 -141 -14 -136 -2 -126 C 2.5 scrawl -58 -124 M -46 -123 -38 -124 -30 -126 C 1 scrawl
+ -76 -101 M -66 -112 -54 -111 -40 -104 C 1.8 scrawl -34 -104 M -22 -102 -14 -91 2 -86 C 2 scrawl
+ -8 -120 M -3 -114 -3 -108 -8 -99 C 1.7 scrawl -15 -119 M -11 -114 -11 -109 -14 -104 C 1.2 scrawl -72 -124 M -66 -120 -62 -120 -56 -124 C 1.1 scrawl
+ shade -80 -121 M -62 -123 -40 -122 -18 -118 C 2 scrawl
+ /sleeve {-118 2 M -140 -10 -150 -50 -138 -84 C -128 -104 -104 -112 -84 -104 C -78 -94 -80 -84 -90 -78 C -98 -66 -96 -40 -92 -16 C -96 0 -106 6 -118 2 C closepath} def shirt newpath sleeve paint
+ 16#D3A23E rgb -122 -4 M -138 -40 -130 -76 -100 -100 C 2.4 scrawl -108 -4 M -118 -40 -114 -70 -92 -88 C 2.2 scrawl
+ 16#B98C82 rgb -92 -80 M -86 -84 -82 -92 -84 -102 C -76 -98 -76 -82 -88 -76 C F
+ {sleeve}{16#BE9384 rgb -108 10 M -120 -14 -118 -40 -106 -66 C -98 -78 -90 -80 -70 -80 C -60 10 L F} masked
+ ink -128 -60 M -116 -56 -108 -60 -102 -68 C 1.8 scrawl -132 -70 M -122 -66 -114 -70 -110 -76 C 1.4 scrawl
+ % webs, then the back of the hand
+ blush 34 -92 M 52 -80 70 -76 86 -78 C 80 -86 84 -92 100 -100 C 84 -104 78 -110 86 -126 C 70 -122 60 -128 64 -146 C 48 -140 36 -130 28 -124 C paint
+ skin 0 -96 M 8 -80 28 -80 42 -92 C 50 -102 46 -122 32 -128 C 14 -132 -4 -118 0 -96 C paint
+ /digit {/bone exch def skin bone 8.2 5.4 7.6 tube paint
+  /px sx 10 get def /py sy 10 get def
+  skin px 8 sub py 3 add M px 7 sub py 13 add px 8 add py 12 add px 10 add py C px 11 add py 11 sub px 7 sub py 12 sub px 8 sub py 3 add C paint
+  shade px 6 sub py 4 sub M px 3 sub py 9 sub px 5 add py 9 sub px 8 add py 2 sub C 1.6 scrawl
+  16#EEF4A8 rgb sx 3 get kx 3 get .3 mul add sy 3 get ky 3 get .3 mul add M sx 4 get kx 4 get .4 mul add sy 4 get ky 4 get .4 mul add
+   sx 5 get kx 5 get .4 mul add sy 5 get ky 5 get .4 mul add sx 6 get kx 6 get .4 mul add sy 6 get ky 6 get .4 mul add C 1.5 scrawl
+  px 3 sub py 4 add 2.4 1.8 oval} def
+ [30 -92 52 -70 84 -66 106 -82] digit [38 -102 68 -86 100 -90 124 -108] digit
+ 16#E58C3C rgb [88 -104 100 -66 52 -72 48 -104] 6 5 lead
+ [36 -114 64 -104 90 -112 104 -136] digit [26 -122 42 -128 60 -132 70 -152] digit
+ 16#E58C3C rgb [48 -104 44 -132 10 -132 12 -104] 5 5 lead
+ % a drip
+ /heavy 1 def /wstep 5 def 16#A9DDD0 rgb 122 -120 M 114 -134 128 -140 129 -130 C 130 -124 126 -122 122 -120 C paint
+} takes /arm sheet
+
+actors /sludge get fitEyes pop
+{ % three feathery fronds, root at the origin, reaching left
+ [ [2 6 -20 22 -44 30 -62 54] [0 -2 -28 0 -50 2 -80 16] [4 -10 -22 -22 -40 -30 -66 -26] ] {
+  /bone exch def blush
+  bone 5.6 5 2 tube
+  gsave newpath sx 0 get sy 0 get 6 sub M
+   1 1 9 {/i exch def /q 13 i 5 sub dup mul .28 mul sub def /tl kx i get dup mul ky i get dup mul add sqrt def
+    sx i get kx i get tl div q mul sub 4 sub sy i get ky i get tl div q mul sub 2 sub L
+    sx i get kx i get sub 5 sub sy i get ky i get sub L} for
+   sx 10 get 5 sub sy 10 get 4 add L
+   9 -1 1 {/i exch def /q 12 i 5 sub dup mul .24 mul sub def /tl kx i get dup mul ky i get dup mul add sqrt def
+    sx i get kx i get tl div q mul add 5 sub sy i get ky i get tl div q mul add 2 add L
+    sx i get kx i get add 3 add sy i get ky i get add L} for paint grestore
+  newpath 16#A8405F rgb sx 0 get sy 0 get M sx 3 get sy 3 get sx 6 get sy 6 get sx 9 get sy 9 get C 2 scrawl} forall
+} takes /gill sheet
+
+{ % a dorsal fin combed over, base at the origin
+ plum -46 -20 M -66 0 -70 24 -58 44 C -52 34 -48 30 -42 28 C -46 46 -40 64 -24 72 C -24 60 -20 52 -12 46 C -8 62 6 74 26 70 C 16 62 14 52 16 44 C
+  28 54 48 56 62 42 C 74 38 82 28 82 14 C 76 22 68 24 60 22 C 50 14 46 0 44 -20 C paint
+ 16#8F4D80 rgb -40 -8 M -54 8 -56 22 -54 32 C 2.4 scrawl -16 -4 M -34 20 -34 42 -28 58 C 2.6 scrawl 8 0 M -4 24 2 48 14 62 C 2.6 scrawl
+  22 0 M 22 24 36 42 54 42 C 2.4 scrawl 34 -6 M 42 14 58 28 74 26 C 2 scrawl
+} takes /crest sheet
+
+{ % second thoughts with the pen: strokes that miss the corner, overshoot or lie alongside
+ ink -58 -64 M -38 -75 L -28 -80 -18 -88 -6 -90 C 2.3 scrawl -44 -78 M -32 -85 -22 -86 -14 -85 C 1.2 scrawl
+ -8 -80 M 0 -88 14 -89 26 -87 C 2.6 scrawl 0 -78 M 10 -82 20 -81 30 -79 C 1.1 scrawl 30 -82 M 44 -84 52 -78 70 -70 C 2.5 scrawl
+ 36 -74 M 48 -73 54 -68 60 -64 C 1.2 scrawl 42 -69 M 50 -67 L .8 scrawl -30 -73 M -22 -77 L .8 scrawl } takes /chinInk sheet
+{ ink 104 -4 M 111 -18 107 -30 98 -42 C 2.6 scrawl 101 -14 M 103 -26 99 -34 93 -42 C 1.1 scrawl 96 -20 M 97 -27 95 -31 92 -35 C .8 scrawl
+ 102 -36 M 95 -48 88 -55 78 -60 C 2.4 scrawl 82 13 M 94 11 104 2 107 -9 C 1.8 scrawl 88 5 M 95 1 98 -4 99 -8 C .9 scrawl
+ -84 -44 M -94 -36 -93 -24 -92 -12 C 2.2 scrawl -86 -38 M -78 -50 -68 -58 -58 -62 C 2 scrawl } takes /cheekInk sheet
+{ % the band has been sat on, and mended with tape
+ teal -84 -4 M -91 14 L -93 34 -84 50 -73 62 C -56 76 L -48 85 -38 84 -28 91 C 4 95 L 14 98 22 92 32 91 C 56 80 L 66 77 72 66 79 58 C 90 37 L 96 28 93 16 95 6 C
+  87 4 L 88 18 86 26 82 34 C 72 52 L 66 60 60 67 51 71 C 28 81 L 18 86 8 86 -2 86 C -26 81 L -38 78 -44 74 -52 67 C -68 53 L -78 42 -85 32 -83 14 C -76 -2 L 2 dict begin /wstep 6 def paint end
+ 16#8FD6C0 rgb -78 46 M -66 62 -52 74 -34 82 C 1.7 scrawl 20 89 M 36 86 50 78 60 69 C 1.4 scrawl
+ ink -90 18 M -96 34 -88 50 -78 60 C 1.2 scrawl -30 94 M -16 97 -4 97 10 99 C 1.3 scrawl 58 82 M 70 78 78 68 84 56 C 1.5 scrawl
+ 16#E8DDAE rgb 28 95 M 24 79 L 32 76 L 36 80 42 74 48 72 C 54 86 L 48 86 L 44 92 L 36 92 L paint
+ ink 33 88 M 36 80 L 1 scrawl 41 86 M 43 78 L .9 scrawl
+} takes /band sheet
+{ ink -13 -10 M -20 16 -4 28 9 18 C 17 8 16 -14 6 -22 C -4 -27 -11 -20 -13 -10 C paint teal -7 -7 M -12 10 -2 19 5 11 C 10 2 8 -12 2 -15 C -3 -17 -6 -13 -7 -7 C F
+  16#8FD6C0 rgb -5 -2 M -7 6 -4 11 0 11 C 1.6 scrawl } takes /cup sheet
+{ ink -80 -20 M -86 -46 -84 -62 -66 -66 C 3.8 scrawl -72 -62 M -74 -74 -58 -78 -51 -70 C -46 -60 -56 -52 -64 -54 C -70 -55 -72 -58 -72 -62 C paint
+  teal -62 -62 4.4 3 oval } takes /mike sheet
+{ 37 reseed shade -70 -12 5 blot fill -62 -24 3.4 blot fill -72 -30 2.4 blot fill 70 0 4 blot fill 80 -10 2.6 blot fill 20 10 3 blot fill 26 2 2 blot fill
+  plum -56 -4 2.4 blot fill 14 4 1.6 blot fill 78 14 2.6 blot fill
+  39 reseed 16#A3B034 rgb 74 6 26 20 22 4.4 sponge -50 -34 30 14 12 4 sponge 16#D6E060 rgb -6 10 26 9 14 3.6 sponge
+  -48 -6 M -30 -12 -14 -8 -4 0 C 1.4 scrawl
+  16#A9DDD0 rgb 80 -5 M 77 2 81 6 83 10 C 86 5 90 0 87 -6 C 85 -10 81 -9 80 -5 C 3 dict begin /wstep 4 def /heavy 1.1 def paint end 1 1 .94 setrgbcolor 83 -3 1 1.6 oval } takes /spots sheet
+{ 47 reseed 16#C76E80 rgb -10 -76 60 9 60 3 sponge } trace /throat sheet
+{ /heavy 1 def /wstep 5 def 16#A9DDD0 rgb -86 74 M -98 84 -104 78 -100 70 C -96 66 -90 70 -86 74 C paint -72 96 M -82 110 -90 104 -86 96 C -82 92 -76 94 -72 96 C paint
+  88 74 M 98 86 106 80 102 72 C 98 68 92 70 88 74 C paint 104 48 M 116 56 120 48 116 42 C 112 40 106 44 104 48 C paint } takes /sweat sheet
+end end end
+styles /wobble get /prepare get /sludge exch exec
 end

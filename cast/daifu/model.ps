@@ -1,98 +1,113 @@
 Avatar begin
-% Daifu, a toasted rice cake who reads the weather for a very small town. The puff on
-% top swells with every breath and every word. The salted leaf keeps the rain off.
+% Daifu, a toasted rice cake who reads the weather for a very small town. It is raining on
+% the forecast, so he has put up an umbrella and very nearly fallen asleep under his salted
+% leaf. Moods squash the rice, droop the leaf and change the weather in the one small cloud.
+styles /kawaii get begin
 actors /daifu <<
- /faceFrame {yaw 9 mul 0 translate}
- /prop [0 -112] /compatible << /kawaii true >> /preferred /kawaii
- /bg 16#CDE6F6 /halo 16#FFF3DC /trim 16#F7B7B2 /sep 42 /eyeY -14 /mouthY -29
- /eyeInk {16#5B3350 rgb} /eyeGlow {16#A9608E rgb} /mouthInk {16#A24560 rgb}
- /rice {16#FFF0DA rgb} /steam {16#F6D8C6 rgb} /toast {16#F6C68E rgb} /char {16#E39C5E rgb}
- /leaf {16#8FCDA4 rgb} /vein {16#62AB86 rgb} /tender {16#BCE6BE rgb}
- /dome {-98 -54 M -110 -4 -92 58 -34 72 C 14 82 80 66 97 10 C 105 -18 107 -44 98 -60 C 84 -94 -84 -96 -98 -54 C closepath}
- /house { % x y size wall roof
-  gsave 5 2 roll 3 1 roll translate dup scale /roof exch def rgb
-  -15 0 M -15 20 L 15 20 L 15 0 L paint
-  roof rgb -20 19 M 0 36 L 20 19 L paint
-  16#FFE9A8 rgb -9 7 7 8 rectfill 3 7 7 8 rectfill grestore
+ /prop [105 -86] /compatible << /kawaii true >> /preferred /kawaii
+ /bg 16#CFE6EA /halo 16#FFF9EA /trim 16#F6A79D /sep 43 /eyeY -54 /mouthY -67
+ /rice {16#FFF4DE rgb} /toast {16#EDB474 rgb} /leaf {16#9CC98F rgb} /vein {16#6FA873 rgb}
+ % A wide page keeps him small and to the left, with most of the sheet left open
+ /wide {w h div 1 sub 1.28 mul unit} bind
+ /bodyFrame {feel wide -68 mul 4 add wide 8 mul 106 sub translate .81 wide .08 mul sub dup scale 0 112 translate}
+ /headFrame {
+  /restCTM matrix currentmatrix def
+  0 -112 translate tilt -7 mul rotate
+  [1 0 tilt .13 mul yuck .2 mul sub fear .12 mul sub 1 0 0] concat
+  /stretch jaw .035 mul breath .018 mul add lift .05 mul add startle .1 mul add
+   glum .17 mul sub wry .1 mul sub glad .03 mul add fear .03 mul add def
+  1 stretch .75 mul sub fear .06 mul sub cross .05 mul add 1 stretch add scale 0 112 translate
  }
+ /faceFrame {3 yaw 8 mul sub glum -5 mul translate}
+ % Contours, traced at load
+ /domeC {-96 -76 M -101 -28 -76 30 -10 33 C 60 36 96 -14 100 -62 C 103 -98 84 -114 4 -114 C -68 -114 -92 -106 -96 -76 C closepath} 5.4 3 true trace
+ /puffC {-31 -14 M -38 14 -20 31 3 30 C 27 29 37 9 28 -14 C 12 -22 -16 -22 -31 -14 C closepath} 5 5 true trace
+ /blanketC { % lobed, like the leaf it is
+  -20 30 M -40 36 -56 30 -64 18 C -78 22 -92 14 -98 2 C -114 2 -128 -10 -132 -24 C -148 -28 -160 -42 -160 -56 C -172 -62 -178 -78 -172 -90 C
+  -164 -102 -152 -98 -146 -90 C -138 -102 -120 -102 -112 -92 C -104 -106 -84 -106 -76 -96 C -60 -104 -40 -100 0 -96 C 0 30 L closepath} 5.4 11 true trace
+ /hoodC {-66 -40 M -114 -34 -114 -2 -96 8 C -100 28 -82 42 -64 38 C -58 54 -34 58 -16 48 C 0 56 20 50 26 36 C 20 0 L closepath} 5.2 17 true trace
+ /tipC {8 -6 M 10 16 -4 36 -32 44 C -40 28 -36 4 -14 -12 C closepath} 5 13 true trace
+ /footC {-15 -3 M -18 10 -8 17 3 15 C 15 12 18 -6 8 -12 C -1 -16 -13 -14 -15 -3 C closepath} 4.8 19 true trace
+ /pawC {-24 -2 M -24 9 -10 14 4 12 C 18 11 25 4 23 -4 C 20 -14 6 -14 -4 -13 C -16 -13 -24 -10 -24 -2 C closepath} 4.8 21 true trace
+ /canopyC {-44 0 M -46 24 -22 41 1 41 C 25 41 46 23 45 -1 C 38 8 24 8 16 0 C 10 9 -7 9 -14 1 C -22 9 -37 8 -44 0 C closepath} 4.8 23 true trace
+ /toastC {-58 10 M -42 30 -18 36 4 33 C 28 32 46 24 52 9 C 42 0 28 10 13 5 C -4 -2 -14 7 -28 3 C -42 -1 -58 0 -58 10 C} lump
+ /capC {-29 6 M -24 26 -10 30 3 29 C 18 28 28 20 29 5 C 20 -1 14 8 2 5 C -10 1 -16 9 -29 6 C} lump
+ /cheekC {-13 1 M -12 8 -3 9 4 8 C 12 7 15 2 13 -3 C 10 -9 -2 -9 -8 -7 C -13 -5 -14 -3 -13 1 C} lump
+ /cloudC {-24 -9 M -38 -9 -38 8 -25 9 C -23 23 -4 24 2 13 C 13 20 26 12 23 3 C 36 3 36 -9 24 -9 C closepath} 4.6 29 true trace
+ /dropC {0 10 M 3 3 7 0 7 -5 C 7 -12 -7 -12 -7 -5 C -7 0 -3 3 0 10 C closepath} 3.8 31 true trace
+ /boltC {5 15 M -10 -3 L -1 -3 L -6 -17 L 11 2 L 2 2 L closepath} 4.2 37 true trace
+ /sunC {11 0 M 11 7 6 11 0 11 C -7 11 -11 6 -11 0 C -11 -6 -6 -11 0 -11 C 7 -11 11 -6 11 0 C closepath} 4.2 41 true trace
+ % Paper
+ /grain 8 dict begin /lot 11 def /roll01 {/lot lot 171 mul 30269 mod def lot 30269 div} def
+  [ [[16#FFFFFF .75 22] [16#7FAFBC .4 12]] {
+   aload pop /many exch def /thin exch def /tone exch def newpath
+   many {roll01 .5 sub 560 mul /gx exch def roll01 .5 sub 300 mul /gy exch def roll01 .5 mul .25 add /gr exch def
+    gx gr add gy moveto gx gy gr 0 360 arc closepath} repeat
+   [tone thin false upath cvlit] } forall newpath ] end
+ /rain gsave newpath % tone on tone, like the lining of an envelope
+  1 1 5 {/row exch def -5 1 4 {74 mul row 2 mod 37 mul add row 50 mul 150 sub row 7 mul 5 mod add moveto
+   0 6 rmoveto 1.4 -3 4 -5.4 4 -8.4 rcurveto 0 -5 -8 -5 -8 0 rcurveto 0 3 2.6 5.4 4 8.4 rcurveto closepath} for} for false upath cvlit newpath grestore
  /stage {
-  << /ShadingType 2 /ColorSpace /DeviceRGB /Coords [0 -90 0 180] /Extend [true true]
-   /Function << /FunctionType 3 /Domain [0 1] /Bounds [.45] /Encode [0 1 0 1] /Functions [
-     << /FunctionType 2 /Domain [0 1] /C0 [1 .93 .84] /C1 [.93 .86 .96] /N 1 >>
-     << /FunctionType 2 /Domain [0 1] /C0 [.93 .86 .96] /C1 [.62 .82 .97] /N 1 >> ] >> >> shfill
-  % A pastel rainbow for a halo
-  [[151 16#FFC2BD] [139 16#FFDDB0] [127 16#FFF4C0] [115 16#CDEBC8] [103 16#C6DDF7] [91 16#E9EEF6]] {
-   aload pop rgb 0 -8 3 -1 roll disk } forall
-  gsave gx -3 mul breath 2 mul translate
-   1 setgray 122 116 .86 cloud
-   16#8CC4EE rgb 104 92 .62 drop 121 86 .62 drop 138 92 .62 drop
-   16#FFD37A rgb -122 112 1.06 sunny
-   1 setgray -212 92 1.25 cloud 16#FFD37A rgb -208 78 M -219 58 L -211 58 L -216 42 L -198 64 L -206 64 L -200 78 L paint
-   16#8FB9E8 rgb 226 104 1.1 flake 16#A8C8EE rgb 196 66 .7 flake 252 58 .6 flake
-   % Umbrella
-   gsave 236 -10 translate 14 rotate
-    16#B07A72 rgb 0 -30 M 0 6 L 4 S 0 -30 M 0 -39 11 -39 11 -31 C 4 S
-    16#FFA9A3 rgb -32 0 M -30 40 30 40 32 0 C 24 6 16 6 11 0 C 5 6 -5 6 -11 0 C -16 6 -24 6 -32 0 C paint
-    16#FFD0C6 rgb -11 3 M -11 18 -6 27 0 30 C 6 27 11 18 11 3 C 5 7 -5 7 -11 3 C F
-   grestore
-   % A breeze, clearly labelled as such
-   16#7FB2DC rgb -262 6 M -232 14 -214 -4 -196 6 C -182 16 -198 28 -204 17 C 4 S
-   -254 -8 M -226 -2 -206 -18 -178 -8 C 4 S
-  grestore
-  % The entire broadcast area
-  16#A9DDB9 rgb -400 -190 M -400 -76 L -300 -34 -200 -56 -120 -84 C -30 -110 60 -110 130 -80 C 210 -48 320 -44 400 -84 C 400 -190 L F
-  -248 -56 1 16#FFF3E0 16#F49C93 house -204 -68 .8 16#FBE3EC 16#8FB3E0 house
-  206 -66 .9 16#FFF3E0 16#8CC8A8 house 252 -62 1.1 16#F5E8FA 16#F7BE7C house
-  16#7CC39B rgb {162 -72 13 16 oval 178 -78 10 12 oval 276 -66 12 18 oval} both
-  16#C9EBC4 rgb -400 -190 M -400 -112 L -280 -84 -180 -96 -80 -128 C 60 -160 220 -120 400 -112 C 400 -190 L F
-  16#FFF6D8 rgb -230 -128 2.4 disk -196 -138 2 disk 214 -134 2.4 disk 246 -124 2 disk 268 -146 2.4 disk -262 -150 2.4 disk
+  feel /half w h div 160 mul def /edge half 12 sub def
+  paper half neg -160 half 2 mul 320 rectfill
+  bg rgb newpath edge neg 14 add -148 M edge -148 edge -100 14 arcto 4 {pop} repeat edge 148 0 148 14 arcto 4 {pop} repeat
+   edge neg 148 edge neg 0 14 arcto 4 {pop} repeat edge neg -148 0 -148 14 arcto 4 {pop} repeat F
+  gsave edge neg -148 edge 2 mul 296 rectclip .34 setalpha white newpath rain uappend fill grestore
+  grain {aload pop newpath uappend setalpha rgb fill} forall 1 setalpha
+  gsave bodyFrame /cutting true def torso headFrame head /cutting false def grestore
  }
  /torso {
-  rice -104 -206 M -120 -150 -112 -104 -78 -80 C 78 -80 L 112 -104 120 -150 104 -206 C paint
-  steam -40 -206 M -46 -150 -30 -120 0 -112 C 30 -120 46 -150 40 -206 C F
-  rice -30 -206 M -32 -160 -20 -130 6 -122 C 26 -136 32 -160 30 -206 C F
-  % Leaf cape, serrated down the front
-  {leaf 0 -74 M 50 -62 94 -66 110 -88 C 142 -112 152 -156 150 -206 C 62 -206 L 68 -192 L 54 -186 L 60 -172 L 46 -164 L 50 -150 L 35 -142 L 38 -129 L 18 -124 L 0 -108 L paint
-   tender 24 -84 M 60 -76 92 -80 104 -96 C 122 -114 134 -140 136 -170 C 120 -136 90 -104 24 -84 C F
-   vein 14 -92 M 62 -108 92 -148 100 -206 C 3.4 S 48 -108 M 60 -118 62 -128 61 -140 C 2.6 S 71 -129 M 82 -142 82 -152 80 -166 C 2.6 S
-   66 -122 M 88 -120 106 -126 118 -138 C 2.6 S 86 -152 M 104 -152 118 -160 128 -172 C 2.6 S} both
-  leaf -3 -104 6 32 rectfill
-  % Cloud clasp with one dependable raindrop
-  1 setgray 1 -110 .84 cloud
-  gsave 0 -122 translate gx 6 mul rotate 16#8CC4EE rgb 0 -10 .9 drop grestore
+  gsave -152 -102 translate glad 9 mul startle 14 mul add rotate rice footC printed grestore
+  gsave -126 -107 translate glad -7 mul rotate .96 dup scale rice footC printed grestore
+  {leaf} blanketC offprint
+  cutting not {vein -170 -88 M -140 -40 -90 -10 -30 0 C 3.2 S -142 -46 M -140 -56 -134 -66 -130 -70 C 2.8 S -114 -22 M -112 -38 -106 -50 -102 -56 C 2.8 S} if
  }
  /head {
-  % The leaf folds up behind as a hood
-  gsave yaw -4 mul 0 translate
-   leaf -104 -66 M -114 -48 L -108 -38 L -120 -22 L -112 -10 L -121 8 L -111 18 L -116 38 L -103 46 L -104 66 L -90 70 L
-    -92 86 -108 96 -128 92 C -112 112 -86 116 -66 100 C -40 112 30 108 62 86 C 80 74 L 80 66 L 92 62 L 90 52 L 104 42 L 102 28 L 114 14 L 107 2 L 119 -14 L 110 -26 L 117 -44 L 104 -66 L
-    paint
-   vein -120 92 M -100 96 -84 90 -72 76 C 3.4 S
-   16#B98A6A rgb -66 98 M -58 112 -62 120 -52 128 C 7 S 16#D9AE86 rgb -66 98 M -58 112 -62 120 -52 128 C 3 S
-  grestore
-  % The toasted puff
-  /swell jaw .16 mul breath .045 mul add 1 add def
-  gsave 34 yaw 8 mul sub 66 translate swell dup scale
-   rice -36 -12 M -44 22 -22 46 4 45 C 34 44 46 16 34 -12 C paint
-   gsave newpath -36 -12 M -44 22 -22 46 4 45 C 34 44 46 16 34 -12 C closepath clip newpath
-    toast 2 40 38 20 oval char 6 45 26 13 oval
-    1 setgray -21 17 4 8 oval grestore
-   gsave rice tint -36 -12 M -44 22 -22 46 4 45 C 34 44 46 16 34 -12 C 4 S grestore
-  grestore
-  rice dome paint
-  gsave dome clip newpath
-   steam -110 -100 M -110 -40 L -70 -84 60 -88 110 -30 C 110 -110 L F
-   % Grill scorches: one broad, three stray
-   toast gsave -14 73 translate -4 rotate 0 0 52 21 oval grestore
-   gsave 62 47 translate -38 rotate 0 0 19 9 oval grestore gsave -70 48 translate 46 rotate 0 0 10 5.6 oval grestore 32 42 7 4 oval
-   char gsave -10 76 translate -4 rotate 0 0 38 14 oval grestore gsave 64 48 translate -38 rotate 0 0 11 4.4 oval grestore
-   1 setgray -78 26 6.5 11 oval -84 5 3.4 disk
-  grestore
-  gsave rice tint dome 4 S grestore
-  gsave faceFrame
-   -59 yaw 14 mul add -33 blush 59 yaw 3 mul add -33 blush
-   pair lips
+  {leaf} hoodC offprint
+  gsave -30 40 translate startle 30 mul glad 16 mul add glum 50 mul sub wry 30 mul sub cross 14 mul add neg rotate {leaf} tipC offprint grestore
+  gsave 26 yaw 8 mul sub 36 translate 1 jaw .12 mul add breath .04 mul add cross .22 mul add dup scale
+   rice puffC printed cutting not {toast capC flat puffC line} if grestore
+  rice domeC printed
+  cutting not {
+   toast toastC flat domeC line
+   gsave faceFrame
+    [-1 1] {/side exch def gsave side eyeX side 15 mul yaw 7 mul sub add eyeY 16 sub translate
+     yuck .5 gt {16#BBD39B rgb}{peach} ifelse 1 glad .12 mul add cross .4 mul add dup scale cheekC flat grestore} forall
+    glum .4 gt {[-1 1] {/side exch def gsave side eyeX side 9 mul add eyeY 20 sub translate glum 1.45 mul dup scale sky dropC flat cocoa newpath dropC 0 get uappend 2 S grestore} forall} if
+    fear .3 gt {sky -72 -4 M -72 -20 L -61 0 M -61 -28 L -50 -3 M -50 -17 L 4 S} if
+    pair lips
+   grestore } if
+  gsave restCTM setmatrix
+   weather
+   gsave 105 tilt 5 mul add -86 translate
+    gsave startle 2 mul glum 18 mul add wry 7 mul add cross 7 mul sub tilt 6 mul add 6 add neg rotate 0 startle 8 mul breath 1.5 mul add translate
+     newpath 0 118 M 0 -17 L 0 -28 14 -28 13 -17 C cutting {white 19 S}{cocoa 4.6 S} ifelse
+     gsave 0 88 translate {peach} canopyC offprint
+      cutting not {cocoa -14 1 M -13 18 -8 32 1 40 C 16 0 M 16 18 10 32 1 40 C 2.6 S 1 41 M 1 47 L 4.4 S} if grestore
+    grestore
+    -8 rotate rice pawC printed grestore
+   gsave -60 -109 translate -1 1 scale rice pawC printed grestore
+   cutting not {marks} if
   grestore
  }
+ /sized {.3 sub 2.4 mul unit dup .05 lt {pop pop pop pop}{4 1 roll gsave 3 1 roll translate exch dup scale exec grestore} ifelse} % x y {drawing} weight
+ /weather { % the whole forecast: one cloud, and whatever is behind or under it
+  gsave 108 glum 62 mul sub 102 glum 10 mul sub translate
+   glad .05 gt {gsave -27 glad 19 mul translate glad 1.5 mul unit 1.2 mul dup scale
+    cocoa cutting not {8 {45 rotate 0 20 M 0 26 L 3.6 S} repeat} if 1.3 dup scale butter sunC printed grestore} if
+   gsave 1.25 glum .25 mul add cross .12 mul add dup scale cross .4 gt yuck .4 gt or {16#C9D2DC rgb}{white} ifelse cloudC printed grestore
+   cross .4 gt {gsave -30 -26 translate 1.15 dup scale butter boltC printed grestore gsave 26 -24 translate -14 rotate .9 dup scale butter boltC printed grestore}{
+    cutting glad .5 gt or not {sky
+     -19 -20 M -21 -28 L 1 -19 M -1 -27 L 20 -20 M 18 -28 L
+     glum .3 gt {-30 -34 M -32 -42 L -8 -33 M -10 -41 L 11 -33 M 9 -41 L 33 -31 M 31 -39 L} if 4 S} if } ifelse
+  grestore
+ }
+ /marks {
+  -78 52 {-1 1 scale cocoa -9 14 M -9 25 L 2 10 M 9 19 L 4.4 S} startle sized
+  -128 46 {1.4 dup scale cocoa -16 2 M -8 11 2 12 5 4 C 7 -5 -5 -8 -6 0 C -5 8 10 12 18 3 C 3.2 S} yuck sized
+  -74 -8 {1.3 dup scale sky dropC printed} wry sized
+  -92 66 {1.25 dup scale cocoa -8 6 M -8 18 10 18 9 6 C 8 0 0 0 0 -7 C 3.8 S 0 -20 translate .7 dup scale sky dropC printed} doubt sized
+  fear .05 gt {cocoa -122 44 M -112 36 -124 30 -115 20 C -106 58 M -98 51 -108 45 -101 38 C 4 S} if
+ }
 >> put
-end
+end end
