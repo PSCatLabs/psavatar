@@ -1,0 +1,173 @@
+Avatar begin
+% Dusty Vacancy, an armadillo innkeeper propped on his own front desk.
+% He sits left of centre and faces the sign. The resting view is already three-quarter.
+actors /vacancy <<
+ /prop [52 -114] /compatible << /limited true /print true >>
+ /preferred /limited /bg 16#D9AE55 /halo 16#F1D9A0 /trim 16#8E3B4E
+ /sep 26 /eyeY 40 /mouthY -20
+ /ink {16#2B1B2B rgb}
+ /hide {16#B99CA8 rgb} /plate {16#73577C rgb} /scute {16#8D6E92 rgb}
+ /snout {16#EDCBA6 rgb} /lidTone {16#8D6E92 rgb}
+ /shirt {16#2C8C86 rgb} /cream {16#FBEFCF rgb}
+ /eyeX {0 lt {yaw 9 mul 4 add}{yaw 7 mul 39 add} ifelse}
+ /bodyFrame {-62 breath 1.6 mul lift 5 mul add translate}
+ /headFrame {
+  0 -72 translate tilt 9 mul jaw 3 mul add rotate 1.02 dup scale 0 72 translate
+ }
+ % A style may give inner shapes a finer line than the silhouette
+ /cel {paint} /pen {S}
+ % Filled stroke, sharp at both ends and w thick in the middle
+ /taper { % x0 y0 x1 y1 x2 y2 x3 y3 w
+  12 dict begin /w exch def {/y3 /x3 /y2 /x2 /y1 /x1 /y0 /x0} {exch def} forall
+  x0 y0 M x1 y1 w add x2 y2 w add x3 y3 C x2 w .5 mul add y2 w .5 mul sub x1 w .5 mul add y1 w .5 mul sub x0 y0 C F
+  end
+ }
+ % One loaded brush running dry: solid in the middle, split bristles at both ends, one fill
+ /rag [3 17 8 26 0 13 31 6 21 2 15]
+ /swipe { % x y length height strips
+  12 dict begin {/n /h /len /y /x} {exch def} forall /t h n div def
+  0 1 n 1 sub {/i exch def
+   /a rag i 3 mul x abs cvi add 11 mod get def /b rag i 5 mul y abs cvi add 11 mod get def
+   /v y i t mul add def /l x a 1.6 mul add def /r x len add b 1.9 mul sub def
+   l v t .4 mul add M l len .16 mul add v t .1 mul sub L r len .22 mul sub v L r v t .3 mul add L
+   r len .12 mul sub v t .75 mul add L r len .3 mul sub v t 1.12 mul add L l len .1 mul add v t add L closepath
+  } for fill end
+ }
+ /limb { % path-proc width colour-proc: a tube with its contour
+  /tone exch def /wide exch def /bone exch def
+  newpath bone ink wide 7.4 add setlinewidth stroke newpath bone tone wide setlinewidth stroke newpath
+ }
+ % Sign letters on a unit grid
+ /tubes [
+  {0 0 M .1 1 L .5 .4 L .95 1 L 1 0 L}
+  {.5 .5 .47 90 450 arc}
+  {0 .95 M 1 1 L .5 1 M .45 0 L}
+  {.9 1 M 0 .95 L .05 0 L 1 .05 L 0 .5 M .75 .55 L}
+  {.05 1 M 0 0 L .95 .05 L}
+ ]
+ /stage {
+  bg rgb -400 -200 800 400 rectfill
+  16#C99A44 rgb -330 96 240 42 7 swipe -250 -70 190 44 7 swipe -90 120 170 30 5 swipe
+  16#E6C375 rgb -230 30 150 46 7 swipe -110 -40 160 30 5 swipe
+  % Picture window: paint first, then a frame that misses it
+  16#DB7B5E rgb 62 -84 M 96 146 L 420 152 L 420 -80 L F
+  16#E9A06E rgb 88 -20 330 60 8 swipe 110 70 260 26 5 swipe
+  16#F4D79A rgb 128 -8 34 disk
+  16#A9473F rgb 70 -84 M 78 -36 L 108 -30 L 114 2 L 168 6 L 176 -34 L 226 -40 L 420 -36 L 420 -84 L F
+  16#C2604A rgb 84 -70 300 20 5 swipe 16#DB7B5E rgb 58 -92 330 14 4 swipe
+  16#C99A44 rgb 150 -170 260 60 8 swipe ink 1.6 setlinewidth 178 -128 M 400 -124 L stroke
+  % Key rack, one hook empty
+  16#9C5A38 rgb -272 74 M -270 92 L -150 90 L -152 70 L F ink -276 70 M -274 88 L -154 93 L -152 74 L closepath 1.8 S
+  0 1 3 {/slot exch def gsave slot 29 mul 256 sub 74 translate ink 0 4 M 0 -4 L 2.2 S
+   slot 2 ne {[16#D1452F 16#2F7E7C 0 16#73577C] slot get rgb 2 -6 M 13 -22 L 2 -40 L -11 -21 L F
+    ink 0 -4 M 11 -20 L -1 -37 L -12 -19 L closepath 1.6 S} if grestore} for
+  % Sign: post, sweeping arrow, five loose tiles
+  16#4A3150 rgb 226 -84 M 224 60 L 238 60 L 242 -84 L F
+  /arrow {272 150 M 190 156 104 160 88 108 C 86 88 L 68 90 L 92 50 L 122 82 L 106 84 L 107 102 L 116 136 190 138 270 134 C closepath} def
+  16#E8C25C rgb gsave 4 -3 translate newpath arrow fill grestore ink newpath arrow 1.8 S
+  16#2F7E7C rgb 114 58 M 121 121 L 277 129 L 271 52 L F
+  16#3E918A rgb 124 102 140 18 4 swipe
+  ink 117 53 M 115 118 L 273 132 L 275 55 L closepath 1.8 S
+  0 1 4 {/slot exch def gsave
+    slot 30 mul 135 add rag slot get 5 div 87 add translate rag slot 4 add get 15 sub .8 mul rotate
+    [16#F1D9A0 16#D9AE55 16#F1D9A0 16#4A3150 16#D9AE55] slot get rgb -13 -20 M -15 19 L 13 21 L 15 -19 L F
+    ink -8 -12 translate 17 25 scale newpath tubes slot get exec .2 setlinewidth stroke
+   grestore} for
+  ink 1.6 setlinewidth 58 -88 M 92 141 L 400 146 L stroke 66 -90 M 400 -86 L stroke
+ }
+ % The desk never breathes, so undo the body's bob
+ /still {0 breath 1.6 mul lift 5 mul add neg translate}
+ /desk {
+  gsave still 62 0 translate
+   16#A8472F rgb -400 -230 M -400 -108 L 172 -108 L 160 -230 L F
+   16#8E3830 rgb -380 -152 300 22 5 swipe -90 -160 230 16 4 swipe
+   16#C8623C rgb -340 -132 260 10 3 swipe -20 -136 170 9 3 swipe
+   16#DE8A4C rgb -400 -120 M -400 -106 L 178 -106 L 174 -120 L F
+   ink -400 -105 M 180 -105 L 176 -121 L -400 -121 L 3.6 S
+   % Bell
+   16#4A3150 rgb 86 -108 M 88 -100 L 134 -100 L 136 -108 L F
+   16#E8C25C rgb 90 -101 M 90 -72 132 -72 132 -101 C paint
+   ink 111 -76 5 4 oval
+  grestore
+ }
+ /torso {
+  % Banded shell, a slouch in one line
+  /hump {10 -36 M -20 8 -78 14 -104 -28 C -118 -54 -124 -94 -120 -140 C -10 -140 L} def
+  plate hump paint
+  gsave newpath hump clip newpath
+   scute -40 14 M -54 -30 -54 -80 -46 -130 C -64 -130 L -76 -80 -76 -30 -62 14 C F
+   -84 10 M -98 -30 -98 -80 -92 -130 C -108 -130 L -120 -80 -118 -40 -108 0 C F
+  grestore newpath
+  ink -40 -3 -53 -40 -53 -80 -46 -112 2 taper -62 -2 -75 -40 -75 -80 -66 -112 2 taper
+  -84 -9 -97 -44 -97 -80 -91 -112 2 taper
+  shirt -30 -62 M -46 -84 -50 -106 -50 -150 C 44 -150 L 42 -110 40 -84 26 -66 C paint
+  desk
+  /bob breath 1.6 mul lift 5 mul add def
+  gsave headFrame -46 -56 transform grestore itransform /hy exch def /hx exch def
+  % Far arm lies along the desk and dangles the key to room seven
+  {24 -78 M 44 -84 56 -96 62 -104 bob sub C 72 -110 bob sub 80 -108 bob sub 90 -106 bob sub C} 11 {hide} limb
+  shirt 16 -66 M 34 -66 50 -80 58 -92 C 42 -112 L 24 -100 L cel
+  gsave 92 -108 bob sub translate breath 5 mul tilt 4 mul add rotate
+   ink 0 -4 M 1 -16 L 2.4 S
+   16#D1452F rgb 1 -13 M 17 -32 L 1 -50 L -15 -31 L cel
+   cream -6 -24 M 8 -23 L 0 -41 L 3.4 S
+  grestore
+  hide gsave 0 bob neg translate
+   78 -101 M 92 -94 108 -99 111 -111 C 112 -122 104 -124 101 -117 C 101 -126 91 -127 90 -118 C 86 -125 79 -121 79 -113 C cel
+   ink 101 -117 100 -112 99 -109 97 -106 2 taper 90 -118 89 -113 88 -110 86 -107 2 taper
+  grestore
+  hide 9 setlinewidth 66 -106 bob sub M 72 -109 bob sub 78 -109 bob sub 84 -107 bob sub C stroke
+  % Near arm: elbow planted on the desk, wrist carried by the head
+  shirt -24 -62 M -44 -60 -62 -70 -76 -92 C -86 -106 bob sub L -66 -114 bob sub L -52 -104 -38 -96 -24 -94 C cel
+  {-78 -107 bob sub M -76 -90 hx 6 sub hy 18 sub hx hy C} 12 {hide} limb
+  % Collar hides the joint at every tilt
+  shirt -8 -44 M -46 -46 L -58 -76 L -20 -96 L 4 -78 L cel
+  shirt -4 -44 M 34 -50 L 44 -72 L 22 -98 L 2 -78 L cel
+  ink 3 -82 M 0 -92 L -1 -98 L 2.6 S 5 -82 M 9 -92 L 9 -98 L 2.6 S
+  16#6FC7B4 rgb 4 -72 M 12 -76 13 -88 4 -92 C -5 -88 -4 -76 4 -72 C cel
+ }
+ /eye {
+  brightEye
+  gsave 0 side 0 lt {31}{28} ifelse raise 9 mul add translate side 1 scale
+   raise 0 lt {raise -26 mul}{raise -10 mul} ifelse 6 sub rotate
+   cream -17 -3 M -14 8 4 12 19 -4 C 8 0 -4 0 -17 -3 C closepath gsave fill grestore ink 2.6 S
+  grestore
+ }
+ /head {
+  /k yaw def /dropJ jaw 24 mul def
+  % Ears: near one swept back, far one upright and nicked
+  gsave -36 77 translate brow 6 mul lift 5 mul add neg rotate
+   hide 14 -8 M 8 34 -10 62 -34 66 C -52 56 -44 16 -16 -8 C paint
+   16#D98A84 rgb -2 4 M -8 30 -18 48 -32 54 C -40 44 -30 16 -10 2 C F
+  grestore
+  gsave 8 k 6 mul sub 92 translate brow 4 mul breath 2 mul add rotate
+   hide -14 -10 M -18 18 -10 46 4 54 C 12 50 L 8 38 L 20 40 L 24 20 20 2 12 -10 C paint
+  grestore
+  /tip k 10 mul 120 add def
+  /crown {
+   -75 22 M -77 58 -66 92 -36 99 C -4 106 24 100 36 84 C 46 72 50 54 62 38 C
+   78 24 tip 24 sub 20 tip 8 sub 11 C
+  } def
+  /skull {-44 -36 M -62 -14 -72 20 -66 60 C 40 80 L 62 36 L 78 24 tip 24 sub 18 tip 4 C
+   tip 9 add -2 tip 8 add dropJ .5 mul 15 add neg tip 10 sub dropJ .9 mul 23 add neg C
+   84 dropJ 42 add neg 46 dropJ 58 add neg 8 dropJ .6 mul 58 add neg C -14 -57 -32 -52 -44 -36 C} def
+  hide skull closepath fill
+  gsave newpath skull clip newpath
+   snout 150 6 M 100 14 72 14 48 2 C 14 -8 -4 -24 -6 -100 C 150 -110 L F
+  grestore newpath
+  ink skull closepath 4.6 pen
+  % Helmet and bridge plates, one shape
+  plate crown tip 18 sub 1 L 92 9 74 14 56 22 C 40 66 28 71 12 70 C -6 72 -20 60 -26 42 C -34 26 -52 18 -75 22 C cel
+  scute -70 32 M -68 58 L -54 50 L -46 31 L F -58 66 M -44 86 L -30 72 L -44 56 L F
+   -34 90 M -10 96 L -8 80 L -22 74 L F 4 95 M 24 90 L 30 79 L 6 79 L F
+  ink 76 28 M 74 18 L 2 S 94 21 M 92 11 L 2 S
+  newpath crown ink 4.6 pen
+  16#CF6E62 rgb tip 9 sub 11 M tip 8 sub 22 tip 14 add 20 tip 19 add 6 C tip 20 add -6 tip 2 add -8 tip 9 sub 11 C paint
+  gsave faceFrame pair grestore
+  gsave 58 k 10 mul add yaw 29 mul sub 0 translate lips grestore
+  % Loose fist under the cheek
+  hide -60 -60 M -72 -46 -68 -30 -57 -27 C -52 -22 -45 -22 -41 -26 C -34 -22 -27 -25 -26 -32 C -18 -36 -20 -46 -26 -52 C -30 -66 -46 -70 -60 -60 C cel
+  ink -54 -28 -54 -34 -53 -38 -52 -43 2 taper ink -40 -27 -39 -33 -39 -37 -38 -42 2 taper
+ }
+>> put
+end

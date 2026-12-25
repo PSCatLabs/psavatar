@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "saffron",
+  "name": "Saffron Daydream",
+  "asset": 1,
+  "core": 1,
+  "tags": ["1960s", "psychedelic", "poster", "radio", "records", "art nouveau"],
+  "collection": "Mid-century modern",
+  "era": "Late 1960s",
+  "preview": "preview.png",
+  "provenance": "PSAvatar original",
+  "dependencies": ["core", "expressions", "features/face", "styles/poster"],
+  "preferred": "poster",
+  "styles": ["poster"],
+  "views": [0, 1],
+  "bounds": [-160, -160, 160, 160],
+  "anchors": {
+    "leftEye": [-83.052559, -9.535889],
+    "rightEye": [-35.421162, 17.964111],
+    "neck": [0.0, -72.0],
+    "prop": [22.0, -40.0],
+    "gaze": [-59.236862, 4.214111]
+  },
+  "controls": {
+    "smile": [-1, 1],
+    "brow": [-1, 1],
+    "asym": [-1, 1],
+    "lid": [-1, 1],
+    "gx": [-1, 1],
+    "gy": [-1, 1],
+    "tilt": [-1, 1],
+    "turn": [-1, 1],
+    "breath": [-1, 1],
+    "lift": [-1, 1],
+    "leftBrow": [-1, 1],
+    "rightBrow": [-1, 1],
+    "jaw": [0, 1],
+    "roundness": [0, 1],
+    "blink": [0, 1],
+    "view": [0, 1]
+  },
+  "role": "Pirate radio night host",
+  "description": "Broadcasting from just outside the law, and slightly outside of time.",
+  "motion": {
+    "amplitude": 1.05,
+    "speed": 0.75,
+    "smile": 0.2,
+    "period": 4.8,
+    "lid": -0.26
+  },
+  "profile": "profile.json"
+}

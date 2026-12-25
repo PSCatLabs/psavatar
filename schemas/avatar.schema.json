@@ -15,6 +15,8 @@
     "provenance": {"$ref": "#/$defs/label"},
     "preview": {"const": "preview.png"},
     "tags": {"type": "array", "items": {"$ref": "#/$defs/label"}},
+    "collection": {"$ref": "#/$defs/label"},
+    "era": {"$ref": "#/$defs/label"},
     "dependencies": {
       "type": "array", "minItems": 4, "uniqueItems": true,
       "prefixItems": [{"const": "core"}, {"const": "expressions"}, {"const": "features/face"}],

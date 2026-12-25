@@ -1,0 +1,258 @@
+Avatar begin
+% Rubber-hose inking for an early sound short: fat black brush contours that swell on the
+% side away from the lamp, pie-cut pupils, boneless limbs and a theatre in soft grey wash.
+% A model using hoseEye supplies /hide (face colour) and /lidTone. Fixed marks are laid once
+% while loading; anything that moves is laid again with the same words.
+styles /rubberhose <<
+ /ink {16#101010 rgb} /milk {16#F7F7F6 rgb}
+ /paint {closepath gsave fill grestore ink 4.2 S}
+ /elastic .085 /eyeRatio 1.25 /hatch false
+ % value slope mx -> value + slope * yaw
+ /mx {yaw mul add}
+ /hash {127.1 mul sin 437.58 mul dup floor sub 2 mul 1 sub} % number -> -1..1, always the same
+ % ---- curves ----------------------------------------------------------------
+ /knots_ { % knots stride closed: smooth tangents through every point
+  /closed_ exch def /st_ exch def /k_ exch def /n_ k_ length st_ idiv def
+  /X_ n_ array def /Y_ n_ array def /TX_ n_ array def /TY_ n_ array def
+  0 1 n_ 1 sub {/i_ exch def X_ i_ k_ i_ st_ mul get put Y_ i_ k_ i_ st_ mul 1 add get put} for
+  0 1 n_ 1 sub {/i_ exch def
+   /a_ i_ 1 sub dup 0 lt {pop closed_ {n_ 2 sub}{0} ifelse} if def
+   /b_ i_ 1 add dup n_ ge {pop closed_ {1}{n_ 1 sub} ifelse} if def
+   /dx_ X_ b_ get X_ a_ get sub def /dy_ Y_ b_ get Y_ a_ get sub def
+   /d_ dx_ dx_ mul dy_ dy_ mul add sqrt .0001 add def
+   TX_ i_ dx_ d_ div put TY_ i_ dy_ d_ div put} for
+ }
+ /hop { % ax ay atx aty bx by btx bty -> the curve between two knots
+  /q8 exch def /q7 exch def /q6 exch def /q5 exch def /q4 exch def /q3 exch def /q2 exch def /q1 exch def
+  /h_ q5 q1 sub dup mul q6 q2 sub dup mul add sqrt .37 mul def
+  q1 q3 h_ mul add q2 q4 h_ mul add q5 q7 h_ mul sub q6 q8 h_ mul sub q5 q6 /curveto load
+ }
+ /hops_ {0 1 n_ 2 sub {/i_ exch def /j_ i_ 1 add def
+  X_ i_ get Y_ i_ get TX_ i_ get TY_ i_ get X_ j_ get Y_ j_ get TX_ j_ get TY_ j_ get hop} for}
+ % [x y halfwidth ...] plus ribbon -> one round-ended brush mark
+ /ribbon {
+  40 dict begin /plus_ exch def 3 false knots_
+  /LX n_ array def /LY n_ array def /RX n_ array def /RY n_ array def
+  0 1 n_ 1 sub {/i_ exch def
+   /r_ k_ i_ 3 mul 2 add get plus_ 1 i_ 137 mul n_ 61 mul add sin .2 mul add mul add dup .05 lt {pop .05} if def
+   /u_ TY_ i_ get r_ mul def /v_ TX_ i_ get r_ mul def /x_ X_ i_ get def /y_ Y_ i_ get def
+   LX i_ x_ u_ sub put LY i_ y_ v_ add put RX i_ x_ u_ add put RY i_ y_ v_ sub put
+   i_ 0 eq {/a_ u_ 1.33 mul def /b_ v_ 1.33 mul def} if} for
+  /m_ n_ 1 sub def /c_ u_ 1.33 mul def /d_ v_ 1.33 mul def
+  LX 0 get LY 0 get /moveto load
+  0 1 m_ 1 sub {/i_ exch def /j_ i_ 1 add def
+   LX i_ get LY i_ get TX_ i_ get TY_ i_ get LX j_ get LY j_ get TX_ j_ get TY_ j_ get hop} for
+  LX m_ get d_ add LY m_ get c_ add RX m_ get d_ add RY m_ get c_ add RX m_ get RY m_ get /curveto load
+  m_ -1 1 {/i_ exch def /j_ i_ 1 sub def
+   RX i_ get RY i_ get TX_ i_ get neg TY_ i_ get neg RX j_ get RY j_ get TX_ j_ get neg TY_ j_ get neg hop} for
+  RX 0 get b_ sub RY 0 get a_ sub LX 0 get b_ sub LY 0 get a_ sub LX 0 get LY 0 get /curveto load /closepath load
+  end
+ }
+ /many {dup 0 get type /arraytype eq not {[ exch ]} if} % one mark or a list of them -> a list
+ /strokes {/plus0_ exch def many [ exch {[ exch plus0_ ribbon ] cvx /exec load} forall ] cvx} % marks plus -> path
+ /striped { % marks tone stripe: laid along a limb that already has its outline
+  /dark_ exch def /pale_ exch def /marks_ exch def
+  [ [.62 dark_] [.36 pale_] ] {aload pop rgb /slim_ exch def
+   newpath [ 0 3 marks_ length 3 sub {/i_ exch def marks_ i_ get marks_ i_ 1 add get marks_ i_ 2 add get slim_ mul} for ] 0 ribbon_ fill} forall
+ }
+ /inked {0 strokes} % marks -> path
+ /ticks {ink newpath inked exec fill} % marks: lay them now
+ /tube {dup 0 strokes exch 2.7 strokes 2 array astore} % marks -> [tone outline], for a limb or fused fingers
+ /hose { % tube colour: a boneless limb, its contour heaviest underneath
+  /tone_ exch def aload pop /out_ exch def /in_ exch def
+  gsave ink matrix currentmatrix .55 -.8 lampward newpath out_ setmatrix fill grestore
+  tone_ rgb newpath in_ fill
+ }
+ /lampward { % dx dy: shift in the page's own directions, however the part is turned
+  /ly_ exch def /lx_ exch def matrix currentmatrix dup 1 get exch 0 get atan /turn_ exch def
+  turn_ neg rotate lx_ ly_ translate turn_ rotate
+ }
+ /blob { % [x y ...] -> smooth closed path through the points
+  40 dict begin /ring_ exch def [ ring_ aload pop ring_ 0 get ring_ 1 get ] /ring_ exch def
+  [ ring_ 0 get ring_ 1 get /moveto load ring_ 2 true knots_ hops_ /closepath load ] cvx end
+ }
+ % [weight [x y ...] weight [x y ...]] form -> [tone outline]. Strokes run clockwise, end to end;
+ % a corner is where one stops and the next begins. Weight 0 leaves an edge open.
+ /form {
+  40 dict begin /s_ exch def /loop_ s_ length 2 eq def
+  [
+   [ s_ 1 get dup 0 get exch 1 get /moveto load
+    1 2 s_ length 1 sub {s_ exch get 2 loop_ knots_ hops_} for /closepath load ] cvx
+   [ 0 2 s_ length 2 sub {/z_ exch def /weight_ s_ z_ get def weight_ 0 gt {
+     s_ z_ 1 add get 2 loop_ knots_
+     [ 0 1 n_ 1 sub {/i_ exch def /x_ X_ i_ get def /y_ Y_ i_ get def x_ y_
+       TY_ i_ get neg .5 mul TX_ i_ get -.86 mul add dup 0 lt {.3 mul} if .55 mul .72 add
+       i_ 0 eq i_ n_ 1 sub eq or loop_ not and {.72 mul} if
+       x_ 3.1 mul y_ 5.3 mul add hash .13 mul 1 add mul weight_ mul} for ] 0 ribbon} if} for ] cvx
+  ] end
+ }
+ /cel {rgb dup 0 get newpath exec fill ink 1 get newpath exec fill} % form colour
+ /celWith { % form colour {marks held inside}
+  3 1 roll rgb dup 0 get newpath exec gsave fill grestore gsave clip newpath exch exec grestore ink 1 get newpath exec fill
+ }
+ /ring {matrix currentmatrix 5 1 roll 4 2 roll translate scale newpath 0 0 1 0 360 arc closepath setmatrix} % x y rx ry
+ % ---- face ------------------------------------------------------------------
+ /eyeWide 17 /eyeTall 27
+ /hoseEye {
+  gsave
+   /tall openEye 1 gt {openEye 1 sub .45 mul 1 add}{openEye 1 sub .3 mul 1 add} ifelse eyeTall mul def
+   /capY openEye tall eyeTall div div dup 1 gt {pop 1} if 2 mul 1 sub tall mul def
+   openEye .17 gt {
+    ink gsave .5 -.7 translate 0 0 eyeWide 2 add tall 2.2 add ring fill grestore
+    milk 0 0 eyeWide 1.4 sub tall 1.4 sub ring gsave fill grestore
+    gsave clip newpath
+     gsave gx 6.5 mul yaw 2.6 mul add gy 10 mul 5 sub translate side -3 mul rotate
+      ink 0 0 9.4 15.5 ring fill
+      milk newpath -1 0 M 5 21 L 12 22 L 16 9 L F % the slice out of the pie
+     grestore
+     capY tall 2 sub lt {
+      /slant side raise mul 10 mul def
+      lidTone newpath -22 capY slant add M -6 capY 5 add 6 capY 5 add 22 capY slant sub C 24 50 L -24 50 L F
+      ink newpath [-20 capY slant .9 mul add 1.4 0 capY 3.6 add 2 20 capY slant .9 mul sub 1.2] 0 ribbon_ fill
+     } if
+     smile .35 gt { % the cheek squashes up from below
+      /push smile .35 sub 19 mul 1 sub def
+      hide gsave 0 tall neg 15 sub push add 27 15 ring fill grestore
+      ink newpath [-18 tall neg 4 sub push add 1 0 tall neg push add 1.7 18 tall neg 4 sub push add .8] 0 ribbon_ fill
+     } if
+    grestore
+   }{
+    ink newpath [-18 2 1.2 -9 -6 2.7 6 -7 2.8 18 1 1.4] 0 ribbon_ fill
+    newpath [side 16 mul 0 1.6 side 23 mul 3 .7] 0 ribbon_ fill
+   } ifelse
+   % a floating brow, fat in the middle
+   side 3 mul 35 raise 6 mul add translate side 1 scale raise -24 mul rotate
+   ink newpath side 0 lt {[-14 -3 1.4 -5 4 3.3 6 4 3.1 15 -4 1.2]}{[-13 -2 1.4 -4 3 3 6 3 2.8 13 -3 1.2]} ifelse 0 ribbon_ fill
+  grestore
+ }
+ /ribbon_ {[ 3 1 roll ribbon ] cvx exec} % knots plus: straight into the current path
+ /mouthWide 37 /mouthX {20 yaw mul 5 sub} /mouthLean -1
+ /hoseMouth { % one springy line that parts when the jaw drops
+  gsave
+   mouthX mouthY translate mouthLean rotate
+   /agape jaw 1 smile 0 gt {smile .16 mul add}{smile -.4 mul add} ifelse mul def
+   /wide mouthWide roundness .58 mul 1 exch sub mul 1 yaw .2 mul sub mul smile .06 mul 1 add mul def
+   /drop agape 31 mul def
+   /lc smile 13 mul asym 6 mul sub 1 sub def /rc smile 13 mul asym 6 mul add 2 add def
+   /top -7 roundness jaw mul 13 mul add smile dup 0 lt {-14}{-6} ifelse mul add def
+   jaw .035 gt {
+    /mouthPath {newpath wide neg lc M wide -.5 mul top wide .5 mul top wide rc C
+     wide .98 mul top drop 1.36 mul sub wide -.86 mul top drop 1.42 mul sub wide neg lc C closepath} def
+    ink gsave .5 -1 translate mouthPath gsave fill grestore 5 setlinewidth stroke grestore
+    gsave mouthPath clip newpath
+     16#8C8C8C rgb gsave wide .12 mul top drop 1.06 mul sub wide .62 mul drop .46 mul ring fill grestore
+     ink newpath [wide .1 mul top drop .72 mul sub .5 wide .14 mul top drop 1.05 mul sub 1.2] 0 ribbon_ fill
+     /gum top 1 roundness .6 mul sub drop .2 mul 3 add mul sub def
+     milk newpath /toothy where {pop % a model may ask for a full set of little points
+      wide neg 30 M wide 30 L
+      7 -1 -7 {/u_ exch 7.6 div def /v_ 1 u_ dup mul sub def
+       u_ wide mul  lc 1 u_ sub mul rc 1 u_ add mul add 2 div 1 v_ sub mul top .77 mul v_ mul add
+       drop .2 mul 3.4 add 1 roundness .5 mul sub mul u_ 7.6 mul cvi 1 and 0 eq {1.25}{.5} ifelse mul sub L} for F
+     }{wide rc 2 sub M wide .5 mul gum wide -.5 mul gum wide neg lc 2 sub C wide neg 30 L wide 30 L F} ifelse
+    grestore
+   } if
+   % brush the upper lip over the top so its ends stay round
+   /mid top .75 mul lc rc add .125 mul add def
+   ink newpath [wide neg lc 1.5 wide -.55 mul lc .24 mul top .74 mul add 2.1 wide .05 mul mid 2.7 wide .58 mul rc .26 mul top .72 mul add 2.3 wide rc 1.5] 0 ribbon_ fill
+   % dimples cap the corners
+   newpath [wide neg 5 sub lc 5 sub .7 wide neg 4.6 sub lc 2 add 2 wide neg 3 add lc 7 add .8] 0 ribbon_
+    [wide 5 add rc 5 sub .7 wide 4.6 add rc 2 add 2 wide 3 sub rc 7 add .8] 0 ribbon_ fill
+  grestore
+ }
+ % ---- grey wash -------------------------------------------------------------
+ % [x y ...] grey opacity layers reach seed bleed: one wash laid over and over, each time to a
+ % slightly different edge, so it dries crisp in places and is lost in others
+ /bleed {
+  16 dict begin /seed_ exch def /reach_ exch def /layers_ exch def /tint_ exch def /hue_ exch def /p_ exch def
+  gsave tint_ setalpha hue_ setgray
+  1 1 layers_ {/lay_ exch def newpath spill fill} for grestore end
+ }
+ /spill {
+  p_ length 2 idiv /np_ exch def
+  [ 0 1 np_ 1 sub {/e_ exch def /f_ e_ 1 add np_ mod def
+    /ax_ p_ e_ 2 mul get def /ay_ p_ e_ 2 mul 1 add get def
+    /ex_ p_ f_ 2 mul get ax_ sub def /ey_ p_ f_ 2 mul 1 add get ay_ sub def
+    /cuts_ ex_ dup mul ey_ dup mul add sqrt 17 div cvi 1 add def
+    0 1 cuts_ 1 sub {/c_ exch def /u_ c_ cuts_ div def /at_ e_ 5 mul c_ add seed_ add def
+     /loose_ at_ 41 mul sin dup mul 1.4 mul .2 add reach_ mul def
+     ax_ ex_ u_ mul add at_ lay_ 31 mul add hash loose_ mul add
+     ay_ ey_ u_ mul add at_ lay_ 67 mul add 9 add hash loose_ mul add} for} for ] blob exec
+ }
+ /glaze {gsave setalpha setgray newpath blob exec fill grestore} % [x y ...] grey opacity
+ /slab { % [x y ...] grey opacity: a flat cut from card, its rim a little darker where the wash dried
+  gsave setalpha setgray /p_ exch def newpath p_ 0 get p_ 1 get moveto
+  2 2 p_ length 2 sub {/i_ exch def /j_ i_ 2 sub def
+   /ax_ p_ j_ get def /ay_ p_ j_ 1 add get def /bx_ p_ i_ get def /by_ p_ i_ 1 add get def
+   ax_ bx_ 2 mul add 3 div ay_ by_ sub .03 mul add ay_ by_ 2 mul add 3 div bx_ ax_ sub .03 mul add
+   2 copy bx_ by_ curveto} for closepath gsave fill grestore .16 setgray currentalpha .35 mul setalpha .9 setlinewidth stroke grestore
+ }
+ % count seed grey opacity [x y w h] coarse grain: silver clumps, no two the same size
+ /grain {
+  14 dict begin /big_ exch def aload pop /bh_ exch def /bw_ exch def /by_ exch def /bx_ exch def gsave setalpha setgray /seed_ exch def newpath
+  1 exch 1 exch {/i_ exch def /r_ i_ seed_ add 3 mul hash dup mul big_ mul .32 add def
+   i_ 1.7 mul seed_ add hash 1 add .5 mul bw_ mul bx_ add i_ 2.3 mul seed_ add 40 add hash 1 add .5 mul bh_ mul by_ add moveto
+   r_ .6 r_ mul rlineto r_ .3 mul r_ -.9 mul rlineto r_ -.8 mul r_ -.4 mul rlineto closepath} for fill grestore end
+ }
+ /pool { % [x0 y0 r0 x1 y1 r1] grey0 grey1: soft light over the whole sheet
+  /g1_ exch def /g0_ exch def /at_ exch def
+  << /ShadingType 3 /ColorSpace /DeviceGray /Extend [true true] /Coords at_
+   /Function << /FunctionType 2 /Domain [0 1] /C0 [g0_] /C1 [g1_] /N 1 >> >> shfill
+ }
+ % ---- a small-time theatre, painted while loading ------------------------------
+ % A model may add /scenery. It is painted over the plain pool of light.
+ /still {
+  [-6 34 20 0 10 330] .97 .50 pool
+  /scenery where {pop scenery} if
+ }
+ % A player rolls memory back after every frame, so the painted set is readied while the package
+ % loads: one sheet, sized to the page, that each frame then copies.
+ /prepare { % /actor
+  gsave 8 dict begin /who_ exch def /page currentpagedevice /PageSize get def
+   page 0 get 2 div page 1 get 2 div translate page 1 get 320 div dup scale
+   /place_ matrix currentmatrix def
+   actors who_ get /board [ place_ << /PatternType 1 /PaintType 1 /TilingType 1 /BBox [-400 -170 400 170] /XStep 800 /YStep 340
+    /PaintProc {pop still} >> matrix makepattern ] put
+   % A fill through an empty clip leaves no mark, but has the sheet painted now, not in the first frame
+   actors who_ get begin newpath 0 0 0 0 rectclip board 1 get setpattern -400 -165 800 330 rectfill end
+  end grestore
+ }
+ /stage {
+  /filmCTM matrix currentmatrix def
+  /board where {pop true 0 1 5 {dup filmCTM exch get exch board 0 get exch get sub abs .001 lt and} for}{false} ifelse
+  {gsave .6 setgray -400 -165 800 330 rectfill board 1 get setpattern -400 -165 800 330 rectfill grestore}{still} ifelse
+ }
+ % ---- the print itself: laid over everything, and only where there is a stage -----
+ /onFilm {/filmCTM where {pop gsave filmCTM setmatrix wear grestore} if}
+ /flaws [ [-119 170 .1 -118.2 130 .5 -118.8 84 .1] [-118 20 .1 -118.8 -16 .4 -118.3 -60 .1] [137 170 .1 136 128 .55 136.6 90 .2 136 60 .1]
+  [-262 60 .1 -261 -20 .6 -262 -90 .1] [243 20 .1 244 -60 .5 243.4 -130 .1] [61 170 .3 61.6 142 .4 61 124 .1] [-44 -106 .1 -44.6 -136 .4 -44 -170 .2] ]
+ /lint [ [-140 128 .2 -131 137 .5 -124 126 .5 -117 131 .2] [130 -58 .2 137 -55 .5 141 -62 .3] [226 96 .2 231 106 .5 243 103 .5 240 94 .3 236 99 .1]
+  [-206 -52 .2 -199 -60 .5 -186 -58 .2] ]
+ /wear {
+  gsave 1 setgray .42 setalpha newpath flaws fill .6 setalpha newpath lint fill
+   .34 setalpha newpath silverL fill 0 setgray .3 setalpha newpath silverD fill
+   % dust that changes with the breath, as the reel runs on
+   /reel_ breath 9 mul floor tilt 7 mul floor 13 mul add def newpath
+   1 1 7 {/i_ exch def /r_ i_ reel_ add 7 mul hash .7 mul 1.2 add def
+    i_ 5 mul reel_ add hash 280 mul i_ 3 mul reel_ 2 mul add 31 add hash 156 mul moveto r_ .4 rlineto .3 r_ rlineto r_ neg .3 rlineto closepath} for fill
+   1 setalpha
+   % the gate, never quite square
+   /gx_ w h div 160 mul def 16#080808 rgb newpath gx_ neg 2 sub -162 gx_ 2 mul 4 add 324 rectpath_
+    gx_ neg 3 add -146 M gx_ neg 2.4 add -50 gx_ neg 4 add 60 gx_ neg 3.2 add 144 C gx_ neg 4 add 153 gx_ neg 8 add 157.6 gx_ neg 16 add 157 C
+    -60 158.4 70 156.6 gx_ 17 sub 157.6 C gx_ 7 sub 157 gx_ 3 sub 153 gx_ 3.4 sub 143 C gx_ 2.2 sub 40 gx_ 4 sub -60 gx_ 3 sub -145 C
+    gx_ 4 sub -154 gx_ 8 sub -157.4 gx_ 16 sub -157 C 60 -156.4 -80 -158 gx_ neg 15 add -157 C gx_ neg 7 add -157.6 gx_ neg 3.6 add -153 gx_ neg 3 add -146 C closepath eofill
+  grestore
+ }
+ /rectpath_ {/rh_ exch def /rw_ exch def M rw_ 0 rlineto 0 rh_ rlineto rw_ neg 0 rlineto closepath}
+>> put
+styles /rubberhose get begin 60 dict begin
+ /k_ 0 def
+ /cast_ styles /rubberhose get def
+ cast_ /flaws flaws inked put cast_ /lint lint inked put
+ /silver_ { % count seed -> loose grain as one path
+  /seed_ exch def [ exch 1 exch 1 exch {/i_ exch def /r_ i_ seed_ add 3 mul hash dup mul .9 mul .4 add def
+   i_ 1.7 mul seed_ add hash 286 mul i_ 2.3 mul seed_ add 40 add hash 160 mul /moveto load
+   r_ .6 r_ mul /rlineto load r_ .3 mul r_ -.9 mul /rlineto load r_ -.8 mul r_ -.4 mul /rlineto load /closepath load} for ] cvx
+ } def
+ cast_ /silverL 330 17 silver_ put cast_ /silverD 330 91 silver_ put
+end end
+end

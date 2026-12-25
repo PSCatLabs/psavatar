@@ -1,0 +1,286 @@
+Avatar begin
+% Tansy keeps the windmill running and holds up a tin pinwheel to argue with the forecast.
+% She stands small and off centre in model units scaled to .6, so the weather gets the rest of the page.
+actors /tansy <<
+ /prop [143 -120] /compatible << /gouache true >>
+ /preferred /gouache /bg 16#7DBBDD /halo 16#F6F0E2 /trim 16#FFFCF1
+ /sep 26 /eyeY -9 /mouthY -47
+ /skin {16#DDA273 rgb} /locks {16#54342B rgb} /sheen {16#83563F rgb} /leather {16#7B4B35 rgb}
+ /clay {16#C2583B rgb} /linen {16#FAF0D8 rgb} /mustard {16#F0B73C rgb} /teal {16#2F8387 rgb}
+ /bodyFrame {/stageCTM matrix currentmatrix def -50 13 breath 1.2 mul lift 4 mul add add translate .65 dup scale}
+ /headFrame {
+  0 -72 translate tilt 9.5 mul 3.5 add rotate 0 72 translate
+  /stretch jaw elastic mul def 1 stretch sub 1 stretch add scale
+ }
+ % She never quite faces front. Coordinates blend from near front to three-quarter.
+ /turned {yaw .62 mul .38 add}
+ /to {1 index sub turned mul add}
+ /eyeX {0 lt {-25 -13}{26 34} ifelse to}
+ /mouthX {1 15 to}
+ /pair {
+  [-1 1] {
+   /side exch def gsave
+   side eyeX eyeY translate side 0 gt {1.34 1.08 to}{1.34} ifelse 1.34 scale
+   /overrideKey side 0 lt {/leftBrow}{/rightBrow} ifelse def
+   /raise controls overrideKey known {controls overrideKey get}{brow asym side mul add} ifelse def
+   /openEye 1 lid .55 mul add raise .14 mul add 1 blink sub mul dup 0 lt {pop 0} if def
+   eye grestore
+  } forall
+ }
+ /gust {breath .6 mul lift .3 mul add gx .15 mul add}
+ /tail { % the long scarf, streaming off her shoulder
+  /g gust 9 mul def
+  /e1 g 1.4 mul 9 add def /e2 g 2 mul 24 add def
+  mustard 0 -84 M 40 -58 74 -94 118 -62 g .4 mul add C 154 -38 g add 178 -58 g add 202 -20 e1 add C 214 0 e1 add 222 14 e2 add 236 24 e2 add C
+   239 12 e2 add 245 0 e2 add 254 -9 e2 add C 238 -18 e2 add 230 -34 e1 add 218 -52 e1 add C
+   194 -90 g add 172 -72 g add 140 -94 g .4 mul add C 98 -126 60 -92 8 -116 C paint
+  {60 -102 M 94 -118 120 -98 144 -80 g add C 170 -58 g add 190 -78 g add 211 -44 e1 add C 224 -22 e1 add 232 -8 e2 add 249 2 e2 add C 290 -20 L
+   220 -110 L 60 -140 L} shade
+  ink 34 -86 72 -78 90 -102 128 -76 g .5 mul add 2.4 crease 162 -62 g add 184 -72 g add 200 -52 g add 212 -36 e1 add 2.2 crease
+  230 18 e2 add 232 8 e2 add 238 -3 e2 add 246 -11 e2 add 2.2 crease
+  mustard 236 22 e2 add M 246 34 e2 add L 239 14 e2 add M 252 25 e2 add L 243 6 e2 add M 257 17 e2 add L 247 -1 e2 add M 262 7 e2 add L 252 -7 e2 add M 266 0 e2 add L 2.6 S
+ }
+ /vane { % tin pinwheel, held up to argue with the forecast
+  gsave 143 -176 translate -10 gust 5 mul sub rotate
+   16#8A6A4C rgb -2 -44 M 2 -44 L 2 58 L -2 58 L dab
+   0 60 translate gx 34 mul breath 40 mul add jaw 40 mul add 20 add rotate
+   mustard newpath 5 {0 0 moveto -3 14 -2 25 4 33 C 14 30 21 23 23 13 C closepath 72 rotate} repeat paint
+   16#FBE7B0 rgb newpath 5 {0 0 moveto 8 3 16 7 23 13 C 15 14 7 9 0 0 C closepath 72 rotate} repeat gsave fill grestore ink 1.1 S
+   teal 0 0 M 4 0 moveto 0 0 4.4 0 360 arc dab
+  grestore
+ }
+ /digit { % x0 y0 x1 y1 x2 y2 wide -> one finger
+  /fat exch def /fy2 exch def /fx2 exch def /fy1 exch def /fx1 exch def /fy0 exch def /fx0 exch def
+  16#A06A45 rgb fx0 fy0 M fx1 fy1 fx1 fy1 fx2 fy2 C fat 1.5 add S
+  gsave .35 -.8 translate ink fx0 fy0 M fx1 fy1 fx1 fy1 fx2 fy2 C fat .9 add S grestore
+  skin fx0 fy0 M fx1 fy1 fx1 fy1 fx2 fy2 C fat S
+ }
+ /farArm {
+  skin 88 -206 M 100 -216 114 -212 122 -202 C 146 -180 L 138 -166 L 104 -186 L paint
+  linen 50 -98 M 84 -102 104 -140 122 -186 C 126 -204 112 -222 92 -218 C 76 -204 62 -172 48 -150 C paint
+  {48 -150 M 74 -150 88 -186 112 -190 C 124 -200 L 92 -230 L 60 -190 L} shade
+  ink 104 -186 98 -192 94 -200 93 -208 2.4 crease
+  vane
+  % The fist closes over the stick
+  134 -164 142 -160 150 -167 9 digit
+  133 -172 143 -168 152 -175 9 digit
+  133 -180 143 -177 151 -183 9 digit
+  134 -187 142 -185 148 -190 8 digit
+  skin 128 -190 M 124 -180 125 -168 131 -161 C 137 -160 138 -164 137 -170 C 138 -180 138 -186 136 -192 C F
+  ink 128 -190 124 -180 125 -168 131 -161 2.6 crease
+ }
+ /torso {
+  /bodyCTM matrix currentmatrix def
+  tail farArm
+  16#44626B rgb -52 -228 M -66 -270 -70 -310 -72 -350 C 78 -350 L 74 -300 64 -264 56 -228 C dab
+  linen -30 -88 M -60 -100 -70 -110 -72 -130 C -66 -180 -58 -210 -54 -240 C 58 -240 L 60 -190 66 -150 64 -116 C 56 -100 40 -94 26 -88 C paint
+  skin -18 -40 M -17 -64 -18 -82 -30 -92 C -14 -112 4 -124 10 -128 C 18 -114 26 -102 28 -92 C 20 -80 18 -60 18 -40 C paint
+  {-24 -58 M 0 -86 14 -88 32 -84 C 32 -30 L -24 -30 L} shade
+  ink 9 -128 7 -160 8 -200 6 -236 2.2 crease
+  % Waistcoat, open to the wind on the far side
+  clay -34 -90 M -50 -96 -60 -100 -70 -106 C -58 -130 -58 -150 -66 -168 C -62 -200 -58 -220 -56 -246 C
+   -40 -250 -20 -250 -4 -246 C 2 -210 2 -170 -2 -146 C -12 -130 -26 -112 -34 -90 C paint
+  {-66 -168 M -50 -176 -44 -210 -46 -256 C -70 -256 L} shade
+  clay 30 -90 M 44 -94 54 -100 62 -106 C 54 -130 56 -146 62 -160 C 62 -190 66 -214 82 gust 5 mul add -240 gust 5 mul add C
+   66 -238 40 -250 26 -246 C 16 -210 16 -180 17 -146 C 22 -130 28 -112 30 -90 C paint
+  {40 -96 M 34 -140 34 -190 46 -250 C 100 -250 L 80 -90 L} shade
+  ink -50 -112 -44 -140 -46 -160 -48 -176 2.1 crease
+  % Rule and pencil in the breast pocket
+  16#E0BC82 rgb -34 -176 M -38 -144 L -29 -142 L -24 -176 L dab
+  teal -22 -176 M -20 -146 L -15 -138 L -11 -146 L -12 -176 L dab
+  16#9E4632 rgb -42 -170 M -6 -170 L -7 -198 L -24 -203 L -40 -198 L dab
+  leather -57 -230 M -20 -238 20 -238 60 -230 C 60 -246 L 20 -254 -20 -254 -58 -246 C dab
+  mustard -4 -232 M 14 -232 L 14 -254 L -4 -254 L dab
+  % Scarf, wound once and pulled downwind
+  mustard -38 -78 M -20 -92 14 -94 34 -76 C 42 -86 40 -100 28 -108 C 6 -120 -24 -116 -40 -100 C -46 -92 -44 -84 -38 -78 C paint
+  {-46 -98 M -20 -108 10 -110 40 -92 C 44 -130 L -46 -130 L} shade
+  ink -30 -90 -8 -102 12 -102 28 -92 2.2 crease
+  transparent not {gsave stageCTM setmatrix ankles lay grestore} if
+ }
+ /eye {
+  /open1 openEye 1.5 gt {1.5}{openEye} ifelse def
+  /top open1 9.4 mul 3.4 sub def /low open1 -7.6 mul 1 smile 0 gt {smile .55 mul}{0} ifelse sub mul 1.6 sub def
+  /out side 0 lt {-1}{1} ifelse def
+  % Anger drops the inner lid, sorrow the outer one
+  /frown brow 0 lt {brow -7 mul}{0} ifelse def /droop brow 0 gt smile 0 lt and {smile -6 mul}{0} ifelse def
+  /rim {out 9.5 mul -2 droop .4 mul sub M out 6 mul top 1.6 add droop sub out -5 mul top 2 add frown sub out -9 mul top .35 mul 2 sub frown .4 mul sub C} def
+  open1 .16 gt {
+   gsave
+    16#FFF8E8 rgb rim out -7 mul low out 6 mul low out 9.5 mul -2 droop .4 mul sub C closepath gsave fill grestore clip newpath
+    gx 3.4 mul 1 add gy 3.2 mul .6 sub translate
+    /iris open1 1.15 gt {.88}{1} ifelse def iris dup scale
+    16#3A2320 rgb 0 0 5.4 7.4 oval 16#6E4028 rgb 0 -3.4 3.6 2.9 oval
+    1 setgray -1.8 2.8 1.8 disk
+   grestore
+   ink rim out -9.4 mul top .35 mul 3.2 sub frown .4 mul sub L out -5 mul top .1 sub frown sub out 6 mul top 1.2 sub droop sub out 9.5 mul -2 droop .4 mul sub C gsave fill grestore .9 S
+   smile .3 gt {ink out 7 mul low 2.4 sub out 3 mul low 4.4 sub out -2 mul low 4.4 sub out -5 mul low 2.6 sub 1.2 crease} if
+  }{
+   ink out 10 mul -3 M out 5 mul smile .3 gt {3}{-8} ifelse out -4 mul smile .3 gt {3}{-8} ifelse out -9 mul -4 C 2 S
+  } ifelse
+  locks 0 raise dup 0 gt {9.5}{8} ifelse mul 17 add translate
+  raise side mul brow 0 lt {-25}{-6} ifelse mul smile 0 lt brow 0 gt and {side -20 mul brow mul 1.4 mul add} if rotate
+  out 10.5 mul -2.4 M out 5 mul 4 out -4 mul 4 out -10 mul -1 C out -9 mul -3 L out -4 mul .4 out 5 mul .6 out 10.5 mul -2.4 C gsave fill grestore .7 S
+ }
+ /fringe { % her uneven hairline, right to left
+  78 52 66 54 52 55 C 56 44 58 34 54 22 g .4 mul add C 46 40 34 52 12 59 C 17 48 18 38 13 28 g .4 mul add C
+  4 46 -10 57 -32 61 C -36 54 -39 46 -40 36 C -44 46 -48 52 -52 52 C -56 40 -58 26 -57 12 C
+ }
+ /handOn { % the near arm reaches from her shoulder to wherever her head has moved
+  -46 84 transform
+  gsave bodyCTM setmatrix itransform /handY exch def /handX exch def
+   /armA handY 60 add handX 150 add atan def
+   gsave -150 -60 translate armA rotate
+    /armL handX 150 add dup mul handY 60 add dup mul add sqrt def
+    skin 10 15 M 50 17 armL 40 sub 13 armL 4 sub 9 C armL 4 sub -9 L armL 40 sub -9 50 -18 10 -17 C paint
+    {10 -6 M 50 -8 armL 30 sub -3 armL -3 C armL -20 L 10 -20 L} shade
+   grestore
+  linen -42 -94 M -72 -88 -92 -72 -110 -50 C -150 -20 L -172 -34 -180 -58 -168 -74 C -146 -106 -100 -146 -62 -168 C -52 -146 -44 -118 -42 -94 C paint
+   {-168 -74 M -140 -84 -110 -110 -34 -132 C -34 -180 L -110 -150 L -190 -70 L} shade
+   ink -116 -58 -126 -66 -134 -70 -146 -70 2.4 crease -150 -88 -140 -84 -132 -84 -122 -88 2.2 crease
+  linen -106 -52 M -113 -40 -130 -28 -152 -14 C -158 -18 -161 -24 -160 -30 C -142 -40 -126 -52 -116 -64 C -110 -62 -107 -58 -106 -52 C paint
+  grestore
+  gsave -46 84 translate 14 rotate
+   20 -12 34 -13 44 -20 9.5 digit
+   22 -3 40 -3 52 -10 10 digit
+   20 6 40 9 54 1 10 digit
+   14 13 32 18 46 12 9.5 digit
+   skin -14 7 M 0 16 14 20 24 17 C 28 4 28 -8 22 -16 C 12 -16 0 -12 -12 -9 C F
+   16#A06A45 rgb -13 7.6 M 0 16 12 20 22 18 C .9 S
+   skin 14 17 M 26 15 L 25 -14 L 18 -14 L F
+   gsave .3 -.7 translate ink 6 -12 M 10 -20 18 -26 26 -26 C 9.6 S grestore skin 4 -9 M 10 -20 18 -26 26 -26 C 8.4 S
+  grestore
+ }
+ /head {
+  /g gust 7 mul def /fall jaw 8 mul def
+  % Back hair, all of it going somewhere else
+  locks -46 -50 M -76 -36 -92 20 -78 60 C -62 104 -10 122 30 114 C 58 116 92 100 128 116 g add C
+   120 106 g .5 mul add 112 100 100 96 C 122 98 138 92 156 98 g add C 138 84 g .5 mul add 118 80 102 76 C 134 80 150 58 192 74 g 1.4 mul add C
+   178 60 g add 160 52 144 48 C 156 46 166 46 178 50 g 1.3 mul add C 156 36 g .5 mul add 128 34 106 36 C 122 34 130 26 146 31 g add C
+   136 18 g .5 mul add 114 10 96 10 C 116 10 136 -12 168 -2 g 1.2 mul add C 152 -16 g .5 mul add 134 -24 118 -26 C 126 -28 134 -28 144 -26 g add C
+   120 -44 g .5 mul add 100 -40 82 -32 C 90 -40 98 -46 112 -44 g add C 94 -62 g .5 mul add 68 -56 44 -42 C 20 -48 L -20 -56 L paint
+  % Loose strands
+  ink 96 92 120 104 g add 146 100 g add 172 116 g 1.4 mul add 2.2 crease 100 40 136 52 g add 166 34 g add 200 48 g 1.5 mul add 2 crease
+   92 4 126 12 g add 150 -8 g add 182 10 g 1.4 mul add 2.2 crease 78 -32 100 -34 g add 122 -52 g add 142 -42 g add 2 crease
+  {60 40 M 90 14 120 18 190 60 g add C 200 -60 L 20 -70 L 30 30 L} shade
+  sheen 58 106 M 86 102 100 102 124 113 g add C 104 104 90 106 58 106 C F 100 88 M 116 94 134 90 150 96 g add C 134 86 116 86 100 88 C F
+  16#D9CDBB rgb 22 106 M 66 100 92 68 124 64 C 146 60 162 62 184 71 g 1.4 mul add C 170 60 g add 156 60 146 60 C 154 56 L 138 54 128 54 118 56 C 86 64 62 96 22 106 C F
+  sheen 94 5 M 114 2 132 -13 160 -4 g 1.2 mul add C 134 -10 114 4 94 5 C F
+  skin -62 18 M -62 76 60 76 60 57 to 20 C 60 55 to 6 59 52 to 2 58 51 to -4 C 62 59 to -14 58 60 to -28 49 53 to -42 C
+   40 44 to -58 fall .5 mul sub 24 32 to -71 fall sub 8 20 to -75 fall sub C 0 12 to -77 fall sub -8 4 to -77 fall sub -14 -4 to -74 fall sub C -36 -28 to -67 fall .8 mul sub -63 -56 to -44 -62 18 C paint
+  {70 40 M 50 44 to 30 L 52 47 to 0 52 49 to -36 10 24 to -84 C 80 -90 L} shade
+  {4 -8 translate 92 38 g add M fringe -60 90 L 90 90 L} shade
+  gsave .2 setalpha 16#C8452C rgb -38 -26 to -26 9 5 oval 40 45 to -26 8 6 to 5 oval grestore
+  pair
+  gsave 5 20 to -22 translate ink 2 3 to 6 M 4 6 to 1 5 8 to -4 4 7 to -6 C 2 4 to -8 -1 1 to -8 -3 0 to -6.5 C 1.7 S grestore
+  lips
+  % Near ear and its bead
+  gsave -60 -50 to -8 translate
+   skin 8 14 M -2 20 -13 14 -11 0 C -10 -13 -2 -19 8 -14 C gsave 13 -8 L 13 8 L closepath fill grestore ink 1.7 S
+   locks -20 64 M -12 30 -4 10 5 -12 C 10 2 12 24 26 60 C F
+   ink 1 8 -7 8 -7 0 -2 -2 2.1 crease
+   teal 0 -19 moveto -3 -19 3.2 0 360 arc dab
+  grestore
+  % Forelock, combed over by the same wind
+  locks -60 8 M -66 4 -72 8 -74 14 C -88 62 -50 112 10 112 C 48 112 80 88 92 38 g add C fringe dab
+  {54 54 M 66 52 78 50 92 38 g add C 96 70 L 50 112 L 20 112 L 60 96 68 74 54 54 C} shade
+  sheen -58 60 M -42 84 -8 92 24 80 C 0 82 -36 76 -58 60 C F
+   -20 70 M 6 72 34 66 50 48 C 42 68 10 80 -20 70 C F
+  handOn
+ }
+ /scene {
+  mill
+  gsave [1 0 gust .07 mul 1 gust 11 mul 0] concat verge lay grestore
+ }
+ /mill {
+  gsave 134 -64 translate
+   gsave .4 setalpha 16#2C6B50 rgb 14 -5 26 4 oval grestore
+   16#FBF1DA rgb -12 -4 M -8 36 L 8 36 L 12 -4 L F
+   gsave .5 setalpha 16#A58FA8 rgb 1 -4 M 3 12 1 22 3 36 C 8 36 L 12 -4 L F grestore
+   16#A8503C rgb -10 35 M -8 44 -3 49 1 49 C 6 48 9 42 10 35 C F
+   16#D0795A rgb -10 35 M -8 44 -3 49 1 49 C -1 44 -2 40 -2 35 C F
+   16#6B4638 rgb -3 -4 M -3 6 L 0 8 L 3 6 L 3 -4 L F -2 20 4 5 rectfill
+   16#78A55C rgb newpath -16 -7 4 3 1 blade -10 -7 5 3 1 blade -4 -7 3.4 3 1 blade 3 -7 5 3 1 blade 9 -7 4 3 1 blade -16 -8 M -8 -2.4 6 -2.4 18 -8 C closepath fill
+   0 40 translate breath 7 mul gx 4 mul add 24 add rotate
+   16#FFFBEA rgb newpath 4 {.6 7 M 8 7 L 8 32 L .6 32 L closepath 90 rotate} repeat fill
+   16#8A5F4A rgb newpath 4 {.6 7 M 8 7 L 8 32 L .6 32 L closepath .6 13 M 8 13 L .6 19 M 8 19 L .6 25 M 8 25 L 0 0 M 0 33 L 90 rotate} repeat .8 S
+   16#6B4638 rgb 0 0 2.2 disk
+  grestore
+ }
+>> put
+% The landscape is thrown once, at load, with the style's own brushes
+actors /tansy get begin styles /gouache get begin
+ actors /tansy get /still [
+  % Close blues scumbled wet, in three loose patches with open sky between them
+  [16#2B79BB 16#4389C4 16#5A9CCD 16#76B2D6] .34 5 34 {
+   [-250 130 -60 146 30 96 250 60 -150 92 210 140] rnd 6 mul cvi 2 mul 2 getinterval aload pop /py exch 0 14 about add def 0 44 about add py
+   32 14 about 13 5 about 6 8 about 1.05 py 140 div sub 0 .16 about add} coat 7 soft
+  % A little thin vapour coming off the cloud
+  [16#EAF3F4] .2 46 9 {/pd rnd def 82 pd 74 mul sub 118 pd 14 mul sub 0 7 about add 24 10 about 7 3 about 12 10 about 0} coat 4 soft
+  [-262 52 24 -226 62 20 -284 34 28 -240 36 28 -200 42 22 -168 26 20 -270 6 30 -226 8 32 -182 6 28 -146 -2 20 -116 -12 15]
+   [16#9FB4DB 16#B4C6E3 16#CCD8EA 16#E4E5E6 16#F5F0E3 16#FFFAEC] 23 2.2 .68 billow
+  [118 136 13 138 140 16 156 128 13 104 118 15 130 114 26 162 106 22 92 98 14 190 104 15 206 92 12 108 82 29 150 80 34
+   186 80 24 64 66 15 84 58 24 222 70 15 238 58 11 122 46 32 172 48 34 214 44 24 44 42 17 26 22 13 244 28 18 56 20 26 98 12 30 148 8 36 198 8 32
+   6 0 13 248 4 22 276 -4 20 30 -10 20 72 -14 22]
+   [16#93AAD8 16#A6BADF 16#BCCBE8 16#D3DDEE 16#E9E6E2 16#F6F0E2 16#FFFCF1] 11 2.4 .68 billow
+  % Full sun gathers the crown into three broad opaque shapes and one low shoulder
+  [128 137 19 119 123 16 141 125 17] 16#FBF5E8 16#EFE8DE 16#D3DBEC 301 bulk
+  [150 94 25 168 84 18 134 84 16] 16#FFFBEE 16#F3ECDF 16#C6D1E9 311 bulk
+  [97 98 20 82 86 16 111 86 17] 16#FFFCF1 16#F4EDE0 16#CCD6EB 321 bulk
+  [60 57 16 75 50 14 47 47 11] 16#FDF7E8 16#EFE9E0 16#C3CFE8 331 bulk
+  [16#EEF3E0 16#D9E6E4] .42 9 26 {rnd 600 mul 300 sub -14 13 about 80 40 about 6 3 about 0 2 about rnd} coat
+  % Far hills, then the quilt of the plain, each row paler and bluer than the one before it
+  {dup 2.1 mul sin 6 mul exch 5.3 mul 40 add sin 3 mul add 23 sub} 24
+   [16#93B9CE 16#9EC1D1 16#ACCBD5] .4 13 60 12 {exch 3 mul sin .3 mul .7 add exch .3 mul sub} ridge
+  {pop -35} 34 [16#8AB489] 1 1 0 1 {} ridge
+  -34 [2 5 9 15 24 38 60] [16#98C092 16#A6C78C 16#B3CC8E 16#BFCB92 16#8FBA8E] .9 77 quilt 1.4 soft
+  [16#86B48D 16#98BF88 16#B4CC8E 16#C3CD96] .5 17 150 {
+   /pd rnd dup mul 56 mul 2 add def rnd 640 mul 320 sub -34 pd sub pd .9 mul 16 add 1 .6 about mul pd .16 mul 1.4 add 0 4 about rnd} coat 1.6 soft
+  [5 -41 2.6 11 -40.6 3.2 16 -41 2 95 -43 2.6 104 -42.6 3.4 110 -43 2.2 199 -41 4.4 207 -42 3 -236 -43 3.4 -229 -43.6 2.6]
+   [16#8FB5A2 16#9CC0A4 16#ABC9A6] 31 2 .9 billow .9 soft
+  [-186 -52 3 -180 -51 4.6 -170 -49.6 6 -161 -52 4 50 -51 3 57 -49.6 4.4 66 -48 6.4 76 -50 4.6 86 -51.6 3]
+   [16#6F9F86 16#81AD86 16#97BC88] 35 2.4 .9 billow .7 soft
+  -34 -66 16#CFE2DC .74 haze -34 -14 16#CFE2DC .6 haze
+  [-22 -59 4 -13 -56.6 6 -3 -58 5 8 -60 3 -136 -65 4 -128 -62.6 6.4 -117 -60 8 -106 -63 5.6 -96 -65 3]
+   [16#5F947A 16#75A67C 16#8FB97F] 39 2.4 .9 billow
+  % The shadow of a cloud nobody can see, crossing the valley
+  16#5F9C86 .3 {60 -66 M 30 -60 -10 -64 -60 -62 C -40 -72 0 -74 40 -76 C 60 -76 80 -72 60 -66 C closepath} pigment 6 soft
+  {dup 135 sub 62 div dup mul neg 2.718 exch exp 30 mul exch 1.4 mul 20 add sin 5 mul add 90 sub} 56
+   [16#467F5A 16#558B59 16#66985A 16#78A55C 16#8CB160 16#A0BD68] .9 37 300 13 {
+    exch 78 sub 58 div dup mul neg 2.718 exch exp -.55 mul .98 add exch .4 mul sub} ridge
+  [214 -62 10 228 -54 14 246 -50 17 268 -52 20 292 -56 20 238 -70 14 258 -74 18 284 -78 20
+   -292 -62 18 -270 -66 16 -252 -72 12 -286 -84 18]
+   [16#2C5F4E 16#3A7051 16#4F8653 16#73A259 16#9DBD66] 43 2.2 .7 billow
+  16#4B8B4A 1 {-400 -170 M 400 -170 L 400 -128 L -400 -128 L closepath} pigment
+  {dup -.085 mul exch 1.3 mul 100 add sin 6 mul add 101 sub} 84
+   [16#3E774C 16#4C864C 16#5C934E 16#6FA152 16#84AF57 16#9ABB60] .9 53 230 21 {
+    exch 2.6 mul 30 add sin .26 mul .86 add exch .6 mul sub} ridge
+  % The verge is two broad masses, wet inside and torn along the top
+  {dup 1.9 mul 40 add sin 7 mul exch 4.7 mul sin 4 mul add 131 sub} 16#467F4B 221 sward
+  [16#3D7549 16#518A4E 16#5F964F] .7 223 22 {rnd 600 mul 300 sub -146 6 about 90 36 about 9 4 about 0 5 about rnd} coat 3 soft
+  {dup 2.6 mul 100 add sin 8 mul exch 6.1 mul 50 add sin 3 mul add 149 sub} 16#2B5F49 227 sward
+  [16#255542 16#326B4E 16#3A744F] .7 229 14 {rnd 600 mul 300 sub -160 4 about 90 34 about 7 3 about 0 4 about rnd} coat 3 soft
+ ] blend put
+ actors /tansy get /verge [
+  % A handful of single blades, no two alike
+  16#2B5F49 1 {-268 -166 58 13 2.4 blade -252 -168 38 26 1.6 blade -171 -168 47 9 2 blade 96 -168 40 20 1.8 blade 217 -170 72 25 2.8 blade 231 -168 45 33 1.7 blade
+   156 -166 30 7 1.5 blade} pigment
+  16#5B9450 1 {-213 -172 56 27 1.9 blade -139 -172 34 17 1.5 blade 128 -172 53 16 2 blade 262 -172 49 12 1.6 blade 60 -172 30 19 1.4 blade} pigment
+  16#8DB45A 1 {-240 -174 47 18 1.6 blade 139 -174 41 25 1.5 blade 246 -174 60 31 1.8 blade} pigment
+  % Tansy buttons and small white daisies, in drifts
+  0 1 3 {/tint exch def
+   [16#C98A22 16#F6C744 16#D9DCD0 16#FFFDF2] tint get 1 {tint 2 idiv 5 mul 140 add reseed 13 {
+     /gx0 [-236 -150 40 118 206 262] rnd 6 mul cvi get 0 26 about add def /gy0 -132 16 about def
+     tint 2 lt {7 {gx0 0 6 about add gy0 0 2.4 about add tint 1.1 mul add 4.6 2.6 0 12 about mark} repeat}{
+      5 {gx0 40 add 0 12 about add gy0 6 sub 0 9 about add tint 2 sub add 4.2 1.4 about 2.3 .6 about 0 24 about mark} repeat} ifelse
+    } repeat} pigment} for
+ ] blend put
+ actors /tansy get /ankles [
+  16#2B5F49 1 {-160 -170 M -140 -152 -124 -147 -104 -149 C -88 -150 -78 -142 -60 -143 C -42 -144 -30 -150 -12 -147 C 6 -143 20 -152 46 -170 C closepath
+   183 reseed 9 {-50 58 about -146 2 about 20 9 about 5 2 about 8 16 about mark} repeat
+   -104 -160 50 15 2.2 blade -96 -160 31 25 1.6 blade 12 -160 42 27 2 blade 20 -162 25 12 1.5 blade} pigment
+  16#5B9450 1 {-81 -172 47 22 1.9 blade 28 -172 37 24 1.7 blade} pigment
+  16#8DB45A 1 {-73 -174 34 29 1.6 blade -8 -174 26 16 1.5 blade} pigment
+ ] blend put
+end end
+styles /gouache get /prepare get /tansy exch exec
+end

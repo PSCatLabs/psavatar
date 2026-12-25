@@ -1,0 +1,339 @@
+Avatar begin
+% Ines Slate, finder of lost pets, seen from the floorboards of her own office.
+% She watches the street through the blind. The bird she was hired to find is in her hair. The cat knows.
+% One lamp, out in the street on the right. Everything it misses is ink.
+% yaw moves the features across the skull: view 0 is already three quarters, view 1 goes on turning.
+actors /slate <<
+ /bodyFrame {-15 breath 1.8 mul lift 6 mul add translate}
+ /headFrame {
+  0 -72 translate tilt 9 mul 9 add yaw 3 mul sub rotate
+  /stretch jaw elastic mul def 1 stretch sub 1 stretch add scale -6 77 translate
+ }
+ /faceFrame {}
+ /eyeX {0 lt {yaw 11 mul -8 add}{yaw 4 mul 36.4 add} ifelse}
+ /mouthX {yaw 8 mul 21 add} /farLip {.66 yaw .14 mul sub}
+ /prop [112 -20] /compatible << /noir true >>
+ /preferred /noir /bg 16#0B0B0F /halo 16#F4EFE0 /trim 16#2FC9B4
+ /sep 25 /eyeY 8 /mouthY -45
+ /spot {16#2FC9B4 rgb}
+ /d {yaw mul add} /j {jaw mul sub}
+ /stage {
+  ink -400 -200 800 400 rectfill
+  paper wallLight fill glare fill streaks fill
+  ink wallDark fill ladder fill
+  paper pulledGap fill ink pulledSlat fill
+  paper cage fill
+ }
+ /coat {
+  ink -186 -210 M -174 -140 -150 -112 -104 -98 C -84 -90 -70 -78 -62 -60 C 30 -80 L 60 -100 L 92 -112 100 -140 106 -210 C F
+  paper coatLight fill ink coatInk fill
+ }
+ /collar { ink collarBack fill paper collarLight fill ink collarInk fill paper collarRim fill feather1 }
+ /feather1 {
+  gsave 66 -138 translate -20 rotate
+   ink -1 -26 M -16 -8 -13 18 2 37 C 16 18 13 -8 1 -26 C F
+   gsave newpath 0 -20 M -12 -4 -10 18 2 33 C 12 18 10 -4 0 -20 C closepath gsave paper fill grestore clip newpath 1.3 -.8 translate
+    spot 0 -20 M -12 -4 -10 18 2 33 C 12 18 10 -4 0 -20 C F grestore
+   ink quill fill
+  grestore
+ }
+ /arm {
+  gsave 0 breath 1.8 mul lift 6 mul add neg translate
+   ink armBack fill gsave -1.3 -.6 translate fingers 4.4 S grestore paper armLight fill fingers fill ink armInk fill
+  grestore
+ }
+ /torso { /deck matrix currentmatrix def coat neck collar arm }
+ /neck { ink neckBack fill paper neckLight fill ink neckInk fill }
+ /cat {
+  ink catBody fill paper catRim fill
+  gsave -120 -86 translate 16 lift 3 mul add rotate 1.14 dup scale
+   ink catHead fill paper catFace fill
+   /cl .5 smile .1 mul sub jaw .2 mul add def
+   spot 1 6 M 5 14 cl 4 mul add 12 14 cl 4 mul add 17 8 C 13 1 5 0 1 6 C F
+   22 9 M 24 14 27 14 29 10 C 27 5 24 5 22 9 C F
+   ink 10.6 8.6 2 6 oval 26 10 1.2 4 oval
+   paper 9 11 1 disk
+  grestore
+ }
+ /eye {
+  /far side 0 gt def
+  gsave side far {.74 mul} if 1 scale
+   /eh openEye 8.2 mul dup 13 gt {pop 13} if def
+   /up raise 9 mul 18 add def
+   far {
+    ink -18 -3 M -19 up 6 sub L -8 up 4 add 8 up 4 add 20 up 1 sub C 20 4 L 8 eh 1.2 mul -8 eh -18 -3 C F
+   } if
+   eh 1.2 gt {
+    /almond {-15 -2 M -9 eh .9 mul 4 eh 1.25 mul 15 2 C 9 eh -.8 mul -6 eh -.85 mul -15 -2 C closepath} def
+    paper almond fill
+    gsave almond clip newpath
+     side gx 5 mul yaw add mul gy 3 mul 1.5 add translate
+     ink 0 0 7.6 disk spot 0 -.6 5.8 disk ink 0 .4 3 disk paper 2.4 side mul 2.6 1.5 disk
+    grestore newpath
+    ink -16.5 -3.5 M -9 eh 1.3 mul 5 eh 1.85 mul 21 5 C 14 1 L 5 eh .86 mul -8 eh .7 mul -16.5 -3.5 C F
+    -11 eh -.5 mul 2.4 sub -4 eh -.95 mul 2.4 sub 6 eh -.9 mul 1.6 sub 15 -.5 .2 2.6 1 21 brush
+    far {fill paper} if
+    -11 eh .8 mul 4 add -4 eh 1.3 mul 4.6 add 6 eh 1.4 mul 4.4 add 17 eh .5 mul 7 add .3 2 .3 23 brush fill
+   }{
+    % a shut lid stands out and takes the light
+    far {paper -15 1 M -8 11 8 11 19 3 C 8 -3 -7 -3 -15 1 C F} if
+    ink -16 0 M -7 -7 8 -7 21 2 C 9 -3 -7 -3 -16 0 C F
+    far not {-9 6 -3 9 6 9 15 6 .3 2 .3 27 brush fill} if
+   } ifelse
+   0 up translate raise dup 0 lt {-15}{-7} ifelse mul rotate
+   ink -18 -5 M -8 5 8 8 25 -2 C 8 2.6 -4 0 -15 -10 C F
+  grestore
+ }
+ /face {
+  -34 62 M 0 84 34 82 47 60 C 52.5 46 53 32 50 24 C 48 18 47 14 48 9 C
+  54.5 3 54.5 -9 52 -20 C 49 -34 46 -42 43 -52 5 j C 42.6 -68 10 j 39 -83 12 j 30 -91 12 j C
+  10 -93 12 j -2 -87 12 j -14 -77 10 j C -32 -64 6 j -46 -48 -50 -26 C -58 10 -54 46 -34 62 C closepath
+ }
+ /shadowside {
+  {-60 80 M -20 6 d 78 L -25 6 d 46 L -31 6 d 24 L -28 8 d 2 L -21 8 d -12 L -5 8 d -36 L -7 8 d -52 4 j L 5 7 d -72 10 j L 12 7 d -96 12 j L -60 -90 L closepath} .32 333 worn fill
+  % the nose throws its shadow as far as the jaw and shuts in a triangle of light
+  4 9 d -33 M 1.4 9 d -38.4 L -7 8 d -41.5 L -7 8 d -33.6 L closepath fill
+  % the cheekbone turns slowly: a few long strokes fan down from it, and break up
+  gsave 8 yaw mul 0 translate
+  -31 10 -27 -4 -18 -12 -3 -16 4 2.4 0 3 brush -31 4 -26 -8 -20 -14 -11 -18.4 4 1.8 0 5 brush -30 0 -25 -11 -21 -16 -17 -19.6 4 1.5 0 6 brush
+  -26 -8 -18 -21 -10 -26.6 2.4 -29.6 5 2.6 0 7 brush -20 -16 -14 -26 -10 -29.6 -6.4 -31.4 4 1.5 0 8 brush
+  -8 -52 4 j -3 -57 5 j 2 -59.6 6 j 8 -60.6 6 j 3 1.7 0 10 brush -7 -55 5 j -2 -61 6 j 2 -63.4 7 j 5.4 -65 8 j 4 1.5 0 13 brush
+  fill grestore
+ }
+ % Seen from below, the jaw has an underside
+ /underjaw {
+  {-4 7 d -100 12 j M -2 7 d -63 9 j L 6.4 7 d -71 11 j L 18 4 d -75.6 12 j L 28.6 2 d -73.6 12 j L 38 -64 10 j L 44 -50 5 j L 54 -70 10 j L 40 -102 12 j L closepath} .4 335 worn fill
+ }
+ % What the far side of the face loses to its own bones
+ /farplane {
+  {22 9 d 16 M 26 8 d 8 L 30 7 d 2 L 36.6 5 d -2.6 L 42.6 4 d -11 L 48.2 1 d -20 L 46.4 -33 L 44 1 d -46 L 43 4 d -36 L 40.4 7 d -29.6 L 36 10 d -27.4 L
+   30 10 d -26 L 24 10 d -4 L closepath} .25 337 worn fill
+ }
+ /nose {
+  16 7 d 28 M 20 9 d 16 L 23.5 10 d 0 L 33 12 d -17 L 36 12 d -24 31 12 d -28 26 10 d -28 C 16 10 d -27 L 0 8 d -39 L
+  9 8 d -21 L 13 8 d -6 L 10 7 d 10 L 2 7 d 25 L closepath
+ }
+ /head {
+  ink hairBack fill
+  ink 49 60 55 34 43 14 51 0 5 5 5 31 brush 51 2 56 -18 46 -42 43 -52 5 j 5 5 5 33 brush
+  43 -52 5 j 42 -70 10 j 34 -91 12 j 18 -91 12 j 5 5 5 35 brush fill
+  gsave newpath {face} .2 331 worn gsave paper fill grestore clip newpath ink shadowside underjaw farplane nose fill
+   % the edge of the hair, and two strands that got away
+   {-36 92 M -36 53 L -12 70.5 28 72 56 47 C 56 92 L closepath} .3 45 worn fill
+   -14 70 -13 60 -18 50 -25 40 2.6 2.2 0 46 brush -4 73 0 64 -1 58 -6 52 1.8 1.4 0 48 brush
+   fill
+   % the ridge of the nose is only a glint, and another at the tip
+   paper 25.4 10 d 4 28.6 11 d -5 31.4 11 d -10 34.4 11 d -15.4 0 5 yaw 3 mul sub .3 62 brush 35.8 11 d -18.4 37.4 11 d -20.6 37.4 11 d -23.4 35.4 11 d -25.6 .4 3.4 yaw 2 mul sub .2 63 brush fill ink
+   % care lines, when she has cares
+   brow -.3 lt {20 6 d 34 22 6 d 28 21 6 d 24 23 7 d 19 .3 2.4 .4 47 brush 26 7 d 33 27 7 d 28 26 7 d 26 27 7 d 22 .3 1.8 .4 49 brush} if
+   fill
+  grestore newpath
+  pair lips
+  % the shaded jaw, found again by light off the floor
+  ink -34 64 -54 46 -60 10 -50 -26 3 3 3 53 brush -50 -26 -46 -48 -32 -64 6 j -12 -76 10 j 3 3 3 55 brush
+   -14 -75 10 j -8 -79 11 j -2 -87 12 j 8 -91 12 j 3 3 1.4 56 brush -48 46 -40 60 -24 72 6 81 4 4 3 58 brush
+   2 81 30 80 48 74 57 57 3 4 3 59 brush fill
+  -4 5 d -90.4 12 j 25 3 d -95 12 j 41 -86 12 j 44 -54 5 j 3 4 .8 57 brush
+  51.6 -24 49 -34 46 -43 43.6 -54 5 j 0 2.6 2 60 brush 42 67 47 62 51 54 52 40 4 3 .4 61 brush fill
+  paper -45 -40 -39 -54 4 j -27 -65 6 j -13 -74 8 j .2 3.6 .3 51 brush -9 -77 10 j -4 -80.6 11 j 1 -84 11 j 6 -86.6 12 j .6 1.8 0 54 brush
+   14 5 d -90 12 j 21 4 d -91.4 12 j 28 3 d -90 12 j 33 2 d -85 12 j 0 3 .4 53 brush 35.4 1 d -82 12 j 37 -79 11 j 38.4 -75 10 j 39.4 -70 10 j .5 1.8 0 55 brush fill
+  gsave 0 -5 translate ink hairFront fill paper sheen fill ink curl fill grestore
+  tenant
+  gsave deck setmatrix gsave 0 14 translate cat grestore ink nearShoulder fill paper shoulderRim fill grestore
+ }
+ /tenant {
+  gsave -78 109 translate -1 1 scale 8 rotate
+  ink birdBack fill gsave paper newpath birdSpot gsave fill grestore clip newpath -1.2 -1 translate spot birdSpot fill grestore ink birdInk fill paper birdLight fill grestore
+ }
+>> put
+% Whatever does not move with the pose is inked once, while the package loads
+styles /noir get begin actors /slate get begin
+ % The street wall and the back wall both run down to a horizon near the floor
+ /slat {/hi exch def /lo exch def 79 hi lo add 2 div .04 mul sub lo 150 add .711 mul 150 sub hi 150 add .711 mul 150 sub 300 lo hi lo band} def
+ /shaft {/x1 exch def /x0 exch def /hi exch def /lo exch def /k {150 add exch 300 add -.001607 mul 1 add mul 150 sub} def
+  x0 x0 lo k x0 hi k x1 x1 lo k x1 hi k lo band} def
+ /glare {262 300 slat 214 226 slat 158 196 slat 118 126 slat 40 98 slat -68 -60 slat -128 -90 slat -170 -150 slat} dry def
+ /wallLight {2 44 -300 -30 shaft -15 -9 -310 -60 shaft -76 -30 -300 -40 shaft -98 -92 -300 -120 shaft -152 -126 -300 -60 shaft} dry def
+ /wallDark {
+  % between the frame and her arm the window is lost
+  60 -200 M 60 -22 L 84 -26 L 104 -38 L 104 -210 L closepath
+  [300 212 250 192 200 172 150 152] [300 206 250 187 200 167 150 148] 4 .1 1 1.8 261 sheaf
+  [80 66 120 84 160 100 200 116] [80 60 120 78 160 94 200 110] 5 0 .8 2 262 sheaf
+  [80 9 100 18 124 28 150 40] [80 3 100 11 124 21 150 33] 4 0 .8 1.8 263 sheaf
+  [-20 -56 -60 -46 -100 -36 -150 -22] [-20 -62 -60 -52 -100 -42 -150 -28] 5 0 1 2 264 sheaf
+  [-300 -30 -250 -40 -190 -54 -130 -62] [-300 -40 -250 -48 -190 -60 -130 -68] 5 0 1 2 61 sheaf
+  % the same dry drag where the slats turn away from the lamp
+  [300 262 240 226 150 180 84 142] [300 276 240 238 150 190 84 150] 4 0 1 2 63 sheaf
+  [300 158 230 122 150 88 90 60] [300 166 230 130 150 94 90 64] 5 0 1 2.2 65 sheaf
+  [300 98 230 72 160 46 90 20] [300 90 230 65 160 40 90 15] 5 0 .9 2 67 sheaf
+  [300 -128 230 -130 170 -134 110 -136] [300 -120 230 -124 170 -128 110 -131] 4 0 1 1.8 69 sheaf
+ } dry def
+ % the brush runs out before the light does
+ /streaks {
+  [-292 46 -240 32 -190 16 -140 2] [-292 40 -240 26 -190 11 -140 -3] 4 0 1 1.5 71 sheaf
+  [-300 58 -270 50 -240 42 -200 32] [-300 50 -270 43 -240 36 -200 26] 4 0 .8 1.6 265 sheaf
+  [292 30 260 22 230 12 190 -4] [292 18 260 10 230 1 190 -12] 6 0 .9 1.5 266 sheaf
+  [290 -48 250 -51 210 -55 170 -58] [290 -56 250 -59 210 -63 170 -66] 5 0 .9 1.5 267 sheaf
+  [84 128 110 140 140 152 180 168] [84 122 110 133 140 146 180 162] 4 0 .8 1.4 268 sheaf
+  [-200 -84 -170 -90 -140 -94 -100 -100] [-200 -76 -170 -80 -140 -84 -100 -88] 5 0 1 1.6 73 sheaf
+ } dry def
+ /ladder {
+  196 -160 199 -60 202 40 206 160 2.4 2.6 2.4 83 brush
+  214 -160 217 -60 220 40 224 160 1 1.4 1 85 brush
+ } dry def
+ /pulledGap {72 -14 M 112 -24 L 160 0 L 270 33 L 270 70 L 72 20 L closepath} 0.55 301 toothed def
+ /pulledSlat {
+  70 -15 M 90 -18 102 -24 112 -24 C 126 -24 150 6 272 34 C 272 14 L 170 -10 134 -40 112 -41 C 100 -40 86 -33 70 -29 C closepath
+ } 0.55 302 toothed def
+ /cage {
+  -214 160 -213 152 -213 146 -213 140 1.6 1.6 1.6 91 brush
+  % dome, bars, and the pan seen from beneath
+  -213 140 -200 138 -188 128 -186 108 1 3.4 3 92 brush -213 140 -206 136 -200 126 -199 106 1 2.6 2 93 brush
+  -213 140 -213 130 -214 120 -214 104 1 2 1.6 94 brush -213 140 -222 136 -228 124 -229 106 .6 1.6 .8 95 brush
+  -213 140 -228 138 -240 128 -243 108 .4 1.2 .3 96 brush
+  -186 108 -182 84 -180 66 -179 48 3 3.6 3 97 brush -199 106 -197 84 -196 60 -196 42 2 2.8 2.4 98 brush
+  -214 104 -215 84 -216 60 -217 40 1.6 2.2 2 99 brush -229 106 -232 84 -235 62 -237 42 .8 1.8 1 100 brush
+  -243 108 -248 86 -252 66 -255 48 .3 1.4 .3 101 brush
+  -243 108 -230 98 -200 98 -186 108 .4 2.6 2.6 102 brush
+  -257 48 -246 34 -192 32 -177 48 .6 6 5 103 brush -252 38 -240 28 -200 26 -184 38 .3 2.6 1 104 brush
+  % the door, wide open
+  -184 90 -172 92 -164 94 -156 97 2 2.4 2 105 brush -156 97 -154 84 -153 72 -152 60 2 2.8 2 106 brush
+  -152 60 -162 58 -172 57 -181 58 2 2.4 2 107 brush -170 93 -168 80 -167 70 -166 58 1.4 1.8 1.4 108 brush
+ } dry def
+ /neckBack {-66 -14 M -62 -50 -56 -90 -60 -130 C 30 -130 L 28 -110 26 -90 30 -66 C 26 -40 L closepath} dry def
+ /neckLight {
+  36 -82 M 30 -96 27 -108 30 -124 C -4 -124 L -2 -112 L 8 -102 L 23 -94 L closepath
+  -4 -128 M 14 -140 L 30 -114 L 46 -140 L 42 -210 L -14 -210 L closepath
+ } 0.55 303 toothed def
+ /neckInk {
+  -4 -110 2 -113 6 -116.6 7 -122 4 2 0 114 brush 2 -106 11 -109 16 -114 17 -123 5 2.4 0 111 brush 9 -101 16 -104 20 -107 22 -111 4 1.5 0 115 brush 6.6 -103.4 12 -106 15 -108 16.6 -110 3 1 0 116 brush 24 -119 24.4 -120.6 24.4 -122 24 -124 .6 1.4 0 110 brush
+  31 -96 30 -104 29 -110 30 -122 0 2 1 109 brush
+  9 -138 M 22 -132 L 30 -142 L 25 -154 L 38 -210 L 8 -210 L 13 -156 L closepath
+  28 -118 26 -122 22 -126 14 -138 .6 2 .6 113 brush
+ } dry def
+ /coatLight {
+  36 -92 M 58 -98 84 -108 92 -124 C 100 -142 102 -170 104 -210 C 34 -210 L 26 -160 L closepath
+ } 0.55 304 toothed def
+ /coatInk {
+  90 -122 86 -140 84 -160 86 -190 .5 4 1 117 brush
+ } dry def
+ /collarBack {
+  -76 -18 M -92 -46 -102 -76 -100 -106 C -66 -134 L -22 -168 L 6 -136 L -12 -116 -28 -90 -34 -56 C closepath
+  24 -72 M 34 -58 46 -50 62 -54 C 72 -70 80 -90 80 -110 C 62 -126 L 44 -152 L 28 -120 L closepath
+ } dry def
+ /collarLight {
+  29 -78 M 38 -66 46 -58 58 -59 C 68 -74 74 -90 75 -108 C 59 -124 L 44 -144 L 32 -120 L 36 -104 34 -90 29 -78 C closepath
+ } 0.55 305 toothed def
+ /collarInk {
+  31 -120 38 -106 38 -92 28 -76 3 4.4 2 121 brush
+  69 -104 60 -112 54 -122 46 -134 .4 1.8 .3 123 brush
+  60 -64 54 -78 52 -92 54 -108 .3 4 .4 125 brush
+ } dry def
+ /collarRim {
+  -36 -58 -30 -88 -14 -114 2 -134 3.6 127 scuffed 2 -136 -6 -146 -14 -156 -22 -164 1 3 .5 129 brush
+  [-46 -66 -44 -82 -40 -94 -32 -106] [-60 -76 -58 -90 -52 -102 -42 -114] 9 0 .8 2.6 130 sheaf
+  [-32 -112 -26 -120 -20 -128 -10 -138] [-42 -118 -36 -126 -30 -134 -20 -146] 6 .1 .9 2 131 sheaf
+  -22 -166 -40 -152 -56 -140 -72 -128 2.8 133 scuffed
+  % what the coat keeps of the light: strap, seam, yoke
+  -28 -168 -26 -180 -24 -190 -24 -210 2.8 136 scuffed
+ } dry def
+ % the shoulder nearest us comes up like a hill, strap and all
+ /nearShoulder {
+  -220 -210 M -214 -150 L -176 -128 -140 -112 -104 -106 C -84 -104 -62 -112 -44 -128 C -30 -150 L -40 -210 L closepath
+ } 0.55 312 toothed def
+ /shoulderRim {
+  -196 -140 -166 -122 -132 -110 -100 -106.6 3 241 scuffed -92 -106 -84 -106.6 -78 -108.6 -72 -112 .4 1.8 0 242 brush
+  [-184 -137 -166 -127 -150 -121 -130 -114] [-176 -144 -160 -135 -146 -130 -128 -124] 9 0 .9 2.4 238 sheaf
+  [-72 -114 -66 -118 -60 -124 -54 -132] [-80 -118 -73 -124 -67 -132 -62 -142] 6 0 .9 2 236 sheaf
+  -118 -122 -112 -138 -110 -156 -112 -178 3 243 scuffed -84 -120 -78 -134 -76 -152 -78 -170 2.2 244 scuffed
+  -118 -122 -106 -118 -94 -117 -84 -120 .3 1.8 .3 245 brush
+  -98 -128 M -93 -127 -91 -131 -94 -134 C -98 -136 -102 -132 -98 -128 C closepath
+  -61 -126 -56 -142 -54 -156 -56 -184 3 248 scuffed -146 -132 -141 -140 -139 -146 -138 -152 0 2.2 0 246 brush -150 -138 -147 -144 -146 -148 -146 -152 0 1.4 0 247 brush
+ } dry def
+ /quill {0 -20 0 -4 0 12 2 30 1 2 .3 135 brush 0 -4 3 0 6 2 9 6 .3 1.6 .2 136 brush 0 4 -3 8 -5 10 -9 13 .3 1.6 .2 137 brush} dry def
+ /fingers { % two hooked over the slat, two folded, and a thumb to steady it
+  112 -94 M 110 -84 L 105 -72 L 101 -62 L 102 -52 L 99 -46 99 -40 103 -36 C 106 -34 109 -35 111 -38 C
+  107 -28 L 106.5 -22 108 -16 112 -12.5 C 114 -11 116.6 -12 117 -15 C 118 -21 119 -27 120.6 -31 C 123.6 -40 L
+  127 -28 L 128.6 -20 131 -13 135.4 -9.5 C 138 -8 140 -10 139.8 -13 C 139.4 -19 139 -25 137.6 -31 C 135 -45 L 137 -51 L
+  143 -46 146 -40 150.6 -33.6 C 153 -31 156.4 -32 156.4 -35.6 C 156 -42 154 -49 151 -54 C 145 -64 L 140 -76 L 139 -94 L closepath
+ } 0.3 307 toothed def
+ /armBack {
+  86 -210 M 90 -150 94 -120 100 -98 C 97 -83 L 147 -83 L 150 -100 L 160 -120 166 -134 170 -146 C 176 -164 178 -190 180 -210 C closepath
+ } dry def
+ /armLight {
+  108 -210 M 106 -160 108 -130 114 -102 C 146 -102 L 154 -118 160 -130 164 -142 C 170 -160 172 -186 173 -210 C closepath
+  112 -98 M 111 -87 L 143 -87 L 146 -99 L closepath
+ } 0.55 306 toothed def
+ /armInk {
+  % hand: the side away from the street, then the folds
+  112 -94 M 105 -72 L 101 -62 L 102 -51 L 110 -52 L 111 -62 L 117 -76 L 118 -94 L closepath
+  112 -96 104 -74 98 -62 102 -49 4 4 3 142 brush
+  116 -88 121 -84 125 -76 127 -66 4 2 0 141 brush 112 -68 117 -66 120 -62 121 -56 4 1.8 0 140 brush
+  102 -50 106 -52 111 -48 113 -40 .4 3.4 2 143 brush 111.6 -46 109 -36 108.4 -26 110.6 -16 3 2.4 0 145 brush
+  123.4 -36 124 -42 123.6 -50 121 -61 2.4 3 0 147 brush 131 -17 128.4 -25 127 -34 123.4 -44 0 3 1.4 148 brush
+  136 -49 137 -56 134 -62 129 -68 2.6 3.6 .3 149 brush 152 -44 149 -50 146 -54 141 -60 .3 2.6 .3 151 brush
+  111 -28 113 -26 115.6 -26 118 -28 0 1.7 0 150 brush 130.6 -27 133 -24.6 135.6 -24.6 137.6 -26.6 0 1.7 0 152 brush
+  148 -40 150 -41 152 -41 154 -40 .3 1.4 .3 154 brush
+  % sleeve
+  106 -210 M 106 -160 108 -130 112 -101 C 119 -101 L 117 -118 L 122 -134 L 117 -160 L 122 -210 L closepath
+  115 -108 124 -113 132 -113 139 -109 5 2.6 0 153 brush 114 -150 124 -160 136 -161 148 -154 6 3.4 0 154 brush
+  146 -106 136 -116 126 -120 114 -120 .4 5 .6 155 brush 150 -146 140 -150 130 -154 118 -164 .4 4 1 157 brush
+  % the blind falls across the cloth
+  110 -124 M 126 -119 144 -120 158 -126 C 165 -139 L 148 -132 128 -132 108 -138 C closepath
+ } dry def
+ /catBody {
+  -210 -210 M -204 -140 -180 -92 -148 -86 C -126 -82 -98 -84 -86 -116 C -76 -140 -70 -180 -70 -210 C closepath
+  % one paw already on the way up
+  -142 -104 M -146 -70 -142 -40 -134 -10 C -136 0 -130 8 -122 6 C -114 4 -114 -6 -118 -14 C -120 -40 -116 -70 -104 -100 C closepath
+  % tail
+  -192 -170 M -214 -130 -206 -90 -190 -72 C -180 -58 -186 -40 -200 -38 C -190 -26 -170 -40 -174 -62 C -178 -84 -196 -100 -184 -130 C -176 -150 L closepath
+ } 0.55 308 toothed def
+ /catRim {
+  -116 4 -112 -4 -117 -16 -118 -26 .5 2.6 .4 161 brush -118 -34 -118 -46 -116 -56 -112 -66 .3 2.2 .2 163 brush
+  -128 2 -127 -2 -127 -4 -127 -6 .3 1.4 .3 165 brush -122 2 -121 -2 -121 -4 -121 -6 .3 1.4 .3 167 brush
+ } dry def
+ /catHead {
+  -22 12 M -28 24 -27 34 -24 42 C -14 38 -6 32 -2 25 C 4 27 8 27 12 25 C 16 32 22 38 28 40 C 30 30 28 22 25 16 C
+  30 12 33 6 33 2 C 38 0 38 -8 32 -12 C 28 -20 16 -22 8 -20 C 4 -26 L 0 -21 L -8 -27 L -10 -20 L -20 -24 L -20 -16 L -32 -16 L
+  -26 -8 L -34 -4 L -26 2 L -26 6 -24 10 -22 12 C closepath
+ } 0.35 309 toothed def
+ /catFace {
+  -21 20 -21 28 -19 32 -21 37 .4 4 .3 171 brush -23 12 -26 22 -27 32 -24 41 .4 2.4 .4 172 brush -17 33 -12 30 -9 27 -6 23 .3 2 .3 173 brush
+  26 35 24 30 21 28 18 25 .4 3 .3 175 brush 27 36 29 28 27 22 25 17 .4 2 .4 177 brush
+  30 -1 M 36 -1 L 34 -5 L closepath
+  33 -5 33 -10 28 -12 22 -10 .5 1.8 .3 179 brush 33 -7 36 -11 34 -14 28 -16 .4 1.4 .3 180 brush
+  22 -7 10 -8 0 -6 -14 -2 1 1 .1 181 brush 22 -9 10 -13 0 -13 -14 -12 1 1 .1 183 brush 23 -11 14 -17 4 -20 -8 -22 1 1 .1 185 brush
+  -32 -14 -28 -10 -30 -4 -26 2 .3 2 .3 186 brush 0 27 4 28.5 8 28.5 12 27 .3 2 .3 188 brush 30 12 33 8 33 4 33 2 .3 1.8 .3 187 brush
+ } dry def
+ /hairBack {
+  -30 40 M -20 90 20 100 58 62 C -10 122 L -100 110 L
+  -112 84 -118 44 -108 12 C -120 -8 -122 -36 -108 -52 C -92 -68 -62 -64 -48 -46 C -30 -62 L -20 -10 L closepath
+ } 0.55 310 toothed def
+ /hairFront {
+  -46 24 M -46 50 -36 70 -14 74 C 8 78 26 70 38 70 C 50 70 56 64 59 54 C 72 70 66 100 44 112 C 26 124 0 126 -18 116 C
+  -40 132 -84 122 -100 96 C -116 70 -116 34 -104 8 C -80 -4 L closepath
+ } 0.55 311 toothed def
+ /sheen {
+  % the front roll goes up, over and down again, and ends on her forehead: a question mark
+  [-36 82 -24 116 34 130 54 86] [-22 78 -8 98 24 106 40 82] 9 0 1 4 224 sheaf
+  [58 68 66 90 48 108 24 112] [44 74 48 88 34 96 18 98] 7 0 1 8 226 sheaf
+  % second roll
+  [-34 112 -62 122 -86 106 -96 76] [-40 92 -58 98 -74 86 -78 68] 9 0 1 5.4 229 sheaf
+  % swept off the temple and down to the nape
+  [-46 44 -72 50 -102 30 -100 -4] [-46 26 -62 26 -80 8 -76 -16] 9 0 1 5 248 sheaf
+  [-102 -14 -112 -36 -100 -56 -76 -54] [-86 -18 -92 -34 -84 -42 -70 -42] 6 0 1 4.6 250 sheaf
+ } dry def
+ /curl {
+  30 74 44 62 40 48 28 46 3 6 1 201 brush 28 46 20 45 18 52 24 54 1 2.6 .4 203 brush
+ } dry def
+ /birdBack {-16 -8 M -18 12 -4 25 9 24 C 18 23 22 16 21 12 C 30 8 L 20 4 L 16 -10 2 -17 -11 -13 C -34 -29 L closepath} dry def
+ /birdSpot {-13 -6 M -14 10 -3 21 8 21 C 15 20 18 15 18 11 C 25 8.4 L 17 6 L 13 -7 1 -13 -10 -9.6 C -28 -22 L closepath} dry def
+ /birdInk {
+  12 14 M 12 17 8 17 8 14 C 8 11 12 11 12 14 C closepath
+  -14 -10 -4 -10 4 -4 6 7 .6 5 .6 209 brush -14 -7 -6 -6 0 -1 1 7 .4 3 .4 210 brush -13 -3 -8 -1 -5 2 -4 7 .3 2.4 .3 212 brush
+  -24 -20 -18 -14 -14 -11 -8 -9 .4 2 .4 211 brush
+  0 -12 1 -16 2 -18 4 -20 1.6 1.6 1 213 brush 6 -11 7 -15 8 -17 11 -19 1.6 1.6 1 215 brush
+ } dry def
+ /birdLight {-2 -5 1 -4 3 -1 4 3 .3 1.6 .2 217 brush } dry def
+end end
+end

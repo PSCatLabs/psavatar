@@ -2,6 +2,14 @@
 
 [Tracking issue](https://github.com/PSCatLabs/psavatar/issues/1). Apple Silicon Mac mini with 16 GiB RAM, macOS 27.2.1. This is a development POC. Device and human acceptance are open.
 
+## A larger cast · December 24, 2026
+
+* Eighteen new characters in six collections, each group drawn by a separate agent from one brief and reviewed on 20-pose sheets. Seventeen new style modules. Pekoe, Professor Quill and Sophia came from GamingDen with unchanged artwork. The shared core, face, expressions and existing styles are untouched. See [the cast](cast.md).
+* Optional `collection`, `era`, `pitch` and `personality` fields. Version 1 packages without them still load. [Fields and limits](catalog.md#give-a-character-a-personality).
+* The Mac popup is now a sidebar with portraits, collections, search, favorites, trait bars and a spoken introduction. The muted run finds and draws all 25 live characters through the sidebar, interrupts one take, completes two typed turns and one introduction.
+* Formatting, strict Clippy, 24 release tests, 27 isolated package previews, the reversed catalog, ten gallery streams and the movie check passed. `bench ID...` sampled 360 frames each at 1280×720. The slowest medians were Dollop 16.0 ms, Tansy 14.9 ms and Sludge 14.8 ms against a 33.3 ms frame.
+* Nobody has listened to the new voices. Four Flite voices are shared by 25 characters and separated by pitch, delivery and wording. The public guide still shows only the four reviewed actors.
+
 ## Illustration and movie handoff · December 19, 2026
 
 * [Portable illustration library #8](https://github.com/PSCatLabs/psavatar/issues/8). Start with the [manual](illustration-library.md) and [stack reference](illustration-api.md). All six exported examples and the editable starter reproduce their previews under isolated read roots. The standalone API examples rendered with strict lint. JSON Schema 2020-12 checks covered the descriptors and profiles, including invalid controls and duplicate script slots.

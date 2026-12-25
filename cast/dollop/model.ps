@@ -1,0 +1,527 @@
+Avatar begin
+% Dollop, village baker, sculpted from lilac clay by somebody in a hurry.
+% The puppet stands on a tabletop bakery. Clay comes from styles/clay.ps.
+actors /dollop <<
+ /compatible << /clay true >> /preferred /clay
+ /bg 16#E9C48C /halo 16#E9C48C /trim 16#7A4A36
+ /prop [106 -76] /sep 33 /eyeY 9 /mouthY -46
+ % ---- Placement. Feet stay planted; breath and lift stretch the puppet from the floor.
+ /bodyFrame {stand 10 translate .75 .75 scale
+  0 -186 translate tilt 1.2 mul turn .8 mul sub rotate 1 breath .006 mul lift .012 mul add sub 1 breath .010 mul lift .022 mul add add scale 0 186 translate}
+ /headFrame {
+  0 -72 translate tilt 10 mul turn 2 mul sub 3 add rotate 1.07 1.07 scale 0 72 translate
+  turn 4 mul lift 1.5 mul translate
+  /stretch jaw elastic mul def 1 stretch .5 mul sub 1 stretch add scale
+ }
+ /stand -48
+ /near {view .5 ge {1}{0} ifelse}
+ /faceFrame {}
+ /eyeX {0 lt {-33 near 21 mul add}{33 near 15 mul add} ifelse turn 2.2 mul add}
+ % ---- Pigments. Index, then squared red green blue and waxiness.
+ % 1 skin 2 lid 3 nose 4 crust 5 fluted dough 6 pearl sugar 7 jumper 8 collar 9 linen 10 trousers
+ % 11 shoe 12 pin 13 tray 14 glazed bun 15 inner ear 16 brow
+ /Pr [0 .57 .46 .92 .56 .92 .92 .050 .10 .90 .16 .42 .72 .38 .80 .42 .42
+   .80 .50 .34 .90 .46 .62 .03 .66 .30 .35 .34 .06 .86 .78 .80 .72 .030 .90 .84 .86]
+ /Pg [0 .395 .29 .28 .235 .56 .85 .33  .44 .79 .08 .07 .46 .42 .37 .25 .045
+   .565 .70 .50 .82 .265 .42 .02 .200 .125 .04 .175 .33 .74 .66 .68 .66 .034 .70 .54 .27]
+ /Pb [0 .76 .68 .21 .050 .15 .70 .32 .41 .58 .20 .055 .24 .44 .080 .59 .14
+   .310 .84 .17 .64 .125 .22 .01 .105 .075 .02 .080 .31 .52 .50 .44 .52 .050 .46 .36 .20]
+ /Pw [0 .05 .05 .08 .035 .02 .06 .02 .03 .03 .04 .09 .05 .26 .10 .04 .06
+   0 0 0 0 .04 .04 0 .03 0 0 .04 .16 .08 .02 0 .05 0 .08 .16 .03]
+ /reach 9 /stride 1.6 /tall 78
+  % ---- Body, in the frame of the neck pivot (0,-72)
+ /bodyField {
+  py -138 lt {
+   % shoes and stumpy trousers
+   -22 -146 8 16 -25 -170 12 15 10 0 stick 23 -146 4 16 26 -170 9 15.5 10 0 stick
+   -28 -179 18 24 12 20 11 0 blob  30 -180 14 25 12.5 20 11 0 blob
+   -46 -176 -14 -172 2.4 1.6 score 14 -173 48 -176 2.4 1.6 score
+  }{ py -100 gt {0 -92 4 19 0 -76 4 19 1 0 stick} if } ifelse
+  px abs 64 lt py -170 gt and {
+   % jumper: a pear with one shoulder lower than the other
+   0 -112 4 45 40 38 7 0 blob 4 -136 8 54 27 44 7 18 blob
+   py -104 lt {
+    % linen apron pressed on, with a turned hem
+    1 -132 33 27 13 boxd 3.4 4 9 press
+    2 -156 34 3.6 3 boxd 2.6 3 9 press
+    -26 -107 4.2 dot 2.4 3 4 press 28 -107 4.2 dot 2.4 3 4 press
+    px 2 sub abs 20 lt {
+     % pretzel brooch
+     -5 -126 56 7.4 2.9 1 14 0 ring 9 -126 56 7.4 2.9 1 14 0 ring
+     -9 -131 57 2.7 9 -142 56 2.9 14 0 stick 13 -131 58 2.7 -5 -142 56 2.9 14 0 stick
+    } if
+   }{
+    -26 -100 -33 -84 5 bar 2.6 3 9 press 27 -100 35 -84 5 bar 2.6 3 9 press
+    % rolled collar
+    -32 -80 20 9 -4 -90 37 10.5 8 0 stick -4 -90 37 10.5 34 -81 20 9 8 6 stick
+    -24 -92 -20 -74 2 1.4 score -9 -99 -7 -80 2 1.4 score 8 -98 8 -79 2 1.4 score 23 -93 21 -74 2 1.4 score
+   } ifelse
+   -36 -112 -31 -132 4 1.3 score 36 -108 33 -122 4 1.2 score 40 -128 35 -146 3.4 1.2 score -33 -140 -24 -148 3 1.2 score
+  } if
+  px -24 lt {
+   % arm resting on the rolling pin
+   px -70 lt {
+    -87 -184 22 5 -87 -170 23 5 12 0 stick
+    -87 -168 24 10.5 -85 -130 27 10.5 12 0 stick
+    -85 -126 30 4.6 -84 -92 32 5.4 12 0 stick
+   } if
+   py -84 lt py -140 gt and {
+    -37 -98 12 13 -60 -121 24 11.5 7 6 stick -60 -121 24 11.5 -76 -112 34 9.5 7 4 stick
+    -72 -121 -66 -106 2 1.6 score
+    px -62 lt {
+     -76 -114 38 10.5 -79 -110 38 10 8 0 stick
+     -87 -106 38 12 10 11 1 0 blob
+     -96 -101 45 4.6 -82 -99 50 4.6 1 1 stick -97 -107 45 4.6 -83 -106 51 4.8 1 1 stick
+     -95 -113 43 4.4 -84 -113 49 4.4 1 1 stick
+    } if
+   } if
+  } if
+  38 -128 10 60 .34 whorl
+  1 handled
+ }
+ /headGhost { % x y -> a stand-in for the head, so the chin shades the collar
+  /gy1 exch 6 add 76 div def /gx1 exch 78 div def
+  /gq 1 gx1 gx1 mul sub gy1 gy1 mul sub def gq 0 gt {gq sqrt 62 mul}{-900} ifelse
+ }
+ % ---- The other arm with today's tray
+ /armField {
+  38 -99 10 13 66 -121 28 11.5 7 0 stick 66 -121 28 11.5 86 -108 42 9.5 7 4 stick
+  52 -104 60 -120 2 1.4 score
+  85 -110 45 10.5 89 -106 45 10 8 0 stick
+  98 -97 46 13 10 10 1 0 blob
+  % tray: rim, floor and a dented lip
+  112 -86 40 56 11 8 13 0 blob
+  /tq px 112 sub 57 div dup mul py 81 add 12 div dup mul add def
+  tq 1 lt {/H 50 py 81 add 2.6 mul sub tq .78 gt {tq .78 sub 14 mul add} if def /Q 13 def} if
+  tq sqrt 1 sub 12 mul dup E lt {/E exch def}{pop} ifelse
+  82 -68 48 17 15 15 14 0 blob 139 -70 46 16 13.5 15 14 0 blob 111 -65 55 18.5 16.5 17 14 0 blob
+  102 -58 119 -54 2.2 2 score 105 -50 116 -62 2.2 2 score 74 -60 90 -57 2 1.8 score 132 -62 147 -60 2 1.8 score
+  % thumb over the lip
+  92 -98 56 5 97 -87 58 4.8 1 0 stick
+  80 -66 10 40 .34 whorl
+  1 handled
+ }
+ /torsoGhost {
+  /gy1 exch 118 add 42 div def /gx1 exch 48 div def
+  /gq 1 gx1 gx1 mul sub gy1 gy1 mul sub def gq 0 gt {gq sqrt 40 mul}{-900} ifelse
+ }
+ % ---- Head. V is 0 for the front puppet and 1 for the turned one.
+ /headField {
+  px 4 add 116 div dup mul py 33 sub 128 div dup mul add 1.08 lt {
+  py 70 lt {
+   -4 V 2 mul sub -2 0 77 68 60 1 0 blob
+   -3 V 6 mul add -34 6 71 50 55 1 26 blob
+   V 0 eq {
+    px -58 lt {-83 5 -8 17 21 13 14 1 5 slant -86 6 9 12 6 dent
+    -87 6 7.5 10.5 7 boxd 1.2 4 15 press} if
+    % the other ear: pinched up bigger, thumbed into a bowl, its rim turned in at the front
+    px 60 gt {87 5 -9 21 23 16 -12 1 5 slant 91 5 15.5 16.5 15 dent
+    92 5 13 15 12.5 boxd .3 5 15 press
+    86 14 1 5.2 87 -5 0 4.4 1 5 stick} if
+   }{
+    px 62 gt {80 2 -26 15 9 .55 1 0 ring 80 2 -34 8 14 6 15 0 blob} if
+    px abs 40 gt {-57 4 50 15 21 13 10 1 0 slant -58 4 8.5 13 9 dent
+    -58 4 7 10.5 6.5 boxd 1.2 4 15 press} if
+   } ifelse
+   % thumbed sockets, bridge and chin
+   -33 V 21 mul add 9 28 26 7 dent 33 V 15 mul add 9 28 V 6 mul sub 26 7 dent
+   3 V 26 mul add -78 20 12 -2 dent
+   % round cheeks, smoothed in with a wet thumb
+   -48 V 16 mul add -27 27 25 -7 dent 52 V 6 mul add -25 26 25 -7 dent
+   2 V 29 mul add -19 V 3 mul sub 57 V 3 mul sub 16.5 14.5 19 3 0 blob
+   2 V 29 mul add -9 9 6 -1.4 dent
+   % two thumbs and one slip of the tool, where nobody retouched them
+   42 V 14 mul sub -58 12 8 1.6 dent -50 V 30 mul add -56 -40 V 30 mul add -61 2.4 1.0 score
+  } if
+  % The hat is a brioche. The cap is presumably in the oven.
+  py 38 gt {
+   V 1 eq {/fx1 px def /ox ox 8 1.07 div sub def /px ox oy .031 mul ox .017 mul gnoise2 wob mul add def
+    /fy1 py def /py oy ox .029 mul 7.3 add oy .021 mul gnoise2 wob mul add def} if
+   py 92 lt {
+    0 1 6 {/fi exch def
+     /fx [-73 -58 -32 1 34 60 73] fi get def
+     px fx sub abs 20 lt {
+      fx [73 71 72 70 71 70 73] fi get [12 34 48 53 47 32 10] fi get
+      [13 14.5 17 16.5 17.5 15 13] fi get 21 15 [13 8 4 0 -4 -9 -13] fi get 5 0 slant
+     } if
+    } for
+   } if
+   py 58 gt {
+    3 100 -2 86 31 63 5 4 0 slant
+    -66 87 -46 105 3 2 score 58 91 44 109 3 2 score
+    11 131 10 27 23 27 4 0 blob
+    -10 119 32 118 3 2.5 score
+    py 80 gt {
+     [-52 105 3.4 -34 95 2.8 -30 114 3 -12 103 3.2 24 97 3 45 105 3.4 36 116 2.6 62 96 2.8 -62 94 2.6 4 141 3 20 133 2.6 14 146 2.8 8 92 2.6]
+     aload pop 13 {/pr exch def /py1 exch def /px1 exch def px px1 sub abs 5 lt {px1 py1 pr dot 2.6 3 6 press} if} repeat
+    } if
+   } if
+   V 1 eq oy 50 lt and Q 3 le and {/px fx1 def /py fy1 def} if
+  } if
+  % the few prints nobody smoothed away
+  V 0 eq {42 -54 11 -40 .30 whorl}{-26 -14 12 30 .30 whorl} ifelse
+  -38 106 13 -25 .34 whorl
+  1 handled } if
+ }
+ /headGrade {
+  Q 1 eq {
+   % yesterday's pink batch, still in the cheeks
+   /bl 1 px 52 V 16 mul sub add 20 div dup mul sub py 27 add 17 div dup mul sub 0 max
+       1 px 54 V 8 mul add sub 18 div dup mul sub py 25 add 17 div dup mul sub 0 max add 1 min .42 mul def
+   /a0 a0 .74 bl mul add 1 bl .3 mul add div def /a1 a1 1 bl .42 mul sub mul def /a2 a2 1 bl .5 mul sub mul def
+   /fl 1 px 50 V 16 mul sub add 26 div dup mul sub py 10 add 17 div dup mul sub 0 max .20 mul def
+   /a0 a0 .74 a0 sub fl mul add def /a1 a1 .58 a1 sub fl mul add def /a2 a2 .80 a2 sub fl mul add def
+  } if
+  bake4
+ }
+ /bake4 { % oven colour: dark on top, buttery where the dough stretched
+  Q 4 eq Q 14 eq or Q 5 eq or {
+   /bk px .06 mul py .06 mul 3 .5 2 fbm2 .9 mul ny .55 mul add nz .3 mul sub def
+   /a0 a0 1 bk .45 mul sub mul def /a1 a1 1 bk .75 mul sub mul def /a2 a2 1 bk .8 mul sub mul def
+  } if
+ }
+ % ---- Performance. Everything heavy was lit at load.
+ /torso {body /plain load 1 place
+  gsave 38 -99 translate lift 5 mul breath 1.6 mul add rotate -38 99 translate arm /plain load 1 place grestore}
+ /eyeSetup { % side -> [x scale upper lower cant raise side]
+  /side exch def
+  /raise side 0 lt {/leftBrow}{/rightBrow} ifelse controls exch 2 copy known {get}{pop pop brow asym side mul add} ifelse -1.25 max 1.25 min def
+  /open 1 lid .55 mul add raise .14 mul add 1 blink sub mul 0 max 1.5 min def
+  [side eyeX side 1 eq {near 1 eq {.70}{.95} ifelse}{1.05} ifelse
+   -7 open 26 mul add 23 min
+   -16.5 1 open 1.5 mul 1 min sub 9.5 mul add smile .35 sub 0 max 7 mul open 1 min mul add
+   raise raise 0 lt {-9}{-3} ifelse mul side mul
+   raise side]
+ }
+ /head {
+  8 dict begin
+   /mx 3 near 27 mul add turn 2.5 mul add def /mw 27 1 roundness .42 mul sub mul smile 1.5 mul add def
+   /gape jaw 29 mul roundness jaw mul 3 mul add def /corn smile 14 mul 4.5 add def /mlean asym 4.4 mul def /mscale 1 near .2 mul sub def
+   /eyeL -1 eyeSetup def /eyeR 1 eyeSetup def
+   heads near get /face load 1 place
+  end
+ }
+ % Height of a ball and its two rolled lids, at u v from the socket centre. Sets piece to
+ % 0 skin 1 ball 2 lid 3 iris 4 pupil.
+ /eyeForm {
+  /v exch def /u exch def
+  /bigq 1 u 23 div dup mul sub v 23 div dup mul sub def
+  bigq 0 le {/piece 0 def 0}{
+   /rimu ru cant u mul 17 div add u u mul .014 mul sub def
+   /riml rl u u mul .013 mul add def
+   v rimu ge v riml le or {
+    /piece 2 def
+    /eg v rimu ge {v rimu sub 3.6 div}{riml v sub 3.2 div} ifelse 1 min def
+    bigq sqrt 14 mul 1 eg sub dup mul 1.7 mul sub
+   }{
+    /piece 1 def
+    % pressed in by hand, so one side bulges a little
+    1 u 20.4 div dup mul sub v 20.6 div dup mul sub dup .02 lt {/piece 2 def} if 0 max sqrt 9 mul
+    /iu u gx 5.5 mul sub def /iv v gy 5 mul sub 1 sub def
+    /iq iu dup mul iv dup mul iu iv mul .10 mul add add sqrt def
+    iq 13 lt {/piece 3 def 13 iq sub 2.2 div 1 min 1.0 mul add} if
+    iq 8 lt {/piece 4 def} if
+   } ifelse
+  } ifelse
+ } bind
+ /shadeBy {/fs exch def /c0 c0 fs mul def /c1 c1 fs mul def /c2 c2 fs mul def} bind
+ /setc {tone /c2 exch def tone /c1 exch def tone /c0 exch def} bind
+ /faceEye { % eye array
+  aload pop /es exch def /rs1 exch def /cant exch def /rl exch def /ru exch def /xs exch def /ex exch def
+  /u X ex sub xs div def /v Y 9 sub es .05 mul 1 exch sub div def
+  u abs 32 lt v -31 gt v 56 lt and and {
+   % rolled brow, and the shadow it throws down and to the right
+   /bd 99 def /br 0 def /kb 1 def /ghq 1 u 23 div dup mul sub v 23 div dup mul sub def
+   v 4 gt {
+   /ba rs1 -25 mul 5 add def /bc ba cos def /bs ba sin def
+   /bu u es mul def /bv v xs .8 lt {25}{30} ifelse sub rs1 8 mul sub def
+   /p1 bu bc mul bv bs mul add def /p2 bv bc mul bu bs mul sub p1 p1 mul .019 mul add 2.6 sub def
+   /pt p1 -15 max 15 min def /br 5.4 pt .07 mul sub p1 .75 mul 57.3 mul sin .32 mul add def
+   /bd p1 pt sub dup mul p2 p2 mul add sqrt def
+   /qu u 4 sub es mul def /qv bv 6 add def
+   /q1 qu bc mul qv bs mul add def /q2 qv bc mul qu bs mul sub q1 q1 mul .019 mul add 2.6 sub def
+   /sd q1 q1 -15 max 15 min sub dup mul q2 q2 mul add sqrt br sub def
+   /kb sd 3 add 11 div sat dup mul 3 sd 3 add 11 div sat 2 mul sub mul .34 mul .66 add def
+   /kb 1 1 kb sub 29 u abs sub 8 div sat mul sub def
+   } if
+   /kl c0 c1 add 1.45 div 1.15 mul .55 max 1.05 min kb mul def
+   ghq 0 le {
+    ghq -.6 gt kb 1 lt or {
+    1 ghq .6 div 1 add 0 max 1 min dup mul u v sub 130 div .15 add 0 max mul sub kb mul shadeBy} if
+   }{
+    u v eyeForm /h0 exch def /pc piece def /bigu ghq def
+    pc 2 eq {
+     /hx u .7 add v eyeForm h0 sub .7 div -1.6 max 1.6 min def
+     /hy u v .7 add eyeForm h0 sub .7 div -1.6 max 1.6 min def
+     /b0c c0 def /b1c c1 def /b2c c2 def
+     hx neg X .5 mul Y .5 mul gnoise2 .35 mul add hy neg X .4 mul 9 add Y .6 mul gnoise2 .35 mul add 1 Pr 2 get Pg 2 get Pb 2 get kl relight setc
+     v riml le {
+      % the lower lid is thumbed out into the cheek: darkest where it holds the ball, gone at its rim
+      /f bigu .24 div 1 min dup 3 exch 2 mul sub exch dup mul mul
+       1 riml v sub 1.2 sub 6 div sat .8 mul sub mul def
+      /g1 1 1 f sub .20 mul sub def
+      /c0 c0 f mul b0c 1 f sub mul g1 mul add def /c1 c1 f mul b1c 1 f sub mul g1 mul add def /c2 c2 f mul b2c 1 f sub mul g1 mul add def
+     } if
+    }{
+     /ls v neg rimu add 1.5 add 9 div sat .45 mul .55 add kl mul def
+     % the ball's own slope, and the pressed edge of the iris
+     /hs h0 pc 1 gt {1 sub} if 2 max def /rm iq 10.6 gt iq 13 lt and {.42 iq div}{0} ifelse def
+     u 5.14 div hs div iu rm mul add v 5.24 div hs div iv rm mul add 1
+     pc 1 eq {.94 .87 .72}{pc 3 eq {
+      % amber clay, pressed thinner and lighter towards the bottom, with a dark turned edge
+      /wm .5 iv .055 mul sub iu .012 mul add sat iq 11.5 sub 1.5 div sat 1 exch sub .6 mul .4 add mul def
+      wm .50 mul .085 add wm .200 mul .030 add wm .035 mul .014 add}{.022 .010 .018} ifelse} ifelse ls relight setc
+     % two flecks of white clay stand in for the sparkle
+     /gd iu 4.4 add dup mul iv 5 sub dup mul iu 4.4 add iv 5 sub mul .3 mul add add sqrt def
+     /gd2 iu 4.6 sub dup mul iv 5.2 add dup mul add sqrt def
+     /gm 4.1 gd sub sat 1.9 gd2 sub sat .75 mul max ls .72 div 1 min mul def
+     gm 0 gt {/c0 c0 1 c0 sub gm mul add def /c1 c1 .98 c1 sub gm mul add def /c2 c2 .93 c2 sub gm mul add def} if
+    } ifelse
+   } ifelse
+   bd br lt {
+    /bh br br mul bd bd mul sub sqrt def
+    /n1 p1 pt sub def /n2 p2 def
+    n1 bc mul n2 bs mul sub es mul p1 43 mul cos .22 mul es mul add br mul 1 div
+    n2 bc mul n1 bs mul add X .5 mul Y .5 mul gnoise2 1.6 mul add bh Pr 16 get Pg 16 get Pb 16 get 1 relight setc
+   } if
+  } if
+ } bind
+ /faceMouth {
+  /u X mx sub mscale div def /v Y mouthY sub def
+  u abs mw 11 add lt v 19 lt v gape -1.2 mul 13 sub gt and and {
+   /t u mw div def /tt t t mul 1 min def
+   /yu corn 1.25 tt mul .5 sub mul mlean t -1 max 1 min mul add gape .20 mul 1 tt sub mul add def
+   v yu lt {
+    % jaw side: a half ellipse hanging from the upper lip
+    /ghi gape 1.2 mul .8 max def /w yu v sub ghi div def
+    /n t t mul w w mul add sqrt .001 add def
+    /g1 t n mw mul div def /g2 w n ghi mul div neg def
+    /gl g1 g1 mul g2 g2 mul add sqrt def
+    /d n 1 sub gl div v yu sub max def /g1 g1 gl div def /g2 g2 gl div def
+    /dx u abs mw sub def dx d gt {/d dx def /g1 u 0 lt {-1}{1} ifelse def /g2 0 def} if
+   }{
+    t abs 1 lt {
+     /su t corn 2.5 mul gape .40 mul sub mul mlean add mw div def /cu 1 su su mul 1 add sqrt div def
+     /d v yu sub cu mul def /g1 su neg cu mul def /g2 cu def
+    }{
+     /dx u abs mw sub u 0 lt {neg} if def /dy v yu sub def
+     /d dx dx mul dy dy mul add sqrt def /g1 dx d .01 add div def /g2 dy d .01 add div def
+    } ifelse
+   } ifelse
+   % upper lip barely there, lower lip a soft roll pinched thinner at the corners
+   /lr g2 0 lt {5.4 g2 abs mul 1.4 add 1 tt .45 mul sub mul}{2.4} ifelse u .16 mul v .1 mul 3 add gnoise2 1.6 mul add def
+   /kl c0 c1 add 1.45 div 1.2 mul .55 max 1.05 min def
+   /yl yu gape 1.2 mul 1 tt sub sqrt mul sub def
+   d 1.15 gape .16 mul sub u .23 mul 5.2 gnoise2 .9 mul add tt .5 mul sub 0 max lt {
+    /dp yu v sub gape 1 add div sat def
+    /c0 .045 dp .09 mul add def /c1 .010 dp .016 mul add def /c2 .022 dp .03 mul add def
+    gape 5 gt {
+     /q 1 u 2 sub mw .62 mul div dup mul sub v yl sub gape .10 mul sub gape .46 mul div dup mul sub def
+     q 0 gt {u 2 sub mw .62 mul div v yl sub gape .10 mul sub gape .46 mul div q sqrt .74 .17 .17 dp .75 mul .15 add relight /c2 exch def /c1 exch def /c0 exch def} if
+     /th gape .30 mul 7 min u .5 mul 1.7 gnoise2 .8 mul add def
+     v yu th sub gt t abs .76 lt and {
+      u .12 mul v yu sub th .5 mul add th div 1 .84 .76 .55 yu v sub th div sat .55 mul .30 add relight
+      t .10 sub abs .03 lt {.45 mul 3 1 roll .4 mul 3 1 roll .45 mul 3 1 roll} if
+      /c2 exch def /c1 exch def /c0 exch def
+     } if
+    } if
+    c0 c1 c2 setc
+   }{
+    % relief on the skin itself: rolled lips, a crease and a thumbed dimple at each end
+    /nd d lr div def
+    nd 1 lt {
+     1 g1 lx mul g2 ly mul add nd 2 mul 1 sub mul .50 mul 1 nd sub nd mul 2.2 mul mul 1 tt .8 mul sub mul add
+      1 1 d 1.6 div sat sub .42 mul sub mul shadeBy
+    }{
+     1 1 d lr sub 5 div sat sub dup mul g2 neg 0 max .20 mul .02 add mul 1 tt sub mul sub shadeBy
+    } ifelse
+    /dq 1 u abs mw sub 1.5 sub 5 div dup mul sub v corn .75 mul sub mlean t 0 lt {neg} if sub 5 div dup mul sub 0 max def
+    1 dq .30 mul u 0 lt {1}{.6} ifelse mul sub shadeBy
+   } ifelse
+  } if
+ } bind
+ /face {
+  texel /c2 exch def /c1 exch def /c0 exch def
+  /X tx .5 add tr div x0s add def /Y ty .5 add tr div y0s add def
+  % sockets and brows, or the lips
+  Y 66 gt {c0 c1 c2}{ % nothing moves in the hat
+  /lf X eyeL 0 get eyeR 0 get add .5 mul lt def
+  /u X lf {eyeL 0 get}{eyeR 0 get} ifelse sub lf {eyeL 1 get}{eyeR 1 get} ifelse div dup mul def
+  /v Y 9 sub def
+  v 0 lt {u v v mul add 860 lt}{u 860 lt v lf {eyeL 5 get}{eyeR 5 get} ifelse 8 mul 46 add lt and} ifelse
+  X mx sub abs mw 12 add lt Y -25 lt and Y mouthY gape 1.2 mul sub 14 sub gt and or {
+   % two samples a pixel for the pieces that move
+   /k0 c0 def /k1 c1 def /k2 c2 def /X0 X def /Y0 Y def /hp sx tr div .26 mul def
+   -1 2 1 {/ss exch hp mul def /X X0 ss add def /Y Y0 ss .5 mul sub def
+    /c0 k0 def /c1 k1 def /c2 k2 def
+    Y -30 gt {lf {eyeL faceEye}{eyeR faceEye} ifelse} if
+    Y -20 lt {faceMouth} if
+    c0 c1 c2} for
+   4 -1 roll add .5 mul 5 1 roll 3 -1 roll add .5 mul 3 1 roll add .5 mul 3 1 roll exch
+  }{c0 c1 c2} ifelse
+  } ifelse
+ }
+ % ---- The set, in studio space. Table top rises 3.3 deep units for every unit up the frame.
+ /deep {128 add -3.3 mul} bind % y of a foot on the table -> depth
+ /setGrade {
+  Q 17 eq {
+   /m px .05 mul py .30 mul 3 .55 2 fbm2 .34 mul px .012 mul py .02 mul gnoise2 .3 mul add 1 add def
+   /a0 a0 m mul def /a1 a1 m mul def /a2 a2 m mul def
+  } if
+  Q 18 ge Q 20 le and {
+   /m px .5 mul py .06 mul 2 .5 2 fbm2 .3 mul 1 add def /a0 a0 m mul def /a1 a1 m mul def /a2 a2 m mul def
+  } if
+  Q 21 eq Q 22 eq or Q 27 eq or {
+   /m px .021 mul py .55 mul 3 .55 2.2 fbm2 .75 mul 1 add def
+   /a0 a0 m mul def /a1 a1 m mul def /a2 a2 m mul def
+  } if
+  Q 21 eq {
+   /fl 1 px 30 sub 150 div dup mul sub py 133 add 15 div dup mul sub 0 max
+     px .06 mul py .2 mul 4 .62 2.3 fbm2 .22 add 0 max mul 1.7 mul 1 min .50 mul def
+   /a0 a0 .78 a0 sub fl mul add def /a1 a1 .72 a1 sub fl mul add def /a2 a2 .62 a2 sub fl mul add def
+  } if
+  % ember light spilling out of the oven
+  /g1 1 px 150 sub 70 div dup mul sub py 74 add 60 div dup mul sub 0 max def
+  /a0 a0 1 g1 1.1 mul add mul def /a1 a1 1 g1 .25 mul add mul def
+  % the lamp's pool on the wall
+   /k1 1 px 240 add 82 div dup mul sub py 124 sub 66 div dup mul sub 0 max dup mul H -150 lt {.11}{0} ifelse mul def
+   /e0 k1 def /e1 k1 .72 mul def /e2 k1 .40 mul def
+  Q 26 eq {/e0 .95 def /e1 .30 def /e2 .05 def} if
+  Q 25 eq {/gl 1 px 150 sub 24 div dup mul sub py 82 add 36 div dup mul sub 0 max def
+   /a0 a0 gl 1.6 mul add def /a1 a1 gl .36 mul add def /a2 a2 gl .03 mul add def} if
+  bake4
+ }
+ /ecl { % cx cy cz rx ry rz -> dims es when the ray to the lamp passes near this ellipsoid
+  /rz exch def /ry exch def /rx exch def
+  /az H 3 -1 roll sub rz div def /ay py 3 -1 roll sub ry div def /ax px 3 -1 roll sub rx div def
+  /b0 lx rx div def /b1 ly ry div def /b2 lz rz div def
+  /bd ax b0 mul ay b1 mul add az b2 mul add def
+  bd 0 lt {
+   /f ax ax mul ay ay mul add az az mul add bd bd mul b0 b0 mul b1 b1 mul add b2 b2 mul add div sub 0 max sqrt .84 sub .32 div sat def
+   /es es f f mul 3 f 2 mul sub mul min def
+  } if
+ } bind
+ /setLight {
+  /es 1 def
+  px -112 gt px 190 lt and {
+  -50 9 0 57 52 46 ecl -45 84 0 64 34 46 ecl -47 -92 4 41 38 32 ecl
+  -47 -126 13 41 9 17 ecl 36 -56 34 43 9 26 ecl -113 -95 20 8 36 8 ecl
+  % and thins out before it reaches the back edge
+  /f py 108 add 34 div sat def /es es 1 es sub f f mul 3 f 2 mul sub mul mul add def
+  } if
+  fallOff
+ } bind
+ /fallOff {
+  es 1.40 px 120 add 420 div dup mul py 50 sub 330 div dup mul add sqrt 0.8 mul sub .30 max mul
+ } bind
+ /setField { % the whole set is one sculpture, so nothing can part where table meets wall
+  /H -190 def /Q 17 def /E 0 def
+  /lip px .021 mul 6.2 gnoise2 3.2 mul px .09 mul 2.7 gnoise2 1.1 mul add 74 sub def
+  py lip lt {tableField}{wallField} ifelse
+  % the board's rounded back edge
+  /d1 py lip sub 1.2 add abs def
+  d1 4 lt {/H H 1 d1 4 div dup mul sub sqrt 10 mul add def /Q 22 def}{
+   py lip gt py lip 5.8 add lt and {/H H 1.5 sub def /Q 27 def} if} ifelse
+  ovenForm
+  .7 handled
+ }
+ /wallField {
+  % a rail along the top of the painted card, with a string of clay flags left up from some holiday
+  0 154 420 5 2.5 -168 4 27 slab
+  py 146 lt py 100 gt and {
+   /ci px 7 add 42 div floor def /u px 7 add 42 div ci sub 42 mul 21 sub def
+   /sag px 150 add 170 div dup floor sub .5 sub dup mul 34 mul 128 add ci 2.3 mul .4 vnoise2 2 mul add def
+   /d1 py sag 1 add sub abs 1.3 sub def
+   /d2 u abs 16 sub sag py sub .55 mul add .87 mul py sag sub max def
+   d1 0 lt {/Q 29 def /H -180 def} if
+   d2 0 lt {/Q [28 18 34 36] ci 40 add cvi 4 mod get def /H -178 1 d2 neg 4 div bevel sub 4 mul sub def} if
+  } if
+  py 128 lt {
+   % a painted window with a painted morning
+   px 40 gt px 134 lt and py 8 gt and {
+    /d1 88 64 38 37 5 boxd def
+    d1 0 lt {/Q 20 def d1 -5 lt px 88 sub abs 2 gt and py 66 sub abs 2 gt and {
+     /Q 18 def py px .05 mul 3.1 gnoise2 14 mul 50 add px 88 sub .16 mul add lt {/Q 19 def} if} if} if
+    /d2 88 24 43 3.6 2 boxd def d2 0 lt {/Q 20 def /H -184 def} if
+   } if
+  } if
+  % shelf and pots
+  px -100 lt py 80 lt and {
+   % two of yesterday's pretzels on a hook
+   -232 -12 -170 11 4.4 1 14 0 ring -214 -12 -168 11 4.4 1 14 0 ring -223 6 -168 2.4 -223 -2 -166 2.4 14 0 stick
+   -238 -20 -167 4 -208 -34 -166 4 14 0 stick -208 -20 -165 4 -238 -34 -166 4 14 0 stick
+   -205 14 87 4.4 1.5 -150 3 27 slab
+   -255 4 5 12 2 -168 3 27 slab -140 4 5 12 2 -168 3 27 slab
+   -262 40 17 22 7 -152 16 28 slab -262 64 13 4 3 -150 4 29 slab
+   -212 33 -160 26 15 14 4 0 blob -222 30 -155 24 11 12 14 5 blob
+   -174 36 12 18 5 -152 12 29 slab -174 56 14 4 3 -149 4 24 slab
+   -142 31 11 13 5 -152 11 28 slab -142 46 8 3 2 -150 3 31 slab
+  } if
+ }
+ /ovenForm { % a beehive oven laid brick by brick
+  px 92 gt py -102 gt and px 250 lt and {
+   174 -40 -156 70 82 46 24 0 blob
+   174 -70 66 25 9 -114 24 24 slab
+   198 70 17 40 3 -132 12 24 slab 198 110 21 5 3 -126 6 29 slab
+   Q 24 eq {
+    /row py 92 add 12.6 div floor cvi def
+    /m1 py 92 add 12.6 div row sub 12.6 mul def
+    /m2 px row 2 mod 11 mul add row 1.7 mul sin add 22 div dup floor sub 22 mul def
+    m1 m2 min 1.7 lt {/H H 3 sub def /Q 25 def}{/H H row 2.3 mul px row 2 mod 11 mul add 22 div floor 5.1 mul add .37 add 3.1 gnoise2 2.5 mul add def} ifelse
+   } if
+   /u px 150 sub def
+   /am py -60 gt {u dup mul py 60 add dup mul add sqrt}{u abs} ifelse def
+   am 34 lt py -92 gt and {
+    /H -106 am 27 sub 7 div dup mul 5 mul sub def /Q 29 def
+    /seg py -60 gt {u py 60 add .01 add atan 25 div}{py 60 add 11 div 50 add} ifelse def
+    seg dup floor sub .10 lt {/H H 2.5 sub def /Q 25 def} if
+    am 20 lt {/H -158 def /Q py -76 px .16 mul 1.1 gnoise2 9 mul add lt {26}{25} ifelse def} if
+   } if
+   149 -80 -122 13 8.5 9 14 0 blob
+   151 -95 41 4.6 2 -90 5 29 slab
+  } if
+ } bind
+ /tableField {
+  /H py deep -188 max def /Q 21 def
+  py 10.7 div dup floor sub .09 lt {/H H .9 sub def} if
+  px -120 lt {
+   -200 -108 -44 40 20 34 28 0 blob
+   /tq px 200 add 40 div dup mul py 97 add 10 div dup mul add def
+   tq 1 lt {/H py 97 add -2.6 mul 40 sub tq .74 lt {8 sub} if def /Q 28 def} if
+   -200 -93 -34 31 13 20 34 0 blob -213 -89 -30 13 9 14 34 7 blob
+   -139 -134 16 12 8.5 11 34 0 blob -124 -139 30 5 3.6 4 34 0 blob
+   -176 -138 34 17 4.5 5 14 0 blob -176 -137 37 8 2 2 4 0 blob
+  } if
+  px 70 gt {
+   112 -130 6 11 8.6 9 18 35 0 slant 134 -134 18 10.5 8 9 -24 35 0 slant
+   222 -122 -12 47 11 13 9 14 0 slant
+   188 -132 198 -121 2.4 2.4 score 210 -129 220 -117 2.4 2.4 score 233 -125 243 -113 2.4 2.4 score
+   82 -139 32 10 3.6 4 14 0 blob
+  } if
+ }
+ /stage {
+  16#171921 rgb -400 -180 116 360 rectfill 284 -180 116 360 rectfill
+  16#B98A58 rgb -284 -180 568 21 rectfill
+  setPlate /plain load 1 place
+ }
+>> put
+% Fire up the lamp once.
+styles /clay get begin actors /dollop get begin 90 dict begin % the last one holds scratch tables
+/ghost {headGhost} def /grade {bake4} def
+{bodyField} -108 -202 184 152 1.26 1.4 [[0 -120]] sculpt 0 0 defocus bleed
+actors /dollop get /body sprite 1.6875 finer keep put
+/ghost {torsoGhost} def
+{armField} 20 -146 156 104 1.28 1.2 [[50 -108]] sculpt 0 0 defocus bleed
+actors /dollop get /arm sprite 1.6875 finer keep put
+/ghost {pop pop -900} def /grade {headGrade} def
+actors /dollop get /heads [
+ /V 0 def {headField} -109 -90 222 252 1.07 2 [[0 0]] sculpt 0 0 defocus bleed sprite
+ lend /V 1 def /shared 140 1.07 mul cvi def /sharedBy 8 def {headField} -109 -90 222 252 1.07 2 [[0 0]] sculpt 0 0 defocus bleed sprite
+] put
+/shared 99999 def
+/grade {setGrade} def /ghost {pop pop -900} def /steep 9 def /fingers false def /es 1 def
+/shadeOf {setLight} def /reach 7 def /stride 1.85 def /tall 50 def /edge 1.4 def
+{setField} -288 -161.7778 576 323.5556 .5625 1.2 [] sculpt 10 .015 defocus soften 2 2 enlarge 2 2 enlarge
+actors /dollop get /setPlate plate keep put
+end end end
+end

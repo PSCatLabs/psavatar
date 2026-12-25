@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "barometer",
+  "name": "Lady Barometer",
+  "asset": 1,
+  "core": 1,
+  "tags": ["1960s", "superhero", "weather", "comic book", "newsprint", "dots", "flight", "brush ink"],
+  "collection": "Comic books",
+  "era": "1960s",
+  "preview": "preview.png",
+  "provenance": "PSAvatar original",
+  "dependencies": ["core", "expressions", "features/face", "styles/benday"],
+  "preferred": "benday",
+  "styles": ["benday"],
+  "views": [0, 1],
+  "bounds": [-160, -160, 160, 160],
+  "anchors": {
+    "leftEye": [-6.957941, 42.722595],
+    "rightEye": [27.130062, 46.90802],
+    "neck": [20.0, -12.0],
+    "prop": [66.0, -58.0],
+    "gaze": [10.086061, 44.815308]
+  },
+  "controls": {
+    "smile": [-1, 1],
+    "brow": [-1, 1],
+    "asym": [-1, 1],
+    "lid": [-1, 1],
+    "gx": [-1, 1],
+    "gy": [-1, 1],
+    "tilt": [-1, 1],
+    "turn": [-1, 1],
+    "breath": [-1, 1],
+    "lift": [-1, 1],
+    "leftBrow": [-1, 1],
+    "rightBrow": [-1, 1],
+    "jaw": [0, 1],
+    "roundness": [0, 1],
+    "blink": [0, 1],
+    "view": [0, 1]
+  },
+  "role": "Neighborhood weather hero",
+  "description": "Controls the weather for four blocks, pending permit approval.",
+  "motion": {
+    "amplitude": 1.15,
+    "speed": 1.25,
+    "smile": 0.28,
+    "period": 3.2,
+    "lid": 0.05
+  },
+  "profile": "profile.json"
+}

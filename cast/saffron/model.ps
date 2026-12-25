@@ -1,0 +1,292 @@
+Avatar begin
+% Saffron Daydream floats on her back in her own hair. It leaves the crown as a breaking wave that
+% carries the station, and leaves the nape as the sea she lies in. The sun is a record going down,
+% and one long arm plays it with a fingertip.
+% Stage points below are plain studio units. Only the head frame is rolled.
+actors /saffron <<
+ /preferred /poster /compatible << /poster true >>
+ /bg 16#FFB31A /halo 16#FFC21A /trim 16#3B0F4F
+ /prop {[22 breath .2 mul lift add 40 sub]}
+ /sep 28 /eyeY 4 /mouthY -47
+ /ink {16#34104A rgb}
+ /skin {16#F3AF7C rgb} /warm {16#E8705A rgb} /sun {16#FFC21A rgb} /rose {16#E8307A rgb}
+ /lagoon {16#17A6A6 rgb} /cobalt {16#3148C8 rgb} /flame {16#F4502A rgb} /cream {16#FFF0C9 rgb} /violet {16#5B1E8C rgb}
+ /lipPaint {16#DE1F4E rgb}
+ /bodyFrame {/stageCTM matrix currentmatrix def 0 breath 1.6 mul lift 4 mul add translate}
+ /headFrame {
+  -62 -2 translate 30 rotate 0 -72 translate tilt 9 mul rotate 0 72 translate
+  /stretch jaw elastic mul def 1 stretch sub 1 stretch add scale
+ }
+ % Coordinates blend from three-quarter to nearly profile
+ /to {1 index sub yaw mul add}
+ /eyeX {0 lt {-22 -13}{33 38} ifelse to}
+ /mouthX {18 27 to}
+ /faceFrame {}
+ /eye {
+  gsave side 1 scale side 0 gt {.74 1 scale} if dreamEye grestore
+  gsave side dup 0 gt {.76 mul} if 1 scale sleepBrow grestore
+ }
+ /lips {-21 15 11 to poutLips}
+
+ /crown [-82 80 -108 100 -96 126 -60 126 -14 96 38 56 92 53 150 88 214 122 320 116]
+ /crest [-146 -36 -208 6 -216 84 -164 146 -88 160 -16 136 48 96 110 105 190 160 320 200]
+ % Hair above and sea below share their stripes from end to end
+ /upperTones [0 16#E8307A .17 16#FFC21A .24 16#5B1E8C .45 16#3148C8 .62 16#FFF0C9 .67 16#17A6A6 1]
+ /nape  [-128 -58 -166 -34 -204 -42 -222 -76 -196 -106 -140 -127 -70 -122 0 -129 60 -122 120 -132 184 -116 240 -106 320 -122]
+ /keel  [-140 60 -196 58 -258 30 -300 -40 -300 -130 -230 -200 -100 -200 0 -200 60 -200 120 -200 184 -200 240 -200 320 -200]
+ /lowerTones [0 16#17A6A6 .15 16#5B1E8C .32 16#FFF0C9 .45 16#3148C8 .56 16#E8307A .69 16#F4502A .84 16#FFC21A 1]
+
+ /stage {
+  bg rgb -400 -180 800 360 rectfill
+  0 1 sky length 1 sub {/ring exch def sky ring get aload pop exch rgb newpath uappend eofill} for
+  far pull
+ }
+ /drift { % [points] [weights near the root] -> points that follow the head, then only the swell
+  /dw exch def /dp exch def
+  [0 2 dp length 2 sub {/di exch def /dk di 2 idiv def
+   /dq dk dw length lt {dw dk get}{0} ifelse def
+   dp di get pullX dq mul add
+   dp di 1 add get pullY dq mul add breath lift add 2.2 mul di 47 mul sin mul 1 dq sub mul add} for]
+ }
+ % Two locks fall from behind the flower and are the sea by the time they reach it: each ends on the
+ % very edges of a stripe, in that stripe's colour, with no line across the join.
+ /lock { % [upper edge] [lower edge] stripe index, where it lands -> ribbon
+  /landing exch def /stripe exch def /under1 exch def /over1 exch def
+  /top1 sea lowerTones stripe get 1.5 stripe 5 mul 2 idiv edge def
+  /low1 sea lowerTones stripe 2 add get -1.5 stripe 5 mul 2 idiv 7 add edge def
+  [over1 aload pop landing {top1 exch along} forall] [under1 aload pop landing {low1 exch along} forall] ribbon
+ }
+ /locks { % the ink stops short of the colour, which runs on into its stripe
+  /left1 [-100 0 rooted -106 -34 rooted -120 -108 -112 -124] [-100 10 rooted -112 -24 rooted -150 -104 -136 -132] 2 [5.6 6 6.4 6.6] lock def
+  /right1 [-52 -36 rooted -76 -50 rooted -78 -98 -58 -114] [-104 -10 rooted -100 -44 rooted -106 -108 -88 -125] 0 [6.4 6.8 7.2 7.4] lock def
+  ink newpath [left1 right1] {[exch {dup length 6 sub 0 exch getinterval} forall] 1.7 spine} forall fill
+  [[left1 2][right1 0]] {aload pop gsave lowerTones exch 1 add get hang newpath dup 0 slice false trace 1 slice retrace closepath fill grestore} forall
+  ink newpath [left1 right1] {[.36 .7 3 .8 .7 1.2 3.6 .7] starve} forall seaGrain uappend airGrain uappend fill
+ }
+ /rooted { % head x y -> stage x y
+  gsave bodyCTM setmatrix headFrame transform grestore stageCTM itransform
+ }
+ /fromHead {gsave headFrame transform grestore itransform}
+ /bloom { % x y radius petals turn petalColour, printed from the blocks cut below
+  /tone exch def /spin exch def /block blocks 3 -1 roll get def /br exch def
+  gsave translate br 30 div dup scale spin rotate
+   {block 0 get uappend}{tone rgb} 2.2 -1.4 1.1 misprint
+   ink block 1 get thaw sun hub thaw
+   rose hubRing thaw ink hubDot thaw
+  grestore
+ }
+ /station { % the pirate ship, a toy at this distance
+  gsave 56 96 breath lift add 1.6 mul add translate -4 tilt 2 mul sub rotate .45 dup scale
+   {20 26 M 23 60 26 90 29 118 C 32 90 35 60 40 26 C 36 26 L 29 60 L 25 26 L closepath}{flame} 2 cut
+   ink newpath 22 44 28 50 33 52 37 50 1.2 whip 24 70 27 74 31 76 34 74 1.2 whip 26 90 28 93 30 94 32 92 1 whip fill
+   {-68 28 M -44 16 -14 18 14 17 C 34 17 54 22 72 34 C 66 12 58 -2 46 -12 C 10 -16 -22 -15 -48 -10 C -58 0 -64 12 -68 28 C closepath}{cream} 3 cut
+   flame newpath -57 8 M -20 3 30 4 60 11 C 56 0 52 -6 46 -11 C 10 -15 -22 -14 -47 -9 C -52 -4 -55 2 -57 8 C fill
+   {-38 18 M -38 30 -36 38 -34 46 C -18 42 -4 42 10 46 C 10 36 11 26 12 18 C closepath}{rose} 2.6 cut
+   sun newpath -24 32 5 0 360 arc closepath -10 31 5 0 360 arc closepath 3 32 4.6 0 360 arc closepath fill
+   ink 29 119 5 disk
+   16#E8307A rgb newpath
+    [[12 2.4][21 3][31 3.6]] {aload pop /ww2 exch def /wr exch def
+     [-1 1] {/ws exch def
+      wr .62 mul ws mul 29 add wr -.72 mul 119 add wr 1.24 mul ws mul 29 add wr -.3 mul 119 add wr 1.24 mul ws mul 29 add wr .5 mul 119 add wr .56 mul ws mul 29 add wr .84 mul 119 add ww2 ws mul whip} forall} forall fill
+  grestore
+ }
+ /beacon { % every listener is a kind of lighthouse
+  gsave 216 -60 translate -9 rotate .62 dup scale
+   {-15 -4 M -12 20 -10 40 -8 58 C 8 58 L 10 40 13 20 17 -4 C closepath}{cream} 3 cut
+   flame newpath -13.6 8 M -4 12 8 11 14.4 7 C 12 23 L 4 27 -4 28 -11.4 24 C closepath -10 38 M -2 42 6 41 10.6 37 C 9 50 L 3 53 -4 54 -8.6 51 C closepath fill
+   {-11 58 M 12 58 L 10 74 L -8 74 L closepath}{sun} 2.6 cut
+   {-13 74 M -6 80 -2 84 1 92 C 4 84 8 80 15 73 C closepath}{rose} 2.6 cut
+  grestore
+ }
+ /gown [0 16#F4502A .2 16#FFC21A .3 16#E8307A .5 16#FFF0C9 .57 16#F4502A 1]
+ /back  [14 -84 40 -90 72 -72 106 -84 146 -66 194 -44 232 -70 268 -98 320 -112]
+ /under [-34 -136 0 -164 60 -168 110 -170 150 -160 190 -156 240 -160 280 -170 320 -180]
+ /longArm {
+  gsave 46 -88 translate .84 dup scale breath 1.2 mul lift 3 mul add rotate
+   % forearm and hand
+   {56 40 M 74 58 92 72 110 86 C 116 92 122 98 130 101 C 138 105 148 108 158 109 C 162 109 163 105.6 159 104.6 C 151 103 145 101 139 97.4 C
+     145 97 150 94 149 90.4 C 148 87.4 144 87.6 141 89.6 C 143 85 143 80 139.4 79.6 C 136 79.4 134.6 83 133 86 C
+     133 81 131.6 76.6 128 77.4 C 124.6 78.4 125 83 124 86 C 118 80 100 62 70 28 C closepath}{skin} 2.6 cut
+   ink newpath 130 96 134 96 137 97 140 97.6 .8 whip 128 90 132 88.6 135 88 141 89.6 .8 whip 124 86 127 86.4 130 86.6 133 86 .8 whip fill
+   rose newpath 154 108.4 M 157 109.4 161 109.4 162 107.6 C 161 105.6 157 105 154.6 105.4 C fill
+   lagoon newpath 104 81 M 108 80 112 76 113 73 C 118 77 L 117 81 113 85 109 86 C closepath fill
+   % bell sleeve
+   {-14 -14 M 6 10 36 22 62 52 C 74 44 82 32 84 14 C 88 -2 84 -20 74 -30 C 60 -20 30 -26 6 -30 C closepath}{violet} 3 cut
+   gsave newpath 62 52 M 74 44 82 32 84 14 C 88 -2 84 -20 74 -30 C 60 -20 30 -26 6 -30 C -14 -14 L 6 10 36 22 62 52 C closepath clip
+    slip
+    rose newpath 58 58 M 70 38 78 14 66 -32 C 58 -30 L 68 10 62 32 50 48 C closepath fill
+    sun newpath 47 46 M 60 30 62 8 52 -30 C 47 -30 L 56 6 54 28 42 42 C closepath fill
+    lagoon newpath 38 38 M 48 24 50 2 42 -30 C 34 -30 L 42 0 40 20 28 32 C closepath fill
+    ink newpath 58 58 M 68 38 76 14 64 -32 C 72 14 66 38 54 58 C closepath 49 48 M 60 32 66 10 56 -32 C 62 10 58 30 47 46 C closepath
+     42 42 M 54 28 56 6 47 -30 C 58 6 57 28 44 46 C closepath 37 40 M 47 24 49 2 41 -30 C 51 2 50 26 40 42 C closepath 28 33 M 40 20 42 0 34 -30 C 44 0 42 22 30 36 C closepath fill
+   grestore
+   ink newpath 62 52 76 43 84 26 84 10 1.8 whip 84 12 87 -4 83 -20 74 -30 1.8 whip fill
+  grestore
+ }
+ /throat {
+  -40 -36 fromHead /ny0 exch def /nx0 exch def 26 -66 fromHead /ny1 exch def /nx1 exch def
+  {nx0 ny0 M nx0 14 add ny0 24 sub -34 -112 -46 -138 C 40 -150 L 54 -132 52 -110 40 -102 C 30 -96 nx1 6 add ny1 16 sub nx1 ny1 C closepath}{skin} 3 cut
+  warm newpath nx0 8 add ny0 10 sub M nx0 22 add ny0 42 sub nx1 26 sub ny1 30 sub nx1 4 add ny1 14 sub C nx1 ny1 L nx0 ny0 6 add L fill
+  ink newpath 0 -104 8 -110 18 -112 28 -108 1.1 whip gownGrain uappend fill
+ }
+ /torso {
+  /bodyCTM matrix currentmatrix def
+  gsave headFrame -70 40 transform grestore stageCTM itransform /pullY exch 2.4 add def /pullX exch 142.6 add def
+  gsave stageCTM setmatrix
+   crown [1 .8 .5 .2] drift crest [1 .8 .5 .25] drift ribbon /air exch def air upperTones 1.5 stripes
+   station
+  grestore
+  beacon
+  longArm
+  gownPlates pull
+  throat
+  gsave stageCTM setmatrix
+   nape [1 .7 .4 .1] drift keel [1 .7 .4 .1] drift ribbon /sea exch def sea lowerTones 1.5 stripes
+   ink newpath sea .33 .44 .3 7.8 .22 weave fill
+   cream newpath air [.02 6.7 8.2 .6 .47 1.8 3.8 .6 .5 4.3 5.2 .9 .9 1.9 3.6 1 .8 6.8 8.2 .8] starve sea [.158 1.2 3.4 .55 .57 .4 2.4 .7 .7 1.6 3.4 .6 .85 .3 1.9 .6 .92 1.6 2.6 1 .03 7.2 8.6 .6] starve fill
+   locks
+   gsave -246 122 translate 2.2 dup scale 4 rotate {blocks 8 get 0 get uappend}{cream} 1.7 cut ink blocks 8 get 1 get thaw grestore -246 122 45 8 27 16#E8307A bloom
+  grestore
+ }
+ /skull {
+  50 62 M 56 46 55 32 50 18 C 47 8 55 0 57 -10 C 58 -26 52 -40 46 -50 C 40 -64 30 -78 18 24 to -83 jaw 9 mul sub C
+  6 14 to -87 jaw 9 mul sub -14 -6 to -78 jaw 7 mul sub -30 -20 to -62 jaw 3 mul sub C -50 -44 -64 -20 -64 8 C -66 60 -40 92 0 94 C 24 94 42 84 50 62 C closepath
+ }
+ /hairline [30 82 2 68 -30 54 -52 26 -61 -8 -66 -22 -74 -36]
+ /outside  [38 98 -4 116 -58 108 -98 74 -116 26 -112 -8 -98 -36]
+ /capTones [0 16#17A6A6 .16 16#5B1E8C .4 16#E8307A .52 16#FFC21A .6 16#5B1E8C .84 16#3148C8 1]
+ /head {
+  {skull}{skin} 3.4 cut
+  gsave
+   warm newpath -63 -6 M -46 -6 -44 -18 -34 -34 C -26 -50 -10 -58 2 -70 jaw 8 mul sub C 10 -78 jaw 9 mul sub 28 -74 jaw 6 mul sub 39 -62 jaw 3 mul sub C 34 -71 jaw 6 mul sub 27 -78 jaw 8 mul sub 18 24 to -82 jaw 9 mul sub C
+    6 14 to -84.4 jaw 9 mul sub -14 -6 to -75.4 jaw 7 mul sub -30 -20 to -60.4 jaw 3 mul sub C -49 -44 -61 -24 -63 -6 C stipple uappend fill
+  grestore
+  rose newpath -32 -15 -26 -22 -20 -26 -10 -27 1.8 whip -34 -22 -28 -29 -22 -32 -14 -33 1.4 whip 40 40 to -16 44 -20 48 -21 53 -19 1.6 whip fill
+  pair
+  % nose, from the far brow to the tip
+  gsave 0 6 to 0 translate
+   warm newpath 15 4 M 17 -6 28 -14 30 -22 C 31 -27 24 -29 18 -27 C 20 -20 14 -10 15 4 C fill
+   ink newpath 17 20 11 4 22 -10 30 -19 1.3 whip 30 -18 34 -25 28 -29 21 -27 1.6 whip 8 -21 5 -26 9 -30 14 -27 1.1 whip fill
+  grestore
+  lips
+  {30 84 M 48 78 54 58 54 36 C 55 28 54 22 51 14 C 62 22 68 40 67 58 C 66 82 54 100 34 100 C closepath}{violet} 2.8 cut
+  gsave slip rose newpath 36 90 M 52 86 60 68 60 48 C 64 60 60 90 38 95 C fill grestore
+  capPlates pull ink capGrain thaw
+  % headphones
+  {-87 -4 M -106 58 -66 126 -6 126 C 20 126 40 116 52 96 C 40 108 20 116 -4 115 C -58 114 -92 58 -77 -6 C closepath}{sun} 2.6 cut
+  -82 -10 37 11 0 16#F4502A bloom 42 92 20 7 10 16#E8307A bloom
+  nearArm
+ }
+ /finger { % y length
+  /fl exch def /fy exch def
+  {19 fy 4.6 add M 9 fy 7 add -2 fy 6.4 add fl 3 add fy 3.6 add C fl 1 sub fy 2 add fl 1 sub fy -3.4 add fl 3.4 add fy -4.2 add C
+   -1 fy -5 add 9 fy -4.4 add 19 fy -5 add C closepath}{skin} 2 cut
+  rose newpath fl 1 add fy 1.8 add M fl 4.4 add fy 2.6 add fl 6 add fy .8 add fl 5.4 add fy -1.4 add C fl 4 add fy -3 add fl 2 add fy -3 add fl .8 add fy -1.8 add C closepath fill
+ }
+ /nearArm {
+  gsave stageCTM setmatrix 0 breath 1.8 mul lift 5 mul add translate
+   {38 -58 M 48 -55 58 -58 64 -66 C 70 -72 74 -74 82 -77 C 104 -88 124 -98 140 -112 C 140 -146 L 110 -128 84 -110 64 -100 C 54 -96 46 -96 40 -98 C closepath}{skin} 2.8 cut
+   gsave 22 -40 translate 13 rotate
+    {-4 -8 M -3.4 -30 L -3 -66 L 3 -66 L 3.4 -30 L 4 -8 L closepath}{violet} 2.4 cut
+    gsave 0 -2 translate 1.22 dup scale
+    {-12 -2 M -13 13 -8 21 0 21 C 8 21 13 13 12 -2 C 11 -10 6 -13 0 -13 C -6 -13 -11 -10 -12 -2 C closepath}{lagoon} 2.8 cut
+    ink newpath -7 15 -4 9 -4 1 -6 -7 1.2 whip 0 18 1 9 1 1 0 -9 1.2 whip 7 15 5 9 6 1 5 -7 1.2 whip -13 1 -6 -3 6 -3 13 1 1.9 whip fill
+    cream newpath -10 8 -10 12 -8 15 -5 17 1 whip fill grestore
+    % the little finger has opinions
+    {20 -47 M 12 -49 4 -52 -4 -57 C -9 -60 -13 -62 -14.6 -59.4 C -15.6 -56.6 -10 -54 -6 -51 C 2 -45 10 -41 19 -39 C closepath}{skin} 2 cut
+    rose newpath -9.6 -59.6 M -13 -61.4 -14.4 -60 -13.8 -58.4 C -12.6 -56.6 -10 -55.6 -8 -54.8 C closepath fill
+    -44 -9 finger -35 -10 finger -26 -9 finger
+    skin newpath 13 -19.6 M 19 -20 L 26 -25 L 32 -34 L 32 -46 L 22 -50 L 12 -48 L 14 -44 11 -40 14 -35 C 11 -31 14 -26 13 -19.6 C closepath fill
+    ink newpath 11 -30.4 15 -31.4 19 -31 21 -28 1.1 whip 11 -39.4 15 -40.4 19 -40 21 -37 1.1 whip 11 -48 16 -48 20 -47 22 -43 1.1 whip fill
+    sun newpath 4 -30 M 8 -29.4 L 8 -39.2 L 4 -39.4 L closepath fill ink newpath 4 -30 4.6 -33 4.6 -36 4 -39.4 .8 whip 8 -29.4 8.6 -33 8.6 -36 8 -39.2 .8 whip fill
+   grestore
+   /cuff {100 -74 M 124 -82 152 -96 168 -124 C 168 -172 L 60 -172 L 66 -150 72 -138 80 -128 C 94 -116 104 -96 100 -74 C closepath} def
+   {cuff}{violet} 3 cut
+   gsave newpath cuff clip slip
+    rose newpath 107 -72 M 112 -98 102 -122 84 -138 C 92 -140 L 112 -122 122 -98 116 -74 C closepath fill
+    sun newpath 123 -78 M 128 -100 118 -126 98 -142 C 106 -142 L 126 -126 136 -104 131 -80 C closepath fill
+    lagoon newpath 138 -84 M 142 -106 132 -130 112 -146 C 122 -146 L 144 -130 152 -108 147 -88 C closepath fill
+    ink newpath 107 -72 110 -98 102 -122 84 -138 1.4 whip 116 -74 121 -98 112 -122 92 -140 1.8 whip 123 -78 127 -100 118 -126 98 -142 1.2 whip
+     131 -80 135 -104 126 -126 106 -142 1.9 whip 138 -84 141 -106 132 -130 112 -146 1.2 whip 147 -88 151 -108 143 -130 122 -146 1.7 whip fill
+   grestore
+   ink newpath 100 -74 105 -96 95 -117 80 -128 2.4 whip fill
+  grestore
+  gsave stageCTM setmatrix
+   {breakers uappend}{lagoon} 2.4 cut
+   cream breakerFoam thaw
+   shoalPlates pull ink shoalGrain thaw
+   248 -134 46 6 20 16#F4502A bloom
+  grestore
+ }
+ /shoal [-50 -166 0 -146 44 -132 92 -140 146 -122 204 -136 262 -118 320 -130]
+ /seabed [-50 -200 0 -200 44 -200 92 -200 146 -200 204 -200 262 -200 320 -200]
+>> dup begin
+ % Radio waves: the record's grooves keep going until they are the sky
+ /sky [
+  styles /poster get begin
+  % a good third of the specks worry the rim of a groove
+  /onSky {dice .4 lt
+   {/r rings dice dup mul rings length 7 sub mul cvi get 0 get dice 2 mul 1 sub add def dice 360 mul P}
+   {dice 570 mul 285 sub dice 322 mul 161 sub} ifelse} def
+  /groove { % radius -> appends one ring, rounder near the record
+   /r exch def
+   0 P moveto 0 20 340 {/b exch def
+    b P /y0 exch def /x0 exch def b 20 add P /y1 exch def /x1 exch def b 20 sub P /ym exch def /xm exch def b 40 add P /y2 exch def /x2 exch def
+    x1 xm sub 6 div x0 add y1 ym sub 6 div y0 add x1 x2 x0 sub 6 div sub y1 y2 y0 sub 6 div sub x1 y1 curveto} for closepath
+  } def
+  /P {/a exch def /q r r 74 gt {r 74 sub .13 mul a 3 mul r add sin mul add r 74 sub .06 mul a 5 mul r 2 mul sub sin mul add} if def
+   a cos q mul 206 add a sin q mul 26 add} def
+  /rings [[330 16#FF8A1F][288 16#FFB31A][252 16#FF7430][221 16#FFB31A][194 16#FF8A1F][170 16#FFB31A][149 16#FF7430][130 16#FFB31A][113 16#FF8A1F][98 16#FFB31A][85 16#FF7430]
+   [74 16#34104A][70 16#E8307A][61 16#F4502A][58 16#E8307A][50 16#F4502A][47 16#E8307A][38 16#F4502A][35 16#E8307A][27 16#34104A][25 16#FFF0C9][14 16#FFC21A][4 16#34104A]] def
+  % One pull per colour. Each ring is a gap between two grooves.
+  [16#FF8A1F 16#FF7430 16#34104A 16#E8307A 16#F4502A 16#FFF0C9 16#FFC21A] {/pot exch def
+   pot {0 1 rings length 1 sub {/n exch def rings n get 1 get pot eq {
+     rings n get 0 get groove n rings length 1 sub lt {rings n 1 add get 0 get .5 sub groove} if} if} for
+    pot 16#F4502A eq {733 2000 1.4 {onSky} grain} if pot 16#FFF0C9 eq {311 450 1 {onSky} grain} if} frozen 2 array astore
+  } forall
+  end
+ ] def
+ % The far sea, still striped, up to the horizon
+ /far [
+  styles /poster get begin
+  /fr [-240 -74 -205 -64 -175 -78 -140 -66 -100 -72 30 -56 70 -50 110 -58 150 -48 190 -58 230 -48 270 -58 320 -50] [-240 -160 -205 -160 -175 -160 -140 -160 -100 -160 30 -160 70 -160 110 -160 150 -160 190 -160 230 -160 270 -160 320 -160] ribbon def
+  fr [0 16#17A6A6 .16 16#5B1E8C .3 16#3148C8 1] 1.5 plates aload pop
+  end
+ ] def
+ styles /poster get begin
+ /seaGrain {nape keel ribbon /band exch def 57 2800 1.15 {band lowerTones .6 11.9 onRibbon} grain} frozen def
+ /airGrain {crown crest ribbon /band exch def 419 1100 1.05 {band upperTones 2.2 7.9 onRibbon
+   % not over the station
+   1 index 58 sub abs 40 lt 1 index 60 gt and {pop -400} if} grain} frozen def
+ % the shadow under her cheek breaks up into dots before it stops
+ /stipple {951 260 1.05 {[-58 -10 -46 -8 -44 -20 -34 -36 -26 -52 -10 -60 2 -72] dice 1.97 mul along /sy exch def /sx exch def /sd dice dup mul 3.4 mul def sx sd .6 mul add sy sd add} grain} frozen def
+ /capGrain {hairline outside ribbon /band exch def 211 600 1 {band capTones .3 5.6 onRibbon} grain} frozen def
+ /shoalGrain {shoal seabed ribbon /band exch def 877 700 1 {band [0 0 .16 0 .22 0 .5] .8 6.9 onRibbon} grain} frozen def
+ /gownGrain {back under ribbon /band exch def 641 600 1 {band [0 0 .2 0 .3 0 .5] 2.6 7 onRibbon} grain} frozen def
+ /gownPlates back under ribbon gown 1.4 plates def
+ /capPlates hairline outside ribbon capTones 1.4 plates def
+ /shoalPlates shoal seabed ribbon [0 16#17A6A6 .16 16#FFF0C9 .22 16#3148C8 1] 1.6 plates def
+ % Flowers: no two petals of a block agree
+ /blocks << [6 7 8 11] {/pn exch def
+   /petals {/pk exch def pk 360 pn div mul pk 97 mul sin 5 mul add rotate 1 pk 71 mul sin .1 mul add dup scale} def
+   /pw 54 pn div def
+   pn [
+    {0 1 pn 1 sub {/still matrix currentmatrix def petals
+      0 9 M pw -.7 mul 14 pw -1.5 mul 26 pw -.35 mul 31 C pw -.1 mul 33 pw .3 mul 33 pw .5 mul 30.6 C pw 1.4 mul 25 pw .6 mul 14 0 9 C closepath
+     still setmatrix} for} frozen
+    {0 1 pn 1 sub {/still matrix currentmatrix def petals 0 13 1 17 .6 21 -.6 25 .8 whip still setmatrix} for
+     .4 -.5 14.2 0 360 arc closepath} frozen]
+  } forall >> def
+ /hub {13 1 M 12 9 6 13 -1 12.4 C -9 12 -13 6 -12.6 -1 C -12 -9 -6 -13 1 -12.6 C 9 -12 13.4 -7 13 1 C closepath} frozen def
+ /hubRing {8 .6 M 7.6 5 3.6 8 -.6 7.6 C -5 7.2 -8 4 -7.8 -.4 C -7.4 -5 -4 -8 .4 -7.8 C 5 -7.4 8.2 -4 8 .6 C closepath} frozen def
+ /hubDot {3.4 .3 M 3 2.4 1.6 3.6 -.6 3.2 C -2.6 2.8 -3.6 1.4 -3.2 -.6 C -2.8 -2.6 -1 -3.6 .8 -3.2 C 2.8 -2.6 3.8 -1.4 3.4 .3 C closepath} frozen def
+ % Crests that roll over themselves
+ /atCrests { % {path} -> repeats it at each crest
+  /what exch def [[60 -119 10 -2][170 -109 14 2]] {aload pop /cr exch def /cz exch def /cy1 exch def /cx1 exch def
+   /still matrix currentmatrix def cx1 cy1 translate cr rotate cz dup scale what still setmatrix} forall
+ } def
+ /breakers {{1.45 .2 scroll 1.05 .05 M 1.2 -.8 2 -1.6 4.4 -1.9 C -2.6 -2.4 L -.6 -1.9 .9 -1.2 .95 .05 C closepath} atCrests} frozen def
+ /breakerFoam {{1.02 -.1 .98 .7 .3 1.06 -.3 .94 .07 whip} atCrests} frozen def
+ end
+end put
+end

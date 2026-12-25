@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "vacancy",
+  "name": "Dusty Vacancy",
+  "asset": 1,
+  "core": 1,
+  "tags": ["1960s", "limited animation", "armadillo", "desert", "motel"],
+  "collection": "Mid-century modern",
+  "era": "1960s",
+  "preview": "preview.png",
+  "provenance": "PSAvatar original",
+  "dependencies": ["core", "expressions", "features/face", "styles/limited", "styles/print"],
+  "preferred": "limited",
+  "styles": ["limited", "print"],
+  "views": [0, 1],
+  "bounds": [-160, -160, 160, 160],
+  "anchors": {
+    "leftEye": [-57.919998, 42.23999],
+    "rightEye": [-22.220001, 42.23999],
+    "neck": [-62.0, -72.0],
+    "prop": [-10.0, -114.0],
+    "gaze": [-40.07, 42.23999]
+  },
+  "controls": {
+    "smile": [-1, 1],
+    "brow": [-1, 1],
+    "asym": [-1, 1],
+    "lid": [-1, 1],
+    "gx": [-1, 1],
+    "gy": [-1, 1],
+    "tilt": [-1, 1],
+    "turn": [-1, 1],
+    "breath": [-1, 1],
+    "lift": [-1, 1],
+    "leftBrow": [-1, 1],
+    "rightBrow": [-1, 1],
+    "jaw": [0, 1],
+    "roundness": [0, 1],
+    "blink": [0, 1],
+    "view": [0, 1]
+  },
+  "role": "Roadside motel keeper",
+  "description": "There is always a room, and usually a working light in it.",
+  "motion": {
+    "amplitude": 0.55,
+    "speed": 0.7,
+    "smile": 0.24,
+    "period": 4.6,
+    "lid": -0.34
+  },
+  "profile": "profile.json"
+}

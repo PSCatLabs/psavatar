@@ -1,0 +1,155 @@
+Avatar begin
+% Sixteen-bit sprites on a four unit grid. Sheets are written as rows of palette letters and
+% compiled once, at load, into one rectangle list per colour and six-row band. The head never
+% rotates: each band steps sideways by whole cells instead.
+% Wearers supply /palette, a dictionary from letters to 16#RRGGBB, whole-cell body and head frames,
+% and /nearBrows and /farBrows with the sheets /flat /down /up /arch.
+styles /pixel <<
+ /elastic 0 /eyeRatio 1 /hatch false /paint {F}
+ /snap {round cvi} /lap .3
+ % x0 ytop [(rows)] -> compiled sheet [ [ycentre colour rects colour rects ...] ... ]
+ /sheet {
+  14 dict begin /rows exch def /top exch def /left exch def /hand 1 string def
+  [
+   0 6 rows length 1 sub {
+    /first exch def /seen 24 dict def
+    /last first 5 add rows length 1 sub 2 copy gt {exch} if pop def
+    first 1 last {
+     /r exch def /row rows r get def /n row length def /c 0 def
+     {
+      c n ge {exit} if
+      /ch row c get def /from c def
+      {/c c 1 add def c n ge {exit} if row c get ch ne {exit} if} loop
+      ch 46 ne {
+       seen ch known not {seen ch [720 array 0] put} if
+       seen ch get aload pop /k exch def /list exch def
+       list k left from add 4 mul lap sub put
+       % Tuck the last row of a band under the next one, so no seam shows between them
+       /tuck 0 def
+       r last eq r 1 add rows length lt and {
+        /under rows r 1 add get def
+        c 1 sub under length lt {under from get 46 ne under c 1 sub get 46 ne and {/tuck 1.4 def} if} if
+       } if
+       list k 1 add top r sub 1 sub 4 mul lap sub tuck sub put
+       list k 2 add c from sub 4 mul lap 2 mul add put
+       list k 3 add 4 lap 2 mul add tuck add put
+       seen ch get 1 k 4 add put
+      } if
+     } loop
+    } for
+    [ top first sub 3 sub
+      % Outline first, so its laps sit beneath the colours
+      75 1 122 {dup seen exch known {dup seen exch get aload pop 0 exch getinterval}{pop} ifelse} for ]
+   } for
+  ] end
+ }
+ % Sideways lean at height y, in whole cells
+ /leanAt {18 add tilt -.135 mul mul snap}
+ % sheet dx dy: draw, leaning only when /leans is true
+ /blit {
+  gsave 4 mul exch 4 mul exch /dyc 1 index 4 div def translate
+  {
+   gsave dup 0 get dyc add leans {leanAt 4 mul 0 translate}{pop} ifelse
+   1 2 2 index length 1 sub {
+    2 copy get palette exch get rgb 1 add 1 index exch get rectfill
+   } for pop grestore
+  } forall grestore
+ }
+ % x y w h in cells, lower left corner, in the current colour
+ /box {
+  /bhh exch def /bw exch def /byy exch def /bxx exch def
+  bw 0 gt bhh 0 gt and {
+   bxx leans {byy leanAt add} if 4 mul lap sub byy 4 mul lap sub
+   bw 4 mul lap 2 mul add bhh 4 mul lap 2 mul add rectfill
+  } if
+ }
+ /ink {palette 75 get rgb} /tint {palette exch get rgb}
+ % Dithered bands. [colours top to bottom] ytop rows halfwidth -> [colour rects ...]
+ /skies {
+  12 dict begin /half exch def /deep exch def /top exch def /hues exch def /n hues length 1 sub def
+  /spot 4 dict def
+  [ hues 0 get [half neg 4 mul top deep sub 4 mul half 8 mul deep 4 mul]
+    1 1 n {
+     /k exch def hues k get
+     [ 0 1 deep 1 sub {
+        /r exch def
+        /f r .5 add deep div n mul k sub 1 add .5 sub 2.1 mul .5 add def
+        /y top r sub 1 sub 4 mul def
+        f 1 ge {half neg 4 mul y half 8 mul 4.3}{
+         f .12 gt {
+          f .37 gt f .63 le and { % chequer
+           half neg r 2 mod add 2 half {4 mul y 4 4.3} for
+          }{
+           f .37 le { r 2 mod 0 eq {half neg r 4 mod add 4 half {4 mul y 4 4.3} for} if }{
+            r 2 mod 0 eq {half neg 4 mul y half 8 mul 4.3}{half neg r 1 sub 2 idiv 2 mod 2 mul add 4 half {4 mul y 12 4.3} for} ifelse
+           } ifelse
+          } ifelse
+         } if
+        } ifelse
+      } for ]
+    } for ]
+  end
+ }
+ /paintSky {0 2 2 index length 1 sub {2 copy get rgb 1 add 1 index exch get rectfill} for pop}
+ /pair {
+  [-1 1] {
+   /side exch def
+   /overrideKey side 0 lt {/leftBrow}{/rightBrow} ifelse def
+   /raise controls overrideKey known {controls overrideKey get}{brow asym side mul add} ifelse def
+   /openEye 1 lid .55 mul add raise .14 mul add 1 blink sub mul dup 0 lt {pop 0} if def
+   /far side 0 gt def
+   /ex side eyeX 4 div floor cvi def
+   /ey eyeY 4 div snap tilt side mul .9 mul snap add def
+   eye
+  } forall
+ }
+ % A sprite eye: sclera, two-tone iris, glint, lid line, and a brow in three stepped blocks
+ /eye {
+  /ew far {5}{7} ifelse def /el ex ew 2 idiv sub def
+  /eh openEye 6.6 mul snap dup 8 gt {pop 8} if def /eb ey 3 sub def
+  114 tint el 1 sub eb ew 2 add eh 1 add dup 5 lt {pop 5} if box el eb 2 sub ew 1 box
+  eh 1 lt {
+   ink el eb 1 add ew 1 box el 1 sub eb 2 add 1 1 box el ew add eb 2 add 1 1 box
+   113 tint el eb ew 1 box
+  }{
+   118 tint el eb ew eh box
+   117 tint el eb eh add 1 sub ew 1 box
+   /iw far {3}{4} ifelse def /ih eh 5 lt {eh}{5} ifelse def
+   /ix el ew iw sub 2 div gx ew iw sub 2 div 1 add mul add add snap
+      dup el lt {pop el} if dup el ew add iw sub gt {pop el ew add iw sub} if def
+   /iy eb eh ih sub 2 div gy 1.4 mul add add snap dup eb lt {pop eb} if dup eb eh add ih sub gt {pop eb eh add ih sub} if def
+   106 tint ix iy iw ih box
+   109 tint ix 1 add iy iw 2 sub 1 box
+   ink ix 1 add iy 1 add iw 2 sub ih 1 sub box
+   ih 2 gt {76 tint ix iy ih add 2 sub 1 1 box ih 4 gt {ix 1 add iy ih add 2 sub 1 1 box} if} if
+   ink el 1 sub eb eh add ew 2 add 1 box
+   el 1 add eb 1 sub ew 2 sub 1 box
+  } ifelse
+  % The inner end of a brow drops in anger. It lifts only when the mouth agrees that things are bad.
+  /shape raise -.3 lt {/down}{raise .3 gt {smile -.1 lt {/up}{/arch} ifelse}{/flat} ifelse} ifelse def
+  /bb ey 2 add eh 6 sub 0 gt {1 add} if raise 1.6 mul snap add shape /flat ne {1 sub} if def
+  far {farBrows}{nearBrows} ifelse shape get load ex bb blit
+ }
+ % The mouth is chosen from whole-cell openings, never scaled.
+ /lips {
+  /mw 6 roundness 3 mul snap sub def
+  /mo jaw 4.7 mul snap jaw .04 gt {dup 1 lt {pop 1} if} if def
+  /mx mouthX def /my mouthY 4 div snap def
+  /up smile 1.5 mul snap def
+  mo 0 eq {
+   ink mx mw sub 1 add my mw 2 mul 1 sub 1 box
+   mx mw sub my up asym .8 mul snap sub add 2 1 box
+   mx mw add 1 sub my up asym .8 mul snap add add 2 1 box
+   114 tint mx mw sub 3 add my 1 sub mw 2 mul 5 sub 1 box
+  }{
+   ink mx mw sub my mo sub mw 2 mul 1 add mo 2 add box
+   mx mw sub 1 sub my up 0 lt {mo sub}{up add} ifelse 2 2 box
+   mx mw add my up 0 lt {mo sub}{up add} ifelse 2 2 box
+   119 tint mx mw sub 1 add my mo sub 1 add mw 2 mul 1 sub mo box
+   mo 1 gt {118 tint mx mw sub 2 add my mw 2 mul 3 sub 1 box} if
+   mo 2 gt {121 tint mx mw sub 3 add my mo sub 1 add mw 2 mul 5 sub mo 3 gt {2}{1} ifelse box
+            122 tint mx mw sub 4 add my mo sub mo 3 gt {2}{1} ifelse add 2 1 box} if
+  } ifelse
+ }
+>> put
+end

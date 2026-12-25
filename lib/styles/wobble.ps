@@ -1,0 +1,383 @@
+Avatar begin
+% Off-beat late-night cartoon line. Every contour is resampled, shaken by two sine tremors and
+% inked at an uneven, ragged weight that sags on the undersides. The tremor steps with breath,
+% so a living pose boils slightly. Backgrounds are sponged and spattered once, while loading.
+% Wearers supply the integers /lidTone /bagTone /browTone /irisTone and /bulge, the [left right] eye radii.
+% They also need /swell and /shrink, scaling eyes and pupils, /grit [0..1] to bare teeth, and one call
+% to fitEyes while loading. Optional: /set, a traced list for the painted board, readied by prepare.
+styles /wobble <<
+ /elastic .05 /eyeRatio 1.05 /hatch false
+ /ink {16#26102B rgb}
+ /heavy 1.7 /shake 1 /wstep 7 /sag .42
+ /boil {breath 2 mul round 57 mul}
+ /tooth [.1 -.5 .7 -.2 .9 -.7 0 .4 -.3 1 -.6 .2 -.1 .8 -.4 .5 -.9]
+ % By distance along the line: a tremor of flat runs and sudden joins, and a nib that is leant on and let go
+ /jolt { % distance [values] run ramp -> the value for this run, reached in a hurry
+  /ramp exch def /run exch def /row exch def /at exch def
+  /k at run idiv def /u at run mod ramp div dup 1 gt {pop 1} if def
+  row k row length mod get u mul row k row length add 1 sub row length mod get 1 u sub mul add
+ }
+ /wobbleWalk { % current path, points wstep apart -> arrays wx wy, count wn, signed area
+  currentflat 2.5 setflat flattenpath setflat
+  /wx 300 array def /wy 300 array def /wn 0 def /acc 0 def /area 0 def
+  /emit {wn 300 lt {wy wn 3 -1 roll put wx wn 3 -1 roll put /wn wn 1 add def}{pop pop} ifelse} def
+  /leg {
+   /ny exch def /nx exch def /dx nx px sub def /dy ny py sub def
+   /area px ny mul nx py mul sub area add def
+   /len dx dup mul dy dup mul add sqrt def
+   len 0 gt {
+    /at wstep acc sub def
+    {at len gt {exit} if at len div dup dx mul px add exch dy mul py add emit /at at wstep add def} loop
+    /acc len at sub wstep add def
+   } if
+   /px nx def /py ny def
+  } def
+  {/py exch def /px exch def /mx px def /my py def px py emit}
+  {leg} {6 {pop} repeat} {mx my leg} pathforall
+  newpath
+ }
+ /wobbleEdge { % closed? -> arrays ax ay (outside) bx by (inside), using wstep heavy shake sag boil
+  /shut exch def /phase boil wn 31 mul add cvi abs def /pace wstep cvi def
+  /ax wn array def /ay wn array def /bx wn array def /by wn array def
+  /hand area 0 lt {-1}{1} ifelse def
+  0 1 wn 1 sub {
+   /i exch def /s i pace mul phase add 720 mod def
+   /p shut {i wn 1 sub add wn mod}{i 1 sub dup 0 lt {pop 0} if} ifelse def
+   /q shut {i 1 add wn mod}{i 1 add dup wn ge {pop wn 1 sub} if} ifelse def
+   /tx wx q get wx p get sub def /ty wy q get wy p get sub def
+   /tl tx dup mul ty dup mul add sqrt .01 add hand mul def
+   /ux ty tl div def /uy tx tl div neg def
+   /o quake s get shake mul def
+   /half press s get ux .35 mul uy sub sag mul add dup .2 lt {pop .2} if heavy mul def
+   shut not {
+    /near i wn 1 sub i sub 2 copy gt {exch} if pop def
+    near 3 lt {/o o near mul 3 div def} if
+    near 5 lt {/half half near 5 div .15 add dup 1 gt {pop 1} if mul def} if
+   } if
+   /r tooth i phase add 17 mod get heavy mul .3 mul def
+   ax i wx i get ux o half add r add mul add put ay i wy i get uy o half add r add mul add put
+   bx i wx i get ux o half sub mul add put by i wy i get uy o half sub mul add put
+  } for
+ }
+ /wobbleLoop { % xs ys: append a smooth closed loop through the midpoints
+  /ys exch def /xs exch def /m xs length def
+  /cx xs m 1 sub get def /cy ys m 1 sub get def
+  /ex cx xs 0 get add 2 div def /ey cy ys 0 get add 2 div def ex ey M
+  0 1 m 1 sub {
+   /i exch def /cx xs i get def /cy ys i get def /q i 1 add m mod def
+   /fx cx xs q get add 2 div def /fy cy ys q get add 2 div def
+   ex cx dup add add 3 div ey cy dup add add 3 div fx cx dup add add 3 div fy cy dup add add 3 div fx fy C
+   /ex fx def /ey fy def
+  } for closepath
+ }
+ /paint {
+  closepath currentrgbcolor 3 array astore
+  20 dict begin
+   /hue exch def wobbleWalk wn 5 gt {
+    true wobbleEdge
+    ink newpath ax ay wobbleLoop fill
+    hue aload pop setrgbcolor newpath bx by wobbleLoop fill
+   } if
+  end newpath
+ }
+ % Open path to a tapering, shivering pen line in the current colour
+ /scrawl { % weight
+  24 dict begin
+   /heavy exch def /sag .25 def /wstep 5 def wobbleWalk wn 3 gt {
+    false wobbleEdge newpath
+    ax 0 get ay 0 get M 1 1 wn 1 sub {dup ax exch get exch ay exch get L} for
+    wn 1 sub -1 0 {dup bx exch get exch by exch get L} for closepath fill
+   } if
+  end newpath
+ }
+ /tube { % [x0 y0 .. x3 y3] w0 w1 w2 -> a limb's outline as the current path, spine kept in sx sy, side in kx ky
+  /w2 exch def /w1 exch def /w0 exch def aload pop
+  /y3 exch def /x3 exch def /y2 exch def /x2 exch def /y1 exch def /x1 exch def /y0 exch def /x0 exch def
+  /sx 11 array def /sy 11 array def /kx 11 array def /ky 11 array def
+  0 1 10 {
+   /i exch def /t i 10 div def /u 1 t sub def
+   sx i x0 u mul u mul u mul x1 3 mul u mul u mul t mul add x2 3 mul u mul t mul t mul add x3 t mul t mul t mul add put
+   sy i y0 u mul u mul u mul y1 3 mul u mul u mul t mul add y2 3 mul u mul t mul t mul add y3 t mul t mul t mul add put
+   /tx x1 x0 sub u mul u mul x2 x1 sub 2 mul u mul t mul add x3 x2 sub t mul t mul add def
+   /ty y1 y0 sub u mul u mul y2 y1 sub 2 mul u mul t mul add y3 y2 sub t mul t mul add def
+   /tl tx dup mul ty dup mul add sqrt .01 add def
+   /w w0 u mul u mul w1 2 mul u mul t mul add w2 t mul t mul add def
+   kx i ty tl div neg w mul put ky i tx tl div w mul put
+   i 10 eq {/capX tx tl div w mul x3 add def /capY ty tl div w mul y3 add def} if
+  } for
+  newpath sx 0 get kx 0 get add sy 0 get ky 0 get add M
+  1 1 10 {/i exch def sx i get kx i get add sy i get ky i get add L} for
+  capX kx 10 get .55 mul add capY ky 10 get .55 mul add L capX kx 10 get .55 mul sub capY ky 10 get .55 mul sub L
+  10 -1 0 {/i exch def sx i get kx i get sub sy i get ky i get sub L} for closepath
+ }
+ /coil { % [x0 y0 .. x3 y3] turns radius -> a springy telephone lead as an open path
+  /cr exch def /turns exch def aload pop
+  /y3 exch def /x3 exch def /y2 exch def /x2 exch def /y1 exch def /x1 exch def /y0 exch def /x0 exch def
+  newpath x0 y0 M
+  /beads turns 8 mul cvi def
+  1 1 beads {
+   /i exch def /t i beads div def /u 1 t sub def
+   /tx x1 x0 sub u mul u mul x2 x1 sub 2 mul u mul t mul add x3 x2 sub t mul t mul add def
+   /ty y1 y0 sub u mul u mul y2 y1 sub 2 mul u mul t mul add y3 y2 sub t mul t mul add def
+   /tl tx dup mul ty dup mul add sqrt .01 add def
+   /ca i 45 mul cos 1 sub cr mul tl div def /sa i 45 mul sin cr mul 1 i 11 mul sin .22 mul add mul tl div def
+   x0 u mul u mul u mul x1 3 mul u mul u mul t mul add x2 3 mul u mul t mul t mul add x3 t mul t mul t mul add tx ca mul add ty sa mul sub
+   y0 u mul u mul u mul y1 3 mul u mul u mul t mul add y2 3 mul u mul t mul t mul add y3 t mul t mul t mul add ty ca mul add tx sa mul add L
+  } for
+ }
+ /lead { % same operands: inked and coloured
+  coil currentrgbcolor gsave ink 5.4 setlinewidth stroke grestore setrgbcolor 2.7 setlinewidth stroke
+ }
+ /masked {gsave exch newpath exec clip newpath exec newpath grestore} % {shape} {contents}
+ % --- cutouts: draw once while loading, then replay finished paths ---
+ /trace { % {drawing} -> list of [r g b alpha path], the same and a pen width, [path list] or [shading]
+  gsave [4 0 0 4 0 0] setmatrix newpath 1 setlinejoin 1 setlinecap
+  80 dict begin
+  /drawing exch def /veil 1 def /tape 2000 array def /reeled 0 def
+  /keep {tape reeled 3 -1 roll put /reeled reeled 1 add store} def
+  /outline {gsave [4 0 0 4 0 0] setmatrix false upath cvlit grestore} def
+  /fill {currentrgbcolor veil outline 5 array astore keep newpath} def
+  /stroke { % the pen follows any scaling in force while drawing
+   currentrgbcolor veil outline 1 0 dtransform dup mul exch dup mul add sqrt 4 div currentlinewidth mul 6 array astore keep newpath} def /F {closepath fill} def /S {setlinewidth stroke} def /disk {newpath 0 360 arc fill} def
+  /setalpha {/veil exch store} def /shfill {1 array astore keep} def
+  /masked {
+   exch gsave newpath exec outline grestore newpath exch tape reeled 3 -1 roll
+   /tape 2000 array store /reeled 0 store gsave exec grestore newpath
+   /cut tape 0 reeled getinterval dup length array copy store
+   /reeled exch store /tape exch store cut 2 array astore keep
+  } def /cut null def
+  drawing
+  tape 0 reeled getinterval dup length array copy
+  end grestore
+ }
+ /reel { % list
+  {dup length dup 5 eq {pop aload pop newpath uappend setalpha setrgbcolor fill}{
+   dup 6 eq {pop aload pop setlinewidth newpath uappend setalpha setrgbcolor stroke}{
+   2 eq {aload pop gsave exch newpath uappend clip newpath reel grestore}{0 get shfill} ifelse} ifelse} ifelse} forall
+ }
+ /takes { % {drawing} -> three lists, one for each step of the boil
+  /act exch def [-.5 0 .5] {/breath exch def /act load trace} forall 3 array astore
+ }
+ /cutout { % takes: replay the one that matches this breath
+  breath 2 mul round cvi 4 add 3 mod get gsave reel grestore newpath
+ }
+ % --- paint with a sponge, fixed seeds ---
+ /reseed {30269 mod 1 add /seedA exch def /seedB 7919 def}
+ /rnd {
+  /seedA seedA 171 mul 30269 mod def /seedB seedB 172 mul 30307 mod def
+  seedA 30269 div seedB 30307 div add dup 1 ge {1 sub} if
+ }
+ /about {2 mul rnd .5 sub mul add} % centre spread -> value
+ /blot { % x y r -> one torn, soft-cornered spot
+  /br exch def /by exch def /bx exch def /ba rnd 360 mul def /lop br .5 rnd .5 mul add mul def
+  /spinC rnd 180 mul dup sin /spinS exch def cos def
+  /bp [6 {/an ba def /ba ba 60 add def /rr .45 rnd .85 mul add def
+   /ox an cos rr mul br mul def /oy an sin rr mul lop mul def
+   ox spinC mul oy spinS mul sub bx add ox spinS mul oy spinC mul add by add} repeat] def
+  bp 10 get bp 0 get add 2 div bp 11 get bp 1 get add 2 div M
+  0 2 10 {/bi exch def /cx bp bi get def /cy bp bi 1 add get def
+   currentpoint cy dup add add 3 div exch cx dup add add 3 div exch
+   /fx cx bp bi 2 add 12 mod get add 2 div def /fy cy bp bi 3 add 12 mod get add 2 div def
+   fx cx dup add add 3 div fy cy dup add add 3 div fx fy C} for closepath
+ }
+ /sponge { % x y wide high thickness coarse -> prints of a torn sponge: clumps of small holes and dabs
+  /sc exch def /sn exch def /sh exch def /sw exch def /oy0 exch def /ox0 exch def
+  sn 5 div 2.2 mul cvi {/pa rnd 360 mul def /pr rnd sqrt def
+   /ux0 ox0 pa cos pr mul sw mul add def /uy0 oy0 pa sin pr mul sh mul add def
+   /us 1 pr .55 mul sub sc mul def
+   9 {ux0 0 us 1.5 mul about add uy0 0 us 1.1 mul about add rnd dup mul .5 mul .08 add us mul blot} repeat} repeat fill
+ }
+ /flick { % x y angle reach count size -> paint thrown off a brush
+  /sc exch def /sn exch def /far exch def /fa exch def /oy0 exch def /ox0 exch def
+  sn {/fd rnd dup mul far mul def /fan fa 0 26 about add def
+   /fs rnd dup mul dup mul 1.2 mul .14 add sc mul def /fx ox0 fan cos fd mul add def /fy oy0 fan sin fd mul add def
+   fx fan cos fs mul 1.9 mul sub fy fan sin fs mul 1.9 mul sub M
+   fx fan sin fs mul sub fy fan cos fs mul add L fx fan cos fs mul 1.1 mul add fy fan sin fs mul 1.1 mul add L
+   fx fan sin fs mul add fy fan cos fs mul sub L closepath} repeat fill
+ }
+ /scumble { % x y long high strips angle -> a loaded brush running dry
+  gsave 6 -2 roll translate rotate
+  /sn exch def /sh exch def /sl exch def
+  0 1 sn 1 sub {/si exch def /vy si sh mul sn div def /th sh sn div def
+   /lx rnd .28 mul sl mul def /rx sl 1 rnd dup mul .6 mul sub mul def
+   lx vy M lx sl .12 mul add vy th .3 mul sub L rx .7 mul vy L rx vy th .35 mul add L
+   rx .82 mul vy th .7 mul add L rx .5 mul vy th 1.15 mul add L lx .6 mul vy th .8 mul add L closepath} for fill
+  grestore
+ }
+ /fade { % x0 y0 x1 y1 colourA colourB -> shading
+  /hueB exch def /hueA exch def 4 array astore /run exch def
+  << /ShadingType 2 /ColorSpace /DeviceRGB /Coords run /Extend [true true]
+   /Function << /FunctionType 2 /Domain [0 1] /N 1 /C0 hueA parts /C1 hueB parts >> >>
+ }
+ /parts {[exch dup 65536 idiv 255 div exch dup 256 idiv 256 mod 255 div exch 256 mod 255 div]}
+ % --- the painted board. A player rolls memory back each frame, so it is readied while loading ---
+ /kept [4 {[null null null]} repeat] /oldest 0
+ /hang { % matrix -> slot, with /model in scope
+  /at exch def /slot kept oldest get def
+  styles /wobble get /oldest oldest 1 add 4 mod put
+  slot 0 model put slot 1 at put
+  slot 2 << /PatternType 1 /PaintType 1 /TilingType 1 /BBox [-400 -170 400 170] /XStep 800 /YStep 340
+   /marks model /set get /reel /reel load /PaintProc {begin marks reel end} >> matrix makepattern put
+  slot
+ }
+ /prepare { % /actor
+  gsave 12 dict begin /model actors 3 -1 roll get def styles /wobble get begin 8 dict begin
+   /page currentpagedevice /PageSize get def
+   page 0 get 2 div page 1 get 2 div translate page 1 get 320 div dup scale
+   matrix currentmatrix hang pop
+  end end end grestore
+ }
+ /stage {
+  model /set known { % its first coat is opaque, so nothing goes underneath
+   /place matrix currentmatrix def /found null def
+   kept {/slot exch def slot 0 get model eq {
+     true 0 1 5 {dup place exch get exch slot 1 get exch get eq and} for {/found slot def} if} if} forall
+   found null eq {/found place hang def} if
+   gsave found 2 get setpattern -400 -165 800 330 rectfill grestore
+  }{bg rgb -400 -165 800 330 rectfill} ifelse
+ }
+ % --- features ---
+ /veins { % for a ball of radius 100, creeping in from the outer edge
+  16#C23A55 rgb
+  100 15 M 80 20 L 70 35 L 55 32.5 L 2.7 scrawl 80 20 M 67.5 12.5 L 57.5 15 L 47.5 8 L 1.8 scrawl
+  95 -35 M 75 -30 L 67.5 -42.5 L 50 -37.5 L 42.5 -45 L 2.5 scrawl 75 -30 M 63 -23 L 55 -25 L 47 -20 L 1.6 scrawl
+  60 80 M 52.5 62.5 L 57.5 52.5 L 45 45 L 2.2 scrawl
+  30 -95 M 27.5 -75 L 37.5 -65 L 33 -55 L 2.2 scrawl
+  -50 -85 M -45 -67 L -53 -58 L -45 -50 L 2.2 scrawl -95 -20 M -77.5 -20 L -70 -30 L -60 -27 L 2 scrawl
+  -80 60 M -65 50 L -63 40 L -53 37 L 1.8 scrawl
+ }
+ % the parts of an eye that only ever grow or slide, at the resting radius
+ /pouch {
+  bagTone rgb r -.95 mul r -.3 mul M r -1.05 mul r -1.02 mul r -.55 mul r -1.5 mul r .1 mul r -1.44 mul C
+  r .75 mul r -1.42 mul r 1.08 mul r -.9 mul r .95 mul r -.3 mul C gsave closepath fill grestore newpath
+  ink r -.98 mul r -.62 mul M r -.86 mul r -1.2 mul r -.4 mul r -1.42 mul r .12 mul r -1.38 mul C
+   r .6 mul r -1.36 mul r .9 mul r -1.05 mul r .96 mul r -.7 mul C 1.3 scrawl
+  ink r -.62 mul r -1.02 mul M r -.3 mul r -1.24 mul r .25 mul r -1.22 mul r .5 mul r -1.08 mul C .8 scrawl
+  r -.2 mul r -1.34 mul M r -.12 mul r -1.4 mul 0 r -1.4 mul r .08 mul r -1.34 mul C .6 scrawl
+ }
+ /egg {0 r 1.06 mul M r .62 mul r 1.06 mul r 1.04 mul r .56 mul r r -.06 mul C r .98 mul r -.64 mul r .5 mul r -1.02 mul r -.06 mul r -1 mul C
+   r -.62 mul r -.98 mul r -1.03 mul r -.5 mul r -1 mul r .06 mul C r -.98 mul r .66 mul r -.56 mul r 1.06 mul 0 r 1.06 mul C closepath}
+ /orb {
+  pouch 16#F7ECBE rgb newpath egg paint
+  {egg}{
+   16#E3B37E rgb newpath 0 0 r 1.1 mul 0 360 arc side r mul -.2 mul r .16 mul r .93 mul 360 0 arcn fill
+   16#D97F86 rgb newpath 0 0 r 1.1 mul 0 360 arc side r mul -.1 mul r .1 mul r .99 mul 360 0 arcn fill
+   gsave side r 100 div mul r 100 div scale veins grestore
+   1 1 .94 setrgbcolor r -.72 mul r .3 mul M r -.7 mul r .56 mul r -.52 mul r .74 mul r -.36 mul r .82 mul C
+    r -.5 mul r .64 mul r -.62 mul r .48 mul r -.72 mul r .3 mul C fill
+  } masked
+ }
+ /iris { % small and nervous
+  /pr r .36 mul def
+  irisTone rgb 0 pr 1.05 mul M pr .7 mul pr pr 1.06 mul pr .5 mul pr 0 C pr .96 mul pr -.7 mul pr .4 mul pr -1.03 mul pr -.1 mul pr -.98 mul C
+   pr -.8 mul pr -.9 mul pr -1.03 mul pr -.5 mul pr -1 mul pr .1 mul C pr -.9 mul pr .7 mul pr -.5 mul pr 0 pr 1.05 mul C
+   gsave ink closepath pr .3 mul 2 add setlinewidth stroke grestore closepath fill
+  16#F6C04A rgb pr -.5 mul pr -.5 mul pr .3 mul disk
+  ink pr .08 mul 0 pr .52 mul pr .6 mul oval
+  1 1 .94 setrgbcolor pr -.34 mul pr .4 mul pr .26 mul disk
+ }
+ /brush { % a brow with nothing to hold on to
+  r 26 div dup .8 lt {pop .8} if dup scale
+  browTone rgb -17 -3 M -17 5 -7 10 4 8 C 13 7 19 3 20 -5 C 12 -1 7 1 1 0 C -6 0 -11 -2 -17 -3 C paint
+ }
+ % cheek folds beside the squashed corner of the mouth and the other one
+ /pinch {ink -56 9 M -62 5 -63 -2 -58 -8 C 2.2 scrawl -65 6 M -70 1 -70 -5 -66 -11 C 1.6 scrawl}
+ /tuck {ink 48 8 M 53 4 53 -2 49 -7 C 1.8 scrawl}
+ /fitEyes { % model -> model, with its eyes and mouth corners cut out in advance
+  /it exch def
+  [[/orbs /orb] [/irises /iris] [/brushes /brush]] {
+   aload pop load /part exch def
+   it exch [-1 1] {/side exch def /r bulge side 0 lt {0}{1} ifelse get def /part load takes} forall 2 array astore put
+  } forall
+  it /creases [/pinch /tuck] {load takes} forall 2 array astore put it
+ }
+ /eye {
+  gsave
+   /slot side 0 lt {0}{1} ifelse def /r bulge slot get swell mul def
+   /open openEye 1.12 div dup 1.25 gt {pop 1.25} if def
+   gsave swell dup scale orbs slot get cutout grestore
+   gsave newpath egg clip newpath
+    gsave gx r .46 mul mul yaw r .13 mul mul sub gy r .4 mul mul translate swell shrink mul dup scale irises slot get cutout grestore
+    % upper lid, then the exhausted lower one
+    /capY open 1.42 mul .36 sub r mul def
+    /cup blink .9 gt {capY r .2 mul add}{r -1 openEye .28 mul add mul dup capY 1 sub gt {pop capY 1 sub} if} ifelse def
+    /slant raise r .42 mul mul side mul def /capL capY slant add def /capR capY slant sub def
+    capY slant abs sub r 1.08 mul lt {
+     lidTone rgb r -1.2 mul capL M r -.4 mul capL r .16 mul add r .4 mul capR r .1 mul add r 1.2 mul capR C
+      r 1.2 mul r 1.3 mul L r -1.2 mul r 1.3 mul L F
+     ink r -1.1 mul capL M r -.4 mul capL r .16 mul add r .4 mul capR r .1 mul add r 1.1 mul capR C 2 scrawl
+     capY r .5 mul lt {ink r -.7 mul capL r .3 mul add M r -.3 mul capL r .46 mul add r .3 mul capR r .42 mul add r .66 mul capR r .26 mul add C .9 scrawl} if
+    } if
+    lidTone rgb r -1.2 mul cup M r -.4 mul cup r .22 mul sub r .4 mul cup r .22 mul sub r 1.2 mul cup C
+     r 1.2 mul r -1.3 mul L r -1.2 mul r -1.3 mul L F
+    ink r -1.1 mul cup M r -.4 mul cup r .22 mul sub r .4 mul cup r .22 mul sub r 1.1 mul cup C 1.2 scrawl
+   grestore
+   0 r 1.06 mul 8 add raise 0 lt {raise 15 mul}{raise 6 mul} ifelse add translate side 1 scale
+   raise -30 mul 8 sub rotate swell dup scale brushes slot get cutout
+  grestore
+ }
+ /lips {
+  gsave
+   yaw 15 mul 8 add mouthY translate
+   1 roundness .36 mul sub yaw .12 mul sub 1 scale
+   /corn smile 17 mul def /drop jaw 44 mul grit 13 mul add def
+   /lc corn dup 0 gt {.62 mul} if asym 6 mul sub 2 add def /rc corn asym 6 mul add def
+   % The closed line trembles harder as the mood drops
+   /dither 1.4 smile sub 2 mul def /sagY smile 0 gt {smile -5 mul}{smile -4 mul} ifelse grit 5 mul add jaw roundness mul 5 mul add def
+   % the near corner is squashed: it drops, bunches and only then sets off
+   /top {-53 lc 1 add M -50 lc 5 sub -44 lc .5 mul dither sub sagY .6 mul add -36 lc .3 mul dither add sagY add C
+    -27 lc .1 mul dither sub sagY add -14 dither neg sagY add -3 dither .3 mul sagY add C
+    8 dither neg sagY add 18 dither .4 mul sagY add 28 rc .16 mul dither add sagY add C 36 rc .4 mul dither sub 41 rc .7 mul 46 rc C} def
+   % the lower edge starts out from the closed line, so the mouth parts without a jump
+   /part drop 9 div dup 1 gt {pop 1} if def /shut sagY 1 part sub mul def
+   /low {44 rc part 6 mul sub drop .5 mul sub 30 shut drop sub 2 shut drop 1.03 mul sub C
+    -26 shut drop 1.06 mul sub -50 lc part 8 mul sub drop .55 mul sub -53 lc 1 add C} def
+   % lower lip: fat and split on one side, thin on the other, stretched as the jaw drops
+   /rim shut drop 1.03 mul sub dup sagY 1 sub gt {pop sagY 1 sub} if def /plump 13 jaw 4 mul sub grit 4 mul sub joy 2 mul sub def
+   16#CF8573 rgb newpath top 49 rc 7 sub drop .46 mul sub 43 rc .5 mul 9 sub drop .62 mul sub 34 rc .5 mul 9.5 sub drop .69 mul sub C
+    26 rim plump .62 mul sub 1 add 17 rim plump .95 mul sub 9 rim plump .8 mul sub C
+    3 rim plump .72 mul sub -4 rim plump 1.32 mul sub -16 rim plump 1.3 mul sub C
+    -29 rim plump 1.22 mul sub -35 lc .5 mul 14 sub drop .73 mul sub -42 lc .6 mul 9 sub drop .62 mul sub C
+    -51 lc 9 sub drop .3 mul sub -60 lc 7 sub -57 lc C 3 dict begin /wstep 6 def /heavy 1.35 def paint end
+   16#A85A5F rgb 33 rc .5 mul 8 sub drop .69 mul sub M 24 rim plump .5 mul sub 14 rim plump .85 mul sub 8 rim plump .7 mul sub C
+    1 rim plump .62 mul sub -5 rim plump 1.18 mul sub -16 rim plump 1.16 mul sub C -28 rim plump 1.1 mul sub -34 lc .5 mul 12 sub drop .73 mul sub -40 lc .6 mul 8 sub drop .64 mul sub C 1.7 scrawl
+   16#F0B9A0 rgb -29 lc .3 mul 1 sub rim .7 mul add plump .62 mul sub M -23 rim plump .5 mul sub -14 rim plump .5 mul sub -8 rim plump .52 mul sub C
+    -14 rim plump .76 mul sub -24 rim plump .8 mul sub -29 lc .3 mul 1 sub rim .7 mul add plump .62 mul sub C F
+    15 rim plump .42 mul sub 4 1.4 oval
+   ink 6 rim plump .8 mul sub M 5 rim plump .5 mul sub 3 rim plump .4 mul sub 4 rim 2.6 sub C 1.3 scrawl
+   drop 1.4 gt {
+    16#3A0F33 rgb newpath top low paint
+    gsave newpath top low closepath clip newpath
+     16#93264C rgb -4 drop -.86 mul 34 drop .5 mul oval
+     16#E0707E rgb -30 drop -1.1 mul M -28 drop -.5 mul -8 drop -.42 mul -2 drop -.62 mul C 6 drop -.42 mul 24 drop -.5 mul 26 drop -1.1 mul C F
+     16#A83A5A rgb -2 drop -.62 mul M -3 drop -.76 mul -1 drop -.86 mul -2 drop -1 mul C .9 scrawl
+     % gums, and a set of teeth from several different sets
+     16#D9647A rgb -56 lc 8 add M -40 14 L 40 14 L 50 rc 8 add L 38 sagY 3.4 sub rc .3 mul add L 0 sagY 5.4 sub L -40 sagY 3.4 sub lc .3 mul add L F
+     /bite drop .5 mul dup 12 gt {pop 12} if def
+     newpath 0 1 7 {/i exch def /tx i 11 mul 42 sub def /tw [9 10 12 11 9 11 8 9] i get def /th [.7 1 1.25 .8 1.1 .62 1 .7] i get bite mul def
+      /ty sagY 2.6 sub tx abs 60 div dup mul tx 0 lt {lc}{rc} ifelse mul add def
+      tx ty M tx .8 add ty th sub L tx tw .5 mul add ty th sub 1.6 sub L tx tw add .6 sub ty th sub .8 add L tx tw add ty L closepath} for
+     16#F1E3A0 rgb gsave fill grestore ink 1.4 S
+     drop 9 gt {grit .2 gt jaw .2 gt or {
+      0 1 5 {/i exch def /tx i 12 mul 34 sub def /th [.8 1.1 .7 1 1.2 .7] i get bite mul .8 mul def /ty drop -1.02 mul tx abs 44 div dup mul 7 mul add def
+       tx ty 4 sub M tx .6 add ty th add L tx 5 add ty th add 1.4 add L tx 10 add ty th add .6 sub L tx 11 add ty 4 sub L closepath} for
+      16#D9C47E rgb gsave fill grestore ink 1.2 S} if} if
+     % a string of something
+     jaw .45 gt {16#E8F0D2 rgb -24 sagY bite sub 2 sub M -22 drop -.5 mul -21 drop -.6 mul -22 drop -.84 mul C 1.1 S
+      23 sagY bite sub M 24 drop -.5 mul 22 drop -.6 mul 24 drop -.8 mul C .8 S} if
+    grestore
+    ink top 2 scrawl
+   }{ink top 2.3 scrawl} ifelse
+   % one tooth never fits indoors until the rest come out to meet it
+   drop 12 lt {
+    16#F1E3A0 rgb -23 sagY 1 add M -22.5 sagY 7.6 sub L -18 sagY 9 sub L -15 sagY .5 sub L gsave closepath fill grestore ink 1.7 S} if
+   gsave 0 lc translate creases 0 get cutout grestore gsave 0 rc translate creases 1 get cutout grestore
+   ink -25 rim plump 1.3 mul sub 5 sub M -16 rim plump 1.3 mul sub 8 sub -4 rim plump 1.3 mul sub 8 sub 6 rim plump 1.3 mul sub 3 sub C 1 scrawl
+  grestore
+ }
+>> put
+styles /wobble get begin 8 dict begin
+ styles /wobble get /quake [0 1 719 {dup [.9 -.7 .2 1.1 -1 .4 -.3 1 -.9 0 .7 -1.1] 20 20 jolt .85 mul exch dup 7.3 mul sin .4 mul exch 21 mul sin .35 mul add add} for] put
+ styles /wobble get /press [0 1 719 {dup [1.35 .6 .95 1.6 .5 1.2 .75 1.7 .9 .45] 36 9 jolt exch 3.9 mul sin .16 mul add} for] put
+end end
+end

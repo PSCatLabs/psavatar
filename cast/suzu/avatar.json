@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "suzu",
+  "name": "Suzu Comet",
+  "asset": 1,
+  "core": 1,
+  "tags": ["anime", "1990s", "cel", "railway", "conductor", "stars"],
+  "collection": "Anime",
+  "era": "1990s",
+  "preview": "preview.png",
+  "provenance": "PSAvatar original",
+  "dependencies": ["core", "expressions", "features/face", "styles/celshade"],
+  "preferred": "celshade",
+  "styles": ["celshade"],
+  "views": [0, 1],
+  "bounds": [-160, -160, 160, 160],
+  "anchors": {
+    "leftEye": [7.242624, 61.930603],
+    "rightEye": [39.252239, 58.000305],
+    "neck": [28.0, -16.0],
+    "prop": [134.0, -28.0],
+    "gaze": [23.247433, 59.965454]
+  },
+  "controls": {
+    "smile": [-1, 1],
+    "brow": [-1, 1],
+    "asym": [-1, 1],
+    "lid": [-1, 1],
+    "gx": [-1, 1],
+    "gy": [-1, 1],
+    "tilt": [-1, 1],
+    "turn": [-1, 1],
+    "breath": [-1, 1],
+    "lift": [-1, 1],
+    "leftBrow": [-1, 1],
+    "rightBrow": [-1, 1],
+    "jaw": [0, 1],
+    "roundness": [0, 1],
+    "blink": [0, 1],
+    "view": [0, 1]
+  },
+  "role": "Night-train conductor",
+  "description": "Punches tickets between stars, and still apologises for being eleven seconds late once.",
+  "motion": {
+    "amplitude": 0.95,
+    "speed": 1.15,
+    "smile": 0.04,
+    "period": 3.2,
+    "lid": 0.05
+  },
+  "profile": "profile.json"
+}

@@ -1,0 +1,165 @@
+Avatar begin
+% Brush and ink on newsprint, with one spot plate. Blacks are laid as masses and light is what is left.
+% A line is a loaded brush: it swells, thins, wavers and runs dry. Shadow edges are cut clean, and
+% only where a form turns slowly are a few long strokes drawn out of the black.
+% brush, sheaf and band add closed shapes to the current path, so a whole passage is filled at once.
+styles /noir <<
+ /elastic .012 /eyeRatio .8 /hatch false
+ /ink {16#0B0B0F rgb} /paper {16#F1E8D2 rgb} /milk {16#F1E8D2 rgb}
+ /paint {closepath gsave fill grestore gsave ink 2.6 S grestore newpath}
+ % Current path as a black mass with a white cut edge
+ /mass {closepath gsave paper 6 S grestore ink fill}
+ % Repeatable noise: seed -> 0..1
+ /grain {12.9898 mul 78.233 add sin 43758.5453 mul dup floor sub} bind
+ % Four points of a cubic, taken off the stack and turned into coefficients
+ /curve {
+  /y3 exch def /x3 exch def /y2 exch def /x2 exch def /y1 exch def /x1 exch def /y0 exch def /x0 exch def
+  /cx x1 x0 sub 3 mul def /cy y1 y0 sub 3 mul def
+  /bx x2 x1 sub 3 mul cx sub def /by y2 y1 sub 3 mul cy sub def
+  /ax x3 x0 sub cx sub bx sub def /ay y3 y0 sub cy sub by sub def
+ } bind
+ % t -> px py, and the unit normal in nx ny
+ /along {
+  /t exch def
+  /tx ax 3 mul t mul bx 2 mul add t mul cx add def /ty ay 3 mul t mul by 2 mul add t mul cy add def
+  /tl tx tx mul ty ty mul add sqrt .0001 add def /nx ty tl div neg def /ny tx tl div def
+  /px ax t mul bx add t mul cx add t mul x0 add def /py ay t mul by add t mul cy add t mul y0 add def
+ } bind
+ % x0 y0 x1 y1 x2 y2 x3 y3 start belly end seed brush
+ /brush {
+  40 dict begin
+  /sd exch def /w2 exch .5 mul def /w1 exch def /w0 exch .5 mul def curve
+  /n 15 def /back 32 array def
+  0 1 n {
+   /i exch def i n div along /u 1 t sub def
+   /w w0 u u mul mul w1 u t mul mul add w2 t t mul mul add def
+   /a w sd i 3.1 mul add grain .5 mul .72 add mul def /b w sd i 5.7 mul add 40 add grain .5 mul .72 add mul def
+   px nx a mul add py ny a mul add i 0 eq {moveto}{lineto} ifelse
+   back i 2 mul px nx b mul sub put back i 2 mul 1 add py ny b mul sub put
+  } for
+  n -1 0 {2 mul dup back exch get exch 1 add back exch get lineto} for closepath
+  end
+ } bind
+ % One hair, from s to e along the curve, h thick
+ /hair {
+  s along px py moveto
+  s .6 mul e .4 mul add along px nx h mul add py ny h mul add
+  s .25 mul e .75 mul add along px nx h .7 mul mul add py ny h .7 mul mul add  e along px py curveto
+  s .25 mul e .75 mul add along px nx h .7 mul mul sub py ny h .7 mul mul sub
+  s .6 mul e .4 mul add along px nx h mul sub py ny h mul sub  s along px py curveto closepath
+ } bind
+ % One stroke that skips on the tooth of the board: four points width seed scuffed
+ /scuffed {
+  40 dict begin
+  /sd exch def /w exch def curve
+  /a 0 def
+  0 1 2 {/i exch def /r sd i 5.3 mul add grain def /q sd i 8.9 mul add 3 add grain def
+   /b i 2 eq {1}{i .38 mul .2 add r .24 mul add} ifelse def
+   /s a def /e b .03 q .1 mul add sub def /h w q .5 mul .5 add mul .5 mul def
+   hair
+   % a bristle or two strays beside it
+   q .45 gt {/s a .05 add def /e b .06 sub def /h w .16 mul def
+    /keepx x0 def /keepy y0 def /x0 x0 w r .5 add mul add def /y0 y0 w q .4 add mul add def hair /x0 keepx def /y0 keepy def} if
+   /a b .02 add def
+  } for end
+ } bind
+ % A sheaf of hairs laid between two curves: [eight numbers] [eight numbers] count from to width seed sheaf
+ /sheaf {
+  40 dict begin
+  /sd exch def /w exch def /t1 exch def /t0 exch def /n exch def /g1 exch def /g0 exch def
+  0 1 n 1 sub {
+   /i exch def /r sd i 4.7 mul add grain def /q sd i 9.1 mul add 5 add grain def
+   % No two alike: they bunch, wander, stop short, and one in six never touches the paper
+   r .16 gt {
+   /m i .5 add n div r .5 sub n div 1.3 mul add i 137 mul sd add sin .07 mul add def
+   0 1 7 {/k exch def g0 k get 1 m sub mul g1 k get m mul add
+    k 1 gt k 6 lt and {sd i 13 mul add k add grain .5 sub 7 mul add} if} for curve
+   /s t0 r r mul .5 mul add def /e t1 q q mul .62 mul sub def e s .12 add lt {/e s .12 add def} if
+   /h w q dup mul 1.1 mul .3 add mul .5 mul def h e s sub 6 mul gt {/h e s sub 6 mul def} if
+   q r add 1.05 gt e s sub .45 gt and {
+    /tip e def /gap s e s sub r .4 mul .3 add mul add def /e gap .03 sub def hair
+    /s gap .02 add def /e tip def hair
+   }{hair} ifelse
+   } if
+  } for end
+ } bind
+ % A ruled band inked by hand, its edges catching on the tooth of the paper: x0 low0 high0 x1 low1 high1 seed band
+ /band {
+  20 dict begin
+  /sd exch def /h1 exch def /l1 exch def /x1 exch def /h0 exch def /l0 exch def /x0 exch def
+  /rim {/t i 60 div def x0 x1 x0 sub t mul add  sd i 1.7 mul add 9 add grain .5 sub 2 mul add} def
+  0 1 60 {/i exch def rim l0 l1 l0 sub t mul add t 700 mul sd 90 mul add sin .5 mul add sd i add grain .3 mul add
+   i 0 eq {moveto}{lineto} ifelse} for
+  60 -1 0 {/i exch def rim h0 h1 h0 sub t mul add t 560 mul sd 50 mul add sin .5 mul add sd i add 60 add grain .3 mul sub lineto} for
+  closepath end
+ } bind
+ % Redraw a clean path the way a loaded brush leaves it on toothy board: {path} amount seed worn
+ % Every side gets the same number of steps, so a moving shape keeps its own nicks.
+ /worn {
+  40 dict begin
+  /sd exch def /amt exch def /form exch def
+  /steps [gsave newpath form {0 3 array astore}{1 3 array astore}{2 7 array astore}{3 1 array astore} pathforall grestore] def
+  /k 0 def /ux 0 def /uy 0 def /sx 0 def /sy 0 def
+  /nick {/k k 1 add def sd k 1.9 mul add grain dup .88 gt {.5 sub 2.8 mul}{.5 sub .8 mul} ifelse amt mul} def
+  /side {/y3 exch def /x3 exch def
+   1 1 6 teeth mul 1 sub {6 teeth mul div /t exch def ux x3 ux sub t mul add nick add uy y3 uy sub t mul add nick add lineto} for
+   x3 y3 lineto /ux x3 def /uy y3 def} def
+  steps {
+   dup dup length 1 sub get /kind exch def aload pop pop
+   kind 0 eq {/uy exch def /ux exch def /sx ux def /sy uy def ux uy moveto} if
+   kind 1 eq {side} if
+   kind 2 eq {ux 7 1 roll uy 7 1 roll curve
+    1 1 8 teeth mul 1 sub {8 teeth mul div /t exch def ax t mul bx add t mul cx add t mul x0 add nick add ay t mul by add t mul cy add t mul y0 add nick add lineto} for
+    x3 y3 lineto /ux x3 def /uy y3 def} if
+   kind 3 eq {ux sx sub abs uy sy sub abs add .5 gt {sx sy side} if closepath} if
+  } forall end
+ }
+ % {path} amount seed toothed -> the same, worked out once at load
+ /teeth 1
+ /toothed {[ 4 1 roll /worn cvx ] cvx 1 dict begin /teeth 3 def dry end}
+ % Work a passage out once, at load: {path marks} dry -> procedure that replays the finished path
+ /dry {
+  gsave matrix setmatrix newpath exec
+  [ {/moveto cvx} {/lineto cvx} {/curveto cvx} {/closepath cvx} pathforall ] cvx newpath grestore
+ }
+ % The mouth is two shapes of shadow: the upper lip, and the dark under the lower one.
+ % A model may move it with /mouthX and squeeze the half beyond the philtrum with /farLip.
+ /lips {
+  gsave
+   /mouthX where {pop mouthX}{yaw 23 mul} ifelse mouthY translate
+   /far /farLip where {pop farLip}{1} ifelse def
+   /pinch 1 roundness .42 mul sub def pinch 1 scale
+   /cl smile 9 mul asym 5 mul sub def /cr smile 7 mul asym 5 mul add def
+   /dp jaw 24 mul def /mid jaw 3 mul cl cr add .12 mul add def
+   /xl -23 smile 2 mul sub def /xr 21 far mul smile add def
+   /low 5 dp add neg def
+   /parting {xl cl M xl .5 mul cl .3 mul 1.6 sub mid add -4 mid 2 add 1 mid -.4 add C
+             5 far mul mid 1.8 add xr .55 mul cr .3 mul 1 sub mid add xr cr C} def
+   % Parted: the dark, then a bar of teeth, then the tongue left as a scrap of light
+   jaw .035 gt {
+    /gape {newpath parting xr .7 mul low .72 mul 8 far mul low 2 sub 0 low 1.6 sub C
+           xl .4 mul low 1.8 sub xl .8 mul low .66 mul xl cl C closepath} def
+    ink gape gsave fill grestore 1.2 S
+    gsave gape clip newpath paper
+     xl .74 mul mid cl .3 mul add 2.6 sub M -8 mid 1.4 sub 6 mid 1.4 sub xr .72 mul mid cr .3 mul add 2.4 sub C
+     xr .6 mul mid 2.4 sub dp .2 mul sub L 0 mid 4 sub dp .2 mul sub L xl .62 mul mid 2.6 sub dp .2 mul sub L F
+     jaw .3 gt {-9 low 1.6 add M -4 low 6 add 4 low 6 add 9 far mul low 2 add C 2 low 1 add L F} if
+    grestore newpath
+   } if
+   ink
+   % Upper lip in full shadow, pressed hard at the centre
+   xl cl M xl .55 mul cl .45 mul 5.4 add mid add -7 7.4 mid add -1.5 7.4 mid add C 1 5.6 mid add L 3 far mul 7.4 mid add L
+   7 far mul 7.2 mid add xr .6 mul cr .45 mul 4.6 add mid add xr cr C
+   xr .55 mul cr .3 mul 1 sub mid add 5 far mul mid 1.8 add 1 mid -.4 add C
+   -4 mid 2 add xl .5 mul cl .3 mul 1.6 sub mid add xl cl C F
+   newpath
+   xl 3 sub cl 1.6 add xl 1 sub cl .6 add xl 2 add cl .4 sub xl 6 add cl .5 mul 1 sub .6 3 .4 3 brush
+   xr 5 sub cr .7 mul xr 2 sub cr .2 sub xr 1 add cr .4 add xr 3 add cr 2 add .4 2.4 .5 5 brush
+   % The lower lip catches the light, so only its edge and the hollow under it are drawn
+   -13 low 1 sub -7 low 5.5 sub 3 low 6 sub 12 far mul low 1.5 sub .5 2.4 .4 9 brush
+   -10 low 6.6 sub -6 low 10.4 sub 3 low 10.6 sub 8 far mul low 7 sub .4 6.4 .3 12 brush
+   fill
+  grestore
+ }
+>> put
+end

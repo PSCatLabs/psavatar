@@ -2,7 +2,11 @@
 
 A PostScript cast for illustration, animation and conversation on Apple Silicon. Pip carries letters, Vesper runs the night desk, Orbit listens from space and Krampus audits the naughty list. Each portrait is a program. The same face appears on a book page, in a recorded performance and in the native Mac window.
 
-**[Visit the illustrated guide](https://pscatlabs.github.io/psavatar/)** · [Watch the cast](https://pscatlabs.github.io/psavatar/#gallery) · [Direct a pose](https://pscatlabs.github.io/psavatar/#characters) · [Draw a storyboard](https://pscatlabs.github.io/psavatar/#storyboards) · [Configure models](https://pscatlabs.github.io/psavatar/#setup)
+![The whole cast](gallery/cast.png)
+
+[Twenty-seven original characters](docs/cast.md), each in its own drawing tradition, from 1920s cut paper and rubber hose to clear-line comics, space opera, gouache pastoral, clay and 16-bit pixels. Twenty-five talk, with personalities modeled on [GamingDen](https://github.com/ArtColony/GamingDen)'s personas.
+
+**[Visit the illustrated guide](https://pscatlabs.github.io/psavatar/)** · [Compare the new cast before and after](https://pscatlabs.github.io/psavatar/review/) · [Watch the cast](https://pscatlabs.github.io/psavatar/#gallery) · [Direct a pose](https://pscatlabs.github.io/psavatar/#characters) · [Draw a storyboard](https://pscatlabs.github.io/psavatar/#storyboards) · [Configure models](https://pscatlabs.github.io/psavatar/#setup)
 
 ![Krampus spots a familiar name](gallery/holiday.png)
 
@@ -27,7 +31,7 @@ bash scripts/start.sh
 
 The first run builds the app, local recognizer, voices and still renderer, verifies the model downloads and starts a local chat server. Allow space for Rust builds and around 580 MB of model and server downloads. Subsequent launches reuse target/. Quit PSAvatar to stop the server. After source edits, run `bash scripts/build.sh` first. This is a locally signed development app. Keep it in this checkout.
 
-Search by name, tag or style, choose a character, click **Talk**, allow microphone access and click **Finish** to submit. Capture stops at 30 seconds. Type and press Return to skip capture. **Stop** or Escape cancels the current turn. Changing actors clears the four-turn memory. English only. Local voices are synthetic and the tiny chat model can give poor answers.
+Browse the portraits in the sidebar by collection, or search by name, era, animal, mood or style. **Say hello** plays a character's own introduction. **Surprise me** picks someone from the characters shown. Star favorites to keep them in one list. The Cast menu has shortcuts for search (⌘F), next and previous (⌘] and ⌘[) and the rest. Then click **Talk**, allow microphone access and click **Finish** to submit. Capture stops at 30 seconds. Type and press Return to skip capture. **Stop** or Escape cancels the current turn. Changing actors clears the four-turn memory. English only. Local voices are synthetic and the tiny chat model can give poor answers.
 
 For a deterministic text and microphone demo without the chat model, run `bash scripts/setup.sh` once, then `open target/PSAvatar.app`. See [voice setup, endpoint configuration and privacy](docs/local-voice-setup.md).
 
@@ -89,7 +93,7 @@ python3 scripts/package.py companion target/pip
 bash scripts/check-packages.sh
 ```
 
-The [package guide](docs/catalog.md) covers standalone export, catalog search, the optional voice profile and a fifth-actor rebuild. The four live actors and illustration-only Pebble and Lumen use the same package format. The legacy `lib/actors.ps` entry point still loads the original cast.
+The [package guide](docs/catalog.md) covers standalone export, catalog search, the optional voice profile personalities and the alternate-catalog rebuild. The live actors and illustration-only Pebble and Lumen use the same package format. The legacy `lib/actors.ps` entry point still loads the original cast.
 
 ### Try an ArtColony book page
 

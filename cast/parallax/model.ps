@@ -1,0 +1,114 @@
+Avatar begin
+% Margo Parallax, all one diagonal: hair swept up behind her, one long arm running down to the pencil.
+% The empty paper on the right is the rest of the drawing.
+actors /parallax <<
+ /prop [204 -132] /compatible << /midcentury true /print true >>
+ /preferred /midcentury /bg 16#F3E6C8 /halo 16#E2A92E /trim 16#2B2230
+ /sep 28 /eyeY 6 /mouthY -50
+ /ink {16#231B28 rgb}
+ /skin {16#925236 rgb} /shade {16#6F392C rgb} /coral {16#E8583A rgb} /mustard {16#E2A92E rgb}
+ /teal {16#1D7F80 rgb} /deep {16#14595F rgb} /olive {16#96944A rgb} /cream {16#FBF1D9 rgb} /lipTone {16#DB452E rgb}
+ /hair {16#2C2233 rgb}
+ % She never faces you squarely, so the resting view already turns a third of the way
+ /bodyFrame {/yaw yaw .7 mul .3 add def -82 breath 1.4 mul lift 4 mul add translate}
+ /bob {breath 1.4 mul lift 4 mul add}
+ /headFrame {
+  0 -72 translate tilt 9 mul rotate
+  /stretch jaw elastic mul def 1 stretch sub .84 mul 1 stretch add .84 mul scale 4 118 translate
+ }
+ /faceFrame {yaw 9 mul 2 add 0 translate}
+ % The print style has no nib or baked texture of its own, so both borrow this one
+ styles /midcentury get begin
+ /nib /nib load /line /line load /grain /grain load /burst /burst load /rays /rays load /lay /lay load
+ /oliveSolid {-262 60 M -270 128 -214 158 -140 154 C -70 150 -8 166 2 120 C 12 74 -34 42 -30 -8 C -26 -58 -48 -112 -112 -112 C -180 -112 -190 -60 -214 -24 C -232 4 -258 24 -262 60 C closepath} bake
+ /oliveCrumbs {
+  -20 140 40 40 -30 8 1.6 11 sponge -36 -40 34 80 -20 12 1.5 12 sponge -232 -6 50 80 204 14 1.8 13 sponge
+  -250 120 30 60 160 9 1.5 14 sponge} bake
+ /oliveHoles {
+  6 100 90 80 196 20 1.6 21 sponge -24 60 40 90 -120 9 1.5 22 sponge -262 70 90 70 -30 26 1.7 23 sponge -196 -52 70 50 80 12 1.5 24 sponge} bake
+ /oliveDrag {-262 84 170 56 26 6 18 .7 31 drag -206 -6 130 60 -58 -14 16 .8 32 drag} bake
+ /hairDrag {54 60 210 40 146 26 16 .6 41 drag -52 30 90 26 128 -6 8 .7 42 drag} bake
+ /hairEnds {-60 122 90 50 152 10 14 .6 43 drag} bake
+ /bandDrag {-60 52 120 14 16 -20 6 .8 44 drag} bake
+ /faceDrag {58 50 130 34 -106 -14 14 .5 45 drag} bake
+ /sleeveDark {-46 -150 180 50 -2 14 16 .7 51 drag 70 -134 100 20 -2 0 8 .8 52 drag} bake
+ /sleeveLight {20 -92 130 14 -22 14 6 .9 53 drag} bake
+ end
+ /stage {
+  bg rgb -400 -200 800 400 rectfill
+  olive oliveSolid lay oliveCrumbs lay 16#ACA95F rgb oliveDrag lay bg rgb oliveHoles lay
+  ink 92 92 40 burst
+  % What she has just written
+  ink 124 -148 160 -138 196 -160 262 -130 3.4 .3 line
+ }
+ /neck {
+  skin -22 -20 M 20 -20 L 4 -60 4 -96 24 -140 C -40 -140 L -20 -100 -16 -60 -22 -20 C closepath fill
+  shade 22 -36 M 14 -70 -6 -86 -20 -82 C -20 -92 L 0 -96 8 -100 11 -112 C 4 -80 10 -60 22 -36 C closepath fill
+ }
+ /torso {
+  gsave headFrame 0 -30 translate neck grestore
+  teal -10 -92 M -34 -104 -54 -112 -66 -190 C 70 -190 L
+   90 -156 bob .5 mul sub 128 -146 bob sub 170 -139 bob sub C 172 -121 bob sub L 110 -112 58 -112 14 -76 C closepath fill
+  deep sleeveDark lay 16#3B9A94 rgb sleeveLight lay
+  coral -26 -74 M -64 -108 L 4 -176 L 44 -92 L 20 -70 L 2 -122 L closepath fill
+  cream 16 -134 9 burst
+  hand
+  ink 22 -70 60 -112 112 -106 190 -124 bob sub 4.6 .3 line
+ }
+ /hand {
+  gsave 0 bob neg translate
+   cream 166 -119 M 177 -117 L 176 -142 L 165 -141 L closepath fill
+   shade 176 -130 M 202 -126 L 207 -136 205 -147 197 -151 C 188 -154 179 -149 175 -141 C closepath fill
+   skin 175 -118 M 182 -107 192 -102 203 -105 C 214 -109 220 -126 219 -142 C 218 -147 212 -147 211 -142 C
+    209 -130 205 -123 196 -124 C 176 -134 L closepath fill
+   ink 180 -106 198 -94 216 -104 223 -132 3 .4 line
+   gsave 208 -152 translate breath 3 mul rotate
+    mustard -3 12 M -34 100 L -26 102 L 4 14 L closepath fill cream -3 12 M 4 14 L 1 0 L closepath fill ink .2 5 M 2.2 5.4 L 1 -1 L closepath fill
+    coral -34 100 M -36.500 108 L -28.500 110 L -26 102 L closepath fill
+   grestore
+   skin 175 -124 M 188 -121 198 -126 209 -138 C 213 -143 208 -148 203 -144 C 194 -138 186 -138 175 -140 C closepath fill
+   coral 211 -139 M 211 -147 219 -147 219 -140 C 216 -137 L closepath fill
+   ink 180 -138 190 -135 199 -138 207 -148 2 .6 line
+  grestore
+ }
+ /eye {
+  brightEye
+  gsave side 1 scale
+   lipTone -26 5 M -22 17 L 0 18 22 20 43 37 C 34 -4 L 15 -22 L -14 -19 L closepath
+    -21 5 M -12 -15 L 13 -18 L 28.500 -3 L 32 24 L 18 16 0 14 -18.500 13 C closepath eofill
+   ink -26 18.500 0 20 24 21 50 42 2.6 .7 line
+   0 30 raise 13 mul add translate raise -17 mul rotate
+   -22 0 -8 10 12 10 38 0 7 .35 line
+  grestore
+ }
+ /head {
+  % Hair first: one loaded sweep, dry where it leaves the page
+  gsave yaw -5 mul 0 translate
+   hair 62 40 M 58 92 10 124 -70 142 C -104 150 -132 142 -122 124 C -106 104 -72 70 -56 -22 C -40 -10 L closepath fill
+   hairEnds lay
+   16#4F3E60 rgb hairDrag lay
+  grestore
+  skin -52 yaw 5 mul add 6 M -68 yaw 5 mul add 16 -70 yaw 5 mul add -14 -48 yaw 5 mul add -22 C fill
+  gsave -60 yaw 5 mul add -20 translate tilt -11 mul rotate
+   ink 0 1 0 -5 0 -10 0 -18 2.2 .3 nib -28 -22 -14 -20 -4 -18 12 -12 2.8 .6 nib -25 -21 -25 -26 -25 -32 -25 -42 1.8 .3 nib 7 -14 7 -18 7 -20 7 -26 1.8 .3 nib fill
+   mustard 7 -32 8 disk coral -26 -39 M -15 -62 L -35 -59 L F
+  grestore
+  /chin -92 jaw 9 mul sub def
+  gsave faceFrame
+   /face {-57 56 M -64 6 -48 -50 4 chin C 16 chin 2 add L 52 yaw 3 mul sub -32 L 62 yaw 2 mul sub 60 L closepath} def
+   skin face gsave fill grestore
+   gsave clip newpath shade faceDrag lay
+    70 70 M 50 62 L 44 20 50 -10 26 -56 C 16 -84 L 60 -80 L closepath fill
+   coral -46 -22 M -20 -20 L -36 -36 L closepath fill grestore newpath
+   pair
+   /near -1 eyeX 21 add def /far 1 eyeX 1 yaw .3 mul sub 21 mul sub def
+   lipTone near 7 M far 8 L far 12.5 L near 11.5 L closepath fill
+   ink yaw 14 mul 0 translate 4 4 10 -8 17 -18 20 -24 3 .8 nib 24 -21 16 -29 8 -31 -2 -26 4.4 .4 nib fill
+  grestore
+  mustard -66 40 M -34 70 24 78 70 52 C 73 70 L 26 98 -40 90 -72 62 C fill
+  16#F0C65A rgb bandDrag lay
+  ink -124 120 -98 104 -74 60 -62 -30 6 .3 line -42 -62 -32 -80 -12 -96 24 -97 5.5 .4 line
+  lips
+ }
+>> put
+end

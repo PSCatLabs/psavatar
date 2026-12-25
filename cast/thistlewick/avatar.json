@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "thistlewick",
+  "name": "Barnaby Thistlewick",
+  "asset": 1,
+  "core": 1,
+  "tags": ["badger", "impresario", "theatre", "1940s", "painted cel", "top hat"],
+  "collection": "Early animation",
+  "era": "1940s",
+  "preview": "preview.png",
+  "provenance": "PSAvatar original",
+  "dependencies": ["core", "expressions", "features/face", "styles/cel", "styles/print"],
+  "preferred": "cel",
+  "styles": ["cel", "print"],
+  "views": [0, 1],
+  "bounds": [-160, -160, 160, 160],
+  "anchors": {
+    "leftEye": [-30.741692, 72.650513],
+    "rightEye": [6.592931, 78.563721],
+    "neck": [-2.0, 12.0],
+    "prop": [6.0, -28.0],
+    "gaze": [-12.07438, 75.607117]
+  },
+  "controls": {
+    "smile": [-1, 1],
+    "brow": [-1, 1],
+    "asym": [-1, 1],
+    "lid": [-1, 1],
+    "gx": [-1, 1],
+    "gy": [-1, 1],
+    "tilt": [-1, 1],
+    "turn": [-1, 1],
+    "breath": [-1, 1],
+    "lift": [-1, 1],
+    "leftBrow": [-1, 1],
+    "rightBrow": [-1, 1],
+    "jaw": [0, 1],
+    "roundness": [0, 1],
+    "blink": [0, 1],
+    "view": [0, 1]
+  },
+  "role": "Badger theatre impresario",
+  "description": "Every show a triumph, every triumph slightly over budget.",
+  "motion": {
+    "amplitude": 1,
+    "speed": 0.9,
+    "smile": 0.18,
+    "period": 3.6,
+    "lid": -0.05
+  },
+  "profile": "profile.json"
+}

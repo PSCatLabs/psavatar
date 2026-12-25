@@ -1,0 +1,220 @@
+Avatar begin
+% Old Reedbrush, a crane who writes, sitting in a small boat at the left of a nearly empty sheet.
+% His neck brings the head close while the robe and the boat stay far off. The far shore is a stroke that
+% has just left his brush.
+actors /reedbrush <<
+ /faceFrame {}
+ /prop [96 -112] /compatible << /inkwash true >>
+ /preferred /inkwash /bg 16#F4ECDA /halo 16#E9DEC8 /trim 16#B9B1A4
+ /eyeY 9 /mouthY -10 /sep 18
+ /eyeX {0 lt {yaw 11 mul 12 sub}{yaw 9 mul 25 add} ifelse}
+ /bodyFrame {}
+ % The skull turns on the top of the neck, and the neck follows it
+ /headFrame {
+  tilt -5 mul 34 sub breath 1.6 mul sub lift 6 mul breath 2 mul add smile 0 lt {smile 7 mul add} if brow 0 gt {brow 3 mul add} if 26 add translate
+  tilt 10 mul smile 0 lt {smile 4 mul add} if rotate 1.17 dup scale 16 22 translate
+ }
+ /robeShape {
+  -44 -70 M -74 -56 -150 -58 -194 -122 C 14 -122 L 14 -104 -4 -84 -26 -72 C closepath
+ }
+ /hullShape {
+  -236 -106 M -206 -120 -120 -124 -40 -122 C 0 -121 26 -114 44 -102 C 34 -132 8 -142 -40 -143 C -120 -146 -206 -140 -236 -106 C closepath
+ }
+ /torso {
+  % With no sheet behind him he brings his own paper: robe and boat are part of the still painting
+  transparent {bone newpath hullShape fill newpath robeShape fill hull lay robe lay} if
+  % Neck: one stroke, tied to the collar below and the throat above
+  gsave headFrame -8 -26 transform grestore itransform /ty exch def /tx exch def
+  gsave -52 -82 -24 30 -52 -82 tx ty tether neck lay grestore
+  collar lay
+  % Brush: its tip rests on the paper, whatever the sleeve does
+  /rise breath 1.6 mul lift 3 mul add def
+  gsave 96 -112 84 -62 96 -112 84 rise -.4 mul add -62 rise add tether shaft lay grestore
+  gsave -40 -84 84 -66 -40 -84 84 rise -.4 mul add -66 rise add tether sleeve lay grestore
+ }
+ /eye {
+  gsave side 0 gt {-.74 .74 scale} if
+   /open1 openEye 1.45 gt {1.45}{openEye} ifelse def /eh open1 9 mul def
+   /cheek smile 0 gt {smile .55 mul}{0} ifelse def
+   /top eh 1.32 mul def /low eh -.78 1 cheek sub mul mul def
+   eh 2 gt {
+    gsave newpath -17 -2 M -10 top 5 top 14 -1 C 8 low -8 low -17 -2 C closepath
+     paper gsave fill grestore clip newpath
+     gsave gx side mul -5 mul 1 sub gy 4 mul .6 add translate side 0 lt {pupil}{pupilFar} ifelse lay
+      % A fleck of bare paper where the brush did not reach
+      paper [side 2.5 mul 1.7 side 2.1 mul 2.5 side 1.4 mul 3.2 side .4 mul 3.4] .4 1.5 .3 touch grestore
+    grestore
+    gsave side 0 gt {-1 1 scale} if 0 low .82 mul translate lowerLid lay grestore
+    gsave brow 0 lt {brow 20 mul}{smile 0 lt {smile -19 mul}{0} ifelse} ifelse rotate 1 eh 9 div scale side 0 lt {upperLid}{lidFar} ifelse lay grestore
+   }{shutLid lay} ifelse
+  grestore
+  % Scholar's brows, long enough to dip in the well
+  gsave
+   side 0 lt {12}{-7} ifelse raise 8 mul side 0 lt {17}{14} ifelse add translate
+   side 0 gt {-.55 .62 scale} if
+   brow 0 lt {brow 40 mul}{smile 0 lt {smile -42 mul}{brow -5 mul} ifelse} ifelse rotate
+   side 0 lt {browMark}{browFar} ifelse lay
+  grestore
+ }
+ /beak {
+  /rx yaw 10 mul 17 add def /ry -7 def
+  /tx yaw 30 mul 84 add roundness 10 mul sub def /ty yaw 16 mul 40 sub smile 0 lt {smile 9 mul add} if def
+  /slope ty ry sub tx rx sub atan 360 sub def
+  /long tx rx sub 100 div def /thick 1.12 yaw .1 mul sub def
+  /drop jaw 25 mul roundness jaw mul 6 mul add def
+  gsave rx ry translate slope rotate long thick scale
+   gsave jaw -24 mul rotate
+    paper newpath -4 -1 M -2 -14 20 -12 92 -1 C closepath fill
+    lowerBill lay
+   grestore
+   % Only the hinge is dark. Beyond it the open bill holds nothing but paper
+   jaw .035 gt {
+    gsave jaw -9.5 mul rotate 1 jaw .1 add scale maw lay grestore
+    gsave jaw -17 mul rotate tongueMark lay grestore
+   } if
+   gsave jaw 5 mul rotate
+    paper newpath -6 0 M -6 14 20 14 100 0 C closepath fill
+    upperBill lay
+   grestore
+  grestore
+  % The corner of the mouth says what he thinks
+  gsave rx ry 2.4 sub translate
+   smile 0 lt {1 -1 scale} if smile abs -26 mul asym 7 mul add 14 add rotate cornerMark lay grestore
+ }
+ /head {
+  gsave breath 1.5 mul brow -7 mul add smile 0 lt {smile -9 mul add} if rotate crest lay grestore
+  transparent {bone}{paper} ifelse newpath
+   -40 6 M -42 28 -22 42 2 42 C 26 42 38 26 36 6 C 34 -12 20 -23 0 -25 C -22 -27 -38 -14 -40 6 C fill
+  skull lay crown lay
+  pair beak
+ }
+>> put
+styles /inkwash get begin
+actors /reedbrush get begin
+% [[x y w ...] tone fade lean bleed dryStart dryEnd pool rough seed]
+actors /reedbrush get
+dup /neck -114 -96 0 48 1.7 soot [
+ [[-20 33 22 -44 28 29 -74 16 28 -93 -10 24 -80 -38 21 -56 -58 21 -51 -80 16] 1.4 .78 -.25 1.6 -.5 .5 .2 1.3 12.2]
+ [[-34 27 20 -72 20 26 -95 -8 26 -86 -32 20] .3 .3 -.3 5 -.5 -.3 0 2.4 3.6]
+] brushed put
+dup /robe -258 -156 26 -46 1.4 soot [
+ [[-58 -74 12 -100 -76 30 -152 -90 42 -200 -126 16] .7 .6 -.75 3.2 -.4 .62 .4 1.7 5.3]
+ [[-70 -70 10 -118 -70 20 -168 -88 24 -196 -108 10] .24 .2 -.2 6 -.5 -.2 0 2.6 9.3]
+ [[-32 -80 8 -12 -90 20 6 -104 20 8 -114 8] .34 .6 .5 4.5 -.4 -.2 .3 1.8 3.1]
+ [[-72 -88 8 -76 -106 13 -92 -128 10] .32 .4 .5 3 -.3 .4 .2 1.6 8.4]
+ [[-66 -100 20 -110 -108 30 -160 -116 16] .14 .2 0 6 -.4 -.2 0 2.4 5.4]
+ [[-146 -84 1.6 -190 -76 12 -226 -92 12 -250 -126 1] 1 .1 0 .8 -.2 .95 .2 .9 2.2]
+ [[-154 -96 1.6 -190 -92 12 -218 -108 11 -234 -140 1] 1 .1 0 .8 -.2 .95 .2 .9 6.2]
+] brushed put
+dup /collar -84 -134 -16 -56 1.85 soot [
+ [[-30 -66 4 -36 -74 6.5 -46 -86 4] .6 .1 0 .8 -.2 .3 .4 .6 9.1]
+ [[-72 -64 6 -52 -80 9 -35 -100 8 -32 -113 4] .92 .2 0 .6 -.2 .4 .3 .7 4.4]
+] brushed put
+dup /sleeve -52 -114 106 -46 1.85 soot [
+ [[-44 -84 10 -10 -82 22 34 -78 32 62 -76 28] .5 .25 .75 3 -.4 .45 .4 1.5 7.2]
+ [[8 -99 1.4 34 -99 7 60 -97 5 74 -84 1.4] 1 .2 0 .9 -.3 .5 .3 .9 1.9]
+ [[60 -73 2 72 -67 6 84 -64 6.4 95 -67 1.4] .98 0 0 .5 -.2 .4 .2 .6 3.9]
+ [[60 -81 2 73 -76 5.4 84 -72 5.6 93 -74 1.2] .98 0 0 .5 -.2 .4 .2 .6 5.7]
+] brushed put
+dup /shaft 66 -118 106 -24 1.85 soot [
+ [[74 -30 3 80 -54 3.4 88 -84 3.6] .6 0 .5 .4 -.2 .1 .4 .3 2.7]
+ [[87 -82 5 91 -94 8 96 -113 1] .95 0 0 .5 -.2 .1 .2 .4 6.1]
+] brushed put
+dup /crest -122 -8 40 92 1.85 soot [
+ [[-22 36 10 -56 54 17 -90 52 10 -114 32 1.4] 1.1 .5 0 1 -.35 1 .2 1 2.2]
+ [[-28 26 7 -58 30 11 -84 18 8 -96 -1 1.4] 1 .7 0 1 -.3 1 .2 1 6.6]
+ [[-16 42 6 -42 68 10 -68 78 7 -94 74 1] 1.1 .45 0 .8 -.3 1 .2 .9 9.6]
+ [[-66 40 3 -30 56 3.2 6 72 3.4] .55 0 .4 .5 -.4 .1 .3 .3 3.3]
+ [[4 71 5 14 76 8 32 86 1] .95 0 0 .5 -.4 .3 .2 .4 6.1]
+] brushed put
+dup /skull -52 -46 44 50 1.85 soot [
+ [[10 42 2 -14 41 7 -36 25 13 -41 2 14 -34 -18 12] .36 .15 -.7 3 -.4 -.1 .3 1.4 4.1]
+ [[25 -17 3 10 -25 10.5 -10 -29.5 12.5 -31 -21 5] .98 0 0 1.4 -.5 0 .2 1.1 7.7]
+ [[-22 -8 9 -6 -13 9 6 -14 5] .1 0 0 5 -.5 -.4 0 1.6 3]
+] brushed put
+dup /crown -34 18 40 54 2.25 vermilion [
+ [[25 29 7 16 36 16 -6 41 16 -26 36 4] 1.05 .5 .15 .9 -.2 .35 .5 1 2.4]
+] brushed put
+dup /browMark -62 -20 8 18 1.9 soot [
+ [[1 -1 2.4 -12 6 8.6 -30 6 6 -52 -9 .8] .85 .15 0 .9 -.3 .9 .3 .9 5.1]
+ [[-22 4 1.4 -36 0 3 -46 -12 .8] .6 .1 0 .8 -.2 .6 .2 .6 2.4]
+] brushed put
+dup /browFar -62 -20 8 18 1.9 soot [
+ [[-1 -2 4.6 -16 7 7 -34 8 3.6 -48 2 .8] .8 .3 0 .9 -.3 .8 .3 1 8.3]
+] brushed put
+dup /upperLid -28 -10 20 14 1.9 soot [
+ [[14 -3 3 6 5.4 6.2 -6 7.4 4.6 -17 2.4 3 -25 -3 .8] 1.05 .1 0 .7 -.4 .5 .2 .8 2.6]
+] brushed put
+dup /lidFar -28 -10 20 14 1.9 soot [
+ [[13 -1 1.6 5 6.6 4 -5 8.4 6.4 -16 1 4 -20 -5 1] 1.05 .1 0 .7 -.4 .5 .2 .9 7.9]
+] brushed put
+dup /lowerLid -16 -6 14 6 1.9 soot [
+ [[-11 1.4 .5 -4 -1.6 1.8 4 -1 1.4 11 2.4 .4] .5 .1 0 .8 -.4 .3 0 .5 4.7]
+] brushed put
+dup /shutLid -28 -12 20 8 1.9 soot [
+ [[14 0 1.6 5 -5 5 -8 -4.6 3.8 -17 0 2.4 -24 4 .8] 1.1 0 0 .6 -.4 .5 .2 .7 7.6]
+] brushed put
+dup /pupil -10 -10 10 10 2 soot [
+ [[-3.4 2.6 7 0 .8 11 2.6 -3.6 8] 1.3 .1 0 1 -1.2 -1.2 0 1.1 1.1]
+] brushed put
+dup /pupilFar -10 -10 10 10 2 soot [
+ [[2 4 6.4 -.6 .6 11.6 -.6 -4 7] 1.3 .1 0 1 -1.2 -1.2 0 1.2 6.4]
+] brushed put
+dup /upperBill -16 -9 104 17 1.7 soot [
+ [[-2 3 17 30 3.6 13 66 1.8 8 100 0 1.6] .42 .1 .35 1.6 -.6 -.3 .1 .7 3.7]
+ [[0 10 1.6 26 10 4.4 62 5 2.8 100 0 .8] .85 .15 0 1 -.4 .3 .1 .5 6.4]
+ [[-5 -2.4 3 16 -2.4 4 46 -1.8 2.4 78 -1.2 .7] 1 .15 0 .7 -.5 .2 0 .5 8.8]
+] brushed put
+dup /cornerMark -24 -8 8 12 1.8 soot [
+ [[4 -1 2.6 -4 -1 4 -11 1.4 3 -19 7 .8] 1 0 0 .7 -.5 .3 0 .5 2.9]
+] brushed put
+dup /maw -12 -22 64 22 1.6 soot [
+ [[-8 0 4 8 0 15 22 0 21 42 0 26] 2.6 1 0 3.4 -.6 -.2 0 1.8 4.3]
+] brushed put
+dup /tongueMark 0 -8 66 8 1.6 vermilion [
+ [[8 0 6 26 1 9 48 1 6 64 3 1] .55 .2 .2 1.2 -.6 0 .2 .6 6.3]
+] brushed put
+dup /lowerBill -16 -20 96 6 1.7 soot [
+ [[-2 -6 11 30 -6 9 62 -3 6 92 -1 1.8] .62 .1 -.4 1.5 -.6 -.3 .1 .7 5.7]
+] brushed put
+dup /hull -246 -156 56 -92 1.65 soot [
+ % A broad wash gives out amidships and a shorter stroke picks up the bow
+ [[-238 -106 3 -200 -124 15 -150 -133 24 -96 -134 24 -44 -131 14] 1.05 .9 .2 3 -.5 .1 .1 2 4.4]
+ [[-86 -138 2 -40 -138 12 6 -129 13 46 -101 1] 1.05 .15 -.15 1 -.3 .62 .2 1 8.1]
+ [[-70 -126 12 -30 -125 18 10 -119 10] .3 .7 .3 4 -.5 -.1 0 2 5.6]
+ [[-196 -112 1 -150 -119 4 -100 -120 2] .7 .5 0 1.4 -.3 .5 0 1 2.6]
+] brushed put
+dup /vista [
+ 100 -96 330 90 1.2 [100 -70 0 128 -40 0 158 6 0 184 -14 0 214 40 0 246 4 0 280 26 0 330 -30 0] .26 78 2.4 3.3 misted
+ 90 -106 330 20 1.5 [90 -90 0 130 -70 0 170 -58 0 210 -36 0 240 -50 0 290 -22 0 330 -40 0] .5 44 1.6 8.8 misted
+ 60 -128 300 -80 1.9 soot [
+  [[96 -112 5 124 -109 12 170 -108 11 224 -103 8 284 -94 3] .97 .25 .1 .6 -.15 .85 .25 .9 2.2]
+ ] brushed
+ -260 -168 120 -132 1.2 soot [
+  [[-220 -146 4 -120 -152 14 -20 -152 12 60 -146 3] .3 .3 0 4 -.2 .5 0 2 3.4]
+  [[-150 -160 3 -90 -161 7 -20 -160 3] .2 .2 0 3 0 .5 0 2 6.4]
+  [[60 -122 1 88 -124 2 112 -122 1] .3 0 0 1 0 .4 0 1 9.4]
+ ] brushed
+ -300 -170 -186 90 1.5 soot [
+  [[-262 -170 6 -258 -90 5 -250 0 3 -236 70 1.4] .9 .3 0 .5 -.1 .4 .2 .5 2.1]
+  [[-232 -170 5 -230 -110 4 -224 -50 3 -212 0 1.4] .6 .3 0 .6 -.1 .4 .2 .5 4.1]
+  [[-284 -170 5 -284 -100 4 -282 -40 2.4 -276 10 1] .35 .3 0 .9 -.1 .3 .2 .5 6.1]
+  [[-258 -80 1 -236 -56 8 -212 -54 7 -190 -74 1] .92 .1 0 .5 0 .8 .2 .6 7.1]
+  [[-254 -30 1 -270 -4 7 -290 0 6 -300 -14 1] .7 .1 0 .6 0 .7 .2 .6 8.3]
+  [[-230 -110 1 -216 -92 6 -200 -92 5 -188 -106 1] .5 .1 0 .7 0 .7 .2 .6 9.3]
+  [[-238 66 3 -230 78 7 -216 86 2] .85 .1 0 .7 .1 .6 .2 1 1.3]
+ ] brushed
+ 128 -152 149 -128 2.25 vermilion [
+  [[110 -140 30 138 -140 30 170 -140 30] .92 0 0 .5 .06 .12 0 .6 5.5]
+ ] brushed
+ { % A little carved mark: a reed, a wave and a full stop
+  16#F4E3CF rgb [133 -148.5 133.4 -144 133.6 -137 131.6 -131] 1.6 1.7 1.2 touch
+  [133.6 -139 136 -134.6 139.6 -133.4 143 -135] .8 2 .7 touch
+  [136.6 -148 139.6 -141 141.4 -149 145.6 -143.6] 1 1.9 1 touch 144.6 -132.4 1.5 disk
+ }
+] put
+dup /vista 2 copy get [exch aload pop actors /reedbrush get dup /hull get exch /robe get] put
+pop
+/reedbrush prepare
+end end
+end

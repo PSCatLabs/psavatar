@@ -5,6 +5,8 @@
   "asset": 1,
   "core": 1,
   "tags": ["red panda", "portrait"],
+  "collection": "Studio originals",
+  "era": "2020s",
   "preview": "preview.png",
   "provenance": "PSAvatar original",
   "dependencies": ["core", "expressions", "features/face", "styles/bounce", "styles/print", "styles/silk"],

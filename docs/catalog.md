@@ -21,13 +21,16 @@ The export includes README.md, API.md, avatar.schema.json and a runnable example
 ## Find an actor
 
 ```sh
-cargo run --locked --release -- catalog
+cargo run --locked --release -- cast
+target/release/psavatar cast 1960s
 target/release/psavatar catalog --live print
 target/release/psavatar catalog tongue
 target/release/psavatar catalog --gallery
 ```
 
-Queries match ID, name, role, tag, style or control, case-insensitively. Multiple terms must all match. Preview names are relative to cast/ID. The native search filters live entries by ID, name, role, tag or style. Selecting a result clears memory and stops pending work. Only the IDs in [gallery.json](../cast/gallery.json) supply the public cards and default exports. Pip's two extra readings are curated separately. The guide emits selected display fields and scripted assets only.
+`cast` prints one line per character. `catalog` prints the full JSON. Queries match ID, name, role, description, collection, era, tag, style or control, case-insensitively. Multiple terms must all match. Preview names are relative to cast/ID. See [everyone at a glance](cast.md).
+
+The Mac sidebar groups live characters by collection and also searches their biographies. Its portraits are the approved previews compiled into the library, so nothing is read from cast/ at run time. Selecting a character clears memory and stops pending work. Only the IDs in [gallery.json](../cast/gallery.json) supply the public cards and default exports. Pip's two extra readings are curated separately. The guide emits selected display fields and scripted assets only.
 
 ## Start a character
 
@@ -39,11 +42,27 @@ Run `python3 scripts/package.py --starter wren target/wren` with an unused ID. T
 
 1. Use the starter or follow [Pebble](../cast/pebble) with a new stable ID. Use lowercase ASCII letters, digits and underscores, starting with a letter, up to 40 characters. Write the [model](character-authoring.md) and any new [style](style-authoring.md) in PostScript.
 2. Set schema, asset and core to 1. Fill out avatar.json with the display fields, origin, tags, preferred style, compatible styles, views, bounds, resting anchors and supported numeric controls. Version 1 uses a common portrait rig plus optional tongue. Use the literal module order core, expressions, features/face, then styles in descriptor order. Write load.ps with the same fixed imports and the model last. No generated loader is needed for direct pages.
-3. Render preview.png at 192 square with view 1, smile .52, asym .32 and gx −.5 in the default style. Inspect it before accepting the reference. Tests check the advertised controls, styles, placements, load order and preview pixels.
-4. Motion is optional. Its amplitude, speed, resting smile and lid offset, and blink period in seconds apply independently of a voice. Omit profile for an illustration-only catalog entry. It can perform a silent replay or borrow an explicit voice in an [offline movie](talking-movie.md). For native use, add `"profile": "profile.json"` and follow [Pip's profile](../cast/companion/profile.json). Choose slt, rms, awb or kal16 and a delivery of happy, dry, skeptical or deadpan. The script contains one literal `{word}` slot. Keep endpoint settings and credentials out of packages.
+   Add `collection`, the sidebar heading, and `era`, a short period label. Both are optional. Name styles, collections and tags after a technique or a period. Draw an original character. Never name or imitate a studio, a series, an existing character or a real person.
+3. Run `python3 scripts/review.py ID`. It writes load.ps and the fixed descriptor fields, measures the anchors from the artwork and renders a 20-pose sheet, both views, each style, the 16:9 stage and the frame time into target/review/. Inspect them all, then repeat with `--accept` to store preview.png (192 square with view 1, smile .52, asym .32 and gx −.5 in the default style). Tests check the advertised controls, styles, placements, load order and preview pixels.
+4. Motion is optional. Its amplitude, speed, resting smile and lid offset, and blink period in seconds apply independently of a voice. Omit profile for an illustration-only catalog entry. It can perform a silent replay or borrow an explicit voice in an [offline movie](talking-movie.md). For native use, add `"profile": "profile.json"` and follow [Pip's profile](../cast/companion/profile.json). Choose slt, rms, awb or kal16 and a delivery of happy, dry, skeptical or deadpan. The script contains one literal `{word}` slot. Optional `pitch` from 0.75 to 1.35 plays the shared voice slower and deeper or quicker and smaller. Optional `personality` is described below. Keep endpoint settings and credentials out of packages.
 5. Review the sources, add the ID to [approved.json](../cast/approved.json), test, and rebuild with `bash scripts/build.sh`. Keep new entries out of gallery.json until their synthetic media have been reviewed.
 
 `bash scripts/check-catalog.sh` reverses the catalog and gives Pebble a fifth voice in a temporary checkout. Add `--native` on a Mac with Flite installed by setup to exercise the muted picker and Stop. No source edits are needed for that change.
+
+## Give a character a personality
+
+`personality` in profile.json follows the persona section of [GamingDen's social contract](https://github.com/ArtColony/GamingDen/blob/main/docs/contracts/social.md), as data.
+
+| Field | Use |
+|---|---|
+| `bio`, `speechStyle` | At most 512 bytes each. Sent to a configured chat model. The sidebar shows the bio. |
+| `traits` | `warmth`, `mischief`, `patience`, `talkativeness`, `competitiveness` from 0 to 1. Drawn as bars in the sidebar. |
+| `lines` | One to twelve authored lines each for `greetNew`, `thinking`, `idle`, `farewell` and `fallback`. ASCII, at most 18 words. |
+| `maxWords`, `topicsAvoid` | Reply length from 8 to 45 words and subjects to steer around. Sent to the chat model. |
+
+**Say hello** speaks a `greetNew` line without the microphone or a model. In the scripted route, hellos and goodbyes use the matching lines, and later turns alternate `fallback` with the `{word}` script. `thinking` and `idle` lines appear as text only.
+
+GamingDen's `play`, game situations, `performances` and memory policy stay with its own persona packages. Pip, Vesper, Orbit, Pekoe, Professor Quill and Sophia are adapted from there, with the board-game lines rewritten for conversation.
 
 ## Trust and replay
 

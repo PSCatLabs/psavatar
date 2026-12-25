@@ -1,0 +1,249 @@
+Avatar begin
+% Four-colour newsprint, as a jobbing printer left it: a warm paper stock, colour plates that sit a
+% hair off the key plate, one dot screen ruled across the whole page, and brush inks on top.
+styles /benday <<
+ /elastic .02 /eyeRatio .9 /hatch false
+ % The page is ruled once: seven dot sizes of one fine grid, turned to a separate angle for each ink.
+ % A player may roll memory back after every frame, so a model calls prepare while it loads. That
+ % readies the full page's screens and its printed background, and later frames only copy them.
+ /tones [.6 .85 1.1 1.35 1.6 1.85 2.15] /pitch 5
+ /plates << /red 0 /cool 30 /sky 15 >>
+ /kept [4 {[null null null null]} repeat] /oldest 0 % model, page matrix, screens, background
+ /rule { % matrix -> slot, with /model in scope
+  4 dict begin /onto exch def /slot kept oldest get def
+  styles /benday get /oldest oldest 1 add 4 mod put
+  slot 0 model put slot 1 onto put
+  slot 2 << plates {
+   /lean exch def [ tones {
+    /r exch def
+    << /PatternType 1 /PaintType 2 /TilingType 1 /BBox [0 0 pitch pitch] /XStep pitch /YStep pitch
+     /spot r /edge pitch
+     /PaintProc {begin newpath
+      [[.5 .5] [0 0] [1 0] [0 1] [1 1]] {aload pop edge mul exch edge mul exch
+        2 copy moveto spot 0 360 arc closepath} forall fill end} >> lean matrix rotate makepattern
+   } forall ]
+  } forall >> put
+  slot 3 << /PatternType 1 /PaintType 1 /TilingType 1 /BBox [-400 -170 400 170] /XStep 800 /YStep 340
+   /PaintProc {pop model /scenery get exec} >> matrix makepattern put
+  slot end
+ }
+ /ruling {
+  /place matrix currentmatrix def /found null def
+  kept {/slot exch def
+   slot 0 get model eq {true 0 1 5 {dup place exch get exch slot 1 get exch get eq and} for {/found slot def} if} if
+  } forall
+  found null eq {/found place rule def} if
+  /dots found 2 get def
+ }
+ % A model may name a patch of the page its figure always covers, as /hidden, to save copying it.
+ /printed {gsave 16#17131F rgb -400 -165 800 330 rectfill found 3 get setpattern
+  -400 -165 M 400 -165 L 400 165 L -400 165 L closepath model /hidden known {model /hidden get exec} if eofill grestore}
+ /prepare { % /actor
+  gsave 8 dict begin /model actors 3 -1 roll get def styles /benday get begin model begin 6 dict begin
+   /page currentpagedevice /PageSize get def
+   page 0 get 2 div page 1 get 2 div translate page 1 get 320 div dup scale
+   matrix currentmatrix rule pop
+  end end end end grestore
+ }
+ % r g b tone plate -> ready to fill with dots
+ /screen {dots exch get exch get /spots exch def [/Pattern /DeviceRGB] setcolorspace spots setcolor}
+ % {outline} {colour} {marks} weight. The key line is one ink fill: the form nudged three ways, least to
+ % the upper left and most to the lower right, so it swells and thins like a brush. The plate lands
+ % on top, and on forms of weight 3 and up it slips toward the shadow, so a sliver of bare stock shows on the lit side.
+ /nudges [[-.62 .1][.36 .62][.8 -1.02]]
+ /cut {
+  gsave 8 dict begin /wt exch def /marks exch def /plate exch def /shape exch def
+  newpath nudges {aload pop wt mul /oy exch def wt mul /ox exch def
+   ox oy translate shape closepath ox neg oy neg translate} forall ink fill
+  newpath shape closepath
+  wt 3 ge {gsave paper fill grestore gsave wt .4 mul wt -.3 mul translate newpath plate shape closepath fill grestore}
+   {gsave plate fill grestore} ifelse
+  wt .5 mul wt -.45 mul translate shape closepath wt -.5 mul wt .45 mul translate clip newpath marks end grestore
+ }
+ % Eight cubic coordinates and a width: a stroke that starts and ends in a point
+ /penPath {
+  16 dict begin /w exch def /y3 exch def /x3 exch def /y2 exch def /x2 exch def /y1 exch def /x1 exch def /y0 exch def /x0 exch def
+  /dx x3 x0 sub def /dy y3 y0 sub def /len dx dx mul dy dy mul add sqrt .01 add def
+  /nx dy neg len div w mul .7 mul def /ny dx len div w mul .7 mul def
+  x0 y0 moveto x1 nx add y1 ny add x2 nx add y2 ny add x3 y3 curveto
+  x2 nx sub y2 ny sub x1 nx sub y1 ny sub x0 y0 curveto closepath end
+ }
+ /pen {newpath penPath fill}
+ % The same, loaded at the root and lifted off at the tip
+ /lockPath {
+  24 dict begin /w exch def /y3 exch def /x3 exch def /y2 exch def /x2 exch def /y1 exch def /x1 exch def /y0 exch def /x0 exch def
+  /across {/b exch def /a exch def /l a a mul b b mul add sqrt .01 add def b neg l div w mul a l div w mul} def
+  x1 x0 sub y1 y0 sub across /ay exch def /ax exch def
+  x2 x0 sub y2 y0 sub across /by exch def /bx exch def
+  x3 x1 sub y3 y1 sub across .62 mul /cy exch def .62 mul /cx exch def
+  x0 ax add y0 ay add moveto x1 bx add y1 by add x2 cx add y2 cy add x3 y3 curveto
+  x2 cx sub y2 cy sub x1 bx sub y1 by sub x0 ax sub y0 ay sub curveto closepath end
+ }
+ /lock {newpath lockPath fill}
+ % Eight cubic coordinates, count, reach, lean, width: brush ticks thrown off to the left of a curve
+ /featherPath {
+  32 dict begin /w exch def /lean exch def /reach exch def /n exch def
+  /y3 exch def /x3 exch def /y2 exch def /x2 exch def /y1 exch def /x1 exch def /y0 exch def /x0 exch def
+  0 1 n 1 sub {
+   /k exch def /u k .5 add k 3 mod .13 mul add n div def /v 1 u sub def
+   /a v v mul v mul def /b v v mul u mul 3 mul def /c v u mul u mul 3 mul def /d u u mul u mul def
+   /px a x0 mul b x1 mul add c x2 mul add d x3 mul add def
+   /py a y0 mul b y1 mul add c y2 mul add d y3 mul add def
+   /tx x1 x0 sub v mul v mul x2 x1 sub 2 mul u mul v mul add x3 x2 sub u mul u mul add def
+   /ty y1 y0 sub v mul v mul y2 y1 sub 2 mul u mul v mul add y3 y2 sub u mul u mul add def
+   /l tx tx mul ty ty mul add sqrt .01 add def /tx tx l div def /ty ty l div def
+   /go reach 1 u 2 mul 1 sub dup mul .5 mul sub mul k 5 mul 7 mod 14 div .72 add mul def
+   /ex px ty neg go mul add tx lean mul go mul add def /ey py tx go mul add ty lean mul go mul add def
+   px tx w mul sub py ty w mul sub moveto
+   px ty 2 mul sub py tx 2 mul add ex ty neg go mul .4 mul sub ey tx go mul .4 mul sub ex ey curveto
+   px tx w mul add py ty w mul add lineto closepath
+  } for end
+ }
+ /feather {newpath featherPath fill}
+ % A curl: root, centre, radius, bearing where it joins, turn (1 clockwise, -1 back), width.
+ % curlPath is the whole ringlet.
+ /ringlet {
+  40 dict begin /to exch def /from exch def /slip exch def /thick exch def
+  /w exch def /dir exch def /a0 exch def /r exch def /cy exch def /cx exch def /y0 exch def /x0 exch def
+  /sx cx a0 cos r mul add def /sy cy a0 sin r mul add def
+  /ex sx a0 sin dir mul r mul 1.5 mul sub def /ey sy a0 cos dir mul r mul 1.5 mul add def
+  /fx x0 ex x0 sub .4 mul add def /fy y0 ey y0 sub .4 mul add def
+  /spot { % u -> x y along the hair: a cubic to .4, then the spiral
+   /u exch def
+   u .4 lt {
+    /t u 2.5 mul def /v 1 t sub def
+    v 3 exp x0 mul v v mul t mul 3 mul fx mul add v t mul t mul 3 mul ex mul add t 3 exp sx mul add
+    v 3 exp y0 mul v v mul t mul 3 mul fy mul add v t mul t mul 3 mul ey mul add t 3 exp sy mul add
+   }{
+    /t u .4 sub .6 div def /q r 1 t .7 mul sub mul def /a a0 t 380 mul dir mul sub def
+    cx a cos q mul add cy a sin q mul add
+   } ifelse} def
+  /edge { % u side
+   /sd exch def /uu exch def /h uu from sub to from sub div def
+   /wide thick {w .5 mul 1 uu 1.5 exp sub mul}{h 1 h sub mul 4 mul w lit mul mul} ifelse def
+   uu .012 add spot /qy exch def /qx exch def uu spot /py exch def /px exch def
+   /gx1 qx px sub def /gy1 qy py sub def /l gx1 dup mul gy1 dup mul add sqrt .001 add def
+   /o slip w mul 1 uu sub mul dir mul wide sd mul add def
+   px gy1 l div o mul sub py gx1 l div o mul add} def
+  /n thick {9}{4} ifelse def
+  [0 1 n {n div to from sub mul from add 1 edge} for] {moveto} smooth
+  [n -1 0 {n div to from sub mul from add -1 edge} for] {lineto} smooth closepath end
+ }
+ % [x y x y ...] {start}: one flowing curve through every point
+ /smooth {
+  12 dict begin /start exch def /p exch def /last p length 2 sub def
+  /pt {/i exch def i 0 lt {/i 0 def} if i last gt {/i last def} if p i get p i 1 add get} def
+  p 0 get p 1 get start
+  0 2 last 2 sub {
+   /k exch def k 2 sub pt /ay exch def /ax exch def k pt /by exch def /bx exch def
+   k 2 add pt /cy exch def /cx exch def k 4 add pt /dy exch def /dx exch def
+   cx ax sub 6 div bx add cy ay sub 6 div by add bx dx sub 6 div cx add by dy sub 6 div cy add cx cy curveto
+  } for end
+ }
+ /curlPath {true 0 0 1 ringlet} /curl {newpath curlPath fill} /lit .06
+ /litPath {5 dict begin /lit exch def false 4 1 roll ringlet end} % curl, slip from to weight: one brush mark on its lit edge
+ % A run of points becomes a run of swollen lobes on the left hand of travel
+ /billow { % [x y x y ...] swell
+  12 dict begin /sw exch def /pt exch def
+  /x0 pt 0 get def /y0 pt 1 get def x0 y0 moveto
+  2 2 pt length 2 sub {
+   /i exch def /x1 pt i get def /y1 pt i 1 add get def /dx x1 x0 sub def /dy y1 y0 sub def
+   /h sw i 4 mod 0 eq {1.12}{.9} ifelse mul def
+   x0 dx .04 mul sub dy h mul sub y0 dy .04 mul sub dx h mul add
+   x1 dx .02 mul add dy h mul sub y1 dy .02 mul add dx h mul add x1 y1 curveto
+   /x0 x1 def /y0 y1 def
+  } for end
+ }
+ % The same lobes with a hatched brush edge: points, swell, reach
+ /joined false
+ /ragged {
+  32 dict begin /reach exch def /sw exch def /pt exch def
+  /x0 pt 0 get def /y0 pt 1 get def x0 y0 joined {lineto}{moveto} ifelse
+  2 2 pt length 2 sub {
+   /i exch def /x3 pt i get def /y3 pt i 1 add get def /dx x3 x0 sub def /dy y3 y0 sub def
+   /x1 x0 dy sw mul sub def /y1 y0 dx sw mul add def /x2 x3 dy sw mul sub def /y2 y3 dx sw mul add def
+   /l dx dx mul dy dy mul add sqrt .01 add def /n l 5 div cvi 3 max 16 min def
+   1 1 n {
+    /k exch def /u k n div def /v 1 u sub def
+    /bx v 3 exp x0 mul v v mul u mul 3 mul x1 mul add v u mul u mul 3 mul x2 mul add u 3 exp x3 mul add def
+    /by v 3 exp y0 mul v v mul u mul 3 mul y1 mul add v u mul u mul 3 mul y2 mul add u 3 exp y3 mul add def
+    /go reach u v mul 4 mul mul k i add 5 mul 7 mod 9 div .4 add mul def
+    /ang u .5 sub 1.1 mul def
+    bx dy l div go mul sub dx l div go mul ang mul add by dx l div go mul add dy l div go mul ang mul add lineto
+    bx dx l div 1.4 mul add by dy l div 1.4 mul add lineto
+   } for
+   /x0 x3 def /y0 y3 def
+  } for end
+ }
+ /backward {[ exch dup length 2 sub -2 0 {1 index exch 2 getinterval aload pop 3 -1 roll} for pop ]}
+ % Load time only. Chance comes from a fixed seed, so every copy of the page is the same page.
+ /seed 7
+ /rnd {/seed seed 171 mul 11213 add 53125 mod store seed 53125 div} % -> 0..1
+ % {x y -> radius} angle: a whole field of dots in one path, each cut to its own size
+ /screenful {
+  16 dict begin /lean exch def /size exch def /step pitch 1.4142 div def
+  /ca lean 45 add cos step mul def /sa lean 45 add sin step mul def
+  -112 1 112 {/i exch def -112 1 112 {/j exch def
+    /x i ca mul j sa mul sub def /y i sa mul j ca mul add def
+    x abs 292 lt y abs 165 lt and {
+     /r x y size def
+     r .3 gt {x r add y moveto 45 45 315 {/a exch def x a cos r mul add y a sin r mul add lineto} for closepath} if
+    } if} for} for end}
+ /blot { % x y radius: an uneven patch, as damp leaves in cheap stock
+  6 dict begin /br exch def /by exch def /bx exch def /turn rnd 360 mul def
+  [0 1 7 {45 mul turn add dup cos br mul rnd .7 mul .55 add mul bx add exch sin br mul rnd .5 mul .4 add mul by add} for]
+  {moveto} smooth closepath end}
+ % Sums on constants and on names in /given are done here, and fixed strokes become plain paths, so a frame never repeats their arithmetic.
+ /frozen {mark {/moveto cvx}{/lineto cvx}{/curveto cvx}{/closepath cvx} pathforall ] cvx newpath} % path -> {path}
+ /given 8 dict def
+ /strokes << /pen [9 /penPath] /lock [9 /lockPath] /feather [12 /featherPath] /curl [8 /curlPath] >>
+ /bake { % {marks} -> {marks}
+  8 dict begin newpath mark exch {
+   dup type /arraytype eq 1 index xcheck and {bake}{
+    dup type /nametype eq 1 index xcheck and {
+     given 1 index known {given exch get} if
+     dup type /nametype eq {dup /mul eq 1 index /add eq or {
+      counttomark 3 ge {
+       1 index type dup /integertype eq exch /realtype eq or 3 index type dup /integertype eq exch /realtype eq or and {cvx exec} if
+      } if
+     } if} if
+     strokes 1 index known {
+      strokes exch get /op exch def /n op 0 get def
+      /ok counttomark n ge def
+      ok {0 1 n 1 sub {index type dup /integertype eq exch /realtype eq or not {/ok false def} if} for} if
+      ok {op 1 get load exec frozen /exec cvx /fill cvx}{op 1 get cvx /newpath cvx exch /fill cvx} ifelse
+     } if
+    } if
+   } ifelse
+  } forall ] cvx end
+ }
+ % Painted comic mouth. The model says where it sits and how red it is.
+ /lips {
+  gsave
+   mouthX mouthY translate
+   1 roundness .46 mul sub yaw abs .16 mul sub 1 roundness .1 mul add scale
+   /cl smile 10 mul asym 5 mul sub def /cr smile 10 mul asym 5 mul add def
+   /dp jaw 25 mul def /mid jaw 4 mul cl cr add .19 mul add def
+   jaw .035 gt {
+    ink -23 cl M -14 cl .4 mul 3 add mid add 14 cr .4 mul 3 add mid add 23 cr C
+    16 -5 dp sub -15 -5 dp sub -23 cl C closepath
+    gsave fill grestore gsave clip newpath
+     16#E8604E rgb 2 dp -1.02 mul 13 dp .4 mul oval
+     paper -26 mid 3 sub dp .17 mul sub 52 24 rectfill
+    grestore newpath
+   } if
+   lipTone -24 cl M -13 cl .4 mul 7 add mid add -6 9 mid add 0 5.6 mid add C
+   6 9 mid add 13 cr .4 mul 7 add mid add 24 cr C
+   14 cr .3 mul 1 add mid add -14 cl .3 mul 1 add mid add -24 cl C F
+   lipTone -17 cl .5 mul 2 sub dp .52 mul sub M -9 -3.5 dp .97 mul sub 9 -3.5 dp .97 mul sub 17 cr .5 mul 2 sub dp .52 mul sub C
+   12 -14 dp .97 mul sub -10 -14 dp .97 mul sub -17 cl .5 mul 2 sub dp .52 mul sub C F
+   ink -28 cl 2 add M -23 cl -14 cl .3 mul mid add 0 mid .6 sub C
+   14 cr .3 mul mid add 23 cr 28 cr 2 add C 23 cr 1.4 sub 14 cr .3 mul 2.6 add mid add 0 mid 2.6 add C
+   -14 cl .3 mul 2.6 add mid add -23 cl 1.4 sub -28 cl 2 add C F
+   ink -7 -15 dp .97 mul sub M -1 -16.6 dp .97 mul sub 5 -16.4 dp .97 mul sub 13 -12.6 dp .97 mul sub C
+   9 -17.6 dp .97 mul sub L 3 -19.4 dp .97 mul sub L F
+   paper -8 -6 dp .97 mul sub -5 -8.4 dp .97 mul sub 0 -8.6 dp .97 mul sub 4 -7 dp .97 mul sub 1.9 pen
+  grestore
+ }
+>> put
+end

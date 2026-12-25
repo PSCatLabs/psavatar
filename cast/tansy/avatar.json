@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "tansy",
+  "name": "Tansy Windrow",
+  "asset": 1,
+  "core": 1,
+  "tags": ["1980s", "pastoral", "gouache", "windmill", "countryside", "human"],
+  "collection": "Painted worlds",
+  "era": "1980s",
+  "preview": "preview.png",
+  "provenance": "PSAvatar original",
+  "dependencies": ["core", "expressions", "features/face", "styles/gouache"],
+  "preferred": "gouache",
+  "styles": ["gouache"],
+  "views": [0, 1],
+  "bounds": [-160, -160, 160, 160],
+  "anchors": {
+    "leftEye": [-65.761154, 6.262512],
+    "rightEye": [-33.659142, 8.226013],
+    "neck": [-50.0, -33.799988],
+    "prop": [42.949997, -65.0],
+    "gaze": [-49.710152, 7.244263]
+  },
+  "controls": {
+    "smile": [-1, 1],
+    "brow": [-1, 1],
+    "asym": [-1, 1],
+    "lid": [-1, 1],
+    "gx": [-1, 1],
+    "gy": [-1, 1],
+    "tilt": [-1, 1],
+    "turn": [-1, 1],
+    "breath": [-1, 1],
+    "lift": [-1, 1],
+    "leftBrow": [-1, 1],
+    "rightBrow": [-1, 1],
+    "jaw": [0, 1],
+    "roundness": [0, 1],
+    "blink": [0, 1],
+    "view": [0, 1]
+  },
+  "role": "Windmill keeper",
+  "description": "She has a spanner for every weather.",
+  "motion": {
+    "amplitude": 0.95,
+    "speed": 1.05,
+    "smile": 0.24,
+    "period": 3.6,
+    "lid": 0.02
+  },
+  "profile": "profile.json"
+}

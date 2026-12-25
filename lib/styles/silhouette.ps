@@ -1,0 +1,175 @@
+Avatar begin
+% Black card on a back-lit glass table. Figures are jointed cards with real cut-outs, some backed
+% with coloured tissue. The scenery is sheets of tinted tissue that darken where they overlap,
+% cut once at load and copied as one board each frame. A model may add /still, its own sheets,
+% and /scene for whatever moves in front of them.
+styles /silhouette <<
+ /elastic 0 /eyeRatio .8 /hatch false
+ /ink {16#0B090C rgb} /milk {16#FDEFC4 rgb} /amber {16#F6E0AC rgb} /shade {16#2F6F78 rgb}
+ % A card sits a hair above the glass, so its edge falls off softly instead of ending in a line
+ % Lifted off the stage, a sliver of lamplight takes over so she still reads on a dark page
+ /rim {gsave transparent {.34 setalpha milk}{.2 setalpha 16#1A2A30 rgb} ifelse 2.8 S grestore}
+ /card {closepath rim gsave ink eofill grestore newpath}
+ % Overlapping hinged pieces filled as one card
+ /joined {rim gsave ink fill grestore newpath}
+ % A cut-out lets the board behind it through, warmed by the lamp under the glass
+ /lit {
+  transparent {amber fill}{
+   gsave found 2 get setpattern fill grestore gsave .6 setalpha amber fill grestore newpath
+  } ifelse
+ }
+ % Shapes below append to the current path. Solids run clockwise so that joined cards never cancel.
+ /dot {/dr exch def /dy exch def /dx exch def dx dr add dy M dx dy dr 360 0 arcn closepath}
+ /leafCTM matrix
+ /leaf { % x y halfWidth halfLength angle, cut in a few strokes of the blade
+  5 -2 roll leafCTM currentmatrix pop translate rotate scale
+  0 -1 M -.95 -.5 -1 .3 -.12 1 C .1 .94 L 1 .25 .8 -.5 0 -1 C closepath leafCTM setmatrix
+ }
+ /slit { % x0 y0 x1 y1 x2 y2 x3 y3 width -> a cut that opens in the middle and closes at both ends
+  /sw exch def /sy3 exch def /sx3 exch def /sy2 exch def /sx2 exch def /sy1 exch def /sx1 exch def /sy0 exch def /sx0 exch def
+  /sa sy3 sy0 sub sx3 sx0 sub atan def /snx sa sin sw mul def /sny sa cos sw mul def
+  sx0 sy0 M sx1 snx sub sy1 sny add sx2 snx sub sy2 sny add sx3 sy3 C
+  sx2 snx add sy2 sny sub sx1 snx add sy1 sny sub sx0 sy0 C closepath
+ }
+ /limb { % x0 y0 r0 x1 y1 r1 -> a tapered card with round hinge ends
+  /lr1 exch def /ly1 exch def /lx1 exch def /lr0 exch def /ly0 exch def /lx0 exch def
+  /la ly1 ly0 sub lx1 lx0 sub atan def
+  lx0 la sin lr0 mul add ly0 la cos lr0 mul sub M
+  lx0 ly0 lr0 la 270 add la 90 add arcn lx1 ly1 lr1 la 90 add la 90 sub arcn closepath
+ }
+ /finger { % x y angle length angle length width -> two joints and a slim rounded tip
+  /fw exch def /f2 exch def /fb exch def /f1 exch def /fa exch def /fy exch def /fx exch def
+  /fx1 fx fa cos f1 mul add def /fy1 fy fa sin f1 mul add def
+  /fx2 fx1 fb cos f2 mul add def /fy2 fy1 fb sin f2 mul add def
+  fx fy fw fx1 fy1 fw .86 mul limb fx1 fy1 fw .84 mul fx2 fy2 fw .34 mul limb
+ }
+ /smoke {gsave newpath exec setalpha rgb fill grestore} % colour alpha {path} -> tissue with no paler edge
+ /lace {gsave newpath exec setalpha rgb eofill grestore} % the same, with inner shapes left open
+ % Seeded arithmetic for torn edges and fibres
+ /reseed {30269 mod 1 add /seedA exch def /seedB 7919 def}
+ /rnd {
+  /seedA seedA 171 mul 30269 mod def /seedB seedB 172 mul 30307 mod def
+  seedA 30269 div seedB 30307 div add dup 1 ge {1 sub} if
+ }
+ /about {2 mul rnd .5 sub mul add} % centre spread -> value
+ /sheet { % colour alpha {path} -> tissue, a little paler where its edge was cut
+  gsave newpath exec
+  gsave dup dup neg 1 add mul .8 mul setalpha 16#FFF6DC rgb 1.3 S grestore
+  setalpha rgb fill grestore
+ }
+ % Fibres and film grain are thrown into strings at load
+ /speckle { % seed bytes lift -> string
+  /sl exch def exch reseed string dup length 1 sub 0 1 3 -1 roll {1 index exch rnd sl exp 255 mul cvi put} for
+ }
+ /soft {dup dup mul exch 2 mul 3 exch sub mul} % 0..1 -> eased
+ /cloud { % string columns rows wide high x y -> bilinear value, eased between beads
+  /cy exch def /cx exch def /cb exch def
+  /ci cx cvi def /cj cy cvi def /cu cx ci sub soft def /cv cy cj sub soft def /co cj cb mul ci add def
+  dup co get 1 cu sub mul 1 index co 1 add get cu mul add 1 cv sub mul exch
+  dup co cb add get 1 cu sub mul exch co cb 1 add add get cu mul add cv mul add
+ }
+ /weave { % pulp clouds in three sizes, too soft to show a grid
+  /pulp 3 60 40 mul 1 speckle def /w 200 85 mul string def
+  0 1 84 {/wy exch def 0 1 199 {/wx exch def
+   w wy 200 mul wx add
+    pulp 60 wx 26 div wy .3 mul 13 div wy 17 div add cloud .42 mul
+    pulp 60 wx 11 div wx 40 div wy 8 div add cloud .34 mul add
+    pulp 60 wx 4.3 div wy 3.6 div cloud .24 mul add cvi put} for} for w
+ }
+ /tuft { % count shortest longest -> loose fibres, each lying its own way
+  /tl exch def /ts exch def {
+   /ta rnd 360 mul def /tn ts rnd dup mul tl ts sub mul add def /tb 0 .9 about def
+   rnd 600 mul 300 sub rnd 330 mul 165 sub M
+   ta cos tn .3 mul mul ta sin tn .3 mul mul
+   ta tb 90 mul add cos tn .7 mul mul ta tb 90 mul add sin tn .7 mul mul
+   ta tb 60 mul add cos tn mul ta tb 60 mul add sin tn mul rcurveto} repeat
+ }
+ /tissue {
+  gsave .3 setalpha /DeviceGray setcolorspace -400 -170 translate 800 340 scale
+   << /ImageType 1 /Width 200 /Height 85 /BitsPerComponent 8 /Decode [.12 1.04] /ImageMatrix [200 0 0 85 0 0] /Interpolate true /DataSource pulpSheet >> image
+  grestore
+  gsave 0 1 5 {/ti exch def fibres ti get aload pop setlinewidth setalpha rgb newpath uappend stroke} for grestore
+ }
+ /paintBoard { % matrix -> slot, with /model in scope
+  /at exch def /slot kept oldest get def
+  styles /silhouette get /oldest oldest 1 add 4 mod put
+  slot 0 model put slot 1 at put
+  slot 2 << /PatternType 1 /PaintType 1 /TilingType 1 /BBox [-400 -170 400 170] /XStep 800 /YStep 340
+   /PaintProc {pop
+    glow shfill model /still known {still}{hills} ifelse
+    vignette tissue
+    % dust and two worn lines from the projector gate
+    gsave .13 setalpha milk -212 -170 M -213 -20 L -211 170 L 171 -170 M 172 60 L .5 S
+     newpath 71 reseed 16 {rnd 560 mul 280 sub rnd 310 mul 155 sub .5 .4 about .8 add dot} repeat fill grestore
+   } >> matrix makepattern put
+  slot
+ }
+ /vignette { % thin card masks at the rim of the frame, each cut a little wider
+  gsave 16#0A1B24 rgb .03 setalpha
+  0 1 22 {/vi exch def newpath -400 -170 M 400 -170 L 400 170 L -400 170 L closepath
+   /vr 345 vi 5.6 mul sub def leafCTM currentmatrix pop -14 0 translate 1 .6 scale vr 0 M 0 0 vr 0 360 arc closepath leafCTM setmatrix eofill} for
+  grestore
+ }
+ /prepare { % /actor, once, while its package loads
+  gsave 8 dict begin /model actors 3 -1 roll get def styles /silhouette get begin 6 dict begin
+   /page currentpagedevice /PageSize get def
+   page 0 get 2 div page 1 get 2 div translate page 1 get 320 div dup scale
+   matrix currentmatrix paintBoard pop
+  end end end grestore
+ }
+ /board { % one painting per model and page place, then a plain copy each frame
+  /place matrix currentmatrix def /found null def
+  kept {/slot exch def
+   slot 0 get model eq {true 0 1 5 {dup place exch get exch slot 1 get exch get eq and} for {/found slot def} if} if
+  } forall
+  found null eq {/found place paintBoard def} if
+  gsave 16#5E9292 rgb -400 -165 800 330 rectfill found 2 get setpattern -400 -165 800 330 rectfill grestore
+ }
+ /stage {board model /scene known {scene} if}
+ % x y length width angle depth: a branch that kinks, wanders and forks unevenly
+ /branch {
+  12 dict begin /bd exch def /ba exch def /bw exch def /bl exch def /by exch def /bx exch def
+   /bk ba 0 17 about add def /bh bl .5 .16 about mul def
+   /mx bx ba cos bh mul add def /my by ba sin bh mul add def
+   /ex mx bk cos bl bh sub mul add def /ey my bk sin bl bh sub mul add def
+   bx by bw mx my bw .8 mul limb mx my bw .8 mul ex ey bw bd 0 gt {.56}{.12} ifelse mul limb
+   bd 0 gt {
+    ex ey bl .8 .2 about mul bw .56 mul bk 12 14 about add bd 1 sub branch
+    ex ey bl .6 .22 about mul bw .42 mul bk 36 16 about sub bd 1 sub branch
+    rnd .55 lt {mx my bl .5 .2 about mul bw .34 mul bk rnd .5 lt {52}{-58} ifelse 0 14 about add add bd 1 sub 1 bound0 branch} if
+   }{
+    rnd .72 lt {ex ey 2.6 1.1 about 6.4 2.4 about 196 44 about blade} if
+    rnd .4 lt {mx my 2.1 .8 about 5 1.6 about 170 50 about blade} if
+   } ifelse end
+ }
+ /bound0 {2 copy gt {exch} if pop}
+ /blade { % x y halfWidth length angle: a saw-edged leaf hung by its stalk, one side fuller
+  5 -2 roll leafCTM currentmatrix pop translate rotate scale
+  -.05 0 M -.06 .16 L -.62 .3 L -.5 .38 L -.86 .5 L -.62 .58 L -.72 .7 L -.42 .76 L -.4 .86 L .1 1.08 L
+  .34 .8 L .3 .72 L .62 .62 L .5 .5 L .74 .38 L .46 .3 L .08 .15 L .06 0 L closepath leafCTM setmatrix
+ }
+ % x0 y0 [dx dy ...]: a scissored edge, one short straight snip after another
+ /snips {0 2 2 index length 2 sub {1 index exch 2 getinterval aload pop rlineto} for pop}
+ /hills {
+  16#2C6B76 .4 {-400 -170 M -400 -60 L -240 -20 -120 -90 20 -76 C 160 -60 260 -20 400 -50 C 400 -170 L closepath} sheet
+  16#1D4F5C .5 {-400 -170 M -400 -110 L -200 -70 -60 -130 100 -112 C 220 -100 300 -70 400 -90 C 400 -170 L closepath} sheet
+ }
+>> put
+styles /silhouette get begin
+ /kept [4 {[null null null]} repeat] def /oldest 0 def
+ /glow << /ShadingType 3 /ColorSpace /DeviceRGB /Extend [true true] /Coords [-66 -6 0 -44 -14 300]
+  /Function << /FunctionType 3 /Domain [0 1] /Bounds [.22 .45 .72] /Encode [0 1 0 1 0 1 0 1] /Functions [
+   << /FunctionType 2 /Domain [0 1] /N 1 /C0 [1 .97 .85] /C1 [.99 .91 .70] >>
+   << /FunctionType 2 /Domain [0 1] /N 1 /C0 [.99 .91 .70] /C1 [.74 .81 .68] >>
+   << /FunctionType 2 /Domain [0 1] /N 1 /C0 [.74 .81 .68] /C1 [.31 .54 .55] >>
+   << /FunctionType 2 /Domain [0 1] /N 1 /C0 [.31 .54 .55] /C1 [.11 .26 .32] >>
+  ] >> >> def
+ /pulpSheet weave def
+ % Fibres are thrown once and kept as paths: [path colour alpha width]
+ /fibres [ 97 reseed
+  [newpath 240 4 17 tuft false upath cvlit 16#FFF6DC .2 .35] [newpath 230 4 16 tuft false upath cvlit 16#0E2A34 .17 .35]
+  [newpath 40 9 30 tuft false upath cvlit 16#FFF6DC .1 .7] [newpath 36 9 28 tuft false upath cvlit 16#0E2A34 .1 .8]
+  [newpath 260 .8 3.2 tuft false upath cvlit 16#FFF6DC .24 .5] [newpath 280 .7 3 tuft false upath cvlit 16#0E2A34 .2 .5]
+ ] def newpath
+end
+end

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "pockets",
+  "name": "Pockets Malarkey",
+  "asset": 1,
+  "core": 1,
+  "tags": ["possum", "vaudeville", "1930s", "rubber hose", "black and white", "song and dance"],
+  "collection": "Early animation",
+  "era": "1930s",
+  "preview": "preview.png",
+  "provenance": "PSAvatar original",
+  "dependencies": ["core", "expressions", "features/face", "styles/rubberhose", "styles/print"],
+  "preferred": "rubberhose",
+  "styles": ["rubberhose", "print"],
+  "views": [0, 1],
+  "bounds": [-160, -160, 160, 160],
+  "anchors": {
+    "leftEye": [-53.958187, 68.624268],
+    "rightEye": [-26.148735, 73.028809],
+    "neck": [-34.0, 8.0],
+    "prop": [100.0, 118.0],
+    "gaze": [-40.053459, 70.826538]
+  },
+  "controls": {
+    "smile": [-1, 1],
+    "brow": [-1, 1],
+    "asym": [-1, 1],
+    "lid": [-1, 1],
+    "gx": [-1, 1],
+    "gy": [-1, 1],
+    "tilt": [-1, 1],
+    "turn": [-1, 1],
+    "breath": [-1, 1],
+    "lift": [-1, 1],
+    "leftBrow": [-1, 1],
+    "rightBrow": [-1, 1],
+    "jaw": [0, 1],
+    "roundness": [0, 1],
+    "blink": [0, 1],
+    "view": [0, 1]
+  },
+  "role": "Vaudeville possum hoofer",
+  "description": "Has never once left the stage on time, or empty-pocketed.",
+  "motion": {
+    "amplitude": 1.2,
+    "speed": 1.5,
+    "smile": 0.3,
+    "period": 2.8,
+    "lid": 0.05
+  },
+  "profile": "profile.json"
+}

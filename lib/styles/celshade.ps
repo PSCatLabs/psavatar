@@ -1,0 +1,220 @@
+Avatar begin
+% Television cels of the 1990s: a figure in flat vinyl paint with one hard shadow, laid over
+% a small gouache painting. Contours are traced by pen, so a line is a shape
+% that swells on the side turned from the light. Seeds are fixed, and the painting is
+% readied once at load, so each frame copies it.
+% Optional model colours /irisDeep /irisMid /irisGlow /browInk /lidShade /lipTint.
+% Optional model scenery: /still paints the backdrop.
+styles /celshade <<
+ /elastic .012 /eyeRatio 1.1 /hatch false
+ /ink {16#2A1530 rgb}
+ /paint {closepath gsave fill grestore gsave ink 1.1 S grestore newpath}
+ /unit {dup 0 lt {pop 0} if dup 1 gt {pop 1} if} bind
+ /mix {3 1 roll 1 index sub 3 -1 roll mul add} bind            % a b t -> a + (b-a)t
+ /hue {1 index where {pop pop load exec}{exch pop exec} ifelse} bind   % /name {fallback}
+ /pen { % x0 y0 x1 y1 x2 y2 x3 y3 width: one stroke of the nib, pointed at both ends
+  12 dict begin
+  /w exch .667 mul def /y3 exch def /x3 exch def /y2 exch def /x2 exch def
+  /y1 exch def /x1 exch def /y0 exch def /x0 exch def
+  /dx x3 x0 sub def /dy y3 y0 sub def /d dx dup mul dy dup mul add sqrt .01 add def
+  /nx dy d div w mul neg def /ny dx d div w mul def
+  newpath x0 y0 moveto x1 nx add y1 ny add x2 nx add y2 ny add x3 y3 curveto
+  x2 nx sub y2 ny sub x1 nx sub y1 ny sub x0 y0 curveto closepath fill end
+ } bind
+ /heft 1 % a model lowers this for small parts, or where pen accents carry the contour
+ /cel { % {path} {paint} {marks}: line, flat paint, then whatever falls inside it
+  4 dict begin /marks exch def /base exch def /form exch def
+  % The line is laid a hair below its shape, so paint covers the side that faces the light.
+  % It is drawn with a broad nib held at a slant, so it swells and thins as it turns
+  gsave .44 heft mul -.58 heft mul translate newpath form closepath ink -24 rotate 1 .34 scale 2.5 heft mul S grestore
+  gsave newpath form closepath /marks load length 0 gt {clip base fill newpath marks}{base fill} ifelse grestore newpath end
+ } bind
+ /lock { % x0 y0 x1 y1 x2 y2 x3 y3 halfwidth root {light} {shadow} {shine}
+  % A pointed lock of hair. root is the share of the width it starts with.
+  36 dict begin
+  /hiP exch def /shP exch def /litP exch def /r exch def /w exch def
+  /y3 exch def /x3 exch def /y2 exch def /x2 exch def /y1 exch def /x1 exch def /y0 exch def /x0 exch def
+  /dx x3 x0 sub def /dy y3 y0 sub def /d dx dup mul dy dup mul add sqrt .01 add def
+  /nx dy d div w mul neg def /ny dx d div w mul def
+  /off {/k exch def ny k mul add exch nx k mul add exch} def
+  /form {x0 y0 r off moveto x1 y1 1.25 off x2 y2 .8 off x3 y3 curveto
+         x2 y2 -.8 off x1 y1 -1.25 off x0 y0 r neg off curveto closepath} def
+  gsave .4 -.56 translate newpath form ink -24 rotate 1 .4 scale 2 S grestore
+  newpath form litP fill
+  newpath x0 y0 r -.25 mul off moveto x1 y1 -.35 off x2 y2 .1 off x3 y3 curveto
+   x2 y2 -.8 off x1 y1 -1.25 off x0 y0 r neg off curveto closepath shP fill
+  /hiP load length 0 gt { % a chipped flash across the bend
+   /at {/t exch def /u 1 t sub def
+    x0 u mul u mul u mul x1 3 mul u mul u mul t mul add x2 3 mul u mul t mul t mul add x3 t mul t mul t mul add
+    y0 u mul u mul u mul y1 3 mul u mul u mul t mul add y2 3 mul u mul t mul t mul add y3 t mul t mul t mul add} def
+   newpath .3 at 1 off moveto .47 at 1 off lineto .4 at .5 off lineto .5 at .22 off lineto .36 at .1 off lineto .33 at .42 off lineto .24 at .36 off lineto closepath hiP fill
+  } if
+  newpath end
+ } bind
+ % ---- The backdrop painter's kit
+ /reseed {30269 mod 1 add /seedA exch def /seedB 7919 def} % integer
+ /rnd { % -> 0..1
+  /seedA seedA 171 mul 30269 mod def /seedB seedB 172 mul 30307 mod def
+  seedA 30269 div seedB 30307 div add dup 1 ge {1 sub} if
+ }
+ /about {2 mul rnd .5 sub mul add} % centre spread -> value
+ /brushCTM matrix
+ /mark { % x y long wide angle -> appends one dab: blunt where it lands, split where it lifts
+  /markA exch def /markW exch def /markL exch def brushCTM currentmatrix pop
+  translate markA rotate markL markW scale
+  rnd dup .4 lt {pop
+   -.5 .05 M -.52 .3 -.3 .5 0 .44 C .2 .4 .32 .42 .46 .3 C .3 .22 L .54 .08 L .34 0 L .58 -.18 L .36 -.22 L .44 -.36 L
+   .1 -.46 -.14 -.5 -.3 -.44 C -.44 -.4 -.5 -.2 -.5 .05 C
+  }{.7 lt {
+   -.5 -.1 M -.4 .3 -.2 .5 .14 .4 C .34 .32 .46 .16 .5 0 C .3 -.2 .16 -.38 -.08 -.46 C -.3 -.48 -.46 -.36 -.5 -.1 C
+  }{
+   -.5 .1 M -.3 .46 .1 .4 .5 .34 C .38 .14 L .56 -.1 L .2 -.32 0 -.54 -.34 -.4 C -.5 -.3 -.54 -.1 -.5 .1 C
+  } ifelse} ifelse
+  closepath brushCTM setmatrix
+ }
+ /coat { % [colours] alpha seed count {-> x y long wide angle tone} -> [[colour alpha path] ...]
+  24 dict begin
+  /sampler exch def /count exch def reseed /strength exch def /pots exch def
+  /last pots length 1 sub def
+  /thrown [count {sampler last 1 add mul cvi dup 0 lt {pop 0} if dup last gt {pop last} if} repeat] def
+  [0 1 last {
+   /pot exch def newpath
+   5 6 thrown length 1 sub {
+    dup thrown exch get pot eq {5 sub thrown exch 5 getinterval aload pop mark}{pop} ifelse
+   } for
+   [pots pot get strength false upath cvlit]
+  } for newpath] end
+ }
+ /lay {gsave {aload pop newpath uappend setalpha rgb fill} forall 1 setalpha grestore}
+ /bloom { % x y radius strength: light spilling through the lens, many faint uneven rings
+  gsave 4 2 roll translate 28 div setalpha
+  /bloomR exch def 1 1 28 {/b exch 28 div def newpath 0 0 M
+   gsave b 40 mul rotate 1 .94 scale newpath 0 0 bloomR b b mul .9 mul .1 add mul 0 360 arc fill grestore} for
+  1 setalpha grestore
+ }
+ /dust { % count seed -> specks over the whole stage, one path
+  12 dict begin reseed newpath {rnd 570 mul 285 sub rnd 322 mul 161 sub M .4 .5 about .3 rlineto .15 .5 .4 about rlineto -.5 .1 rlineto closepath} repeat
+  false upath cvlit newpath end
+ }
+ /film { % held grain of the stock, over figure and painting alike
+  gsave newpath ink .1 setalpha darkGrain uappend fill
+   newpath 1 setgray .13 setalpha paleGrain uappend fill 1 setalpha grestore
+ }
+ /kept [4 {[null null null]} repeat] /oldest 0 % finished boards: model, page matrix, painting
+ /tile { % {marks} [box] -> pattern of one painted sheet, or null where the page is too large to keep one
+  /box_ exch def << /PatternType 1 /PaintType 1 /TilingType 1 /BBox box_ /XStep 900 /YStep 900 >>
+  dup /PaintProc 4 -1 roll put
+  {matrix makepattern} stopped {pop pop null} if
+ }
+ /shoot { % matrix -> slot, with /model in scope
+  /at_ exch def /slot kept oldest get def
+  styles /celshade get /oldest oldest 1 add 4 mod put
+  slot 0 model put slot 1 at_ put
+  slot 2 {pop model /still known {still} if} [-300 -170 300 170] tile put
+  slot
+ }
+ % A player may roll memory back after every frame, so a model readies its board while loading
+ /prepare { % /actor
+  gsave 8 dict begin /model actors 3 -1 roll get def styles /celshade get begin 6 dict begin
+   /page currentpagedevice /PageSize get def
+   page 0 get 2 div page 1 get 2 div translate page 1 get 320 div dup scale
+   matrix currentmatrix shoot pop
+  end end end grestore
+ }
+ /board { % lay the painting made for this place on the page
+  /place matrix currentmatrix def /found null def
+  kept {/slot exch def
+   slot 0 get model eq {true 0 1 5 {dup place exch get exch slot 1 get exch get eq and} for {/found slot def} if} if
+  } forall
+  found null eq {/found place shoot def} if
+  gsave found 2 get dup null eq {pop model /still known {still} if}{setpattern -290 -165 580 330 rectfill} ifelse grestore
+ }
+ % A solid ground first: thinned paint leaves the copy a shade short of opaque
+ /stage {gsave bg rgb -400 -165 800 330 rectfill grestore board}
+ % ---- Eyes. Drawn outward from the nose. Lashes follow the lids, so a blink dips
+ % and a wide smile lifts into an arc.
+ /almond {-12.5 inY M -10 capY 1.5 add cross 1.4 mul sub 5 capY 1.5 add 13.5 outY C
+  11 footY 1 sub -5 footY .5 sub -12.5 inY C closepath}
+ /eye {
+  gsave side 1 scale
+   /joy smile .88 sub 14 mul unit def % above a cheerful speaking smile, so eyes stay open in talk
+   /wide openEye dup 1.4 gt {pop 1.4} if def
+   /cross brow 0 lt {brow -6 mul}{0} ifelse def
+   /inY -3.4 cross .5 mul sub -5 joy mix def /outY wide unit 4 mul 1.4 sub -5.5 joy mix def
+   /top wide 18 mul 8.4 sub cross .4 mul sub 7 joy mix def
+   /low wide 1.8 mul unit -4.4 mul 5.8 sub smile 0 gt {smile 2.6 mul add} if 4 joy mix def
+   /capY top 1.33 mul inY outY add .165 mul sub def
+   /footY low 1.33 mul inY outY add .165 mul sub def
+   top low sub 4 gt joy .7 lt and {
+    gsave newpath almond clip newpath
+     16#FFFAF0 rgb -20 -32 44 70 rectfill
+     % The lid's hard shadow on the white
+     16#A9A0D2 rgb -14 inY 2 add M -10 capY 3.2 sub cross 1.4 mul sub 5 capY 3.6 sub 15 outY 3.4 sub C 15 30 L -14 30 L F
+     gsave side 1 scale
+      gx 4.2 mul side -.8 mul add gy 3.6 mul .2 add translate
+      wide 1.25 gt {.88 dup scale} if
+      ink 0 0 8.2 11.2 oval
+      gsave 7.3 10.3 scale newpath 0 0 1 0 360 arc clip newpath
+       1 7.3 div 1 10.3 div scale
+       /irisMid {16#4F6FD8 rgb} hue -10 -14 20 28 rectfill
+       /irisGlow {16#8FE6F0 rgb} hue -9 -4.2 M -5 -7.6 5 -7.6 9 -4.2 C 9 -14 L -9 -14 L F
+       /irisDeep {16#2A2470 rgb} hue -9 14 M -9 1 L -6 2.4 -4 -1 0 -.6 C 4 -1 6 2.4 9 1 C 9 14 L F
+       16#F4FFF0 rgb -4.6 -8.4 M -2 -9.6 2 -9.6 4.6 -8.4 C 2 -7.8 -2 -7.8 -4.6 -8.4 C F
+      grestore
+      ink 0 .6 3 4.6 oval
+     grestore
+    grestore
+    % Lamplight stays with the room, and sits a little over the pupil's edge
+    gsave side 1 scale gx 3 mul gy 2.4 mul translate 16#FFFFFF rgb
+     gsave -3.6 top .54 mul .6 add translate -14 rotate 0 0 2.5 3.1 oval grestore
+     3.7 low .5 mul 1.4 sub 1.3 1.8 oval grestore
+    % Lower lid: only its outer half is traced
+    ink 13 outY .4 sub 12 footY 3 add 7 low .2 sub -1 low .3 sub 1.1 pen
+    /lidShade {16#C9705F rgb} hue
+    -9 top 2.6 add cross sub -3 top 6 add 7 top 5 add 15 outY 6.4 add .9 pen
+   } if
+   % Upper lash: opens from a hair at the nose to a heavy, flicked corner
+   ink -13.4 inY 1.2 sub M -10 capY 1.5 add cross 1.4 mul sub 5 capY 1.5 add 13.5 outY C
+   14.4 outY 1.6 sub 15.4 outY 2 sub 16.6 outY 2.4 sub C 16.4 outY .4 add L 18.8 outY .4 add 20 outY 1 add 21 outY 2 add C
+   18.4 outY 2.4 add L 19.6 outY 4 add 20 outY 4.8 add 20.2 outY 6 add C 16.6 outY 4.6 add L
+   7 capY 5.2 add -9 capY 4.2 add cross 1.6 mul sub -13.4 inY 1.2 sub C F
+  grestore
+ }
+ /eyebrow { % same frame as eye, painted over the fringe
+  gsave side 1 scale
+   0 18.4 raise dup 0 gt {5.6}{7.5} ifelse mul add translate raise raise 0 lt {-22}{-11} ifelse mul smile 0 lt brow 0 gt and {smile 14 mul add} if 6 sub rotate
+   /browInk {ink} hue -12 -1 M -6 3.4 5 5.2 17 -1.6 C 6 2.8 -3 .6 -11.4 -3.4 C F
+  grestore
+ }
+ /lips { % small and simple, a shade fuller below
+  gsave
+   model /mouthX known {mouthX}{yaw 17 mul} ifelse mouthY translate
+   1 roundness .42 mul sub 1 scale
+   /joy smile 0 gt {smile}{0} ifelse def
+   /half joy 4.4 mul 8.6 add jaw 2.4 mul add def
+   /lc smile 6 mul asym 2 mul sub def /rc smile 6 mul asym 2 mul add def
+   /mid smile -3 mul roundness jaw mul 3 mul add def
+   /drop jaw 21 mul 1.4 add def
+   /lipTint {16#D8766A rgb} hue
+   half -.62 mul mid .4 sub drop .7 mul sub M half -.3 mul mid 4.4 sub drop 1.06 mul sub half .3 mul mid 4.4 sub drop 1.06 mul sub half .62 mul mid .4 sub drop .7 mul sub C F
+   jaw .035 gt {
+    /cave {half neg lc M half -.5 mul mid .8 add half .5 mul mid .8 add half rc C
+     half .8 mul mid drop 1.22 mul sub half -.8 mul mid drop 1.22 mul sub half neg lc C closepath} def
+    gsave newpath cave 16#7A2036 rgb gsave fill grestore clip newpath
+     16#EE7C80 rgb .6 mid drop sub half .66 mul drop .42 mul oval
+     jaw .14 gt roundness .6 lt and {16#FFFAF0 rgb
+      half neg lc 1 add M half -.5 mul mid 1.8 add half .5 mul mid 1.8 add half rc 1 add C
+      half .6 mul mid jaw 5 mul 1 add sub half -.6 mul mid jaw 5 mul 1 add sub half neg lc 1 add C F} if
+    grestore
+    % The lower edge is one stroke, heaviest under the middle
+    ink half rc 1 sub half .82 mul mid drop 1.24 mul sub half -.82 mul mid drop 1.24 mul sub half neg lc 1 sub 1.7 pen
+   } if
+   ink half 1 add neg lc .5 add half -.5 mul mid .5 add half .5 mul mid .5 add half 1 add rc .5 add 1.7 pen
+  grestore
+ }
+>> put
+styles /celshade get begin
+ styles /celshade get /darkGrain 380 401 dust put
+ styles /celshade get /paleGrain 320 409 dust put
+end
+end

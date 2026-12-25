@@ -8,31 +8,20 @@ let smoke = loopback || CommandLine.arguments.contains("--smoke")
 let app = NSApplication.shared
 let fm = FileManager.default
 
-struct CharacterInfo: Decodable {
-  let id, name, role, description: String
-  let tags, styles: [String]
-
-  static func load() -> [CharacterInfo] {
-    let raw = avatar_catalog()!
-    defer { avatar_free(raw) }
-    let data = Data(String(cString: raw).utf8)
-    return (try? JSONDecoder().decode([CharacterInfo].self, from: data)) ?? []
-  }
-}
-
-class Studio: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
+class Studio: NSObject, NSApplicationDelegate {
   let window = NSWindow(
-    contentRect: NSRect(x: 0, y: 0, width: 880, height: 724),
+    contentRect: NSRect(x: 0, y: 0, width: 1180, height: 724),
     styleMask: [.titled, .closable, .miniaturizable], backing: .buffered, defer: false)
   let picture = NSImageView()
+  let headline = NSTextField(labelWithString: "")
   let cast = CharacterInfo.load()
-  let search = NSSearchField()
-  let select = NSPopUpButton()
+  var browser: CastBrowser!
   var actor = ""
   let angle = NSButton(checkboxWithTitle: "Three-quarter", target: nil, action: nil)
   let status = NSTextField(labelWithString: "Ready")
   let transcript = NSTextField(wrappingLabelWithString: "")
   let input = NSTextField()
+  var quietSince = ProcessInfo.processInfo.systemUptime
   let talk = NSButton(title: "Talk", target: nil, action: nil)
   let send = NSButton(title: "Send", target: nil, action: nil)
   let stop = NSButton(title: "Stop", target: nil, action: nil)
@@ -50,6 +39,7 @@ class Studio: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
   var testedStop = false
   var requestTime: Double?
   var testIndex = 0
+  var visited = 0
   var time: Double { ProcessInfo.processInfo.systemUptime }
   let worker = DispatchQueue(label: "studio.speech", qos: .userInitiated)
 
@@ -61,25 +51,21 @@ class Studio: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
     content.wantsLayer = true
     content.layer?.backgroundColor = window.backgroundColor.cgColor
     func place(_ view: NSView, _ x: Int, _ y: Int, _ width: Int, _ height: Int) {
-      view.frame = NSRect(x: x, y: y, width: width, height: height)
+      view.frame = NSRect(
+        x: x + Int(CastBrowser.width), y: y, width: width, height: height)
       content.addSubview(view)
     }
-    let brand = NSTextField(labelWithString: "PSAvatar")
-    brand.font = .systemFont(ofSize: 21, weight: .bold)
-    place(brand, 22, 681, 150, 30)
-    guard let first = cast.first else { fatalError("No approved voices") }
-    actor = cast.first(where: { $0.id == "companion" })?.id ?? first.id
-    search.placeholderString = "Search cast, tag or style"
-    search.delegate = self
-    place(search, 195, 682, 224, 27)
-    select.autoenablesItems = false
-    select.target = self
-    select.action = #selector(change)
-    place(select, 428, 679, 267, 32)
-    filterCast()
+    guard !cast.isEmpty else { fatalError("No approved voices") }
+    let store = smoke ? nil : UserDefaults.standard
+    browser = CastBrowser(
+      cast: cast, store: store, onSelect: { [weak self] in self?.change($0) },
+      onGreet: { [weak self] in self?.greet() })
+    content.addSubview(browser)
     place(angle, 728, 682, 147, 25)
     picture.imageScaling = .scaleProportionallyUpOrDown
     place(picture, 0, 170, 880, 495)
+    headline.font = .systemFont(ofSize: 17, weight: .semibold)
+    place(headline, 22, 680, 690, 26)
     status.font = .systemFont(ofSize: 14, weight: .semibold)
     status.textColor = NSColor(srgbRed: 0.44, green: 0.91, blue: 0.81, alpha: 1)
     place(status, 22, 133, 830, 23)
@@ -120,8 +106,24 @@ class Studio: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
         keyEquivalent: key)
     }
     menu.addItem(withTitle: "Edit", action: nil, keyEquivalent: "").submenu = edit
+    let castMenu = NSMenu(title: "Cast")
+    for (name, action, key) in [
+      ("Find a Character", #selector(CastBrowser.focusSearch), "f"),
+      ("Next Character", #selector(CastBrowser.next), "]"),
+      ("Previous Character", #selector(CastBrowser.previous), "["),
+      ("Surprise Me", #selector(CastBrowser.shuffle), "r"),
+      ("Say Hello", #selector(CastBrowser.hello), "h"),
+      ("Favorite", #selector(CastBrowser.toggleFavorite), "d"),
+    ] {
+      let item = castMenu.addItem(withTitle: name, action: action, keyEquivalent: key)
+      item.target = browser
+      if key == "h" { item.keyEquivalentModifierMask = [.command, .shift] }
+    }
+    menu.addItem(withTitle: "Cast", action: nil, keyEquivalent: "").submenu = castMenu
     app.mainMenu = menu
-    change()
+    let last = store?.string(forKey: "actor")
+    browser.choose(
+      (cast.first { $0.id == last } ?? cast.first { $0.id == "companion" } ?? cast[0]).id)
     window.center()
     window.makeKeyAndOrderFront(nil)
     app.activate(ignoringOtherApps: true)
@@ -129,7 +131,7 @@ class Studio: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
     RunLoop.main.add(timer, forMode: .common)
     if smoke {
       DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { self.testTurn() }
-      DispatchQueue.main.asyncAfter(deadline: .now() + (loopback ? 300 : 45)) { exit(2) }
+      DispatchQueue.main.asyncAfter(deadline: .now() + (loopback ? 300 : 55)) { exit(2) }
     }
   }
   func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
@@ -157,43 +159,31 @@ class Studio: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
     status.stringValue = label + "     /     " + route
     send.isEnabled = next == 0
     talk.isEnabled = next <= 1
+    browser.greet.isEnabled = next == 0
+    quietSince = started
     talk.title = next == 1 ? "Finish" : "Talk"
     if !avatar_state(actor, next, path) {
       status.stringValue = "Unable to load performance"
       if smoke { exit(5) }
     }
   }
-  func controlTextDidChange(_ notification: Notification) { filterCast() }
-
-  func filterCast() {
-    let query = search.stringValue.trimmingCharacters(in: .whitespacesAndNewlines)
-    select.removeAllItems()
-    for item in cast {
-      let keys = [item.id, item.name, item.role] + item.tags + item.styles
-      guard query.isEmpty || keys.contains(where: { $0.localizedCaseInsensitiveContains(query) })
-        else { continue }
-      let option = NSMenuItem(title: item.name + "  ·  " + item.role, action: nil, keyEquivalent: "")
-      option.representedObject = item.id
-      select.menu?.addItem(option)
-    }
-    select.isEnabled = select.numberOfItems > 0
-    select.selectItem(at: select.indexOfItem(withRepresentedObject: actor))
-    if select.selectedItem == nil {
-      select.insertItem(withTitle: select.isEnabled ? "Choose a character" : "No matches", at: 0)
-      select.item(at: 0)?.isEnabled = false
-      select.selectItem(at: 0)
-    }
-  }
-
-  @objc func change() {
-    guard let id = select.selectedItem?.representedObject as? String,
-      let info = cast.first(where: { $0.id == id }) else { return }
-    actor = id
+  /// Runs once per real change of character. Pending work and memory belong to the previous one.
+  func change(_ info: CharacterInfo) {
+    actor = info.id
     cancel()
     history.removeAll()
-    search.stringValue = ""
-    filterCast()
-    text(info.name + "   •   " + info.role + ". " + info.description)
+    headline.stringValue = info.name + "  ·  " + info.role
+    text(info.description)
+  }
+  func line(_ situation: String) -> String? {
+    cast.first { $0.id == actor }?.personality?.lines[situation]?.randomElement()
+  }
+  func greet() {
+    guard mode == 0 else { return }
+    cancel()
+    do { request("", try directory(), greeting: true) } catch {
+      self.error(error.localizedDescription)
+    }
   }
   @objc func cancel() {
     turn += 1
@@ -278,15 +268,16 @@ class Studio: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
     input.stringValue = ""
     do { request(prompt, try directory()) } catch { self.error(error.localizedDescription) }
   }
-  func request(_ prompt: String, _ dir: URL) {
+  func request(_ prompt: String, _ dir: URL, greeting: Bool = false) {
     if smoke { requestTime = time }
-    state(2, prompt.isEmpty ? "Transcribing locally and thinking…" : "Thinking…")
+    state(2, prompt.isEmpty && !greeting ? "Transcribing locally and thinking…" : "Thinking…")
     let id = turn
     let who = actor
     let name = cast.first(where: { $0.id == who })!.name
+    if !greeting, let musing = line("thinking") { text(name + "    " + musing) }
     let context = String(data: try! JSONEncoder().encode(history), encoding: .utf8)!
     worker.async {
-      let raw = avatar_reply(id, who, dir.path, prompt, context)!
+      let raw = avatar_reply(id, who, dir.path, greeting ? "Hello" : prompt, context, greeting)!
       let response = String(cString: raw)
       avatar_free(raw)
       try? fm.removeItem(at: dir.appendingPathComponent("input.wav"))
@@ -302,8 +293,13 @@ class Studio: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
           self.error(response)
           return
         }
-        self.history = Array((self.history + [pair]).suffix(4))
-        self.text("You    " + pair[0] + "\n" + name + "    " + pair[1])
+        // An introduction is a performance. It does not put words in the visitor's mouth.
+        if greeting {
+          self.text(name + "    " + pair[1])
+        } else {
+          self.history = Array((self.history + [pair]).suffix(4))
+          self.text("You    " + pair[0] + "\n" + name + "    " + pair[1])
+        }
         do { try self.play(dir, id) } catch { self.error(error.localizedDescription) }
       }
     }
@@ -350,6 +346,12 @@ class Studio: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
       record()
       return
     }
+    if mode == 0 && history.isEmpty && !smoke && start - quietSince > 45 {
+      quietSince = start
+      if let musing = line("idle") {
+        text(cast.first { $0.id == actor }!.name + "    " + musing)
+      }
+    }
     var sample = UInt64((start - started) * 1e6)
     var rate: UInt32 = 1_000_000
     if let p = player {
@@ -358,7 +360,7 @@ class Studio: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
         rate = UInt32(t.sampleRate)
         sample = UInt64(max(0, t.sampleTime))
       }
-      if start - started > 65 || engine?.isRunning != true {
+      if start - started > 100 || engine?.isRunning != true {
         error("Playback interrupted")
         return
       }
@@ -398,20 +400,22 @@ class Studio: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
     }
   }
   func testTurn() {
-    if testIndex == (loopback ? 11 : cast.count + 1) {
+    if !loopback && visited < cast.count {
+      testVisit()
+      return
+    }
+    // One interrupted turn, two typed turns and an introduction, or ten spoken questions.
+    let turns = ["krampus", "companion", cast[cast.count / 2].id, cast[cast.count - 1].id]
+    if testIndex == (loopback ? 11 : turns.count) {
       guard testedStop && frames > 10 else { exit(4) }
       print(
         "Presented", frames, "ticks, p95 submission ms", costs.sorted()[costs.count * 95 / 100],
-        "interrupted", testedStop)
+        "interrupted", testedStop, "visited", visited)
       app.terminate(nil)
       return
     }
     if loopback {
-      let next = max(0, testIndex - 1) % cast.count
-      if actor != cast[next].id {
-        select.selectItem(at: select.indexOfItem(withRepresentedObject: cast[next].id))
-        change()
-      }
+      browser.choose(cast[max(0, testIndex - 1) % cast.count].id)
       cancel()
       do {
         let dir = try directory()
@@ -423,19 +427,45 @@ class Studio: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
       } catch { self.error(error.localizedDescription) }
       return
     }
-    // Interrupt the holiday take first, then complete one turn with each actor.
-    let next = testIndex == 0 ? (cast.firstIndex(where: { $0.id == "krampus" }) ?? 0) : testIndex - 1
-    search.stringValue = cast[next].id
-    filterCast()
-    select.selectItem(at: select.indexOfItem(withRepresentedObject: cast[next].id))
-    change()
-    guard actor == cast[next].id && history.isEmpty else { exit(7) }
-    input.stringValue = testIndex == 0 ? "Do I get presents?" : "Tell me about the stars."
+    browser.choose(turns[testIndex])
+    guard actor == turns[testIndex] && history.isEmpty else { exit(7) }
     testIndex += 1
+    if testIndex == turns.count {
+      greet()
+      return
+    }
+    input.stringValue = testIndex == 1 ? "Do I get presents?" : "Tell me about the stars."
     submit()
   }
+  /// Find every character by name in the sidebar and draw it before any speech.
+  func testVisit() {
+    let info = cast[visited]
+    browser.search.stringValue = info.name
+    browser.reload()
+    guard browser.visible.contains(where: { $0.id == info.id }),
+      browser.portraits[info.id] != nil
+    else { exit(8) }
+    history = [["old", "memory"]]
+    let changed = actor != info.id
+    browser.choose(info.id)
+    let drawn = frames
+    tick()
+    guard actor == info.id && (history.isEmpty || !changed) && mode == 0 && frames == drawn + 1 else {
+      exit(7)
+    }
+    history.removeAll()
+    visited += 1
+    if visited == cast.count {
+      browser.search.stringValue = "no such character"
+      browser.reload()
+      guard browser.visible.isEmpty && !browser.empty.isHidden else { exit(9) }
+      browser.search.stringValue = ""
+      browser.reload()
+    }
+    DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { self.testTurn() }
+  }
 }
-if smoke { DispatchQueue.global().asyncAfter(deadline: .now() + (loopback ? 305 : 55)) { exit(3) } }
+if smoke { DispatchQueue.global().asyncAfter(deadline: .now() + (loopback ? 305 : 65)) { exit(3) } }
 let studio = Studio()
 app.setActivationPolicy(.regular)
 app.delegate = studio

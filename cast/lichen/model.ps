@@ -1,0 +1,313 @@
+Avatar begin
+% Grandmother Lichen is the hillside. She lies across the left of the clearing with her chin on
+% one folded arm and her face turned to the sun, a stair and one lit lantern on her back.
+actors /lichen <<
+ /prop [-84 133] /compatible << /pastoral true >>
+ /preferred /pastoral /bg 16#2F6652 /halo 16#CDE08C /trim 16#F4F2CC
+ /sep 46 /eyeY 3 /mouthY -63 /lipSpan 2.3
+ /hide {16#D3BC8E rgb}
+ /moss {16#71893D rgb} /mossLit {16#A9B54C rgb} /mossDim {16#415E37 rgb} /mossDeep {16#294536 rgb}
+ /bodyFrame {/stageCTM matrix currentmatrix def -38 breath 1.2 mul lift 3 mul add 13 sub translate .88 dup scale}
+ /headFrame {
+  0 -72 translate tilt 7 mul 7 add breath .5 mul add rotate 0 72 translate
+  /stretch jaw elastic mul def 1 stretch sub 1 stretch add scale
+ }
+ % She already looks across to the light. Coordinates blend from near front to three-quarter.
+ /to {1 index sub yaw .62 mul .38 add mul add}
+ /eyeX {0 lt {-36 -19}{70 82} ifelse to}
+ /mouthX {23 43 to}
+ /pair {
+  [-1 1] {
+   /side exch def gsave
+   side eyeX eyeY translate side 0 gt {.94 .72 to}{1.04} ifelse 1.04 scale
+   /overrideKey side 0 lt {/leftBrow}{/rightBrow} ifelse def
+   /raise controls overrideKey known {controls overrideKey get}{brow asym side mul add} ifelse def
+   /openEye 1 lid .55 mul add raise .14 mul add 1 blink sub mul dup 0 lt {pop 0} if def
+   eye grestore
+  } forall
+ }
+ % Her back lies as still as any hill, so on a stage it is painted into the board
+ /still {
+  backFerns lay
+  /contour hill def moss newpath hill uappend fill
+  brushed within lightfall within
+  gsave .8 setalpha mossDeep newpath tufts uappend fill grestore 16#BFC05A rgb newpath tufts2 uappend fill
+  stair
+  -206 -30 .5 10 mushroom -199 -34 .34 -12 mushroom -172 78 .5 6 mushroom -182 76 .32 -12 mushroom 141 -6 .5 -16 mushroom 149 -16 .36 -26 mushroom
+ }
+ /scene { % seeds adrift in the sun, carried on her breath
+  gsave breath 3 mul gx 2 mul add breath 5 mul lift 4 mul add translate 16#FFFCE0 rgb .85 setalpha newpath motes uappend fill grestore
+ }
+ /torso {
+  /sway breath .6 mul lift .3 mul add gx .15 mul add def
+  gsave stageCTM setmatrix transparent {still} if lantern grestore
+  collar arm bird
+  transparent not {gsave stageCTM setmatrix -20 -165 420 76 foreground grestore} if
+ }
+ /stair { % sunk in the moss, bright only where the sun reaches
+  gsave .45 setalpha mossDeep 1.4 -2.4 translate newpath stones uappend fill grestore
+  newpath stones uappend gsave ink 1.5 S grestore 16#66745F rgb fill
+  newpath treadsDim uappend 16#8FA285 rgb fill
+  newpath treads uappend 16#CBCFA6 rgb fill
+  mossDim newpath sprigsDim uappend fill moss newpath sprigs uappend fill
+ }
+ /lantern { % small enough to need climbing up to
+  gsave -112 91 translate -3 rotate .62 dup scale
+   gsave 16#FFE08A rgb .55 setalpha newpath lampGlow uappend fill grestore
+   16#8C8C7C rgb -12 -4 M -9 2 L -4.5 3 L -4 11 L -11 12 L -11 16 L 11 16 L 11 12 L 4 11 L 4.5 3 L 10 2 L 12 -4 L dab
+   16#5A4A3C rgb -9 16 M -9 30 L 9 30 L 9 16 L dab
+   16#FFDA7C rgb -6.6 17.6 M -6.6 28 L 6.6 28 L 6.6 17.6 L F
+   16#FFF8DA rgb -3 18 M -3.6 22 -1 24 sway .6 mul 27 C 2.6 24 3.6 21 2.6 18 C F
+   16#7D8272 rgb -20 29 M -13 33 -8 38 -5 43 C -4 48 -1 50 0 54 C 1 50 4 48 5 43 C 8 38 13 33 20 29 C dab
+   mossLit -20 29 M -14 33 -8 38 -5 43 C -3 45 1 45 3 43 C 0 39 -2 40 -3 36 C -6 38 -8 33 -11 34 C -13 31 -16 32 -20 29 C F
+  grestore
+ }
+ /mushroom { % x y size lean
+  gsave 4 2 roll translate rotate dup scale
+   16#EFE2BC rgb -3 -2 M -2 5 -2 8 -2.6 13 C 2.6 13 L 2 8 2.4 4 3.4 -2 C dab
+   16#CC7440 rgb -13 11 M -11 24 11 25 13 11 C 6 8 -6 8 -13 11 C dab
+   16#E9A262 rgb 0 21 M 6 21 10 17 11 12.6 C 7 11 3 12 2 14 C 4 17 2 20 0 21 C F
+  grestore
+ }
+ /collar { % lichen lace, two uneven tiers and an acorn clasp
+  16#A3B596 rgb laceBack paintShape
+  16#DCDDBD rgb laceFront paintShape
+  16#76907C rgb newpath eyelets uappend fill
+  -84 -99 -82 -108 -80 -116 -78 -122 1.4 crease -38 -112 -36 -120 -34 -126 -30 -131 1.4 crease 32 -119 36 -127 40 -134 43 -139 1.4 crease 108 -76 113 -80 116 -84 117 -88 1.3 crease
+  gsave -4 -118 translate -4 rotate
+   16#C98A45 rgb -11 2 M -12 -12 -5 -19 0 -25 C 5 -19 12 -12 11 2 C dab
+   16#E8B974 rgb 3 0 M 5 -8 4 -12 2 -18 C 8 -12 10 -8 9 0 C F
+   16#7A5636 rgb -13 1 M -12 11 -5 13 0 13 C 6 13 13 10 13 1 C 6 -2 -6 -2 -13 1 C dab
+   ink -7 3 -5 7 -3 9 0 11 1.2 crease 0 13 M 1 16 2 18 4 20 C 2.2 S
+  grestore
+ }
+ /digit { % x0 y0 x1 y1 x2 y2 wide -> one finger, thick as a root
+  /fat exch def 6 array astore /bone exch def
+  /reach {newpath bone aload pop 6 -2 roll M 4 2 roll 2 copy 6 -2 roll C} def
+  16#9A6E42 rgb reach fat 1.7 add S
+  gsave -.5 -.6 translate ink reach fat 1.8 add S grestore hide reach fat S
+  gsave bone 4 get bone 5 get translate 40 rotate 16#F0E3BC rgb fat -.24 mul fat .1 mul fat .2 mul fat .27 mul oval ink
+   fat -.26 mul fat .36 mul M fat -.08 mul fat .4 mul fat -.02 mul fat -.12 mul fat -.2 mul fat -.2 mul C .8 S grestore
+ }
+ /arm { % one great forearm folded under her chin, moss to the knuckles
+  128 -124 88 -96 58 -118 17 digit
+  130 -138 78 -112 38 -139 19 digit
+  130 -154 84 -128 46 -160 19 digit
+  84 -108 87 -112 88 -115 86 -118 1.8 crease 79 -107 81 -111 82 -113 81 -116 1.4 crease
+  74 -123 77 -128 77 -132 75 -136 1.8 crease 69 -123 71 -127 71 -130 70 -134 1.4 crease
+  78 -140 81 -145 81 -149 79 -153 1.8 crease 73 -141 75 -145 75 -148 74 -152 1.4 crease
+  moss sleeve paintShape sleeveTones within
+ }
+ /bird { % knee-high to one finger
+  gsave 134 -99 translate 1.12 dup scale 0 lift 1.5 mul translate
+   ink -2 -3 M -1 3 L 4 -3 M 3 3 L 1.1 S
+   16#55707E rgb 6 6 M 14 4 22 -2 27 -4 C 24 2 18 10 10 14 C dab
+   16#D9A441 rgb -10 23 M -16 19 L -9 18.6 L dab
+   16#55707E rgb -10 16 M -11 24 -4 29 2 27 C 9 25 11 19 13 13 C 15 5 9 0 2 0 C -6 0 -10 6 -9 11 C -14 14 L dab
+   16#D98B4E rgb -9 12 M -9 18 -6 20 -3 17 C 1 12 3 6 2 1 C -6 0 -10 6 -9 12 C F
+   16#3E5562 rgb 3 13 M 9 16 16 9 19 2 C 12 0 4 4 3 13 C F
+   16#2A1A16 rgb -5 21.4 1.5 disk 16#FFFDF0 rgb -5.4 22 .5 disk
+  grestore
+ }
+ /eye { % out points away from her nose, where the lids sag
+  /out side def
+  /open1 openEye .8 mul dup 1.2 gt {pop 1.2} if def
+  /top open1 15 mul 2 sub def /low open1 -11.5 mul 1 smile 0 gt {smile .62 mul}{0} ifelse sub mul 1 sub def
+  % Anger presses the inner end of the lid, sorrow lets the outer end fall
+  /topIn top 1.55 mul raise 0 lt {raise .55 mul 1 add mul} if def
+  /topOut top 1.05 mul 2 sub smile 0 lt raise 0 gt and {raise .7 mul 1 exch sub mul 2 sub} if def
+  /rim {out 18 mul -6 M out 14 mul topOut out -8 mul topIn out -16 mul -2 C} def
+  % One tone for the weight of the lid
+  gsave 16#6B3F48 rgb .17 setalpha out 23 mul -7 M out 21 mul 19 out -15 mul 23 out -20 mul 0 C out -8 mul 9 out 10 mul 8 out 23 mul -7 C F grestore
+  open1 .16 gt {
+   gsave
+    16#FFF6DC rgb rim out -9 mul low 1.3 mul out 12 mul low 1.35 mul 1 sub out 18 mul -6 C closepath gsave fill grestore clip newpath
+    gx 4.6 mul 1.4 add gy 3.4 mul 1 add translate
+    16#3A221A rgb 0 0 10.4 11 oval 16#8E5A2C rgb newpath -8 -2 M -7 -9.6 7 -9.6 8 -2 C 4 -6 -4 -6 -8 -2 C fill
+    16#FFFDF0 rgb 3.2 4 3.1 2.6 oval
+   grestore
+   % The lid is most of her expression
+   gsave 16#3A1F2C rgb .34 setalpha rim out -8 mul topIn 4 sub out 13 mul topOut 4 sub out 18 mul -6 C F grestore
+   ink rim out -10 mul topIn 6.4 add out 15 mul topOut 6 add out 20 mul -7.5 C gsave fill grestore .8 S
+  }{
+   out 19 mul -5 M out 9 mul -12 out -9 mul -11 out -17 mul -2 C out -9 mul -8 out 9 mul -9 out 19 mul -5 C gsave ink fill grestore ink 1.1 S
+   out 18 mul 5 out 8 mul 10 out -6 mul 10 out -15 mul 4 1.4 crease
+  } ifelse
+  out 13 mul low 4.4 sub out 6 mul low 7.4 sub out -3 mul low 7.4 sub out -8 mul low 5 sub 1.5 crease
+  yaw side mul .5 lt {out 21 mul -10 out 24 mul -11 out 27 mul -13 out 29 mul -16 1.2 crease} if
+ }
+ /browMark { % pale lichen, longer on the outside
+  0 raise dup 0 lt {9}{12} ifelse mul 24.5 add translate side 1.1 mul 1.1 scale
+  raise 0 lt {raise -30 mul}{raise smile 0 lt {-46}{-6} ifelse mul} ifelse 3 sub rotate
+  side 0 gt {16#E6D996 rgb}{16#AAB994 rgb} ifelse newpath browShape uappend dab
+  side 0 gt {16#FAEDBC rgb}{16#E6E6C6 rgb} ifelse newpath browLit uappend fill
+ }
+ /curl { % x y size lean -> an uncurled frond she listens with
+  gsave 4 2 roll translate rotate dup scale
+   mossDim newpath curlEdge uappend dab
+   16#8A9E42 rgb -5 -4 M -7 20 -4 38 8 52 C 22 67 43 60 42 42 C 41 28 25 25 21 36 C 19 44 27 49 32 43 C
+    35 38 30 35 28 38 C 27 32 36 32 36 42 C 35 53 20 53 13 43 C 4 32 3 14 5 -4 C paint
+   16#CFCB68 rgb -3.4 6 M -4 24 0 40 10 50 C 20 60 36 57 39 45 C 36 52 24 57 13 47 C 4 37 0 24 -3.4 6 C F
+  grestore
+ }
+ /head {
+  gsave -12 -4 to 72 translate -1 1 scale 0 0 .8 0 sway 4 mul brow 6 mul add add curl grestore
+  38 46 to 70 .98 -6 sway 5 mul brow 6 mul sub sub curl
+  % Broad, weathered head
+  hide -94 -6 M -92 40 -54 72 0 74 C 52 74 88 92 to 44 93 98 to 6 C 95 99 to -6 91 93 to -12 93 96 to -22 C
+   107 113 to -38 104 112 to -70 80 90 to -84 C 58 70 to -95 28 42 to -99 0 10 to -99 C -50 -40 to -98 -98 -92 to -86 -110 -58 C -114 -38 -99 -22 -94 -6 C paint
+  { 16#5B2F4A rgb .3 setalpha
+   -30 80 M -66 40 -72 4 -70 -30 C -66 -62 -30 -80 14 -84 C 50 -86 80 -84 110 -66 C 120 -120 L -120 -120 L -120 80 L closepath fill
+   % Moss throws its shade down the brow
+   gsave 0 5 to 5 sub -11 translate 16#4B3B4A rgb .26 setalpha hood uappend fill newpath 2 6 translate 16#41313B rgb .5 setalpha hood uappend fill grestore newpath
+   % Sun through leaves, in a few joined scraps
+   16#F3DF9E rgb 1 setalpha gsave 0 6 to 0 translate
+    4 80 M 12 62 6 52 20 46 C 28 43 30 34 40 31 C 47 29 48 20 56 18 C 64 16 62 8 72 6 C 84 4 86 -4 97 -8 C 124 10 L 120 96 L closepath
+    100 -20 M 90 -17 80 -24 76 -33 C 73 -41 85 -42 83 -50 C 81 -58 70 -57 66 -66 C 64 -74 76 -76 84 -82 C 130 -76 L 130 -20 L closepath fill
+   grestore
+   16#A5B98B rgb .75 setalpha freckles uappend fill
+   16#C5583A rgb .15 setalpha
+   -70 -54 to -38 M -62 -46 to -29 -44 -28 to -30 -40 -24 to -38 C -42 -26 to -48 -66 -50 to -48 -70 -54 to -38 C closepath
+   78 92 to -34 M 84 96 to -28 96 104 to -31 96 104 to -38 C 94 102 to -45 80 92 to -44 78 92 to -34 C closepath fill
+  } clipped
+  -14 4 to 40 -2 18 to 44 22 42 to 44 36 54 to 39 1.5 crease 2 20 to 32 12 30 to 35 24 42 to 35 32 48 to 32 1.3 crease
+  pair
+  % Nose, a low leathery saddle with the muzzle folding away under it
+  gsave 20 40 to -29 translate
+   gsave .2 setalpha 16#5B2F4A rgb -24 -6 M -12 -15 14 -15 26 -5 C 20 -21 -16 -22 -24 -6 C F grestore
+   16#B4917A rgb -19 0 M -20 9 -10 13 1 13 C 12 13 21 9 20 0 C 19 -7 8 -6 1 -9 C -7 -6 -18 -7 -19 0 C gsave fill grestore newpath
+   16#D9BC9C rgb 0 11 M 9 11 17 8 17 3 C 12 6 5 7 0 11 C F
+   ink -20 3 M -21 -6 -9 -7 1 -9.6 C 10 -7 20 -7 20.6 2 C 19 -4 9 -5 1 -7.6 C -8 -5 -18 -5 -20 3 C gsave fill grestore .5 S
+   -14 1 -12 5 -7 4 -5 -1 3 crease 7 -1 9 4 14 5 16 0 3 crease
+   1 -10 1.4 -14 1 -18 2 -21 1.6 crease
+   -22 10 -27 16 -26 24 -20 31 1.5 crease 23 10 27 14 27 20 24 25 1.2 crease
+  grestore
+  lips
+  -40 -26 to -46 -50 -37 to -54 -51 -38 to -68 -42 -28 to -78 2.2 crease
+  86 98 to -48 94 104 to -56 92 103 to -68 84 95 to -76 1.7 crease
+  -74 -64 to -58 -80 -70 to -64 -80 -72 to -72 -76 -66 to -78 1.4 crease
+  % Moss has the rest of her, down to the brows
+  gsave 0 5 to 0 translate
+   /skin contour def moss newpath hood uappend fill /contour hood def hoodTones within
+   gsave newpath 0 5 to neg 0 translate skin uappend clip newpath 0 5 to 0 translate ink hood uappend 1.9 S grestore
+   16#C3CDA8 rgb cap paintShape
+   16#ECE9CB rgb newpath capLit uappend fill
+   16#8A9F82 rgb newpath capHoles uappend fill
+   16#E0A93F rgb newpath capCups uappend fill
+  grestore
+  1 dict begin /eye /browMark load def pair end
+ }
+>> put
+% Everything uneven about her is grown once, at load
+actors /lichen get begin styles /pastoral get begin
+ /grow { % name {path} -> stored as a user path
+  newpath exec false upath cvlit actors /lichen get 3 1 roll put newpath
+ } def
+ /tones { % name [[colour alpha {path}] ...] -> stored as pigments
+  [exch {aload pop pigment aload pop} forall] actors /lichen get 3 1 roll put
+ } def
+ /hill {{-420 -190 M -420 70 L -350 104 -300 118 -250 112 C -214 108 -196 88 -170 90 C -146 94 -128 102 -100 94 C -60 82 -28 66 20 64 C
+   72 62 112 40 136 4 C 164 -40 182 -96 206 -190 C} 11 3.6 .3 5 shaggy} grow
+ /backFerns -232 100 30 6 71 [16#294536 16#3F7D4A 16#8DB955] fern -40 66 34 6 73 [16#294536 16#415E37 16#6FA24E] fern 2 array astore blend actors /lichen get 3 1 roll put
+ % One field of light, cool in her own shade and gold along the crest, wandering so no edge runs straight
+ /fall { % px py -> 0..1
+  /fy1 exch def /fx1 exch def
+  /crest fx1 0 lt {92 fx1 120 add dup mul .0011 mul sub fx1 -190 lt {fx1 190 add dup mul .0008 mul add} if}{64 fx1 dup mul .0046 mul sub} ifelse def
+  fy1 crest sub 150 div .93 add
+  fx1 24 sub 72 div dup mul fy1 30 add 74 div dup mul add neg 2.718 exch exp .34 mul sub
+  fx1 142 sub 40 div dup mul fy1 8 add 62 div dup mul add neg 2.718 exch exp .2 mul add
+  fx1 .021 mul 4.1 add fy1 .036 mul 7.3 add 3 .55 2 fbm2 .52 mul add
+ } def
+ /brushed [
+  [16#294536 1 {-430 -200 M -430 -66 L -340 -40 -250 -62 -170 -66 C -80 -60 90 -50 150 -76 C 190 -100 230 -150 250 -200 C closepath} pigment aload pop]
+  [16#294536 16#2F4B38 16#36533A 16#3E5C39 16#476439 16#516D3A 16#5B763B 16#667F3C 16#71893D 16#7D9240 16#8A9C44 16#98A749 16#A6B24E 16#B3BB54 16#C0C35C]
+   1 91 860 {
+   /px rnd 540 mul 356 sub def /py rnd 290 mul 176 sub def
+   px py 40 15 about 25 8 about rnd 180 mul px py fall 0 .035 about add} patches
+  [16#294536 16#2F4B38 16#36533A 16#3E5C39 16#476439 16#516D3A 16#5B763B 16#667F3C 16#71893D 16#7D9240 16#8A9C44 16#98A749 16#A6B24E 16#B3BB54 16#C0C35C]
+   1 93 520 {
+   /px rnd 540 mul 356 sub def /py rnd 290 mul 176 sub def
+   px py 19 8 about 13 6 about rnd 180 mul px py fall 0 .075 about add} patches
+  % A few dry touches, gathered where the light turns
+  [16#4C6838 16#667F3B 16#869942 16#A5B14A 16#C6C45C] 1 92 70 {
+   /bk rnd 6 mul cvi def /px [-250 -196 -128 104 138 -160] bk get 0 26 about add def /py [40 34 14 10 -44 70] bk get 0 16 about add def
+   px py 11 5 about 5 2 about px 60 gt {-40}{-10} ifelse 0 20 about add px py fall .12 add 0 .1 about add} drybrush
+ ] blend actors /lichen get 3 1 roll put
+ /lightfall [
+  [16#C9C661 1 {61 reseed [112 36 17 128 20 13 144 -2 12 92 47 11 -236 86 12 -214 80 9 -152 80 9] 0 3 2 index length 3 sub {1 index exch 3 getinterval aload pop .5 splotch} for pop} pigment aload pop]
+  [16#DDD37C 1 {62 reseed 34 {/bk rnd 4 mul cvi def [118 140 -226 -148] bk get 0 15 about add [30 2 84 80] bk get 0 8 about add 15 7 about 9 4 about rnd 180 mul patch} repeat} pigment aload pop]
+  [16#EADF92 1 {63 reseed 13 {/bk rnd 3 mul cvi def [122 142 -228] bk get 0 12 about add [28 0 85] bk get 0 6 about add 9 4 about 5 2 about rnd 180 mul patch} repeat} pigment aload pop]
+ ] blend actors /lichen get 3 1 roll put
+ /sprout { % x y tall blades lean -> uneven grass from one root, no two alike
+  /tl exch def /tn exch def /ts exch def /ty0 exch def /tx0 exch def
+  tn {/tk 0 1 about def /tt ts 1 .55 about mul 1 tk abs .4 mul sub mul def /tb tx0 tk ts .32 mul mul add def /te tk .55 mul tl add tt mul def
+   tb ty0 M tb te .2 mul add tt .5 mul ty0 add tb te .5 mul add tt .85 mul ty0 add tb te add tt ty0 add C
+   tb te .4 mul add ts .16 mul add tt .6 mul ty0 add tb te .1 mul add ts .18 mul add tt .3 mul ty0 add tb ts .15 mul add ty0 C closepath} repeat
+ } def
+ /tufts {77 reseed
+   % Broad dark hummocks, and only a few tufts that rise from them
+   [-214 48 26 -98 38 15 -196 -46 30 -110 -34 18 146 -34 14 -226 -96 28] 0 3 2 index length 3 sub {
+    1 index exch 3 getinterval aload pop /hr exch def /hy exch def /hx exch def
+    7 {hx 0 hr about add hy 0 hr .16 mul about add hr .9 mul 1 .5 about mul hr .22 mul 1 .4 about mul 0 14 about mark} repeat} for pop
+   -222 50 12 7 .3 sprout -204 49 7 4 -.1 sprout -98 40 9 5 -.3 sprout -190 -44 11 6 .2 sprout -106 -32 7 4 .3 sprout 148 -32 10 6 .4 sprout
+ } grow
+ /tufts2 {78 reseed -256 96 15 4 .5 sprout -162 86 12 3 -.4 sprout 60 52 13 4 .5 sprout 104 32 16 3 .6 sprout 170 -58 14 4 .5 sprout -214 50 8 5 .5 sprout -126 60 6 3 -.2 sprout -240 78 10 6 .2 sprout 128 8 8 5 .3 sprout -92 64 8 4 .4 sprout -198 -44 7 3 -.3 sprout} grow
+ /steps [-120 87 8 -128 80 9.6 -137 74 8 -149 66 11.6 -158 58 9.4 -171 50 13.4 -176 37 11.8 -184 27 16 -181 12 14
+   -174 -3 20 -170 -20 17.4 -158 -37 25 -165 -60 22 -170 -84 32 -190 -112 28 -204 -140 40] def
+ /slab { % x y w rise -> a rough stone, no two set alike
+  /sh exch def /sw exch def /sy2 exch def /sx2 exch def /sr sw .035 mul def /tip 0 .09 about sw mul def
+  sx2 sw .52 mul sub 0 sr about add sy2 tip sub M sx2 sw .4 .06 about mul sub sy2 sw .22 mul add tip .6 mul sub 0 sr about add L
+  sx2 0 sr about add sy2 sw .27 mul add 0 sr about add L
+  sx2 sw .38 .07 about mul add sy2 sw .22 mul add tip .6 mul add L sx2 sw .52 mul add sy2 tip add L
+  sh 0 gt {sx2 sw .5 mul add sy2 tip add sh sub L sx2 sw .47 mul sub sy2 tip sub sh sub L}{sx2 sw .1 mul sub sy2 sw .03 mul sub L} ifelse closepath
+ } def
+ /stones {5 reseed 0 3 steps length 3 sub {steps exch 3 getinterval aload pop dup .15 mul slab} for} grow
+ /treads {5 reseed 0 3 24 {steps exch 3 getinterval aload pop 0 slab} for} grow
+ /treadsDim {5 reseed 0 3 24 {steps exch 3 getinterval aload pop 0 slab} for newpath 27 3 steps length 3 sub {steps exch 3 getinterval aload pop 0 slab} for} grow
+ /bed { % first last -> moss that has crept over the foot of each step
+  /sl exch def /sf exch def sf 3 sl {steps exch 3 getinterval aload pop /sw exch def /sy2 exch def /sx2 exch def
+   -.5 .2 .56 {/so exch def sx2 so sw mul add 0 sw .05 mul about add sy2 sw .15 mul sub 0 sw .03 mul about add sw .4 mul 1 .6 about mul sw .13 mul 1 .7 about mul 0 26 about mark
+    rnd .45 lt {sx2 so sw mul add sy2 sw .08 mul sub sw .2 mul sw .07 mul 90 24 about mark} if} for} for
+ } def
+ /sprigs {9 reseed 0 24 bed} grow
+ /sprigsDim {10 reseed 27 steps length 3 sub bed} grow
+ /motes {12 reseed 24 {/mr rnd def 262 mr 250 mul sub 0 26 about add 120 mr 130 mul sub 0 50 about add 1.5 .9 about 1.1 .5 about rnd 180 mul mark} repeat} grow
+ /lampGlow {3 reseed 26 {/fd 0 17 about def fd -5 fd abs .16 mul sub 0 5 about add 9 4 about 2.6 1 about fd -1.2 mul 0 14 about add mark} repeat} grow
+ /laceBack {-104 -20 M -120 -32 -130 -52 -122 -70 C -133 -80 -132 -97 -119 -100 C -111 -100 -106 -98 -102 -95 C -99 -112 -91 -124 -77 -131 C -76 -122 -73 -116 -66 -112 C
+   -60 -130 -40 -147 -26 -136 C -18 -130 -16 -124 -16 -118 C -4 -122 8 -123 18 -121 C 22 -134 33 -145 46 -147 C 45 -136 48 -126 55 -117 C
+   70 -114 84 -106 94 -96 C 108 -103 124 -94 120 -80 C 131 -66 131 -48 120 -36 C 121 -28 114 -20 102 -18 C closepath} grow
+ /laceFront {-98 -26 M -110 -44 -112 -62 -102 -76 C -105 -90 -92 -101 -80 -93 C -66 -101 -52 -104 -40 -104 C -37 -114 -27 -121 -15 -123 C -16 -116 -14 -111 -9 -108 C
+   12 -111 34 -109 50 -102 C 57 -113 76 -111 80 -97 C 92 -88 100 -76 104 -62 C 110 -50 108 -36 98 -24 C closepath} grow
+ /eyelets {8 reseed [-96 -88 80 -56 -100 20 -47 -128 70 26 -128 80 38 -124 60 100 -92 -40 114 -64 70 112 -28 80 -14 -114 10 66 -106 -60 98 -74 50 -84 -94 -20] 0 3 2 index length 3 sub {1 index exch 3 getinterval aload pop /ea exch def 6 1.6 about 2.2 .6 about ea mark} for pop} grow
+ /hood {{-108 -58 M -112 -30 -106 24 -86 48 C -62 78 -24 88 12 86 C 54 86 88 66 98 30 C 100 20 100 14 98 4 C
+   90 18 84 30 72 38 C 56 50 44 46 30 52 C 14 58 2 44 -16 48 C -36 52 -46 44 -62 38 C -78 30 -82 14 -88 -2 C -92 -20 -94 -40 -108 -58 C} 9 4.4 .45 189 shaggy} grow
+ /hoodTones [
+  [16#415E37 1 {{-130 -70 M -100 -60 L -92 -30 -96 -4 -84 16 C -76 34 -60 36 -58 50 C -60 62 -72 62 -78 72 C -90 84 -110 84 -130 90 C} 7 5 .5 65 shaggy}]
+  [16#A9B54C 1 {{120 0 M 98 -4 L 98 30 84 50 64 58 C 44 64 30 62 14 70 C 0 74 -20 72 -36 78 C -40 110 L 120 110 L} 8 4.4 .45 63 shaggy}]
+  [16#DDD37A 1 {64 reseed 26 {/hx rnd 130 mul 50 sub def hx 78 hx 12 sub 100 div dup mul 44 mul sub 0 8 about add 9 4 about 3 1.4 about hx -.45 mul 10 add 0 24 about add mark} repeat}]
+ ] tones
+ /cap {{-32 76 M -42 86 -28 97 -12 92 C -2 102 26 101 35 92 C 46 96 60 91 63 83 C 74 80 70 68 58 67 C 48 66 41 61 32 63 C 27 53 10 52 5 62 C -8 59 -20 59 -26 64 C -36 63 -39 70 -32 76 C} 7 3.8 .3 46 shaggy} grow
+ /capLit {{-14 79 M -20 88 -6 91 2 87 C 10 95 28 93 32 86 C 42 89 54 86 56 81 C 60 74 50 71 40 72 C 32 67 22 71 14 68 C 4 65 -10 70 -14 79 C} 6 2.4 .3 47 shaggy} grow
+ /capHoles {6 reseed [-26 74 20 -24 88 -40 4 98 80 50 88 40 64 74 -20 16 58 80 30 66 -60 -10 65 30] 0 3 2 index length 3 sub {1 index exch 3 getinterval aload pop /ea exch def 5 1.4 about 1.8 .5 about ea mark} for pop} grow
+ /capCups {[2 78 2.8 14 82 2 26 77 3 40 80 2 -8 75 1.8] 0 3 2 index length 3 sub {1 index exch 3 getinterval aload pop .8 splotch} for pop} grow
+ /freckles {15 reseed -80 6 5 1 splotch -84 -8 3 1 splotch -74 16 2.6 1 splotch -4 -86 3.4 .7 splotch 62 -84 3 .7 splotch 56 -88 1.8 .7 splotch} grow
+ /browShape {{-16 -4 M -18 4 -8 9 4 9.5 C 16 10 25 4 29 -7 C 20 -2 6 -1 -16 -4 C} 6 3 .7 306 shaggy} grow
+ /browLit {{-11 1 M -8 6 0 7.6 6 7.4 C 14 7 20 3 23 -2 C 15 2 4 3 -11 1 C} 5 1.8 .7 406 shaggy} grow
+ /curlEdge {{-5 2 M -7 20 -4 38 8 52 C 22 67 43 60 42 42 C 36 60 20 56 10 46 C 0 32 0 14 -5 2 C} 6 3.6 .5 29 shaggy} grow
+ /sleeve {{420 -150 M 420 -190 L 118 -190 L 104 -172 94 -152 98 -132 C 100 -112 114 -102 134 -99 C 166 -94 190 -78 220 -76 C 270 -76 340 -100 420 -150 C} 9 4 .4 31 shaggy} grow
+ /sleeveTones [
+  [16#415E37 1 {{120 -190 M 120 -150 L 150 -130 200 -120 236 -124 C 280 -130 340 -150 420 -196 C} 11 5 .3 37 shaggy}]
+  [16#A9B54C 1 {{330 -60 M 318 -104 L 280 -92 230 -92 200 -98 C 170 -106 146 -108 118 -120 C 100 -70 L} 9 4 .3 38 shaggy}]
+ ] tones
+ /sleeveTones [ sleeveTones
+  [16#415E37 16#4D6A39 16#5A763B 16#667F3C 16#71893D] 1 95 90 {
+   /px rnd 220 mul 108 add def /pv 0 13 about def
+   px px 236 sub dup mul -.0021 mul 124 sub px 236 lt {px 236 sub dup mul .0005 mul add} if pv add 22 11 about 9 4 about -4 px 236 sub -.16 mul add 0 24 about add pv 26 div .5 add 0 .14 about add} patches
+  [16#71893D 16#7D9240 16#8A9C44 16#98A749 16#A9B54C] 1 96 80 {
+   /px rnd 230 mul 116 add def /pv 0 9 about def
+   px px 236 sub dup mul -.0011 mul 95 sub pv add 19 9 about 7 3 about -4 px 236 sub -.1 mul add 0 24 about add pv 18 div .5 add 0 .14 about add} patches
+  16#DDD37A 1 {19 reseed 30 {/hx [176 206 262] rnd 3 mul cvi get 0 17 about add def hx -98 hx 218 sub dup mul .0026 mul sub 0 9 about add 13 8 about 5 2.4 about -4 hx 218 sub -.3 mul add 0 14 about add patch} repeat} pigment
+ ] blend actors /lichen get 3 1 roll put
+end end
+styles /pastoral get /prepare get /lichen exch exec
+end

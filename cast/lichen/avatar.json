@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "lichen",
+  "name": "Grandmother Lichen",
+  "asset": 1,
+  "core": 1,
+  "tags": ["1980s", "pastoral", "gouache", "forest", "spirit", "creature"],
+  "collection": "Painted worlds",
+  "era": "1980s",
+  "preview": "preview.png",
+  "provenance": "PSAvatar original",
+  "dependencies": ["core", "expressions", "features/face", "styles/pastoral"],
+  "preferred": "pastoral",
+  "styles": ["pastoral"],
+  "views": [0, 1],
+  "bounds": [-160, -160, 160, 160],
+  "anchors": {
+    "leftEye": [-71.844818, -14.019958],
+    "rightEye": [19.08036, -2.855774],
+    "neck": [-38.0, -76.359985],
+    "prop": [-111.919998, 104.039978],
+    "gaze": [-26.382229, -8.437866]
+  },
+  "controls": {
+    "smile": [-1, 1],
+    "brow": [-1, 1],
+    "asym": [-1, 1],
+    "lid": [-1, 1],
+    "gx": [-1, 1],
+    "gy": [-1, 1],
+    "tilt": [-1, 1],
+    "turn": [-1, 1],
+    "breath": [-1, 1],
+    "lift": [-1, 1],
+    "leftBrow": [-1, 1],
+    "rightBrow": [-1, 1],
+    "jaw": [0, 1],
+    "roundness": [0, 1],
+    "blink": [0, 1],
+    "view": [0, 1]
+  },
+  "role": "Ancient hillside spirit",
+  "description": "Older than the path, and still not in a hurry about it.",
+  "motion": {
+    "amplitude": 0.5,
+    "speed": 0.45,
+    "smile": 0.2,
+    "period": 6.5,
+    "lid": -0.12
+  },
+  "profile": "profile.json"
+}
