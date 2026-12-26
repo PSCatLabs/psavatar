@@ -2,6 +2,16 @@
 
 [Tracking issue](https://github.com/PSCatLabs/psavatar/issues/1). Apple Silicon Mac mini with 16 GiB RAM, macOS 27.2.1. This is a development POC. Device and human acceptance are open.
 
+## Linux host · December 26, 2026
+
+[Linux support #22](https://github.com/PSCatLabs/psavatar/issues/22) · [Setup #19](https://github.com/PSCatLabs/psavatar/issues/19) · [Window #20](https://github.com/PSCatLabs/psavatar/issues/20). ChromeOS Linux container, Debian 12, x86_64, 12 virtual cores, 6.3 GiB RAM.
+
+* Setup completed without Swift. CMake came from a local Python package for this run, not from Debian. Whisper, Flite, the chat server and the window all ran.
+* The muted scripted window test typed into the real text field, stopped one take with Escape and completed a turn with each of the four actors. It drew at 29.7 fps with a p95 draw of 23.43 ms.
+* The muted loopback test with synthetic questions, Whisper, Qwen and Flite interrupted one turn and completed ten. With four server threads the completed turns took a median of about 0.8 s for recognition and 0.7 s for chat. It drew at 29.8 fps with a p95 draw of 23.86 ms.
+* All 22 existing tests and four new ones passed. The Mac app's C interface is unchanged, but its Rust side moved to src/surface.rs and has not been rebuilt or run on a Mac.
+* Open: a real microphone, listening, lip sync by eye and ear, denied and unplugged devices, and a long session.
+
 ## Illustration and movie handoff · December 19, 2026
 
 * [Portable illustration library #8](https://github.com/PSCatLabs/psavatar/issues/8). Start with the [manual](illustration-library.md) and [stack reference](illustration-api.md). All six exported examples and the editable starter reproduce their previews under isolated read roots. The standalone API examples rendered with strict lint. JSON Schema 2020-12 checks covered the descriptors and profiles, including invalid controls and duplicate script slots.

@@ -2,7 +2,8 @@
 # Run a private child server for this app session. Never reuse a busy port.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-if [[ ! -x target/PSAvatar.app/Contents/MacOS/PSAvatar || ! -x target/flite/bin/flite || ! -x target/whisper/build/bin/whisper-cli || ! -f target/ggml-tiny.en.bin ]]; then
+source scripts/platform.sh
+if [[ ! -x $app || ! -x target/flite/bin/flite || ! -x target/whisper/build/bin/whisper-cli || ! -f target/ggml-tiny.en.bin ]]; then
   bash scripts/setup.sh
 fi
 if curl -qs --noproxy '*' --max-time 1 http://127.0.0.1:18825/health >/dev/null; then

@@ -1,5 +1,5 @@
 //! Single-window bridge. Frames stay on the main thread, model jobs run on a worker.
-use crate::{voice::*, *};
+use crate::{surface::*, voice::*, *};
 use std::{
     cell::RefCell,
     ffi::{CStr, CString, c_char},
@@ -7,12 +7,6 @@ use std::{
     sync::atomic::Ordering,
 };
 
-struct Surface {
-    stage: render::Stage,
-    clip: Clip,
-    last: Option<Pose>,
-    entering: Option<Pose>,
-}
 thread_local! {static SURFACE:RefCell<Option<Surface>>=const{RefCell::new(None)};}
 
 #[unsafe(no_mangle)]
@@ -95,39 +89,22 @@ unsafe extern "C" fn avatar_state(id: *const c_char, mode: u32, path: *const c_c
     let result = std::panic::catch_unwind(|| {
         SURFACE.with_borrow_mut(|surface| -> Result<()> {
             let actor = live_actor(&unsafe { string(id)? })?;
-            let mut clip = Clip::new(actor, GENERATION.load(Ordering::Acquire), 900_000_000);
-            match mode {
-                1 | 2 => clip.cue(
-                    0,
-                    Kind::State,
-                    if mode == 1 { "listening" } else { "thinking" },
-                    1.,
-                    240000,
-                )?,
+            let turn = GENERATION.load(Ordering::Acquire);
+            let dir;
+            let attention = match mode {
+                0 => Attention::Idle,
+                1 => Attention::Listening,
+                2 => Attention::Thinking,
                 3 => {
-                    let dir = unsafe { string(path)? };
-                    let loaded = Clip::read(Path::new(&dir))?;
-                    ensure!(
-                        loaded.meta.actor == actor && loaded.meta.turn == clip.meta.turn,
-                        "stale turn"
-                    );
-                    clip = loaded;
+                    dir = unsafe { string(path)? };
+                    Attention::Speaking(Path::new(&dir))
                 }
-                0 => {}
                 _ => bail!("unsupported mode"),
-            }
-            if let Some(s) = surface
-                && s.clip.meta.actor == actor
-            {
-                s.entering = s.last;
-                s.clip = clip;
-            } else {
-                *surface = Some(Surface {
-                    stage: render::Stage::new(actor, 1280)?,
-                    clip,
-                    last: None,
-                    entering: None,
-                });
+            };
+            let clip = performance(actor, turn, attention)?;
+            match surface {
+                Some(s) => s.show(clip)?,
+                None => *surface = Some(Surface::new(clip)?),
             }
             Ok(())
         })
@@ -146,18 +123,7 @@ extern "C" fn avatar_frame(samples: u64, rate: u32, idle: u64, view: bool) -> *c
             if rate == 0 {
                 return std::ptr::null();
             }
-            let elapsed=clock(samples,rate);
-            let mut p = s.clip.pose(elapsed, idle);
-            // Ease changes of attention. Lip closure and blinking keep their own clocks.
-            if let Some(from)=s.entering{
-                let w=smooth(elapsed as f64/170000.);
-                macro_rules! blend {($($field:ident),*)=>{$(p.$field=from.$field*(1.-w)+p.$field*w;)*}}
-                blend!(tilt,turn,smile,brow,asym,lid,lift,gx,gy);
-                if w>=1.{s.entering=None;}
-            }
-            s.last=Some(p);
-            p.view = view;
-            match s.stage.frame(p) {
+            match s.frame(clock(samples, rate), idle, view) {
                 Ok(f) => f.premultiplied.as_ptr(),
                 Err(_) => std::ptr::null(),
             }

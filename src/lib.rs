@@ -415,4 +415,5 @@ pub fn silent(actor: Actor) -> Result<Clip> {
     Ok(c)
 }
 mod host;
+pub mod surface;
 pub mod voice;

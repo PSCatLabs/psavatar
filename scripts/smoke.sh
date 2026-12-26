@@ -1,5 +1,6 @@
 #!/bin/bash
 set -eu
 cd "$(dirname "$0")/.."
+source scripts/platform.sh
 unset PSAVATAR_URL PSAVATAR_KEY
-target/PSAvatar.app/Contents/MacOS/PSAvatar --smoke
+"$app" --smoke

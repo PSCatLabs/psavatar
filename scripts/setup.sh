@@ -5,6 +5,26 @@ if [[ $# -gt 1 || ( $# -eq 1 && $1 != --movie ) ]]; then
   echo "usage: bash scripts/setup.sh [--movie]" >&2
   exit 1
 fi
+need() {
+  local missing=
+  for tool in "$@"; do command -v "$tool" >/dev/null || missing="$missing $tool"; done
+  [[ -z $missing ]] && return
+  echo "Install the missing tools:$missing" >&2
+  if [[ $(uname -s) == Linux ]]; then
+    echo 'On Debian or Ubuntu: sudo apt install build-essential cmake curl ffmpeg git libasound2-dev pkg-config unzip. Install Rust from https://rustup.rs' >&2
+  fi
+  exit 1
+}
+if [[ ${1:-} == --movie ]]; then
+  need cargo cc ffmpeg ffprobe git make
+else
+  source scripts/platform.sh
+  need cargo cc cmake curl git make shasum
+  if [[ $platform == Linux-* ]]; then
+    need pkg-config unzip
+    pkg-config --exists alsa || { echo 'Install the ALSA headers: sudo apt install libasound2-dev' >&2; exit 1; }
+  fi
+fi
 mkdir -p target
 checkout() {
   if [ ! -e "$1" ]; then git clone --depth 1 --branch "$2" "$3" "$1"; fi
@@ -15,10 +35,6 @@ if [ ! -x target/flite/bin/flite ]; then
   (cd target/flite && ./configure && make -j4)
 fi
 if [[ ${1:-} == --movie ]]; then
-  command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null || {
-    echo 'Install FFmpeg with ffprobe for movie export' >&2
-    exit 1
-  }
   cargo build --locked --release --bin psavatar
   exit 0
 fi

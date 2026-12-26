@@ -1,6 +1,7 @@
 #!/bin/bash
 set -eu
 cd "$(dirname "$0")/.."
+source scripts/platform.sh
 export PSAVATAR_URL=http://127.0.0.1:18825/v1/chat/completions PSAVATAR_MODEL=qwen
 unset PSAVATAR_KEY
 if [ "${1:-}" = "--test" ]; then
@@ -10,6 +11,6 @@ if [ "${1:-}" = "--test" ]; then
     target/flite/bin/flite -voice slt -t "$line?" -o "target/question-$i.wav"
     i=$((i+1))
   done
-  exec target/PSAvatar.app/Contents/MacOS/PSAvatar --loopback-test
+  exec "$app" --loopback-test
 fi
-exec target/PSAvatar.app/Contents/MacOS/PSAvatar
+exec "$app"

@@ -1,0 +1,15 @@
+[package]
+name = "psavatar-linux"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "A Linux window for live conversation with the cast"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+psavatar = { path = "../.." }
+anyhow = "1"
+cpal = "0.18"
+eframe = { version = "0.38", default-features = false, features = ["accesskit", "default_fonts", "glow", "wayland", "x11"] }
+hound = "3"
+png = "0.18"
+tempfile = "3"
