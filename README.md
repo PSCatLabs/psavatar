@@ -1,6 +1,6 @@
 # PSAvatar
 
-A PostScript cast for illustration, animation and conversation on Apple Silicon. Pip carries letters, Vesper runs the night desk, Orbit listens from space and Krampus audits the naughty list. Each portrait is a program. The same face appears on a book page, in a recorded performance and in the native Mac window.
+A PostScript cast for illustration, animation and conversation on Apple Silicon and Linux. Pip carries letters, Vesper runs the night desk, Orbit listens from space and Krampus audits the naughty list. Each portrait is a program. The same face appears on a book page, in a recorded performance and in a live window.
 
 **[Visit the illustrated guide](https://pscatlabs.github.io/psavatar/)** 路 [Watch the cast](https://pscatlabs.github.io/psavatar/#gallery) 路 [Direct a pose](https://pscatlabs.github.io/psavatar/#characters) 路 [Draw a storyboard](https://pscatlabs.github.io/psavatar/#storyboards) 路 [Configure models](https://pscatlabs.github.io/psavatar/#setup)
 
@@ -27,9 +27,16 @@ bash scripts/start.sh
 
 The first run builds the app, local recognizer, voices and still renderer, verifies the model downloads and starts a local chat server. Allow space for Rust builds and around 580 MB of model and server downloads. Subsequent launches reuse target/. Quit PSAvatar to stop the server. After source edits, run `bash scripts/build.sh` first. This is a locally signed development app. Keep it in this checkout.
 
+On Linux x86_64, including a Chromebook's Linux environment, install Rust and these packages, then run the same command. It opens an [egui window](docs/local-voice-setup.md#linux) instead of the Mac app.
+
+```sh
+sudo apt install build-essential cmake curl ffmpeg git libasound2-dev pkg-config unzip
+bash scripts/start.sh
+```
+
 Search by name, tag or style, choose a character, click **Talk**, allow microphone access and click **Finish** to submit. Capture stops at 30 seconds. Type and press Return to skip capture. **Stop** or Escape cancels the current turn. Changing actors clears the four-turn memory. English only. Local voices are synthetic and the tiny chat model can give poor answers.
 
-For a deterministic text and microphone demo without the chat model, run `bash scripts/setup.sh` once, then `open target/PSAvatar.app`. See [voice setup, endpoint configuration and privacy](docs/local-voice-setup.md).
+For a deterministic text and microphone demo without the chat model, run `bash scripts/setup.sh` once, then `open target/PSAvatar.app`, or `target/release/psavatar-linux` on Linux. See [voice setup, endpoint configuration and privacy](docs/local-voice-setup.md).
 
 ## Watch and replay
 
@@ -46,7 +53,7 @@ Krampus delivers 鈥淚 checked the list twice. You鈥檙e on it three times. That鈥
 
 ```sh
 cargo run --locked --release -- replay gallery/companion-happy target/replay.mp4
-cargo test --locked --release
+cargo test --locked --release --workspace
 ```
 
 ## Illustrate
